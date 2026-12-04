@@ -1,0 +1,26 @@
+✔ chip target and time budget report distinct worker-compatible phases and statuses (15.5549ms)
+✔ analytic 40% call EV includes zero frequencies and subtracts only decision-time cost (17.7878ms)
+✔ folding after investing earlier in the tree has zero decision EV with chips conserved (4.1565ms)
+✔ a best response chooses one action for a hand against all compatible opposing hands (2.192ms)
+✔ multi-size actions return conditional EV only if the group is selected (5.5941ms)
+✔ fingerprint ignores input order and changes with each model and precision condition (6.6352ms)
+✔ the three supplied models meet the independent quality target and replay deterministically (38.2857ms)
+✔ rational replay rejects a wrong conditional Q and a wrong reach (24.8632ms)
+✔ independent multistreet replay with exact policy bits includes later betting (17.3538ms)
+✔ check-raise and triple-barrel exports match a separately reconstructed policy layout (904.0711ms)
+✔ line game conserves paid stacks and deals each legal river once per private deal (248.9021ms)
+✔ one flop decision: IP cannot see which straight flush wins (20.1133ms)
+✔ two streets of checks retain future betting, even when the flop is already decided (10.8348ms)
+✔ turn reaches use root deal weights, blockers, both checks and exactly 45 live cards (10.9645ms)
+✔ multistreet BR rejects invalid policies and third players (1.2002ms)
+✔ polar river benchmark: only the bettor observes nuts vs air (30.1979ms)
+✔ river inputs are distinct, two-handed, blocker-free, and include correct dead blinds (11.1238ms)
+✔ budget exhaustion cannot publish, checkpoint restores the same DCFR average (990.6844ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1353.0366

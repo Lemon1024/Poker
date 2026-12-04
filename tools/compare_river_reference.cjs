@@ -145,7 +145,7 @@ function errorStats(rows) {
 }
 
 function compare(Manager, fixture) {
-  const bytes=fs.readFileSync(path.join(root,'poker_mobile_codex_plan','fixtures',fixture));
+  const bytes=fs.readFileSync(path.join(root,'docs','archive','poker_mobile_codex_plan','fixtures',fixture));
   const model=JSON.parse(bytes.toString('utf8'));
   const external=externalSolve(Manager,model);
   const replay=evaluate(model,external.policy);

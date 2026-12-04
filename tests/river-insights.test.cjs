@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const solve=require('../strategy/solver');
 const evaluate=require('../strategy/evaluate');
 const insights=require('../strategy/insights');
-const base=require('../poker_mobile_codex_plan/fixtures/gto_river_small_v1.json');
+const base=require('../docs/archive/poker_mobile_codex_plan/fixtures/gto_river_small_v1.json');
 const entry=(cards,weight=1)=>({cards:cards.split(' '),weight});
 const rootModel={...base,board:['2c','3d','7h','9s','Jc'],
   oop_range:[entry('As Ad')],
@@ -130,5 +130,38 @@ test('a common subnormal call probability preserves conditional group proportion
   const query=insights({model,policy,evaluation:evaluate(model,policy)});
   const call=query('root',hero).responses['bet:50'].replies.find(reply=>reply.action==='call');
   assert.equal(call.frequency,Number.MIN_VALUE);
+  assert.equal(call.possible,true);
   near(call.groups.weaker.fraction,1/7);near(call.groups.tie.fraction,2/7);near(call.groups.stronger.fraction,4/7);
+});
+
+test('a possible reply below binary64 range differs from a truly absent reply',()=>{
+  const model={...rootModel,ip_range:[entry('Qd Qh',Number.MIN_VALUE),entry('9d 9h')]};
+  const policy=solve(model).policy();
+  policy['bet:50']['Qd Qh']={fold:1,call:Number.MIN_VALUE,'raise:100':0};
+  policy['bet:50']['9d 9h']={fold:1,call:0,'raise:100':0};
+  const replies=insights({model,policy,evaluation:evaluate(model,policy)})('root',hero).responses['bet:50'].replies;
+  const call=replies.find(x=>x.action==='call'),raise=replies.find(x=>x.action==='raise:100');
+  assert.equal(call.frequency,0);
+  assert.equal(call.possible,true);
+  assert.equal(call.groups.weaker.fraction,1);
+  assert.equal(raise.possible,false);
+  assert.equal(raise.groups.weaker.fraction,null);
+});
+
+test('a positive subnormal prior action preserves hand and range conditionals at its child',()=>{
+  const model={...rootModel,oop_range:[entry('Ad As',.25),entry('Ac Ah',.75)],
+    ip_range:[entry('9d 9h',.75),entry('Qd Qh',.25)]};
+  const policy=solve(model).policy();
+  for (const row of Object.values(policy.root)) Object.assign(row,{check:Number.MIN_VALUE,'bet:50':1,'bet:100':0});
+  policy.check['9d 9h']={check:1,'bet:50':0,'bet:100':0};
+  policy.check['Qd Qh']={check:0,'bet:50':1,'bet:100':0};
+  const evaluation=evaluate(model,policy);
+  const view=insights({model,policy,evaluation})('check','Qd Qh');
+  assert.equal(evaluation.infos.check['Qd Qh'].reach,0); // one quarter of MIN_VALUE
+  assert.equal(view.rangeReach,Number.MIN_VALUE);
+  assert.equal(view.reachable,true);
+  near(view.rangeMix['bet:50'],.25);
+  near(view.showdown.loss,1);
+  near(evaluation.infos.check['Qd Qh'].action_ev.check,0);
+  assert.equal(view.responses['bet:50'].reachable,true);
 });

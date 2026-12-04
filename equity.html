@@ -4,18 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>GTO训练营 · 单挑权益复盘</title>
+  <title>德扑训练营 · 单挑权益复盘</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="stylesheet" href="web/style.css">
   <link rel="stylesheet" href="web/camp.css">
   <script defer src="web/equity.js"></script>
+  <script defer src="preflop/ranges.js"></script>
+  <script defer src="web/numeric-range.js"></script>
+  <script defer src="web/range-editor.js"></script>
+  <link rel="stylesheet" href="web/range-editor.css">
+  <script defer src="training/session.js"></script>
+  <script defer src="strategy/solver.js"></script>
+  <script defer src="web/checkpoint-store.js"></script>
+  <script defer src="web/backup.js"></script>
   <script defer src="web/runner.js"></script>
   <script defer src="web/app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="frame topbar-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">♠</span>GTO训练营</div>
-      <div class="top-actions"><a class="quiet-button" href="index.html">工作台</a><button id="history-open" class="quiet-button" type="button" aria-haspopup="dialog"><span class="clock-icon" aria-hidden="true"></span>历史记录</button></div>
+      <div class="brand"><img class="brand-mark" src="assets/brand/favicon.svg" width="32" height="32" alt="">德扑训练营</div>
+      <div class="top-actions"><a class="quiet-button" href="index.html">首页</a><button id="history-open" class="quiet-button" type="button" aria-haspopup="dialog"><span class="clock-icon" aria-hidden="true"></span>历史记录</button></div>
     </div>
   </header>
   <main class="frame">
@@ -41,13 +50,20 @@
           </div>
         </div>
         <p class="hint card-hint">点击已有的牌可替换，点击空牌位可添加。</p>
+        <details id="sampling-options">
+          <summary>翻前抽样设置</summary>
+          <label for="simulation-seed">随机种子</label><input id="simulation-seed" type="number" min="0" max="4294967295" step="1" value="1" required>
+          <label for="simulation-samples">样本数</label><input id="simulation-samples" type="number" min="2" max="10000000" step="1" value="100000" required>
+        </details>
         <div id="range-field" hidden>
           <label for="range-kind">对手范围</label>
           <select id="range-kind"><option value="uniform">全部合法组合 · 等权</option><option value="weighted">自定义加权组合</option></select>
           <div id="weighted-field" hidden>
             <label for="saved-range">载入已保存的范围</label>
             <select id="saved-range"><option value="">选择范围</option></select>
+            <button id="matrix-range" type="button" class="secondary">编辑 169 格数值范围</button>
             <div id="range-list"></div>
+            <div id="range-pages" class="pagination" hidden><button id="range-prev" type="button" class="secondary">上一页组合</button><span id="range-page"></span><button id="range-next" type="button" class="secondary">下一页组合</button></div>
             <button id="add-combo" class="secondary" type="button">＋ 添加组合</button>
             <div class="range-save"><label for="range-name">范围名称</label><input id="range-name" type="text" placeholder="自定义范围"><button id="save-range" type="button" class="secondary">保存范围</button></div>
           </div>
@@ -71,12 +87,21 @@
         </div>
         <div class="equity"><div><span>我的底池权益</span><small>胜率 + ½ × 平局率</small></div><strong data-prob="equity">—</strong></div>
         <p id="range-summary" class="hint" hidden></p>
+        <p id="sampling-summary" class="hint" hidden></p>
         <div class="result-foot"><span id="job-status" role="status">准备就绪</span><button type="button" id="save" class="save-button" disabled>保存局面</button></div>
       </section>
     </div>
+    <details id="next-cards" class="panel combos" hidden>
+      <summary>下一张公共牌</summary>
+      <p class="hint">按剩余对手范围计算。权益变化以百分点表示。</p>
+      <div class="table-scroll" tabindex="0" aria-label="下一张牌的条件结果">
+        <table><thead><tr><th>牌</th><th>出现概率</th><th>条件权益</th><th>变化（百分点）</th><th>剩余组合</th><th>移除组合</th></tr></thead><tbody id="next-card-rows"></tbody></table>
+      </div>
+    </details>
     <section id="combos" class="panel combos" aria-labelledby="combos-title" hidden>
       <div class="section-head"><div><h2 id="combos-title">对手组合</h2><p id="count" class="hint" aria-live="polite"></p></div>
         <div class="filters">
+          <label>组合排序<select id="row-order"><option value="input">输入顺序</option><option value="descending">权益从高到低</option><option value="ascending">权益从低到高</option></select></label>
           <label for="relation-filter">当前关系<select id="relation-filter"><option value="all">全部</option><option value="1">我领先</option><option value="0">持平</option><option value="-1">我落后</option></select></label>
           <label for="equity-filter">最低权益（%）<input id="equity-filter" type="number" min="0" max="100" step="any" placeholder="0"></label>
         </div>
@@ -95,7 +120,21 @@
   </dialog>
   <dialog id="history-dialog" aria-labelledby="history-title">
     <div class="dialog-head"><h2 id="history-title">历史记录</h2><button id="history-close" type="button" class="icon-button" aria-label="关闭历史记录">×</button></div>
+    <label>搜索局面 <input id="history-search" type="search" placeholder="名称、备注或牌码"></label>
     <div id="history-list"></div><p id="history-note" class="hint" role="status"></p>
+    <div class="pagination"><button id="history-prev" class="secondary">上一页</button>
+      <span id="history-page"></span><button id="history-next" class="secondary">下一页</button></div>
+    <section id="history-edit" hidden><h3 id="history-edit-title"></h3>
+      <label>名称 <input id="history-name" maxlength="100"></label>
+      <label>备注 <textarea id="history-memo" maxlength="2000"></textarea></label>
+      <button id="history-update" class="secondary">保存修改</button>
+      <button id="history-delete" class="secondary">删除这条局面</button></section>
+    <details id="backup-details"><summary>离线备份与恢复</summary>
+      <p>包含局面、命名范围、训练和求解检查点。合并时保留本机同名范围、同编号记录与进行中的训练轮次。</p>
+      <button id="backup-export" type="button" class="secondary">导出备份</button>
+      <label>选择备份并导入 <input id="backup-import" type="file" accept=".json,application/json"></label>
+      <p id="backup-status" role="status"></p>
+    </details>
   </dialog>
 </body>
 </html>

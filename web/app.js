@@ -70,7 +70,15 @@
     const container = $("range-list");
     container.replaceChildren();
     const known = [...drafts.range.hero,...drafts.range.board].filter(Boolean);
-    drafts.range.combos.forEach((combo,i) => {
+    const rows = drafts.range.combos;
+    const pages = Math.max(1,Math.ceil(rows.length/pageSize));
+    rangePage = Math.min(rangePage,pages-1);
+    $("range-pages").hidden = pages < 2;
+    $("range-page").textContent = (rangePage+1)+" / "+pages;
+    $("range-prev").disabled = !rangePage;
+    $("range-next").disabled = rangePage+1 === pages;
+    rows.slice(rangePage*pageSize,(rangePage+1)*pageSize).forEach((combo,offset) => {
+      const i = rangePage*pageSize+offset;
       const row = element("div",undefined,"range-row");
       const holder = element("div",undefined,"cards-preview");
       paintSlots(holder,"combo",i);
@@ -93,7 +101,8 @@
   function requestFromForm() {
     const draft = drafts[mode];
     const hero = draft.hero.filter(Boolean);
-    if (mode === "fixed") return {mode,hero,villain:draft.villain.filter(Boolean),board:[]};
+    if (mode === "fixed") return {mode,hero,villain:draft.villain.filter(Boolean),board:[],
+      seed:$("simulation-seed").valueAsNumber,samples:$("simulation-samples").valueAsNumber};
     const request = {mode,hero,board:draft.board.filter(Boolean),range:draft.range};
     if (draft.range === "weighted") {
       request.rangeName = $("range-name").value.trim();
@@ -150,6 +159,7 @@
     $("mode-fixed").setAttribute("aria-pressed",String(fixed));
     $("mode-range").setAttribute("aria-pressed",String(!fixed));
     $("villain-field").hidden = !fixed;
+    $("sampling-options").hidden = !fixed;
     $("board-field").hidden = fixed;
     $("range-field").hidden = fixed;
     $("swap").hidden = !fixed;
@@ -183,13 +193,37 @@
     $("combos").hidden = true;
     $("rows").replaceChildren();
     $("range-summary").hidden = true;
+    $("sampling-summary").hidden = true;
+    $("next-cards").hidden = true;
+    $("next-card-rows").replaceChildren();
     showNote();
   }
   function paintResult(result,request,status) {
     completed = result;
     completedRequest = request;
-    $("method").textContent = result.method === "showdown" ? "河牌已确定" :
-      result.method === "exact_turn" ? "转牌精确枚举" : "模拟估计";
+    const methods = {showdown:"河牌已确定",exact_turn:"转牌精确枚举",exact_flop:"翻牌精确枚举",monte_carlo:"Monte Carlo 模拟估计"};
+    $("method").textContent = (methods[result.method] || "历史计算") + " · " + (result.engineVersion || "旧版");
+    const sampling = result.sampling;
+    if (sampling) {
+      $("sampling-summary").textContent = "实际样本 "+sampling.samples+" · 种子 "+sampling.seed+
+        " · 权益标准误差 "+(sampling.standardError*100).toFixed(3)+" 个百分点。每手收益取 1、0.5 或 0，标准误差为样本标准差除以样本数的平方根。"+
+        (sampling.standardError === 0 ? " 本次样本收益相同，仍有抽样不确定性。" : "");
+      $("sampling-summary").hidden = false;
+    }
+    if (result.nextCards) {
+      const fragment = document.createDocumentFragment();
+      for (const card of result.nextCards) {
+        const tr = element("tr");
+        tr.dataset.card = card.card;
+        const chance = card.combos && card.probability < 0.00005 ? "<0.01%" : percent(card.probability);
+        tr.append(element("td",glyph(card.card)),element("td",chance),element("td",card.combos ? percent(card.equity) : "不可能出现"),
+          element("td",card.combos ? (card.deltaPoints > 0 ? "+" : "")+card.deltaPoints.toFixed(2) : "—"),
+          element("td",String(card.combos)),element("td",String(card.removed)));
+        fragment.append(tr);
+      }
+      $("next-card-rows").replaceChildren(fragment);
+      $("next-cards").hidden = false;
+    }
     for (const key of ["win","tie","loss","equity"]) {
       document.querySelector('[data-prob="'+key+'"]').textContent = percent(result[key]);
     }
@@ -252,6 +286,9 @@
       (relation === "all" || String(row.current) === relation) && row.equity >= lower
     ) : [];
     const pages = Math.ceil(filtered.length/pageSize);
+    const order = $("row-order").value;
+    if (order !== "input") filtered.sort((a,b) =>
+      order === "ascending" ? a.equity-b.equity : b.equity-a.equity);
     pageIndex = Math.min(pageIndex,Math.max(0,pages-1));
     const visible = filtered.slice(pageIndex*pageSize,(pageIndex+1)*pageSize);
     const fragment = document.createDocumentFragment();
@@ -287,6 +324,7 @@
     $("page-number").textContent = (pageIndex+1)+" / "+pages;
   }
   function resetFilters() {
+    $("row-order").value = "input";
     $("relation-filter").value = "all";
     $("equity-filter").value = "";
     pageIndex = 0;
@@ -347,14 +385,12 @@
     return records;
   }
   function readHistory() {
-    const legacy = parseHistory(localStorage.getItem(storageKey));
-    // Existing WebView records stay readable after an in-place Android upgrade.
-    return window.RiverHistory ? parseHistory(window.RiverHistory.read()).concat(legacy) : legacy;
+    return parseHistory(localStorage.getItem(storageKey));
   }
   function save() {
     if (!completed) return;
     try {
-      const record = {time:new Date().toISOString(),request:completedRequest,result:completed};
+      const record = {id:crypto.randomUUID(),time:new Date().toISOString(),name:"",note:"",request:completedRequest,result:completed};
       if (window.RiverHistory) {
         if (!window.RiverHistory.append(JSON.stringify(record))) throw Error("历史记录写入失败");
       } else {
@@ -372,7 +408,11 @@
     mode = request.mode;
     const draft = drafts[mode];
     draft.hero = request.hero.slice();
-    if (mode === "fixed") draft.villain = request.villain.slice();
+    if (mode === "fixed") {
+      draft.villain = request.villain.slice();
+      $("simulation-seed").value = request.seed ?? 1;
+      $("simulation-samples").value = request.samples ?? 100000;
+    }
     else {
       draft.board = request.board.slice();
       draft.range = request.range;
@@ -385,12 +425,20 @@
     $("save").disabled = saved;
     $("history-dialog").close();
   }
+  let historyPage=0,selectedRecord=null,confirmDelete=false;
+  const historyPageSize=12;
   function openHistory() {
     const list = $("history-list");
     list.replaceChildren();
+    selectedRecord=null;
+    $("history-edit").hidden=true;
     try {
-      const records = readHistory();
-      $("history-note").textContent = records.length ? (window.RiverHistory ? "记录保存在本机应用中。" : "记录保存在当前浏览器中。") : "尚无记录。计算完成后可保存局面。";
+      const {records,total}=PokerBackup.listPage(localStorage,window.RiverHistory,$("history-search").value,historyPage*historyPageSize,historyPageSize);
+      if (!records.length && historyPage>0) {historyPage--;openHistory();return;}
+      $("history-prev").disabled=historyPage===0;
+      $("history-next").disabled=(historyPage+1)*historyPageSize>=total;
+      $("history-page").textContent=(total?historyPage+1:0)+" / "+Math.ceil(total/historyPageSize);
+      $("history-note").textContent=total?"共 "+total+" 个局面":"没有匹配的局面。";
       for (const record of records) {
         const button = element("button",undefined,"history-entry");
         button.type = "button";
@@ -398,10 +446,19 @@
         const request = record.request;
         const body = element("span");
         const desc = request.mode === "fixed" ? " 对 "+request.villain.join(" ") : " · "+request.board.join(" ");
-        body.append(element("strong",request.hero.join(" ")+desc),element("small",new Date(record.time).toLocaleString("zh-CN")));
+        const title=(record.name?record.name+" · ":"")+request.hero.join(" ")+desc;
+        body.append(element("strong",title),element("small",new Date(record.time).toLocaleString("zh-CN")+(record.note?" "+record.note:"")));
         button.append(body,element("span","权益 "+percent(record.result.equity)));
-        button.addEventListener("click",() => restore(record));
-        list.append(button);
+        button.addEventListener("click",() => {
+          try {restore(record.local?record:JSON.parse(window.RiverHistory.getRecord(record.id)));}
+          catch {$("history-note").textContent="无法读取该局面。";}
+        });
+        const edit=element("button","管理","secondary");
+        edit.setAttribute("aria-label","管理 "+title);
+        edit.onclick=()=>{selectedRecord=record;confirmDelete=false;$("history-delete").textContent="删除这条局面";
+          $("history-edit").hidden=false;$("history-edit-title").textContent=title;
+          $("history-name").value=record.name||"";$("history-memo").value=record.note||"";$("history-name").focus();};
+        list.append(button,edit);
       }
       if (lastComplete && lastComplete.result !== completed) {
         const button = element("button","恢复本次打开时最近完成的局面","history-entry");
@@ -409,8 +466,47 @@
         list.append(button);
       }
     } catch (error) { $("history-note").textContent = "无法读取历史记录，请检查本地存储权限及数据。"; }
-    $("history-dialog").showModal();
+    if (!$("history-dialog").open) $("history-dialog").showModal();
   }
+  function changeHistory(remove) {
+    if (!selectedRecord) return;
+    if (remove && !confirmDelete) {confirmDelete=true;$("history-delete").textContent="确认永久删除此局面";return;}
+    const {local,id}=selectedRecord,name=$("history-name").value.trim(),note=$("history-memo").value.trim();
+    try {
+      if (local) PokerBackup.modifyLocal(localStorage,id,remove?null:{name,note});
+      else if (!(remove?window.RiverHistory.remove(id):window.RiverHistory.annotate(id,name,note))) throw Error();
+      openHistory();
+    } catch {$("history-note").textContent="历史修改失败。";}
+  }
+  $("history-search").oninput=()=>{historyPage=0;openHistory();};
+  $("history-prev").onclick=()=>{historyPage--;openHistory();};
+  $("history-next").onclick=()=>{historyPage++;openHistory();};
+  $("history-delete").onclick=()=>changeHistory(true);
+  $("history-update").onclick=()=>changeHistory(false);
+  window.onPokerExport=success=>{$("backup-status").textContent=success?"备份已写入所选文件。":"未完成备份文件写入。";};
+  $("backup-export").onclick=()=>{
+    try {
+      const data=PokerBackup.collect(localStorage,window.RiverHistory);
+      PokerBackup.validate(data);
+      const json=JSON.stringify(data);
+      if (window.PokerFiles) {window.PokerFiles.exportJson(json);return;}
+      const url=URL.createObjectURL(new Blob([json],{type:"application/json"}));
+      const link=document.createElement("a");link.href=url;link.download="gto-camp-backup.json";link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      $("backup-status").textContent="已生成备份，请查看浏览器下载。";
+    } catch(e) {$("backup-status").textContent="导出失败 · "+e.message;}
+  };
+  $("backup-import").onchange=async event=>{
+    const input=event.target,file=input.files[0];if (!file) return;
+    try {
+      const data=JSON.parse(await file.text());
+      const merge=()=>PokerBackup.restore(localStorage,window.RiverHistory,data);
+      const count=navigator.locks?await navigator.locks.request(TrainingSession.key,merge):merge();
+      listRanges();historyPage=0;openHistory();
+      $("backup-status").textContent="已合并 "+count.history+" 个局面、"+count.ranges+" 个范围、"+count.events+" 条答题记录。";
+    } catch(e) {$("backup-status").textContent="导入失败 · "+e.message;}
+    finally {input.value="";}
+  };
 
   $("mode-fixed").onclick = () => changeMode("fixed");
   $("mode-range").onclick = () => changeMode("range");
@@ -423,8 +519,24 @@
     }
     clearResult("范围已变更");
   };
+  let rangePage = 0;
+  $("matrix-range").onclick = () => {
+    try {
+      openNumericRange({
+        rows:drafts.range.combos.filter(row => row.cards.some(Boolean)),
+        known:[...drafts.range.hero,...drafts.range.board],
+        apply:rows => {
+          drafts.range.combos = rows;rangePage = 0;
+          paintCombos();clearResult("范围已变更");
+        }
+      });
+    } catch (error) {showNote(error.message);}
+  };
+  $("range-prev").onclick = () => {rangePage--;paintCombos();};
+  $("range-next").onclick = () => {rangePage++;paintCombos();};
   $("add-combo").onclick = () => {
     drafts.range.combos.push({cards:[null,null],weight:"1"});
+    rangePage = Math.floor((drafts.range.combos.length-1)/pageSize);
     paintCombos();
     clearResult("范围已变更");
     $("range-list").lastElementChild.querySelector("[data-slot]").focus();
@@ -451,18 +563,27 @@
     clearResult("手牌已交换");
   };
   $("run").onclick = run;
+  $("simulation-seed").oninput = $("simulation-samples").oninput = () => clearResult("抽样参数已变更");
   $("cancel").onclick = () => clearResult("已取消计算");
   document.addEventListener("visibilitychange",() => {
     if (document.hidden && active) clearResult("切入后台，已取消计算");
   });
   $("save").onclick = save;
-  $("relation-filter").onchange = $("equity-filter").oninput = () => {pageIndex=0;paintRows();};
+  $("row-order").onchange = $("relation-filter").onchange = $("equity-filter").oninput = () => {pageIndex=0;paintRows();};
   $("prev-page").onclick = () => {pageIndex--;paintRows();};
   $("next-page").onclick = () => {pageIndex++;paintRows();};
   $("clear-slot").onclick = () => chooseCard(null);
   $("picker-close").onclick = () => $("picker").close();
   $("history-open").onclick = openHistory;
   $("history-close").onclick = () => $("history-dialog").close();
+  function openBackupLink() {
+    if (location.hash !== "#backup") return;
+    $("backup-details").open = true;
+    openHistory();
+    $("backup-export").focus();
+  }
+  window.addEventListener("hashchange", openBackupLink);
+  openBackupLink();
   listRanges();
   showInputs();
   run();

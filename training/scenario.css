@@ -1,0 +1,75 @@
+* {box-sizing:border-box}
+html {scroll-padding:8px 0 86px}
+a {color:var(--product-accent);text-decoration:none}
+button,select,input {font:inherit;cursor:pointer;min-width:0;min-height:44px}
+button:disabled {opacity:.5;cursor:default}
+main {outline:0;overflow-wrap:anywhere}
+body:not([data-screen="map"]) .product-frame {max-width:700px}
+body[data-screen="play"] :is(.product-nav,.product-header),body[data-screen="learn"] .product-nav {display:none}
+body[data-screen="play"] main {padding-top:max(4px,env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(23px,4vw,32px);line-height:1.35;letter-spacing:-.02em}
+h2 {font-size:19px}
+.note,small,.line {color:var(--product-muted);font-size:13px;line-height:1.55}
+.note {margin:6px 0}
+.navlink,summary {display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+summary {cursor:pointer;color:var(--product-accent)}
+summary::after {content:" ＋";margin-left:8px}
+details[open]>summary::after {content:" －"}
+details {border-top:1px solid var(--product-border)}
+.heading,.resume,.row,.chapter,.tabs,.freq {display:flex;align-items:center;gap:10px}
+.heading,.resume {justify-content:space-between}
+.resume {border:1px solid #326b5e;border-radius:12px;background:#173632;padding:12px;margin:12px 0}
+.resume a {flex:none}
+.product-panel {margin:14px 0}
+.product-input {display:block;margin:4px 0 10px;font-size:15px}
+label {font-size:13px;color:var(--product-muted)}
+.tabs {gap:4px;background:var(--product-inset);padding:4px;border-radius:11px;margin:10px 0}
+.tabs button {flex:1;border-radius:8px;padding:4px 1px;color:#b9cbcf;border:1px solid transparent;background:transparent;font-size:14px}
+.tabs [aria-pressed=true] {background:#184038;color:#8feece;border-color:#327260;font-weight:700}
+.chapters {display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(316px,100%),1fr))}
+.chapter {--color:var(--product-accent);border:1px solid var(--product-border);border-left:3px solid var(--color);background:var(--product-panel);color:inherit;border-radius:12px;padding:16px 12px}
+.chapter.PF {--color:var(--product-warning)}
+.chapter[class~="3BP"] {--color:#c5acff}
+.chapter:hover {border-color:var(--color)}
+.chapter b {margin-left:auto;font-size:22px;color:var(--color)}
+.chapter .note {margin:2px 0}
+.num {color:var(--color);font-size:14px;font-weight:750;align-self:flex-start}
+#start,#submit {width:100%;margin-top:8px}
+#answer,.line,.row {margin:10px 0}
+.row>* {flex:1;padding-inline:5px}
+#end,#skip {margin-right:8px;font-size:13px;color:var(--product-muted)}
+.felt {background:radial-gradient(ellipse at center,#1e554d,#123631);border:1px solid #437669;border-radius:20px;padding:14px;margin-top:12px;font-size:14px}
+.board {text-align:center;margin:12px 0}
+.board strong {display:block;margin-bottom:8px;font-variant-numeric:tabular-nums;color:#fae19d}
+.cards {display:inline-flex;gap:5px}
+.card {display:inline-flex;align-items:center;justify-content:center;flex-direction:column;background:#f4f2e8;color:#101f22;border-radius:6px;width:clamp(35px,10vw,48px);aspect-ratio:.72;font:bold 21px/1.08 system-ui;box-shadow:0 2px #c7c2b6}
+.card i {font-style:normal;font-size:19px}
+.card.h,.card.d {color:#b22c35}
+.freq {gap:6px}
+.freq input[type=range] {flex:1;accent-color:var(--product-accent)}
+.freq input[type=number] {cursor:text;width:70px;padding-left:8px;color:inherit;border:1px solid #456162;border-radius:7px;background:var(--product-panel)}
+#total {font-size:14px;margin:6px 0}
+table {width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th {padding:7px 1px;text-align:right;border-bottom:1px solid var(--product-border)}
+th:first-child {text-align:left}
+thead th {font-size:12px;color:var(--product-muted)}
+#feedback {outline:none}
+#error {color:var(--product-warning);padding:12px;text-align:center}
+@media (min-width:900px) {
+  #map>.product-panel {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;column-gap:16px}
+  #map>.product-panel .note:first-of-type {grid-column:2/-1}
+  #map>.product-panel .note:last-child {grid-column:1/-1}
+}
+@media(max-width:480px) {
+  body[data-screen="play"] h1 {font-size:18px}
+  .product-content {padding-top:10px}
+  .product-panel {padding:12px}
+  .chapter {gap:8px;font-size:14px;padding:12px}
+  .felt {padding:10px}
+  .board {margin:6px 0}
+  .line {font-size:12px;margin:6px 0}
+  .tabs button,table {font-size:13px}
+  .freq {font-size:14px}
+  .resume {font-size:13px}
+}

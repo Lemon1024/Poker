@@ -1,0 +1,20 @@
+{
+  "river": {
+    "models": 44,
+    "questions": 1245,
+    "actions": 2860,
+    "maxErrorAttoBB": 15077
+  },
+  "streets": {
+    "models": 88,
+    "questions": 2090,
+    "actions": 4180,
+    "maxErrorAttoBB": 36286
+  },
+  "lines": {
+    "models": 2,
+    "questions": 68,
+    "actions": 136,
+    "maxErrorAttoBB": 12080
+  }
+}

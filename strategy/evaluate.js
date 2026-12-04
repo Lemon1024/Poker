@@ -97,24 +97,24 @@ function evaluateRiverPolicy(model, policy) {
   }
   const deals=[];
   let weightSum=0;
+  const sideMax=players.map(hands=>Math.max(...hands.map(h=>h.weight)));
   for (let a=0;a<players[0].length;a++) for (let b=0;b<players[1].length;b++) {
     const h=players[0][a], k=players[1][b];
     if (h.cards.some(c=>k.cards.includes(c))) continue;
     const weight=h.weight*k.weight;
-    deals.push({hands:[a,b], weight, logWeight:Math.log(h.weight)+Math.log(k.weight), result:Math.sign(h.score-k.score)});
+    deals.push({hands:[a,b], weight, logWeight:Math.log(h.weight/sideMax[0])+Math.log(k.weight/sideMax[1]), result:Math.sign(h.score-k.score)});
     weightSum+=weight;
   }
   if (!deals.length) fail('EMPTY_JOINT_RANGE','no compatible private hands');
-  // Rare subnormal weights can underflow in their product. Normalize relatively
-  // to preserve posterior probabilities even when the unscaled sum rounds to zero.
-  let rootReach;
-  if (deals.every(d=>d.weight>0)) rootReach=Float64Array.from(deals,d=>d.weight/weightSum);
-  else {
-    const max=deals.reduce((m,d)=>Math.max(m,d.logWeight),-Infinity);
-    const scaled=deals.map(d=>Math.exp(d.logWeight-max));
-    const sum=scaled.reduce((x,y)=>x+y);
-    rootReach=Float64Array.from(scaled,p=>p/sum);
-  }
+  // Even a nonzero subnormal product can have lost most of its precision.
+  // Above the normal boundary retain the ordinary arithmetic path.
+  const maxLog=deals.reduce((m,d)=>Math.max(m,d.logWeight),-Infinity);
+  const scaled=deals.map(d=>Math.exp(d.logWeight-maxLog));
+  const sum=scaled.reduce((x,y)=>x+y);
+  const rootReach=deals.every(d=>d.weight>=2**-1022)
+    ? Float64Array.from(deals,d=>d.weight/weightSum)
+    : Float64Array.from(scaled,p=>p/sum);
+  const rootLogReach=Float64Array.from(deals,d=>d.logWeight-maxLog-Math.log(sum));
 
   // Enumerate legal public histories explicitly. At a terminal, 'winner' is
   // either a known folding outcome or -1 for a private-card showdown.
@@ -133,7 +133,8 @@ function evaluateRiverPolicy(model, policy) {
       if (Math.abs(total-1)>1e-8) fail('INVALID_POLICY','frequencies must sum to 1');
       return names.map(k=>row[k]/total);
     });
-    return {path,actor,names,children:Object.values(actions),probabilities};
+    return {path,actor,names,children:Object.values(actions),probabilities,
+      logProbabilities:probabilities.map(row=>row.map(Math.log))};
   }
   function opening(prefix,actor) {
     const next=action=>prefix ? prefix+'/'+action : action;
@@ -157,7 +158,7 @@ function evaluateRiverPolicy(model, policy) {
   // Each traversal returns a continuation value *per hidden deal*. A BR's action
   // is chosen once per own-hand information set after summing over possible
   // opposing hands. Its own earlier action probabilities are removed from reach.
-  function walk(node,reach,responding) {
+  function walk(node,logReach,responding) {
     if (node.contributions) {
       const [a,b]=node.contributions, total=pot+a+b;
       return Float64Array.from(deals,deal=>{
@@ -165,14 +166,27 @@ function evaluateRiverPolicy(model, policy) {
         return total*share-a;
       });
     }
-    const {actor,path,names,children,probabilities}=node;
+    const {actor,path,names,children,probabilities,logProbabilities}=node;
     const choosing=actor===responding;
     const n=players[actor].length;
     const weighted=Array.from({length:n},()=>new Float64Array(names.length));
+    // An information set can have positive support even when its absolute
+    // probability rounds to zero. Scale separately for each hidden own hand.
+    const handMax=new Float64Array(n).fill(-Infinity);
+    for (let i=0;i<deals.length;i++) {
+      const h=deals[i].hands[actor];
+      handMax[h]=Math.max(handMax[h],logReach[i]);
+    }
     const reachByHand=new Float64Array(n);
-    for (let i=0;i<deals.length;i++) reachByHand[deals[i].hands[actor]]+=reach[i];
+    const reach=new Float64Array(deals.length);
+    for (let i=0;i<deals.length;i++) {
+      const h=deals[i].hands[actor];
+      reach[i]=Number.isFinite(logReach[i])?Math.exp(logReach[i]-handMax[h]):0;
+      reachByHand[h]+=reach[i];
+    }
     const values=children.map((child,action)=>{
-      const next=choosing ? reach : Float64Array.from(reach,(p,i)=>p*probabilities[deals[i].hands[actor]][action]);
+      const next=choosing || child.contributions ? logReach :
+        Float64Array.from(logReach,(p,i)=>p+logProbabilities[deals[i].hands[actor]][action]);
       const result=walk(child,next,responding);
       for (let i=0;i<deals.length;i++) {
         const own=deals[i].hands[actor];
@@ -185,7 +199,8 @@ function evaluateRiverPolicy(model, policy) {
       players[actor].forEach((hand,h)=>{
         const ev={};
         names.forEach((name,a)=>{ev[name]=reachByHand[h] ? weighted[h][a]/reachByHand[h] : null;});
-        infos[path][hand.key]={reach:reachByHand[h],action_ev:ev};
+        const log=handMax[h]+Math.log(reachByHand[h]);
+        infos[path][hand.key]={reach:Math.min(1,Math.exp(log)),log_reach:Number.isFinite(log)?log:null,action_ev:ev};
       });
     }
     if (choosing) {
@@ -195,7 +210,7 @@ function evaluateRiverPolicy(model, policy) {
     return Float64Array.from(deals,(deal,i)=>probabilities[deal.hands[actor]].reduce((sum,p,a)=>sum+p*values[a][i],0));
   }
   function firstSeatValue(responding) {
-    const values=walk(tree,rootReach,responding);
+    const values=walk(tree,rootLogReach,responding);
     let ev=0;
     for (let i=0;i<deals.length;i++) ev+=rootReach[i]*values[i];
     return ev;

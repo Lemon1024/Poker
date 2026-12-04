@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.4370.45",
+  "offline": true,
+  "concurrentResults": [
+    "saved",
+    "stale"
+  ],
+  "oldTabRejected": true,
+  "abortAfterPutRolledBack": true,
+  "restoredAfterBrowserRestart": {
+    "answers": 3,
+    "questionNumber": 4,
+    "allFrozenAnswersEqual": true
+  },
+  "retryEvents": 4,
+  "unchanged": [
+    "legacy localStorage bytes",
+    "battle account including wallet, hand, deck, dealRng, botRng and hand count"
+  ],
+  "errors": []
+}

@@ -5,17 +5,22 @@ param(
     [switch]$MinimalCpu,
     [switch]$HiddenQt,
     [switch]$ShowWindow,
+    [switch]$ResumeScenarioBoot,
+    [switch]$PlayStoreUserImage,
+    [ValidatePattern('^RiverNotes_[A-Za-z0-9_]+$')][string]$AvdName,
     [string]$EmulatorDirectory,
     [ValidateRange(1,120)][int]$BootTimeoutMinutes = 30
 )
 $ErrorActionPreference = 'Stop'
 if ($Port % 2) { throw 'Emulator console port must be even.' }
 if ($HiddenQt -and $ShowWindow) { throw 'Select one window mode.' }
+if ($PlayStoreUserImage -and $EmulatorDirectory) { throw 'Use the current SDK emulator with the Google Play system image.' }
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 if (!$Sdk) { $Sdk = Join-Path $project '.work/toolchain/android-sdk' }
 $avdRoot = Join-Path $project '.work/avd'
 $registry = Join-Path $avdRoot 'devices'
-$name = if ($EmulatorDirectory) {'RiverNotes_API35_archive_offline'} else {'RiverNotes_API35_offline'}
+$name = if ($PlayStoreUserImage) {'RiverNotes_API35_release_offline'} elseif ($EmulatorDirectory) {'RiverNotes_API35_archive_offline'} else {'RiverNotes_API35_offline'}
+if ($AvdName) { $name = $AvdName }
 $device = Join-Path $registry "$name.avd"
 $serial = "emulator-$Port"
 $sdkRoot = (Resolve-Path -LiteralPath $Sdk).Path
@@ -57,7 +62,10 @@ $sdkRoot=$fso.GetFolder($sdkRoot).ShortPath
 $emulatorDir=$fso.GetFolder($emulatorLocation).ShortPath
 $adb = Join-Path $sdkRoot 'platform-tools/adb.exe'
 $emulator = Join-Path $emulatorDir 'emulator.exe'
-$image = 'system-images/android-35/default/x86_64/'
+$imageTag = if ($PlayStoreUserImage) {'google_apis_playstore'} else {'default'}
+$imageLabel = if ($PlayStoreUserImage) {'Google Play'} else {'Default'}
+$image = "system-images/android-35/$imageTag/x86_64/"
+$playStore = if ($PlayStoreUserImage) {'true'} else {'false'}
 foreach ($item in @($adb,$emulator,(Join-Path $sdkRoot ($image+'system.img')))) {
     if (!(Test-Path -LiteralPath $item -PathType Leaf)) { throw "Missing Android SDK runtime file: $item" }
 }
@@ -67,7 +75,14 @@ foreach ($dir in @($device,(Join-Path $avdRoot 'user'),(Join-Path $avdRoot 'tmp'
 $env:ANDROID_HOME=$sdkRoot
 $env:ANDROID_SDK_ROOT=$sdkRoot
 $env:PATH=(($emulatorDir,(Join-Path $emulatorDir 'lib64'),(Join-Path $emulatorDir 'lib64/qt/lib'),$env:PATH) -join ';')
-$env:ANDROID_USER_HOME=Join-Path $avdRoot 'user'
+# A Play user build verifies the emulator's provisioned public key against the
+# running adb server. Use its existing Android user directory for this image.
+$androidUserDir = Join-Path $avdRoot 'user'
+if ($PlayStoreUserImage) {
+    $androidUserDir = if ($env:ANDROID_USER_HOME) {$env:ANDROID_USER_HOME} else {Join-Path $env:USERPROFILE '.android'}
+    [void][IO.Directory]::CreateDirectory($androidUserDir)
+}
+$env:ANDROID_USER_HOME=$androidUserDir
 $env:ANDROID_USER_HOME=$fso.GetFolder($env:ANDROID_USER_HOME).ShortPath
 $env:ANDROID_EMULATOR_HOME=$env:ANDROID_USER_HOME
 $env:ANDROID_AVD_HOME=$fso.GetFolder($registry).ShortPath
@@ -92,16 +107,20 @@ if (!(Test-Path -LiteralPath $ini)) {
     [IO.File]::WriteAllLines($ini,@('avd.ini.encoding=UTF-8',"path=$devicePath",'target=android-35'),$utf8)
 }
 $config=Join-Path $device 'config.ini'
+$imageTagLine = '^\s*tag\.id\s*=\s*' + [regex]::Escape($imageTag) + '\s*$'
+if ((Test-Path -LiteralPath $config) -and !((Get-Content -LiteralPath $config) -match $imageTagLine)) {
+    throw "The existing AVD $name uses a different system image."
+}
 if (!(Test-Path -LiteralPath $config)) {
     [IO.File]::WriteAllLines($config, @(
         'avd.ini.encoding=UTF-8',"AvdId=$name","avd.ini.displayname=$name",
-        'target=android-35','tag.id=default','tag.display=Default','abi.type=x86_64',
+        'target=android-35',"tag.id=$imageTag","tag.display=$imageLabel",'abi.type=x86_64',
         'hw.cpu.arch=x86_64','hw.cpu.ncore=2','hw.ramSize=2048','vm.heapSize=256',
         'hw.lcd.width=480','hw.lcd.height=800','hw.lcd.density=160',
         'hw.mainKeys=no','hw.keyboard=yes','hw.gpu.enabled=yes','hw.gpu.mode=software',
         'hw.audioInput=no','hw.audioOutput=no','hw.camera.back=none','hw.camera.front=none',
         'hw.sdCard=no','showDeviceFrame=no','disk.dataPartition.size=3G',
-        'PlayStore.enabled=false',"image.sysdir.1=$image"
+        "PlayStore.enabled=$playStore","image.sysdir.1=$image"
     ),$utf8)
 }
 $devices=(& $adb devices)
@@ -138,7 +157,11 @@ function Get-GuestBootId {
     $id=& $adb -s $serial shell cat /proc/sys/kernel/random/boot_id 2>$null
     if ($LASTEXITCODE -eq 0 -and $id -match '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { return $id }
 }
-if ($devices -match "^$serial\s") {
+if ($ResumeScenarioBoot) {
+    if ($name -ne "RiverNotes_Scenario_V10" -or $Port -ne 5612 -or $ShowWindow) { throw "Unexpected scenario device" }
+    $guest = & $adb -s $serial shell getprop ro.boot.qemu.avd_name
+    if ($guest -ne $name) { throw "Not the scenario AVD" }
+} elseif ($devices -match "^$serial\s") {
     if (!$ShowWindow) { throw "$serial is already occupied." }
     # The emulator console can reject commands from a different Windows account.
     # A guest boot ID recorded by this launcher also identifies this exact running AVD.
@@ -186,12 +209,14 @@ $stamp=Get-Date -Format 'yyyyMMdd-HHmmss'
 $stdout=Join-Path $avdRoot "emulator-$stamp.stdout.log"
 $stderr=Join-Path $avdRoot "emulator-$stamp.stderr.log"
 $windowStyle=if ($ShowWindow) {'Normal'} else {'Hidden'}
+if (!$ResumeScenarioBoot) {
 $process=Start-Process -FilePath $emulator -ArgumentList $emulatorArgs -WorkingDirectory $project -WindowStyle $windowStyle -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
 Write-Output "Started $name, PID $($process.Id) serial $serial. Logs $stdout and $stderr"
+}
 $booted=$false
 $deadline=(Get-Date).AddMinutes($BootTimeoutMinutes)
 while ((Get-Date) -lt $deadline) {
-    if ($process.HasExited) { throw "Emulator exited with code $($process.ExitCode). See $stderr and $stdout." }
+    if (!$ResumeScenarioBoot -and $process.HasExited) { throw "Emulator exited with code $($process.ExitCode). See $stderr and $stdout." }
     $booted=Test-GuestBootCompleted
     if ($booted) { break }
     Start-Sleep -Seconds 5
@@ -207,6 +232,9 @@ if ($bootId) { [IO.File]::WriteAllText($bootIdFile,$bootId,$utf8) }
 # Only this project-private guest is changed. Disable its Wi-Fi and mobile data
 # before the app is installed so offline launch is observable independently of WebView.
 $offline=$false
+# A first Play boot can finish installing system modules and restart services
+# after reporting boot_completed. Give network setup its own bounded window.
+$deadline=(Get-Date).AddMinutes($BootTimeoutMinutes)
 while ((Get-Date) -lt $deadline) {
     $phone=& $adb -s $serial shell service check phone
     $wifi=& $adb -s $serial shell service check wifi

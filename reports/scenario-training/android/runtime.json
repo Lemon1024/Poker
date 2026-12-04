@@ -1,0 +1,608 @@
+{
+  "status": "passed",
+  "startedAt": "2026-12-04T03:07:57.769Z",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64"
+  },
+  "package": "org.rivernotes.poker",
+  "scenarios": [
+    {
+      "name": "identify named offline emulator",
+      "status": "passed",
+      "elapsedMs": 527
+    },
+    {
+      "name": "install verified v10 debug bytes on the project-private offline guest",
+      "status": "passed",
+      "elapsedMs": 1796
+    },
+    {
+      "name": "open 12 chapters from home and submit three distinct offline flop decisions",
+      "status": "passed",
+      "elapsedMs": 12879
+    },
+    {
+      "name": "force-stop and recover the same fourth decision with no extra event",
+      "status": "passed",
+      "elapsedMs": 8692
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "adb",
+        "version"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "get-state"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "getprop",
+        "ro.kernel.qemu"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "getprop",
+        "ro.boot.qemu"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "getprop",
+        "ro.boot.qemu.avd_name"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "getprop",
+        "ro.build.version.release"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abilist"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "connectivity"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "cat",
+        "/proc/sys/kernel/random/boot_id"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "install",
+        "-r",
+        "D:\\Agent project\\Poker\\dist\\poker-strategy-android-v10-debug-2.apk"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "pm",
+        "path",
+        "org.rivernotes.poker"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "sha256sum",
+        "/data/app/~~p09VLxfAjAoEtrh5aCUUZA==/org.rivernotes.poker-JKlHsBk6BjxDW1OX6m0tbA==/base.apk"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "package",
+        "org.rivernotes.poker"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "cat",
+        "/proc/sys/kernel/random/boot_id"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "connectivity"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "am",
+        "force-stop",
+        "org.rivernotes.poker"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "org.rivernotes.poker/.MainActivity"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "pidof",
+        "org.rivernotes.poker"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "forward",
+        "tcp:0",
+        "localabstract:webview_devtools_remote_2881"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "window",
+        "windows"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "window",
+        "windows"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "window",
+        "windows"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "forward",
+        "--remove",
+        "tcp:59687"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "cat",
+        "/proc/sys/kernel/random/boot_id"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "connectivity"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "am",
+        "force-stop",
+        "org.rivernotes.poker"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "org.rivernotes.poker/.MainActivity"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "pidof",
+        "org.rivernotes.poker"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "forward",
+        "tcp:0",
+        "localabstract:webview_devtools_remote_3004"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "window",
+        "windows"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "shell",
+        "dumpsys",
+        "connectivity"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "adb",
+        "-s",
+        "emulator-5612",
+        "forward",
+        "--remove",
+        "tcp:59748"
+      ],
+      "status": 0
+    }
+  ],
+  "externalRequests": [],
+  "exceptions": [],
+  "adb": "Android Debug Bridge version 1.0.41\r\nVersion 37.0.1-15733141\r\nInstalled as D:\\Agent project\\Poker\\.work\\toolchain\\android-sdk\\platform-tools\\adb.exe\r\nRunning on Windows 10.0.26200",
+  "device": {
+    "serial": "emulator-5612",
+    "avd": "RiverNotes_Scenario_V10",
+    "qemu": [
+      "1",
+      "1"
+    ],
+    "api": "35",
+    "android": "15",
+    "abi": "x86_64",
+    "offlineBeforeInstall": "Active default network: none"
+  },
+  "apks": [
+    {
+      "file": "poker-strategy-android-v10-debug-2.apk",
+      "sha256": "3f237ec3e43b805a349b7a3c23fbcfe337c36d11a5d69cfe6e308561b3c06452",
+      "installOutput": "Performing Streamed Install\r\nSuccess",
+      "installedSha256": "3f237ec3e43b805a349b7a3c23fbcfe337c36d11a5d69cfe6e308561b3c06452",
+      "versionCode": 10
+    }
+  ],
+  "starts": [
+    {
+      "pid": "2881",
+      "launch": "Starting: Intent { cmp=org.rivernotes.poker/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: org.rivernotes.poker/.MainActivity\r\nTotalTime: 1976\r\nWaitTime: 1983\r\nComplete",
+      "offlineBeforeStart": "Active default network: none",
+      "url": "https://appassets.androidplatform.net/index.html",
+      "online": true,
+      "webview": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+    },
+    {
+      "pid": "3004",
+      "launch": "Starting: Intent { cmp=org.rivernotes.poker/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: org.rivernotes.poker/.MainActivity\r\nTotalTime: 2092\r\nWaitTime: 2097\r\nComplete",
+      "offlineBeforeStart": "Active default network: none",
+      "url": "https://appassets.androidplatform.net/index.html",
+      "online": true,
+      "webview": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+    }
+  ],
+  "touches": [
+    {
+      "selector": "#entry-train",
+      "cssPixels": {
+        "x": 239.984375,
+        "y": 247.0078125
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#training-scenarios",
+      "cssPixels": {
+        "x": 395.2578125,
+        "y": 202.25
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "[data-family='SRP-BTN-BB']",
+      "cssPixels": {
+        "x": 239.9921875,
+        "y": 325.0859375
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "[data-street=flop]",
+      "cssPixels": {
+        "x": 101.1953125,
+        "y": 325.46875
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#start",
+      "cssPixels": {
+        "x": 239.9921875,
+        "y": 523.109375
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#switch",
+      "cssPixels": {
+        "x": 91.8046875,
+        "y": 256.46875
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "[data-move]",
+      "cssPixels": {
+        "x": 125.8984375,
+        "y": 433.5625
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#next",
+      "cssPixels": {
+        "x": 132.3984375,
+        "y": 556.296875
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "[data-move]",
+      "cssPixels": {
+        "x": 125.8984375,
+        "y": 433.5625
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#next",
+      "cssPixels": {
+        "x": 132.3984375,
+        "y": 556.15625
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "[data-move]",
+      "cssPixels": {
+        "x": 125.8984375,
+        "y": 433.5625
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#next",
+      "cssPixels": {
+        "x": 132.3984375,
+        "y": 556.15625
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#entry-train",
+      "cssPixels": {
+        "x": 239.984375,
+        "y": 247.0078125
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#training-scenarios",
+      "cssPixels": {
+        "x": 395.2578125,
+        "y": 202.25
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    },
+    {
+      "selector": "#resume",
+      "cssPixels": {
+        "x": 409.1796875,
+        "y": 170.140625
+      },
+      "trusted": true,
+      "method": "CDP Input.dispatchTouchEvent"
+    }
+  ],
+  "answerMs": [
+    236,
+    241,
+    230
+  ],
+  "beforeStop": {
+    "id": "1796353688948-8",
+    "index": 3,
+    "count": 10,
+    "answered": 3,
+    "questionId": "4395c1875094ab9d278501f2bba9343a48beed2ee1f9e76695019f383e454e17.5245cdf0eebe70941f11893c",
+    "street": "flop",
+    "events": 6
+  },
+  "afterRestart": {
+    "id": "1796353688948-8",
+    "index": 3,
+    "count": 10,
+    "answered": 3,
+    "questionId": "4395c1875094ab9d278501f2bba9343a48beed2ee1f9e76695019f383e454e17.5245cdf0eebe70941f11893c",
+    "street": "flop",
+    "events": 6
+  },
+  "offlineAfterRun": "Active default network: none"
+}

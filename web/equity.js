@@ -1,5 +1,6 @@
 /* Shared by a classic browser script, its offline worker, and Node tests. */
 function createPokerEngine() {
+  const engineVersion = "equity-2";
   const ranks = "23456789TJQKA";
   const suits = "cdhs";
   const cards = Object.freeze(Array.from({length: 52}, (_, i) => ranks[i >> 2] + suits[i % 4]));
@@ -103,17 +104,100 @@ function createPokerEngine() {
     if (blocked.size !== hero.length + board.length) throw Error("手牌与公共牌重复。");
     const deck = cards.map((_,i) => i).filter(i => !blocked.has(i));
     const range = opponents(request, deck, blocked);
-    const position = board.length >= 4
-      ? [hero,board].map(group => group.slice().sort((a,b) => a-b).join(",")).join("/") : null;
-    return {fixed,hero,board,deck,range,position};
+    const position = fixed ? null : engineVersion + "/heads-up-52/" +
+      [hero,board].map(group => group.slice().sort((a,b) => a-b).join(",")).join("/");
+    const seed = request.seed ?? 1, samples = request.samples ?? 100000;
+    if (fixed && (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff))
+      throw Error("种子应为 0 至 4294967295 的整数。");
+    if (fixed && (!Number.isInteger(samples) || samples < 2 || samples > 10000000))
+      throw Error("样本数应为 2 至 10000000 的整数。");
+    return {fixed,hero,board,deck,range,position,seed,samples};
   }
 
-  function* batches({fixed,hero,board,deck,range}, random = Math.random, cached = new Map()) {
+  function seededRandom(seed) {
+    // Mulberry32. Keep the state at 32 bits even for long simulations.
+    return () => {
+      seed = (seed + 0x6D2B79F5) >>> 0;
+      let x = Math.imul(seed ^ seed >>> 15, seed | 1);
+      x ^= x + Math.imul(x ^ x >>> 7, x | 61);
+      return ((x ^ x >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function enumerate(heroNow, board, deck, hand, heroFinal) {
+    const current = Math.sign(heroNow - score(hand,board));
+    if (board.length === 5) return {current,wins:Number(current>0),ties:Number(current===0),total:1};
+    const remaining = deck.filter(id => !hand.includes(id));
+    const runout = board.slice();
+    // Per possible next card, store win/tie counts only. Each count fits in one byte.
+    const byCard = new Uint8Array(104);
+    let wins = 0, ties = 0, total = 0;
+    function tally(key,first,second) {
+      const delta = heroFinal(key,runout) - score(hand,runout);
+      total++;
+      if (delta < 0) return;
+      const offset = delta === 0 ? 52 : 0;
+      if (delta === 0) ties++; else wins++;
+      byCard[offset + first]++;
+      if (second !== undefined) byCard[offset + second]++;
+    }
+    for (let i = 0; i < remaining.length; i++) {
+      const first = remaining[i];
+      runout[board.length] = first;
+      if (board.length === 4) tally(first,first);
+      else {
+        for (let j = i+1; j < remaining.length; j++) {
+          const second = remaining[j];
+          runout[4] = second;
+          tally(first*52+second,first,second);
+        }
+      }
+    }
+    return {current,wins,ties,total,byCard};
+  }
+
+  function nextCardResults(deck, range, facts, boardSize, maxWeight, weightSum, equity) {
+    const choices = 48-boardSize;
+    const endings = boardSize === 3 ? choices-1 : 1;
+    return deck.map(id => {
+      // Condition before normalizing: even a subnormal surviving weight can be
+      // the only hand left after the card removes the dominant opponent combo.
+      let scale = 0, combos = 0;
+      for (const {hand,weight} of range) {
+        if (!hand.includes(id)) {scale = Math.max(scale,weight); combos++;}
+      }
+      const base = {card:cards[id],combos,removed:range.length-combos};
+      if (!combos) return {...base,probability:0,win:null,tie:null,loss:null,equity:null,deltaPoints:null};
+      let mass = 0, winCount = 0, tieCount = 0, lossCount = 0;
+      for (let i = 0; i < range.length; i++) {
+        const {hand,weight} = range[i];
+        if (hand.includes(id)) continue;
+        const w = weight/scale, counts = facts[i].byCard;
+        mass += w;
+        winCount += w*counts[id];
+        tieCount += w*counts[52+id];
+        lossCount += w*(endings-counts[id]-counts[52+id]);
+      }
+      const denominator = mass*endings;
+      const win = winCount/denominator, tie = tieCount/denominator, loss = lossCount/denominator;
+      const conditional = win + tie/2;
+      return {...base,probability:(scale/maxWeight)*(mass/(choices*weightSum)),
+        win,tie,loss,equity:conditional,deltaPoints:100*(conditional-equity)};
+    });
+  }
+
+  function* batches({fixed,hero,board,deck,range,seed,samples}, random, cached = new Map(), computed = new Map()) {
     const river = board.length === 5;
     const turn = board.length === 4;
-    const samples = Math.max(2048, Math.ceil(100000 / range.length));
-    let heroNow;
-    const heroRivers = new Map();
+    const heroNow = fixed ? null : score(hero,board);
+    const scores = new Map();
+    function heroFinal(key,runout) {
+      if (!scores.has(key)) scores.set(key,score(hero,runout));
+      return scores.get(key);
+    }
+    const facts = [];
+    let sampling;
+    const draw = random ?? seededRandom(seed);
     const rows = [];
     const totals = {win:0, tie:0, loss:0};
     const currentCounts = {winning:0,tied:0,losing:0};
@@ -122,28 +206,17 @@ function createPokerEngine() {
     let weightSum = 0;
     for (const [index,{hand,weight}] of range.entries()) {
       const names = hand.map(id => cards[id]);
-      const hit = (turn || river) && cached.get(names.join(" "));
       let current = null, wins = 0, ties = 0, total = 0;
-      if (hit) {
-        ({current,wins,ties,total} = hit);
-      } else if (!fixed) {
-        heroNow ??= score(hero,board);
-        current = Math.sign(heroNow - score(hand,board));
-      }
-      if (!hit && river) { total = 1; wins = Number(current > 0); ties = Number(current === 0); }
-      if (!hit && turn) {
-        const runout = board.slice();
-        for (const card of deck) {
-          if (hand.includes(card)) continue;
-          total++;
-          runout[4] = card;
-          if (!heroRivers.has(card)) heroRivers.set(card,score(hero,runout));
-          const diff = heroRivers.get(card) - score(hand,runout);
-          if (diff > 0) wins++;
-          if (diff === 0) ties++;
+      if (!fixed) {
+        const key = names.join(" ");
+        let rowFacts = cached.get(key);
+        if (!rowFacts) {
+          rowFacts = enumerate(heroNow,board,deck,hand,heroFinal);
+          computed.set(key,rowFacts);
         }
-      }
-      if (!turn && !river) {
+        facts.push(rowFacts);
+        ({current,wins,ties,total} = rowFacts);
+      } else {
         const remaining = deck.filter(id => !hand.includes(id));
         const runout = board.slice();
         const missing = 5 - board.length;
@@ -152,7 +225,7 @@ function createPokerEngine() {
           // Each draw starts from a permutation of the same legal deck. A fresh
           // partial Fisher-Yates is uniform from any such starting permutation.
           for (let i = 0; i < missing; i++) {
-            const j = i + Math.floor(random() * (remaining.length-i));
+            const j = i + Math.floor(draw() * (remaining.length-i));
             [remaining[i],remaining[j]] = [remaining[j],remaining[i]];
             runout[board.length+i] = remaining[i];
           }
@@ -161,10 +234,14 @@ function createPokerEngine() {
           if (diff === 0) ties++;
           if ((n & 1023) === 1023) yield Math.floor(100*(index+(n+1)/samples)/range.length);
         }
+        const mean = (wins+ties/2)/total;
+        const squaredErrors = wins*(1-mean)**2 + ties*(0.5-mean)**2 + (total-wins-ties)*mean**2;
+        sampling = {samples:total,seed:random ? null : seed,prng:random ? "caller" : "mulberry32",
+          wins,ties,losses:total-wins-ties,standardError:Math.sqrt(squaredErrors/(total*(total-1)))};
       }
       const row = {cards:names, weight, current, win:wins/total,
         tie:ties/total, loss:(total-wins-ties)/total, equity:(wins+ties/2)/total};
-      if (turn || river) Object.assign(row,{wins,ties,losses:total-wins-ties,total});
+      if (!fixed) Object.assign(row,{wins,ties,losses:total-wins-ties,total});
       const relative = weight/maxWeight;
       if (!fixed) {
         rows.push(row);
@@ -178,11 +255,14 @@ function createPokerEngine() {
     }
     for (const key of Object.keys(totals)) totals[key] /= weightSum;
     for (const key of Object.keys(currentShares)) currentShares[key] /= weightSum;
-    return {method:river ? "showdown" : turn ? "exact_turn" : "monte_carlo",
+    const equity = totals.win+totals.tie/2;
+    return {engineVersion,method:river ? "showdown" : turn ? "exact_turn" : fixed ? "monte_carlo" : "exact_flop",
+      ...(sampling && {sampling}),
+      ...(!fixed && !river && {nextCards:nextCardResults(deck,range,facts,board.length,maxWeight,weightSum,equity)}),
       ...(!fixed && {currentCounts,currentShares}),
-      ...totals, equity:totals.win+totals.tie/2, rows};
+      ...totals, equity, rows};
   }
-  function analyze(request, random = Math.random, progress = () => {}) {
+  function analyze(request, random, progress = () => {}) {
     const job = batches(prepare(request),random);
     let lastProgress = 0;
     for (let step = job.next(); ; step = job.next()) {
@@ -190,6 +270,6 @@ function createPokerEngine() {
       if (step.value > lastProgress) {progress(step.value); lastProgress = step.value;}
     }
   }
-  return {analyze, prepare, batches, readRange, cards, score};
+  return {engineVersion, analyze, prepare, batches, readRange, cards, score};
 }
 if (typeof module !== "undefined" && module.exports) module.exports = createPokerEngine;

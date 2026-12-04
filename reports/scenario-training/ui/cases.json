@@ -1,0 +1,84 @@
+{
+  "browser": "158.0.4370.45",
+  "offline": true,
+  "coverage": {
+    "total": 3403,
+    "distinct": 3403,
+    "units": 66,
+    "maxLookupMs": 296.89999985694885
+  },
+  "cases": [
+    {
+      "which": "raise",
+      "labels": [
+        "弃牌",
+        "跟注",
+        "加注"
+      ],
+      "choice": "加注",
+      "title": "仅提供参考，暂不评分",
+      "testOnly": false
+    },
+    {
+      "which": "allin",
+      "labels": [
+        "弃牌",
+        "跟注"
+      ],
+      "choice": "弃牌",
+      "title": "策略内选择",
+      "testOnly": false
+    },
+    {
+      "which": "open",
+      "labels": [
+        "过牌",
+        "下注"
+      ],
+      "choice": "过牌",
+      "title": "策略内选择",
+      "testOnly": false
+    },
+    {
+      "which": "mixed",
+      "labels": [
+        "过牌",
+        "下注"
+      ],
+      "choice": "下注",
+      "title": "策略内选择",
+      "testOnly": false
+    },
+    {
+      "which": "missing",
+      "labels": [
+        "过牌",
+        "下注"
+      ],
+      "choice": "过牌",
+      "title": "仅提供参考，暂不评分",
+      "testOnly": true
+    },
+    {
+      "which": "T08",
+      "labels": [
+        "弃牌",
+        "跟注"
+      ],
+      "choice": "弃牌",
+      "title": "策略内选择",
+      "testOnly": false
+    },
+    {
+      "which": "R07",
+      "labels": [
+        "弃牌",
+        "跟注"
+      ],
+      "choice": "弃牌",
+      "title": "策略内选择",
+      "testOnly": false
+    }
+  ],
+  "errors": []
+}

@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 
 /dist/*.apk
-/dist/*-wechat.zip
+/dist/*.zip
+/tests/fixtures/upgrades/*.apk

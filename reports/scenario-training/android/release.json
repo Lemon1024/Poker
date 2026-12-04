@@ -1,0 +1,8 @@
+{
+  "apk": "poker-strategy-android-v10-release.apk",
+  "installedSHA256": "bd6dbfa04607e7657ff1da7a413a24e991370bc229091522ed43814e55f0f338",
+  "debuggable": false,
+  "avd": "RiverNotes_Scenario_V10",
+  "offline": true,
+  "visualCheck": "Compare release-question.png with resumed.png"
+}

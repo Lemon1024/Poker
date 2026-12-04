@@ -4,29 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>河牌策略研究 · GTO训练营</title>
+  <title>河牌策略研究 · 德扑训练营</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
   <link rel="stylesheet" href="../web/style.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../web/camp.css">
   <script defer src="../web/equity.js"></script>
+  <script defer src="../preflop/ranges.js"></script>
+  <script defer src="../web/numeric-range.js"></script>
+  <script defer src="../web/range-editor.js"></script>
+  <link rel="stylesheet" href="../web/range-editor.css">
   <script defer src="solver.js"></script>
   <script defer src="evaluate.js"></script>
   <script defer src="insights.js"></script>
   <script defer src="runner.js"></script>
+  <script defer src="../web/checkpoint-store.js"></script>
+  <script defer src="../battle/river.js"></script>
   <script defer src="ui.js"></script>
 </head>
 <body>
   <header class="topbar"><div class="frame topbar-inner">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">♠</span>GTO训练营</div>
-    <a class="quiet-button" href="../index.html">返回工作台</a>
+    <div class="brand"><img class="brand-mark" src="../assets/brand/favicon.svg" width="32" height="32" alt="">德扑训练营</div>
+    <a class="quiet-button" href="../index.html">返回首页</a>
   </div></header>
   <main class="frame research">
-    <div class="intro"><h1>河牌策略研究</h1><p>选好五张公共牌，比较过牌、下注和跟注能拿回多少筹码。先行动方（OOP）先表态，后行动方（IP）随后回应。</p></div>
+    <div class="intro"><h1>河牌策略研究</h1><p>选好五张公共牌，比较过牌、下注和跟注能拿回多少筹码。先行动方（OOP）先表态，后行动方（IP）随后回应。</p><a class="quiet-button" href="learn.html">河牌策略学习</a></div>
     <div class="model-layout">
       <section class="panel">
         <h2>局面与行动树</h2>
+        <p id="gto-battle-context" class="hint" hidden></p>
         <form id="gto-form">
           <label>载入基准<select id="gto-preset"><option value="equal">小范围 · 等权</option><option value="weighted">小范围 · 非等权</option><option value="custom" disabled>自定义局面</option></select></label>
+          <label id="gto-imports-field" hidden>已保留的求解局面<select id="gto-imports"><option value="">选择局面</option></select></label>
           <h3 id="gto-board-label">河牌公共牌</h3>
           <div id="gto-board" class="cards-preview board-field" role="group" aria-labelledby="gto-board-label"></div>
           <div class="paired">
@@ -34,6 +43,7 @@
             <label>双方剩余筹码<input id="gto-stack" type="number" min="1" step="1" required></label>
           </div>
           <details id="range-editor"><summary>编辑双方范围与下注尺度</summary>
+            <div class="paired"><button type="button" id="gto-oop-matrix" class="secondary">编辑 OOP 数值范围</button><button type="button" id="gto-ip-matrix" class="secondary">编辑 IP 数值范围</button></div>
             <p class="hint">点击组合可更换手牌、调整权重或移除。</p>
             <div class="paired range-sides">
               <div><h3 id="oop-label">OOP 范围</h3><div id="gto-oop" class="hand-list" role="group" aria-labelledby="oop-label"></div><button id="gto-oop-pick" type="button" class="secondary edit-range">＋ 添加 OOP 组合</button></div>

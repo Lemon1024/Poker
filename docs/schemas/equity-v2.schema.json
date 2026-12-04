@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gto-camp:equity:2",
+  "title": "GTO 训练营 equity-2 已完成的浏览器与 WebView 权益记录",
+  "type": "object",
+  "required": ["request", "result"],
+  "properties": {
+    "request": {"$ref": "#/$defs/request"},
+    "result": {"$ref": "#/$defs/result"}
+  },
+  "$defs": {
+    "card": {"enum": ["2c","2d","2h","2s","3c","3d","3h","3s","4c","4d","4h","4s","5c","5d","5h","5s","6c","6d","6h","6s","7c","7d","7h","7s","8c","8d","8h","8s","9c","9d","9h","9s","Tc","Td","Th","Ts","Jc","Jd","Jh","Js","Qc","Qd","Qh","Qs","Kc","Kd","Kh","Ks","Ac","Ad","Ah","As"]},
+    "hand": {"type":"array","minItems":2,"maxItems":2,"uniqueItems":true,"items":{"$ref":"#/$defs/card"}},
+    "seed": {"type":"integer","minimum":0,"maximum":4294967295},
+    "samples": {"type":"integer","minimum":2,"maximum":10000000},
+    "request": {
+      "type":"object","required":["mode","hero","board"],
+      "properties":{
+        "mode":{"enum":["fixed","range"]},"hero":{"$ref":"#/$defs/hand"},"villain":{"$ref":"#/$defs/hand"},
+        "board":{"type":"array","items":{"$ref":"#/$defs/card"},"uniqueItems":true},
+        "range":{"enum":["uniform","weighted"]},"rangeText":{"type":"string"},"rangeName":{"type":"string"},
+        "seed":{"$ref":"#/$defs/seed"},"samples":{"$ref":"#/$defs/samples"}
+      },
+      "oneOf":[
+        {"properties":{"mode":{"const":"fixed"},"board":{"maxItems":0}},"required":["villain"]},
+        {"properties":{"mode":{"const":"range"},"board":{"minItems":3,"maxItems":5}},"required":["range"],
+         "if":{"properties":{"range":{"const":"weighted"}}},"then":{"required":["rangeText"]}}
+      ]
+    },
+    "probability":{"type":"number","minimum":0,"maximum":1},
+    "nullableProbability":{"anyOf":[{"$ref":"#/$defs/probability"},{"type":"null"}]},
+    "count":{"type":"integer","minimum":0},
+    "probabilities":{
+      "type":"object","required":["win","tie","loss","equity"],
+      "properties":{"win":{"$ref":"#/$defs/probability"},"tie":{"$ref":"#/$defs/probability"},
+      "loss":{"$ref":"#/$defs/probability"},"equity":{"$ref":"#/$defs/probability"}}
+    },
+    "row":{
+      "allOf":[{"$ref":"#/$defs/probabilities"}],
+      "required":["cards","weight","current","wins","ties","losses","total"],
+      "properties":{
+        "cards":{"$ref":"#/$defs/hand"},"weight":{"type":"number","exclusiveMinimum":0,"maximum":1},
+        "current":{"enum":[-1,0,1]},"wins":{"$ref":"#/$defs/count"},"ties":{"$ref":"#/$defs/count"},
+        "losses":{"$ref":"#/$defs/count"},"total":{"enum":[1,44,990]}
+      }
+    },
+    "nextCard":{
+      "type":"object","required":["card","combos","removed","probability","win","tie","loss","equity","deltaPoints"],
+      "properties":{
+        "card":{"$ref":"#/$defs/card"},"combos":{"$ref":"#/$defs/count"},"removed":{"$ref":"#/$defs/count"},
+        "probability":{"$ref":"#/$defs/probability"},"win":{"$ref":"#/$defs/nullableProbability"},
+        "tie":{"$ref":"#/$defs/nullableProbability"},"loss":{"$ref":"#/$defs/nullableProbability"},
+        "equity":{"$ref":"#/$defs/nullableProbability"},"deltaPoints":{"type":["number","null"],"minimum":-100,"maximum":100}
+      },
+      "if":{"properties":{"combos":{"const":0}}},
+      "then":{"properties":{"probability":{"const":0},"win":{"type":"null"},"tie":{"type":"null"},"loss":{"type":"null"},"equity":{"type":"null"},"deltaPoints":{"type":"null"}}},
+      "else":{"properties":{"win":{"type":"number"},"tie":{"type":"number"},"loss":{"type":"number"},"equity":{"type":"number"},"deltaPoints":{"type":"number"}}}
+    },
+    "sampling":{
+      "type":"object","required":["samples","seed","prng","wins","ties","losses","standardError"],
+      "properties":{"samples":{"$ref":"#/$defs/samples"},"seed":{"anyOf":[{"$ref":"#/$defs/seed"},{"type":"null"}]},
+       "prng":{"enum":["mulberry32","caller"]},"wins":{"$ref":"#/$defs/count"},"ties":{"$ref":"#/$defs/count"},
+       "losses":{"$ref":"#/$defs/count"},"standardError":{"type":"number","minimum":0,"maximum":0.5}}
+    },
+    "result":{
+      "allOf":[{"$ref":"#/$defs/probabilities"}],
+      "required":["engineVersion","method","rows"],
+      "properties":{
+        "engineVersion":{"const":"equity-2"},"method":{"enum":["showdown","exact_turn","exact_flop","monte_carlo"]},
+        "rows":{"type":"array","maxItems":1081,"items":{"$ref":"#/$defs/row"}},
+        "nextCards":{"type":"array","minItems":46,"maxItems":47,"items":{"$ref":"#/$defs/nextCard"}},
+        "sampling":{"$ref":"#/$defs/sampling"}
+      },
+      "oneOf":[
+        {"properties":{"method":{"const":"monte_carlo"},"rows":{"maxItems":0}},"required":["sampling"]},
+        {"properties":{"method":{"enum":["exact_turn","exact_flop"]},"rows":{"minItems":1}},"required":["nextCards","currentCounts","currentShares"]},
+        {"properties":{"method":{"const":"showdown"},"rows":{"minItems":1}},"required":["currentCounts","currentShares"]}
+      ]
+    }
+  }
+}

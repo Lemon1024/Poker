@@ -11,7 +11,7 @@ const fixed = {mode:'fixed',hero:['As','Ah'],villain:['Ks','Kh'],board:[]};
 const flop = {mode:'range',hero:['As','Ks'],board:['2s','7s','Td'],range:'weighted',rangeText:'9c 9d 1'};
 const turn = {...flop,board:[...flop.board,'3h']};
 const fields = ['win','tie','loss'];
-const fixture = name => JSON.parse(readFileSync(path.join(__dirname,'../poker_mobile_codex_plan/fixtures',name),'utf8'));
+const fixture = name => JSON.parse(readFileSync(path.join(__dirname,'../docs/archive/poker_mobile_codex_plan/fixtures',name),'utf8'));
 
 function seeded(seed) {
   let state = seed >>> 0;
@@ -127,7 +127,7 @@ test('independent five-card oracle handles category and kicker boundaries', () =
   }
 });
 
-test('three locked seeds satisfy preflop and flop sampling; turn matches every independent count', () => {
+test('three locked preflop seeds match reference; flop and turn exactly match independent counts', () => {
   const oracle = fixture('preflop_asah_kskh.json').expected_result.hero;
   const opponent = ['9c','9d'];
   const flopExact = exact(flop.hero,opponent,flop.board);
@@ -135,15 +135,13 @@ test('three locked seeds satisfy preflop and flop sampling; turn matches every i
   assert.deepEqual(flopExact,{counts:{win:545,tie:0,loss:445},total:990});
   assert.equal(turnExact.total,44);
   for (const seed of [1,42,2026]) {
-    const pre = engine.analyze(fixed,seeded(seed));
+    const pre = engine.analyze({...fixed,seed});
     checkSimulated(pre,{win:oracle.wins,tie:oracle.ties,loss:oracle.losses},oracle.total);
     assert.deepEqual(pre.rows,[]);
     for (const [request,reference] of [[flop,flopExact],[turn,turnExact]]) {
       const result = engine.analyze(request,seeded(seed));
-      if (request === turn) {
-        assert.equal(result.method,'exact_turn');
-        for (const field of fields) assert.equal(result[field],reference.counts[field]/44);
-      } else checkSimulated(result,reference.counts,reference.total);
+      assert.equal(result.method,request === turn ? 'exact_turn' : 'exact_flop');
+      for (const field of fields) assert.equal(result[field],reference.counts[field]/reference.total);
       assert.equal(result.rows.length,1);
       assert.equal(result.rows[0].current,-1);
       validProbabilities(result.rows[0]);
@@ -204,14 +202,42 @@ test('structurally and semantically invalid input raises an error before simulat
 
 test('flop and turn full ranges cover all legal combos; summaries match row means', () => {
   for (const [request,expected] of [[flop,1081],[turn,1035]]) {
-    const result = engine.analyze({...request,range:'uniform'},seeded(42));
+    const result = engine.analyze({...request,range:'uniform'},() => assert.fail('random draw on exact street'));
     assert.equal(result.rows.length,expected);
     const keys = new Set(result.rows.map(x => x.cards.slice().sort().join(' ')));
     assert.equal(keys.size,expected);
     for (const hand of combinations(deck.filter(c => ![...request.hero,...request.board].includes(c)),2)) {
       assert.ok(keys.has(hand.sort().join(' ')));
     }
-    result.rows.forEach(validProbabilities);
+    for (const row of result.rows) {
+      validProbabilities(row);
+      assert.equal(row.total,request===flop ? 990 : 44);
+      assert.equal(row.wins+row.ties+row.losses,row.total);
+    }
     for (const key of [...fields,'equity']) close(result[key],result.rows.reduce((sum,r)=>sum+r[key],0)/expected);
   }
+});
+
+test('preflop sampling is reproducible and uses variance of split-pot returns', () => {
+  const request = {...fixed,seed:0,samples:4000};
+  const result = engine.analyze(request);
+  assert.deepEqual(engine.analyze(request),result);
+  assert.equal(result.method,'monte_carlo');
+  assert.equal(result.engineVersion,engine.engineVersion);
+  const {wins,ties,losses,samples,seed,prng,standardError} = result.sampling;
+  assert.equal(seed,0); assert.equal(samples,4000); assert.equal(prng,'mulberry32');
+  assert.equal(wins+ties+losses,samples); assert.ok(ties > 0);
+  const secondMoment = (wins+ties/4)/samples;
+  close(standardError,Math.sqrt((secondMoment-result.equity**2)/(samples-1)));
+  assert.notDeepEqual(engine.analyze({...request,seed:1}).sampling,result.sampling);
+  for (const params of [{samples:1},{seed:-1},{seed:2**32},{samples:2.5}]) {
+    assert.throws(()=>engine.analyze({...fixed,...params}));
+  }
+});
+
+test('weighted flop aggregates two independently enumerated opponents', () => {
+  const second = ['8d','8h'];
+  const a = exact(flop.hero,['9c','9d'],flop.board), b = exact(flop.hero,second,flop.board);
+  const result = engine.analyze({...flop,rangeText:'9c 9d 1\n8d 8h .5'});
+  for (const key of fields) close(result[key],(a.counts[key]+0.5*b.counts[key])/(990*1.5));
 });

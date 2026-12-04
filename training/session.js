@@ -3,6 +3,8 @@ const TrainingSession = (() => {
   "use strict";
   const chart = typeof module !== "undefined" && module.exports ? require("../preflop/ranges.js") : PreflopRanges;
   const key = "river-notes.training.v1";
+  // Existing backup records predate explicit source fields. Keep their serialized shape.
+  const sourceKind = event => event.sourceKind ?? "legacy_teaching";
   const modes = Object.keys(chart.modes);
   const spots = {open:[],vsOpen:[],vsThreeBet:[]};
   chart.positions.slice(0,-1).forEach((opener, index) => {
@@ -17,7 +19,12 @@ const TrainingSession = (() => {
   const sameSpot = (a,b) => a.mode === b.mode && a.hero === b.hero && a.opponent === b.opponent;
   const getSpot = q => chart.getSpot(q.mode,q.hero,q.opponent);
   const grade = (q, move) => chart.recommend(getSpot(q),q.hand).tiers?.[move];
-  const fresh = () => ({rangeVersion:chart.version,round:null,mistakes:[]});
+  const storageSchemaVersion = 2;
+  const fresh = () => ({storageSchemaVersion,rangeVersion:chart.version,round:null,mistakes:[],events:[],archives:[],rechecks:[]});
+  const protectedStates = new WeakSet();
+  const day = 86400000;
+  const id = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+  const handGroup = hand => hand.length===2 ? "对子" : hand.endsWith("s") ? "同花" : "非同花";
   const pick = (items, random) => items[Math.floor(random()*items.length)];
 
   function shuffle(items, random) {
@@ -55,23 +62,56 @@ const TrainingSession = (() => {
     return questions;
   }
 
-  function start(state, type, spot, first, random=Math.random) {
+  // A missed question is due immediately. Successive accepted reviews space it by 1, 3, 7 and 14 days.
+  function learning(state) {
+    const records = new Map();
+    for (const ev of state.events) {
+      if (ev.rangeVersion !== state.rangeVersion) continue;
+      const key = questionKey(ev.question);
+      const item = records.get(key) || {question:ev.question,misses:0,streak:0,due:0,lastReview:null};
+      if (ev.tier === "avoid") {item.misses++;item.streak=0;item.due=ev.time;}
+      if (ev.source === "review") {
+        item.lastReview=ev.time;
+        if (ev.tier !== "avoid") item.due=ev.time+day*[1,3,7,14][Math.min(item.streak++,3)];
+      }
+      records.set(key,item);
+    }
+    return records;
+  }
+  function reviewQueue(state,now=Date.now()) {
+    const learned = learning(state);
+    const questions = new Map(state.mistakes.map(q=>[questionKey(q),q]));
+    for (const [k,item] of learned) if (item.lastReview!==null && item.due<=now) questions.set(k,item.question);
+    return [...questions.values()].sort((a,b)=>(learned.get(questionKey(a))?.due || 0)-(learned.get(questionKey(b))?.due || 0));
+  }
+  function archive(state,reason,now) {
+    const r=state.round;
+    if (!r || state.archives.some(a=>a.id===r.id)) return;
+    state.archives.push({id:r.id || id(),type:r.type || "legacy",rangeVersion:state.rangeVersion,
+      ended:now,reason,answered:Array.isArray(r.answers)?r.answers.length:0});
+  }
+  function start(state, type, spot, first, random=Math.random,now=Date.now()) {
     let questions;
     if (type === "review") {
-      const available = spot ? state.mistakes.filter(q=>sameSpot(q,spot)) : state.mistakes;
+      const available = reviewQueue(state,now).filter(q=>!spot || sameSpot(q,spot));
       if (!available.length) return false;
-      questions = shuffle(available,random);
+      questions = available.slice();
       if (first) {
         const index = questions.findIndex(q=>questionKey(q)===questionKey(first));
         if (index >= 0) questions.unshift(questions.splice(index,1)[0]);
       }
       questions = questions.slice(0,10);
+    } else if (type === "weak") {
+      const ranked = [...learning(state).values()].filter(item=>item.misses).sort((a,b)=>b.misses-a.misses || a.due-b.due);
+      questions = ranked.slice(0,10).map(item=>item.question);
+      if (!questions.length) return false;
     } else {
       if (type !== "mixed" && (type !== "fixed" || !spot || !Object.hasOwn(spots,spot.mode) ||
           !spots[spot.mode].some(s=>sameSpot(s,spot)))) return false;
       questions = deal(type,spot,random);
     }
-    state.round = {type,questions,answers:[],index:0};
+    archive(state,ongoing(state.round)?"switched":"completed",now);
+    state.round = {id:id(),type,questions,answers:[],index:0,started:now,shown:now};
     if (type === "review" && spot) {
       state.round.reviewSpot = {mode:spot.mode,hero:spot.hero};
       if (spot.opponent) state.round.reviewSpot.opponent = spot.opponent;
@@ -79,12 +119,16 @@ const TrainingSession = (() => {
     return true;
   }
 
-  function submit(state, move) {
+  function submit(state, move,now=Date.now()) {
     const r = state.round;
     if (!r || r.index >= r.questions.length || r.answers.length !== r.index) return false;
     const q = r.questions[r.index];
     const tier = grade(q,move);
     if (!["high","low","avoid"].includes(tier)) return false;
+    if (!r.id) r.id=id();
+    state.events.push({id:r.id+"/"+r.index,roundId:r.id,time:now,rangeVersion:state.rangeVersion,
+      question:{...q},action:move,tier,source:r.type,elapsedMs:Number.isFinite(r.shown)?Math.max(0,now-r.shown):null});
+    state.rechecks=state.rechecks.filter(k=>k!==questionKey(q));
     r.answers.push(move);
     const i = state.mistakes.findIndex(item=>questionKey(item) === questionKey(q));
     if (tier === "avoid" && i < 0) state.mistakes.push(q);
@@ -92,10 +136,11 @@ const TrainingSession = (() => {
     return true;
   }
 
-  function next(state) {
+  function next(state,now=Date.now()) {
     const r = state.round;
     if (!r || r.index >= r.questions.length || r.answers.length !== r.index+1) return false;
-    r.index++;
+    r.index++; r.shown=now;
+    if (!ongoing(r)) archive(state,"completed",now);
     return true;
   }
 
@@ -104,28 +149,115 @@ const TrainingSession = (() => {
       spots[q.mode].some(s=>sameSpot(s,q)) && chart.recommend(getSpot(q),q.hand).reachable;
   }
 
+  function validRound(r) {
+    return r && ["mixed","fixed","weak","review"].includes(r.type) && Array.isArray(r.questions) &&
+      r.questions.length>=1 && r.questions.length<=10 && r.questions.every(validQuestion) &&
+      Number.isInteger(r.index) && r.index>=0 && r.index<=r.questions.length &&
+      Array.isArray(r.answers) && r.answers.length>=r.index && r.answers.length<=Math.min(r.questions.length,r.index+1) &&
+      r.answers.every((move,i)=>getSpot(r.questions[i]).actions.includes(move)) &&
+      (!r.reviewSpot || (r.type==="review" && r.questions.every(q=>sameSpot(q,r.reviewSpot)))) &&
+      (r.id===undefined || text(r.id)) && (r.shown===undefined || time(r.shown)) &&
+      (r.started===undefined || time(r.started));
+  }
+  const text = v=>typeof v==="string" && v.length>0;
+  const time = v=>Number.isSafeInteger(v) && v>=0;
+  function validEvent(e) {
+    const q=e?.question;
+    return q && text(e.id) && text(e.roundId) && (time(e.time) || (e.time===null && e.legacy===true)) && text(e.rangeVersion) &&
+      text(q.mode) && text(q.hero) && text(q.hand) && (!q.opponent || text(q.opponent)) &&
+      text(e.action) && ["high","low","avoid"].includes(e.tier) &&
+      (["mixed","fixed","weak","review"].includes(e.source) || (e.legacy===true && e.source==="legacy")) &&
+      (e.elapsedMs===null || time(e.elapsedMs)) &&
+      (e.rangeVersion!==chart.version || (validQuestion(q) && grade(q,e.action)===e.tier));
+  }
+  function migrate(input,strict=false) {
+      if (!input || !text(input.rangeVersion) || !Array.isArray(input.mistakes) ||
+        ![undefined,1,storageSchemaVersion].includes(input.storageSchemaVersion)) throw Error("训练格式不兼容");
+      const state={...fresh(),...input};
+      const checked=(list,valid)=>{
+        if (!Array.isArray(list) || (strict && list.some(v=>!valid(v)))) throw Error("训练记录损坏");
+        return list.filter(valid);
+      };
+      state.events=checked(state.events,validEvent);
+      state.archives=checked(state.archives,a=>a && text(a.id) && text(a.type) && text(a.rangeVersion) &&
+        time(a.ended) && time(a.answered) && ["switched","completed","imported","range-upgrade","invalid-round"].includes(a.reason) &&
+        (!a.legacyAnswers || (Array.isArray(a.legacyAnswers) && a.legacyAnswers.every(entry=>entry &&
+          text(entry.question?.hero) && text(entry.question?.hand) && text(entry.action)))));
+      state.rechecks=checked(state.rechecks,k=>text(k));
+      const unique = new Map();
+      for (const q of checked(state.mistakes,q=>state.rangeVersion===chart.version?validQuestion(q):
+        q && text(q.mode) && text(q.hand) && text(q.hero))) if (validQuestion(q)) unique.set(questionKey(q),q);
+      state.mistakes = [...unique.values()];
+      let r = state.round;
+      if (r && !text(r.id)) {
+        r=state.round={...r,id:"legacy/"+state.rangeVersion+"/"+JSON.stringify([r.questions,r.answers])};
+      }
+      if (state.rangeVersion !== chart.version) {
+        // Old releases did not store answer keys. Flag their surviving mistakes for fresh assessment.
+        const keys=new Set([...state.rechecks,...unique.keys()]);
+        for (const e of state.events) if (e.rangeVersion===state.rangeVersion && validQuestion(e.question) &&
+          grade(e.question,e.action)!==e.tier) keys.add(questionKey(e.question));
+        state.rechecks=[...keys];
+        if (r) {
+          archive(state,"range-upgrade",Number.isSafeInteger(r.shown)?r.shown:0);
+          const closed=state.archives.find(a=>a.id===r.id);
+          if (Array.isArray(r.questions) && Array.isArray(r.answers)) {
+            closed.legacyAnswers=r.answers.flatMap((action,i)=>{
+              const q=r.questions[i];
+              if (!q || !text(q.mode) || !text(q.hero) || !text(q.hand) || !text(action)) return [];
+              return [{question:q,action,currentTier:validQuestion(q)?grade(q,action) || null:null}];
+            });
+          }
+        }
+        state.round=null;
+      } else if (r) {
+        const legacy=(input.storageSchemaVersion||1)===1;
+        const hasAnswers=Array.isArray(r.questions) && Array.isArray(r.answers);
+        if (!validRound(r)) {
+          if (strict && !(legacy && hasAnswers)) throw Error("训练轮次损坏");
+          if (legacy) {
+            state.round={...r,type:text(r.type)?r.type:"legacy"};
+            archive(state,"invalid-round",time(r.shown)?r.shown:0);
+          }
+          state.round=null;
+        }
+        if (legacy && hasAnswers) {
+          const present=new Set(state.events.map(e=>e.id));
+          const source=["mixed","fixed","weak","review"].includes(r.type)?r.type:"legacy";
+          for (const [i,action] of r.answers.entries()) {
+            const eventId=r.id+"/"+i,question=r.questions[i];
+            if (present.has(eventId) || !validQuestion(question) || !getSpot(question).actions.includes(action)) continue;
+            state.events.push({id:eventId,roundId:r.id,time:null,legacy:true,rangeVersion:state.rangeVersion,
+              question,action,tier:grade(question,action),source,elapsedMs:null});
+          }
+        }
+      }
+      state.rangeVersion=chart.version;
+      state.storageSchemaVersion=storageSchemaVersion;
+      return state;
+  }
   function read(storage) {
     try {
-      const raw = (storage || window.localStorage).getItem(key);
+      const store=storage || window.localStorage;
+      const raw=store.getItem(key);
       if (!raw) return fresh();
-      const state = JSON.parse(raw);
-      if (state.rangeVersion !== chart.version || !Array.isArray(state.mistakes)) return fresh();
-      const unique = new Map();
-      for (const q of state.mistakes) if (validQuestion(q)) unique.set(questionKey(q),q);
-      state.mistakes = [...unique.values()];
-      const r = state.round;
-      if (r && !(["mixed","fixed","review"].includes(r.type) && Array.isArray(r.questions) &&
-        r.questions.length >= 1 && r.questions.length <= 10 && r.questions.every(validQuestion) &&
-        Number.isInteger(r.index) && r.index >= 0 && r.index <= r.questions.length &&
-        Array.isArray(r.answers) && r.answers.length >= r.index &&
-        r.answers.length <= Math.min(r.questions.length,r.index+1) &&
-        r.answers.every((move,i)=>getSpot(r.questions[i]).actions.includes(move)))) state.round = null;
+      const input=JSON.parse(raw),state=migrate(input);
+      if (input.storageSchemaVersion!==storageSchemaVersion || input.rangeVersion!==chart.version) {
+        const recovery=key+".before."+String(input.storageSchemaVersion || 1)+"."+input.rangeVersion;
+        if (store.getItem(recovery)===null) store.setItem(recovery,raw);
+        store.setItem(key,JSON.stringify(state));
+      }
       return state;
-    } catch {return fresh();}
+    } catch {
+      const fallback=fresh();
+      protectedStates.add(fallback);
+      return fallback;
+    }
   }
 
   function write(state, storage) {
     try {
+      if (protectedStates.has(state)) return false;
       (storage || window.localStorage).setItem(key,JSON.stringify(state));
       return true;
     } catch {return false;}
@@ -137,6 +269,7 @@ const TrainingSession = (() => {
     return ongoing(r) ? "继续训练 · 第 "+(r.index+1)+" 手" : "开始训练";
   }
 
-  return {key,spots,questionKey,sameSpot,getSpot,grade,fresh,start,submit,next,read,write,ongoing,resumeLabel};
+  return {key,spots,questionKey,sameSpot,getSpot,grade,fresh,start,submit,next,read,write,ongoing,resumeLabel,sourceKind,
+    learning,reviewQueue,handGroup,migrate,validQuestion};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = TrainingSession;

@@ -18,11 +18,14 @@ module.exports = async function exercisePreflop(js, waitFor) {
 
   await navigate('#open-preflop');
   await waitFor("document.querySelectorAll('.preflop-cell').length===169",'169 hand classes');
+  await select('source-select','');
+  await select('mode','open');
   assert.ok(await js('window.innerWidth<window.innerHeight'),'portrait viewport');
   assert.ok(await js('document.documentElement.scrollWidth<=window.innerWidth'),'matrix fits portrait viewport');
   assert.equal(await text('#preflop-version'),'1.0.0');
   assert.deepEqual(await options('hero'),['UTG','HJ','CO','BTN','SB']);
   await select('hero','UTG');
+  await js.tap('.preflop-filters summary');
   await select('action','raise');
   await select('frequency','low');
   assert.equal(await mark('AA'),'unmatched');
@@ -40,7 +43,9 @@ module.exports = async function exercisePreflop(js, waitFor) {
   await select('opponent','CO');
   assert.equal(await js($('#preflop-hand')+'.value'),'99');
   assert.equal(await tier('threeBet'),'high');
-  assert.match(await text('#preflop-tiers'),/3-bet · 加到 7.5BB/);
+  assert.equal(await text('#preflop-tiers [data-action="threeBet"]'),'首选 加注');
+  assert.match(await text('#preflop-metadata'),/开池累计 2\.5 BB.*3-bet 累计 7\.5 BB/);
+  assert.doesNotMatch(await text('#preflop-tiers'),/\d\s*BB|加到/);
   await select('frequency','high');
   assert.equal(await mark('99'),'high');
   assert.equal(await mark('A5s'),'unmatched');
@@ -53,23 +58,29 @@ module.exports = async function exercisePreflop(js, waitFor) {
 
   await select('mode','vsThreeBet');
   await select('opponent','BB');
-  assert.match(await text('#preflop-line'),/BTN 开到 2.5BB → BB 加到 10BB → 轮到 BTN/);
+  assert.match(await text('#preflop-line'),/6 人桌.*BTN 对 BB.*面对 3-bet/);
+  assert.match(await text('#preflop-metadata'),/开池累计 2\.5 BB.*3-bet 累计 10 BB.*4-bet 累计 22 BB/);
   await select('hand','AA');
   assert.equal(await tier('fourBet'),'high');
-  assert.match(await text('#preflop-tiers'),/4-bet · 加到 22BB/);
+  assert.equal(await text('#preflop-tiers [data-action="fourBet"]'),'首选 加注');
   await select('hero','UTG');
   await js.tap(cell('72o'));
   assert.equal(await mark('72o'),'outside');
-  assert.equal(await text('#preflop-reason'),'此牌不在该位置开池范围。');
+  assert.equal(await text('#preflop-reason'),'此牌不在该位置此前开池范围。');
   assert.equal(await text('#preflop-tiers'),'');
   await select('hero','SB');
   assert.deepEqual(await options('opponent'),['BB']);
-  assert.match(await text('#preflop-line'),/SB 开到 3BB → BB 加到 9BB/);
+  assert.match(await text('#preflop-line'),/6 人桌.*SB 对 BB.*面对 3-bet/);
+  assert.match(await text('#preflop-metadata'),/开池累计 3 BB.*3-bet 累计 9 BB/);
   await select('mode','vsOpen');
   await select('hero','BB');
   await select('opponent','SB');
   await js.tap(cell('AA'));
-  assert.match(await text('#preflop-tiers'),/3-bet · 加到 9BB/);
+  assert.equal(await tier('threeBet'),'high');
+  assert.equal(await text('#preflop-tiers [data-action="threeBet"]'),'首选 加注');
+  assert.match(await text('#preflop-metadata'),/开池累计 3 BB.*3-bet 累计 9 BB/);
+  assert.deepEqual(await js(`Array.from(document.querySelectorAll('#preflop-numeric-actions [data-field="frequency"], #preflop-numeric-actions [data-field="ev"]'),node=>node.textContent)`),
+    Array(6).fill('—'),'teaching bands must not become numerical solver data');
 
   await navigate('#preflop-home');
   await waitFor("!!document.querySelector('#start-training') || document.querySelector('#job-status')?.textContent==='计算完成'",'return to home');

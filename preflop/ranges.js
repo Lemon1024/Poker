@@ -137,7 +137,7 @@ const PreflopRanges = (() => {
       action === primary ? "high" : low.includes(action) ? "low" : "avoid"]));
     return {reachable:true,primary,low,tiers};
   }
-  return {version,positions,hands,modes,getSpot,recommend};
+  return {version,positions,hands,modes,getSpot,recommend,expand};
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = PreflopRanges;

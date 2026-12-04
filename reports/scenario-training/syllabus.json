@@ -1,0 +1,1341 @@
+{
+  "version": "sc1",
+  "families": [
+    {
+      "id": "PF",
+      "title": "翻前特训",
+      "topics": [],
+      "line": "开池、面对开池、应对 3Bet"
+    },
+    {
+      "id": "SRP-BTN-BB",
+      "title": "BTN vs BB · 单次加注池",
+      "IP": "BTN",
+      "OOP": "BB",
+      "opener": "BTN",
+      "aggressor": "BTN",
+      "line": "BTN 开池，BB 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F05",
+        "F06",
+        "T02",
+        "T03",
+        "T07",
+        "R02",
+        "R03",
+        "R07"
+      ],
+      "goal": "比较宽范围下的防守与持续施压"
+    },
+    {
+      "id": "SRP-BB-SB",
+      "title": "BB vs SB · 单次加注池",
+      "IP": "BB",
+      "OOP": "SB",
+      "opener": "SB",
+      "aggressor": "SB",
+      "line": "SB 开池，BB 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F03",
+        "F06",
+        "F08",
+        "T01",
+        "T07",
+        "R01",
+        "R02"
+      ],
+      "goal": "辨认盲位主动方无位置的决策"
+    },
+    {
+      "id": "SRP-HJ-BB",
+      "title": "HJ vs BB · 单次加注池",
+      "IP": "HJ",
+      "OOP": "BB",
+      "opener": "HJ",
+      "aggressor": "HJ",
+      "line": "HJ 开池，BB 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F03",
+        "F05",
+        "T02",
+        "T04",
+        "R01",
+        "R07"
+      ],
+      "goal": "比较较紧开池后的继续条件"
+    },
+    {
+      "id": "SRP-UTG-BB",
+      "title": "UTG vs BB · 单次加注池",
+      "IP": "UTG",
+      "OOP": "BB",
+      "opener": "UTG",
+      "aggressor": "UTG",
+      "line": "UTG 开池，BB 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F04",
+        "F05",
+        "T03",
+        "T05",
+        "R02",
+        "R08"
+      ],
+      "goal": "识别早位范围与边缘牌防守"
+    },
+    {
+      "id": "SRP-BTN-UTG",
+      "title": "BTN vs UTG · 单次加注池",
+      "IP": "BTN",
+      "OOP": "UTG",
+      "opener": "UTG",
+      "aggressor": "UTG",
+      "line": "UTG 开池，BTN 冷跟",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F06",
+        "T07",
+        "T08",
+        "R02",
+        "R09"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻"
+    },
+    {
+      "id": "SRP-BTN-MP",
+      "title": "BTN vs 中位（LJ） · 单次加注池",
+      "IP": "BTN",
+      "OOP": "LJ",
+      "opener": "LJ",
+      "aggressor": "LJ",
+      "line": "LJ 开池，BTN 冷跟",
+      "plannedTableSize": 9,
+      "topics": [
+        "F01",
+        "F03",
+        "F07",
+        "T02",
+        "T07",
+        "R01",
+        "R06"
+      ],
+      "goal": "比较中位开池与按钮冷跟"
+    },
+    {
+      "id": "3BP-BTN-BB",
+      "title": "BTN vs BB · 3Bet 池",
+      "IP": "BTN",
+      "OOP": "BB",
+      "opener": "BTN",
+      "aggressor": "BB",
+      "line": "BTN 开池，BB 3Bet，BTN 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F02",
+        "F06",
+        "T01",
+        "T03",
+        "R02",
+        "R08"
+      ],
+      "goal": "识别低筹码底池比下的防守"
+    },
+    {
+      "id": "3BP-BTN-SB",
+      "title": "BTN vs SB · 3Bet 池",
+      "IP": "BTN",
+      "OOP": "SB",
+      "opener": "BTN",
+      "aggressor": "SB",
+      "line": "BTN 开池，SB 3Bet，BB 弃牌，BTN 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F07",
+        "F08",
+        "T02",
+        "T05",
+        "R02",
+        "R09"
+      ],
+      "goal": "比较小盲主动与按钮防守"
+    },
+    {
+      "id": "3BP-BB-SB",
+      "title": "BB vs SB · 3Bet 池",
+      "IP": "BB",
+      "OOP": "SB",
+      "opener": "SB",
+      "aggressor": "BB",
+      "line": "SB 开池，BB 3Bet，SB 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F05",
+        "F06",
+        "T04",
+        "T07",
+        "R01",
+        "R03"
+      ],
+      "goal": "练习有位置的盲位再加注方"
+    },
+    {
+      "id": "3BP-UTG-BB",
+      "title": "UTG vs BB · 3Bet 池",
+      "IP": "UTG",
+      "OOP": "BB",
+      "opener": "UTG",
+      "aggressor": "BB",
+      "line": "UTG 开池，BB 3Bet，UTG 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F04",
+        "F07",
+        "T03",
+        "T05",
+        "R02",
+        "R08"
+      ],
+      "goal": "辨认早位面对再加注的继续范围"
+    },
+    {
+      "id": "3BP-BTN-UTG",
+      "title": "BTN vs UTG · 3Bet 池",
+      "IP": "BTN",
+      "OOP": "UTG",
+      "opener": "UTG",
+      "aggressor": "BTN",
+      "line": "UTG 开池，BTN 3Bet，UTG 跟注",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F03",
+        "F08",
+        "T01",
+        "T02",
+        "R01",
+        "R09"
+      ],
+      "goal": "比较有位置再加注与早位防守"
+    }
+  ],
+  "topics": {
+    "F01": "A高干燥面",
+    "F02": "K/Q高干燥面",
+    "F03": "中低张非连接面",
+    "F04": "高连接面",
+    "F05": "低连接面",
+    "F06": "双同花面",
+    "F07": "单色面",
+    "F08": "成对面",
+    "T01": "空白转牌",
+    "T02": "高张转牌",
+    "T03": "同花完成",
+    "T04": "顺子完成或加强",
+    "T05": "公共牌成对",
+    "T06": "新增听牌",
+    "T07": "延迟下注",
+    "T08": "翻牌加注后的转牌",
+    "R01": "价值下限",
+    "R02": "抓诈唬",
+    "R03": "未完成听牌",
+    "R04": "同花完成",
+    "R05": "顺子完成",
+    "R06": "成对河牌",
+    "R07": "三枪防守",
+    "R08": "面对大注或全下",
+    "R09": "主动下注后遇到加注"
+  },
+  "units": [
+    {
+      "id": "SRP-BTN-BB/IP/flop",
+      "familyId": "SRP-BTN-BB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F05",
+        "F06"
+      ],
+      "goal": "比较宽范围下的防守与持续施压",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-BB/IP/turn",
+      "familyId": "SRP-BTN-BB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T02",
+        "T03",
+        "T07"
+      ],
+      "goal": "比较宽范围下的防守与持续施压",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-BB/IP/river",
+      "familyId": "SRP-BTN-BB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R03",
+        "R07"
+      ],
+      "goal": "比较宽范围下的防守与持续施压",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-BB/OOP/flop",
+      "familyId": "SRP-BTN-BB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F05",
+        "F06"
+      ],
+      "goal": "比较宽范围下的防守与持续施压",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-BB/OOP/turn",
+      "familyId": "SRP-BTN-BB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T02",
+        "T03",
+        "T07"
+      ],
+      "goal": "比较宽范围下的防守与持续施压",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-BB/OOP/river",
+      "familyId": "SRP-BTN-BB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R03",
+        "R07"
+      ],
+      "goal": "比较宽范围下的防守与持续施压",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BB-SB/IP/flop",
+      "familyId": "SRP-BB-SB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F03",
+        "F06",
+        "F08"
+      ],
+      "goal": "辨认盲位主动方无位置的决策",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BB-SB/IP/turn",
+      "familyId": "SRP-BB-SB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T01",
+        "T07"
+      ],
+      "goal": "辨认盲位主动方无位置的决策",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BB-SB/IP/river",
+      "familyId": "SRP-BB-SB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R02"
+      ],
+      "goal": "辨认盲位主动方无位置的决策",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BB-SB/OOP/flop",
+      "familyId": "SRP-BB-SB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F03",
+        "F06",
+        "F08"
+      ],
+      "goal": "辨认盲位主动方无位置的决策",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BB-SB/OOP/turn",
+      "familyId": "SRP-BB-SB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T01",
+        "T07"
+      ],
+      "goal": "辨认盲位主动方无位置的决策",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BB-SB/OOP/river",
+      "familyId": "SRP-BB-SB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R02"
+      ],
+      "goal": "辨认盲位主动方无位置的决策",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-HJ-BB/IP/flop",
+      "familyId": "SRP-HJ-BB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F03",
+        "F05"
+      ],
+      "goal": "比较较紧开池后的继续条件",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-HJ-BB/IP/turn",
+      "familyId": "SRP-HJ-BB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T02",
+        "T04"
+      ],
+      "goal": "比较较紧开池后的继续条件",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-HJ-BB/IP/river",
+      "familyId": "SRP-HJ-BB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R07"
+      ],
+      "goal": "比较较紧开池后的继续条件",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-HJ-BB/OOP/flop",
+      "familyId": "SRP-HJ-BB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F03",
+        "F05"
+      ],
+      "goal": "比较较紧开池后的继续条件",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-HJ-BB/OOP/turn",
+      "familyId": "SRP-HJ-BB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T02",
+        "T04"
+      ],
+      "goal": "比较较紧开池后的继续条件",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-HJ-BB/OOP/river",
+      "familyId": "SRP-HJ-BB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R07"
+      ],
+      "goal": "比较较紧开池后的继续条件",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-UTG-BB/IP/flop",
+      "familyId": "SRP-UTG-BB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F04",
+        "F05"
+      ],
+      "goal": "识别早位范围与边缘牌防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-UTG-BB/IP/turn",
+      "familyId": "SRP-UTG-BB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T03",
+        "T05"
+      ],
+      "goal": "识别早位范围与边缘牌防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-UTG-BB/IP/river",
+      "familyId": "SRP-UTG-BB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R08"
+      ],
+      "goal": "识别早位范围与边缘牌防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-UTG-BB/OOP/flop",
+      "familyId": "SRP-UTG-BB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F04",
+        "F05"
+      ],
+      "goal": "识别早位范围与边缘牌防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-UTG-BB/OOP/turn",
+      "familyId": "SRP-UTG-BB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T03",
+        "T05"
+      ],
+      "goal": "识别早位范围与边缘牌防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-UTG-BB/OOP/river",
+      "familyId": "SRP-UTG-BB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R08"
+      ],
+      "goal": "识别早位范围与边缘牌防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-UTG/IP/flop",
+      "familyId": "SRP-BTN-UTG",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F06"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-UTG/IP/turn",
+      "familyId": "SRP-BTN-UTG",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T07",
+        "T08"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-UTG/IP/river",
+      "familyId": "SRP-BTN-UTG",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R09"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-UTG/OOP/flop",
+      "familyId": "SRP-BTN-UTG",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F06"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-UTG/OOP/turn",
+      "familyId": "SRP-BTN-UTG",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T07",
+        "T08"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-UTG/OOP/river",
+      "familyId": "SRP-BTN-UTG",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R09"
+      ],
+      "goal": "比较冷跟后的反击与延迟进攻",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-MP/IP/flop",
+      "familyId": "SRP-BTN-MP",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 9,
+      "topics": [
+        "F01",
+        "F03",
+        "F07"
+      ],
+      "goal": "比较中位开池与按钮冷跟",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-MP/IP/turn",
+      "familyId": "SRP-BTN-MP",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 9,
+      "topics": [
+        "T02",
+        "T07"
+      ],
+      "goal": "比较中位开池与按钮冷跟",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-MP/IP/river",
+      "familyId": "SRP-BTN-MP",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 9,
+      "topics": [
+        "R01",
+        "R06"
+      ],
+      "goal": "比较中位开池与按钮冷跟",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-MP/OOP/flop",
+      "familyId": "SRP-BTN-MP",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 9,
+      "topics": [
+        "F01",
+        "F03",
+        "F07"
+      ],
+      "goal": "比较中位开池与按钮冷跟",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-MP/OOP/turn",
+      "familyId": "SRP-BTN-MP",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 9,
+      "topics": [
+        "T02",
+        "T07"
+      ],
+      "goal": "比较中位开池与按钮冷跟",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "SRP-BTN-MP/OOP/river",
+      "familyId": "SRP-BTN-MP",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 9,
+      "topics": [
+        "R01",
+        "R06"
+      ],
+      "goal": "比较中位开池与按钮冷跟",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-BB/IP/flop",
+      "familyId": "3BP-BTN-BB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F02",
+        "F06"
+      ],
+      "goal": "识别低筹码底池比下的防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-BB/IP/turn",
+      "familyId": "3BP-BTN-BB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T01",
+        "T03"
+      ],
+      "goal": "识别低筹码底池比下的防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-BB/IP/river",
+      "familyId": "3BP-BTN-BB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R08"
+      ],
+      "goal": "识别低筹码底池比下的防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-BB/OOP/flop",
+      "familyId": "3BP-BTN-BB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F02",
+        "F06"
+      ],
+      "goal": "识别低筹码底池比下的防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-BB/OOP/turn",
+      "familyId": "3BP-BTN-BB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T01",
+        "T03"
+      ],
+      "goal": "识别低筹码底池比下的防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-BB/OOP/river",
+      "familyId": "3BP-BTN-BB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R08"
+      ],
+      "goal": "识别低筹码底池比下的防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-SB/IP/flop",
+      "familyId": "3BP-BTN-SB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F07",
+        "F08"
+      ],
+      "goal": "比较小盲主动与按钮防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-SB/IP/turn",
+      "familyId": "3BP-BTN-SB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T02",
+        "T05"
+      ],
+      "goal": "比较小盲主动与按钮防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-SB/IP/river",
+      "familyId": "3BP-BTN-SB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R09"
+      ],
+      "goal": "比较小盲主动与按钮防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-SB/OOP/flop",
+      "familyId": "3BP-BTN-SB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F07",
+        "F08"
+      ],
+      "goal": "比较小盲主动与按钮防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-SB/OOP/turn",
+      "familyId": "3BP-BTN-SB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T02",
+        "T05"
+      ],
+      "goal": "比较小盲主动与按钮防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-SB/OOP/river",
+      "familyId": "3BP-BTN-SB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R09"
+      ],
+      "goal": "比较小盲主动与按钮防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BB-SB/IP/flop",
+      "familyId": "3BP-BB-SB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F05",
+        "F06"
+      ],
+      "goal": "练习有位置的盲位再加注方",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BB-SB/IP/turn",
+      "familyId": "3BP-BB-SB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T04",
+        "T07"
+      ],
+      "goal": "练习有位置的盲位再加注方",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BB-SB/IP/river",
+      "familyId": "3BP-BB-SB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R03"
+      ],
+      "goal": "练习有位置的盲位再加注方",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BB-SB/OOP/flop",
+      "familyId": "3BP-BB-SB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F05",
+        "F06"
+      ],
+      "goal": "练习有位置的盲位再加注方",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BB-SB/OOP/turn",
+      "familyId": "3BP-BB-SB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T04",
+        "T07"
+      ],
+      "goal": "练习有位置的盲位再加注方",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BB-SB/OOP/river",
+      "familyId": "3BP-BB-SB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R03"
+      ],
+      "goal": "练习有位置的盲位再加注方",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-UTG-BB/IP/flop",
+      "familyId": "3BP-UTG-BB",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F04",
+        "F07"
+      ],
+      "goal": "辨认早位面对再加注的继续范围",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-UTG-BB/IP/turn",
+      "familyId": "3BP-UTG-BB",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T03",
+        "T05"
+      ],
+      "goal": "辨认早位面对再加注的继续范围",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-UTG-BB/IP/river",
+      "familyId": "3BP-UTG-BB",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R08"
+      ],
+      "goal": "辨认早位面对再加注的继续范围",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-UTG-BB/OOP/flop",
+      "familyId": "3BP-UTG-BB",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F01",
+        "F04",
+        "F07"
+      ],
+      "goal": "辨认早位面对再加注的继续范围",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-UTG-BB/OOP/turn",
+      "familyId": "3BP-UTG-BB",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T03",
+        "T05"
+      ],
+      "goal": "辨认早位面对再加注的继续范围",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-UTG-BB/OOP/river",
+      "familyId": "3BP-UTG-BB",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R02",
+        "R08"
+      ],
+      "goal": "辨认早位面对再加注的继续范围",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-UTG/IP/flop",
+      "familyId": "3BP-BTN-UTG",
+      "heroView": "IP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F03",
+        "F08"
+      ],
+      "goal": "比较有位置再加注与早位防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-UTG/IP/turn",
+      "familyId": "3BP-BTN-UTG",
+      "heroView": "IP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T01",
+        "T02"
+      ],
+      "goal": "比较有位置再加注与早位防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-UTG/IP/river",
+      "familyId": "3BP-BTN-UTG",
+      "heroView": "IP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R09"
+      ],
+      "goal": "比较有位置再加注与早位防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-UTG/OOP/flop",
+      "familyId": "3BP-BTN-UTG",
+      "heroView": "OOP",
+      "street": "flop",
+      "plannedTableSize": 6,
+      "topics": [
+        "F02",
+        "F03",
+        "F08"
+      ],
+      "goal": "比较有位置再加注与早位防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-UTG/OOP/turn",
+      "familyId": "3BP-BTN-UTG",
+      "heroView": "OOP",
+      "street": "turn",
+      "plannedTableSize": 6,
+      "topics": [
+        "T01",
+        "T02"
+      ],
+      "goal": "比较有位置再加注与早位防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    },
+    {
+      "id": "3BP-BTN-UTG/OOP/river",
+      "familyId": "3BP-BTN-UTG",
+      "heroView": "OOP",
+      "street": "river",
+      "plannedTableSize": 6,
+      "topics": [
+        "R01",
+        "R09"
+      ],
+      "goal": "比较有位置再加注与早位防守",
+      "firstAnswers": {
+        "action": 10,
+        "frequency": 10
+      }
+    }
+  ]
+}

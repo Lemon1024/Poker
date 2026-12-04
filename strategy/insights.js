@@ -26,13 +26,17 @@ function createRiverInsights(result) {
     }
     const pot=model.root_pot+paid[0]+paid[1], toCall=paid[1-seat]-paid[seat];
     const infos=evaluation.infos[history], rows=policy[history];
-    const rangeReach=Object.values(infos).reduce((s,row)=>s+row.reach,0);
+    const weights=Object.entries(infos).map(([hand,row])=>({hand,log:row.log_reach ?? Math.log(row.reach)}));
+    const scale=Math.max(...weights.map(w=>w.log)), rangePossible=Number.isFinite(scale);
+    const total=rangePossible?weights.reduce((s,w)=>s+Math.exp(w.log-scale),0):0;
+    const rangeReach=rangePossible?Math.min(1,Math.exp(scale+Math.log(total))):0;
     const moves=Object.keys(Object.values(rows)[0]);
     const rangeMix={};
     for (const move of moves) {
-      let mass=0;
-      for (const [hand,row] of Object.entries(rows)) mass+=infos[hand].reach*row[move];
-      rangeMix[move]=rangeReach?mass/rangeReach:null;
+      const parts=weights.map(w=>w.log+Math.log(rows[w.hand][move]));
+      const max=Math.max(...parts);
+      rangeMix[move]=!rangePossible?null:!Number.isFinite(max)?0:Math.min(1,
+        Math.exp(max-scale+Math.log(parts.reduce((s,p)=>s+Math.exp(p-max),0)/total)));
     }
     // For a fixed hero hand, the hero's prior choices have the same probability
     // for every opponent. Only the opponent's own prior choices affect this ratio.
@@ -43,7 +47,7 @@ function createRiverInsights(result) {
         logWeight+=Math.log(policy[step.path][hand.key][step.action]);
       if (Number.isFinite(logWeight)) opponents.push({hand,logWeight});
     }
-    const context={seat,paid,pot,toCall,rangeReach,rangeMix,moves,opponents};
+    const context={seat,paid,pot,toCall,rangeReach,rangePossible,rangeMix,moves,opponents};
     nodes.set(history,context);
     return context;
   }
@@ -52,9 +56,13 @@ function createRiverInsights(result) {
     const rows=policy[path];
     const replies=Object.keys(Object.values(rows)[0]).map(action=>{
       const groups={stronger:{fraction:0,top:[]},tie:{fraction:0,top:[]},weaker:{fraction:0,top:[]}};
+      const contributors=opponents.filter(({key})=>rows[key][action]>0);
+      const possible=contributors.length>0;
+      const logParts=contributors.map(({key,logWeight})=>logWeight+Math.log(rows[key][action]));
+      const scale=Math.max(...logParts);
       let mass=0;
-      for (const {key,relation,weight} of opponents) {
-        const part=weight*rows[key][action];
+      for (const [index,{key,relation}] of contributors.entries()) {
+        const part=Math.exp(logParts[index]-scale);
         mass+=part;
         if (part>0 && action!=="fold") {
           const group=groups[relation];
@@ -67,19 +75,22 @@ function createRiverInsights(result) {
         group.top.sort((a,b)=>b.share-a.share || a.hand.localeCompare(b.hand));
         group.top=group.top.slice(0,3).map(item=>({hand:item.hand,share:item.share/mass}));
       }
-      return {action,frequency:mass/total,groups};
+      // Keep the conditional scale independent of the overall reach. Exponentiate
+      // only after division so a representable subnormal frequency survives.
+      const frequency=possible?Math.min(1,Math.exp(scale+Math.log(mass/total))):0;
+      return {action,frequency,possible,groups};
     });
     return {reachable:true,replies};
   }
   return function query(history,hand) {
     const n=getNode(history), hero=players[n.seat].get(hand);
     const info=evaluation.infos[history][hand], strategy=policy[history][hand];
-    const reachable=info.reach>0, responses={}, actions=[];
+    const reachable=info.reach>0 || Number.isFinite(info.log_reach), responses={}, actions=[];
     const compatible=n.opponents.filter(({hand:h})=>!h.ids.some(id=>hero.ids.includes(id)));
     const maxLog=compatible.reduce((max,x)=>Math.max(max,x.logWeight),-Infinity);
     const opponents=compatible.map(({hand:h,logWeight})=>({
       key:h.key,relation:h.score>hero.score?"stronger":h.score===hero.score?"tie":"weaker",
-      weight:Math.exp(logWeight-maxLog)
+      weight:Math.exp(logWeight-maxLog),logWeight:logWeight-maxLog
     }));
     const mass={stronger:0,tie:0,weaker:0};
     for (const {weight,relation} of opponents) mass[relation]+=weight;
@@ -100,7 +111,7 @@ function createRiverInsights(result) {
     const blocked=!reachable && !Array.from(players[1-n.seat].values()).some(h=>!h.ids.some(id=>hero.ids.includes(id)));
     return {actor:n.seat===0?"oop":"ip",reachable,blocked,pot:n.pot,toCall:n.toCall,finalPot:n.pot+n.toCall,
       threshold:n.toCall?n.toCall/(n.pot+n.toCall):null,showdown,actions,
-      rangeReach:n.rangeReach,rangeMix:n.rangeMix,responses};
+      rangeReach:n.rangeReach,rangePossible:n.rangePossible,rangeMix:n.rangeMix,responses};
   };
 }
 if (typeof module!=="undefined" && module.exports) module.exports=createRiverInsights;

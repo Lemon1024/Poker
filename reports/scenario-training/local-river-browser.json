@@ -1,0 +1,37 @@
+{
+  "entry": "file:///D:/Agent%20project/Poker/index.html",
+  "checks": [
+    "three offline records, distinct hashes and model metadata",
+    "blocked combo, fold/call/raise vs check/bet",
+    "real worker saves, reload hits cache",
+    "aborted write preserves previous complete result",
+    "practice feedback, next, refresh and return",
+    "iteration budget, cancelled, empty-data and failed states",
+    "custom budget result survives reopen",
+    "official wallet, table, deal sequence and training keys unchanged"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "controls": 5
+    },
+    {
+      "width": 390,
+      "controls": 5
+    },
+    {
+      "width": 768,
+      "controls": 5
+    }
+  ],
+  "screenshots": [
+    "study-320.png",
+    "study-390.png",
+    "study-768.png",
+    "river-drill-feedback-390.png",
+    "river-budget-390.png"
+  ],
+  "errors": [],
+  "external": [],
+  "status": "passed"
+}

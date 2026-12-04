@@ -20,7 +20,13 @@ const help = [
   '  For v4 preflop with a v3 upgrade check, pass --preflop --baseline <v3.apk> and the v4 --apk.',
   '  For v5, use --prepare-camp --apk <v4.apk>, then --camp --apk <v5.apk> on the same dedicated AVD.',
   '  --camp-timing --apk <v5.apk> measures a trusted dashboard tap through the first visible training hand.',
+  '  --battle --apk <v8-debug.apk> checks the two table sizes, Worker and force-stop recovery. Optional --upgrade <v8-release.apk> checks release startup.',
+  '  --product --baseline <v8-debug.apk> --apk <v9-debug.apk> --upgrade <v9-release.apk> checks a v9 product upgrade on a fresh offline AVD.',
+  '  --scenario --serial emulator-5612 --avd RiverNotes_Scenario_V10 --apk <v10-debug.apk> checks offline scenario training on its own AVD.',
   '  For v6, use --prepare-river --apk <v5.apk>, then --river --apk <v6.apk> on the same dedicated AVD.',
+  '  For v7, use --prepare-iteration --apk <v6.apk>, then --iteration --apk <v7-debug.apk> on the same dedicated AVD.',
+  '  With that debug v7 still installed, --iteration-device checks lifecycle/SAF, --iteration-performance measures its Worker.',
+  '  --iteration-release --apk <v7-release.apk> checks a direct upgrade from a prepared v6 or from v7 debug, offline startup and disabled debugging.',
   '  To reproduce and prepare a migration record on the original v2, use --apk <old-v2.apk> --legacy-repro on the same dedicated AVD.',
   '  --legacy-report checks the original v2 first, upgrades directly to patched v2, then uses adb install -r -d for the v1 test on that AVD.',
   'The script verifies the emulator name, QEMU flag and disconnected default network first.',
@@ -37,20 +43,38 @@ for (let i=2;i<process.argv.length;i++) {
   if (key==='--prepare-camp') { options.prepareCamp=true; continue; }
   if (key==='--camp') { options.camp=true; continue; }
   if (key==='--camp-timing') { options.campTiming=true; continue; }
+  if (key==='--battle') { options.battle=true; continue; }
+  if (key==='--product') { options.product=true; continue; }
+  if (key==='--scenario') { options.scenario=true; continue; }
   if (key==='--prepare-river') { options.prepareRiver=true; continue; }
   if (key==='--river') { options.river=true; continue; }
+  if (key==='--prepare-iteration') { options.prepareIteration=true; continue; }
+  if (key==='--iteration') { options.iteration=true; continue; }
+  if (key==='--iteration-device') { options.iterationDevice=true; continue; }
+  if (key==='--iteration-performance') { options.iterationPerformance=true; continue; }
+  if (key==='--iteration-release') { options.iterationRelease=true; continue; }
   if (!['--apk','--upgrade','--baseline','--adb','--serial','--avd','--legacy-report'].includes(key) || !process.argv[i+1] || process.argv[i+1].startsWith('--')) {
     console.error(help); process.exit(2);
   }
   options[key.slice(2)] = process.argv[++i];
 }
 const riverSuite=options.prepareRiver || options.river;
-const baselinePath=path.join(root,'.work',(riverSuite?'river-v5-':'camp-v4-')+options.serial+'.json');
-const reportPath = options.prepareCamp || options.prepareRiver ? baselinePath : path.join(root,'reports',options.campTiming?'android-training-timing-v5.json':
+const iterationSuite=options.prepareIteration || options.iteration || options.iterationDevice || options.iterationPerformance || options.iterationRelease;
+// An isolated adb server may identify the emulator by its loopback transport.
+const serialFile = (options.serial || '').replace(':','-');
+const baselinePath=path.join(root,'.work',(iterationSuite?'iteration-v6-':riverSuite?'river-v5-':'camp-v4-')+serialFile+'.json');
+const battleReportDir = options.battle && process.env.POKER_ANDROID_REPORT_DIR;
+const productReportDir = process.env.POKER_ANDROID_REPORT_DIR || path.join(root,'reports','product-ui','android');
+const reportPath = options.scenario ? path.join(root,'reports','scenario-training','android','runtime.json') :
+  options.product ? path.resolve(productReportDir,'android-product.json') :
+  battleReportDir ? path.resolve(battleReportDir,'android-battle-ui.json') :
+  options.prepareCamp || options.prepareRiver || options.prepareIteration ? baselinePath : path.join(root,'reports',
+  options.battle?'android-battle-v8.json':
+  options.iterationRelease?'android-release-runtime-v7.json':options.iterationDevice?'android-device-v7.json':options.iterationPerformance?'android-performance-v7.json':options.iteration?'android-iteration-v7.json':options.campTiming?'android-training-timing-v5.json':
   options.river?'android-river-v6.json':options.camp?'android-camp-v5.json':options.preflop?'android-preflop-v4.json':
   options.r1?'android-r1.json':options.legacyRepro?'android-test-legacy-v2.json':'android-test.json');
-const extendedStartup = options.r1 || options.preflop || options.camp || options.prepareCamp || options.campTiming || riverSuite;
-if (!options.probe && (!/^emulator-[0-9]+$/.test(options.serial || '') || !options.avd || !options.apk)) {
+const extendedStartup = options.r1 || options.preflop || options.camp || options.prepareCamp || options.campTiming || riverSuite || iterationSuite || options.battle || options.product || options.scenario;
+if (!options.probe && (!/^(?:emulator-[0-9]+|127\.0\.0\.1:\d{1,5})$/.test(options.serial || '') || !options.avd || !options.apk)) {
   console.error(help); process.exit(2);
 }
 const adbName = process.platform === 'win32' ? 'adb.exe' : 'adb';
@@ -148,7 +172,7 @@ async function attach(pid,camp=false) {
   while (Date.now()<attachDeadline && !page) {
     try {
       const tabs=await (await fetch(base+'/json/list',{signal:AbortSignal.timeout(1000)})).json();
-      page=tabs.find(t=>t.type==='page' && t.url===ENTRY && t.title.includes(camp?'GTO训练营':'权益复盘'));
+      page=tabs.find(t=>t.type==='page' && t.url===ENTRY && (camp ? /(?:德扑|GTO)训练营/.test(t.title) : t.title.includes('权益复盘')));
     } catch { /* WebView may not have opened its socket yet. */ }
     if (!page) await delay(200);
   }
@@ -226,7 +250,8 @@ async function coldStart(alreadyStopped=false,camp=false) {
   let pid;
   await until(async()=>{try{pid=await shell('pidof',PACKAGE);return /^\d+$/.test(pid);}catch{return false;}},'app PID');
   const js=await attach(pid,camp);
-  if (camp) await until(()=>js("!!document.querySelector('#open-strategy') && !document.querySelector('#open-strategy').hidden"),'camp dashboard navigation');
+  if (options.scenario) await until(()=>js("!!document.querySelector('#entry-train')?.getClientRects().length"),'scenario dashboard navigation');
+  else if (camp) await until(()=>js("!!document.querySelector('#open-strategy') && !document.querySelector('#open-strategy').hidden"),'camp dashboard navigation');
   else await until(()=>js("document.querySelector('#job-status')?.textContent==='计算完成'"),'cold start first Worker');
   const state=await js("({url:location.href,online:navigator.onLine,webview:navigator.userAgent,method:document.querySelector('#method')?.textContent})");
   // navigator.onLine is a WebView hint. The OS default-network check above
@@ -349,11 +374,106 @@ async function legacyRun() {
 }
 async function main() {
   if (!(await probe())) return;
+  if (options.scenario && (options.avd!=='RiverNotes_Scenario_V10' || options.serial!=='emulator-5612')) {
+    throw blocked('Use only the isolated RiverNotes_Scenario_V10 AVD on emulator-5612.');
+  }
   await scenario('identify named offline emulator',identify);
-  if (options.prepareCamp || options.camp || options.campTiming || riverSuite) {
+  if (options.scenario) {
+    await require('./android-scenario.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,output:path.dirname(reportPath)});
+    assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);
+    report.offlineAfterRun=await offline(); report.status='passed'; return;
+  }
+  if (options.product) {
+    await require('./android-product.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,productReportDir});
+    assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);
+    report.offlineAfterRun=await offline(); report.status='passed'; return;
+  }
+  if (options.battle) {
+    await require('./android-battle.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb});
+    assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);
+    report.offlineAfterRun=await offline(); report.status='passed'; return;
+  }
+  if (options.iterationRelease) {
+    await scenario('install v7 release in place and verify the exact installed bytes',async()=>{
+      const previous=await shell('dumpsys','package',PACKAGE);
+      const previousVersion=Number(previous.match(/\bversionCode=(\d+)\b/)?.[1]);
+      assert.ok([6,7].includes(previousVersion),'A prepared v6 or v7 installation is required');
+      report.previousSha256=await installedDigest();
+      if (previousVersion===6) {
+        const baseline=JSON.parse(fs.readFileSync(baselinePath,'utf8'));
+        assert.equal(baseline.status,'passed');
+        assert.deepEqual(baseline.device,report.device);
+        assert.equal(report.previousSha256,baseline.apks[0].installedSha256);
+      }
+      await install(options.apk,7);
+      assert.doesNotMatch(await shell('dumpsys','package',PACKAGE),/\bDEBUGGABLE\b/);
+      report.previousVersion=previousVersion;
+      if (previousVersion===6) {
+        const receipt={at:new Date().toISOString(),device:report.device,before:report.previousSha256,
+          after:report.apks[0].installedSha256,install:report.apks[0].installOutput};
+        fs.writeFileSync(path.join(root,'reports','android-upgrade-v7.json'),JSON.stringify(receipt,null,2)+'\n');
+      }
+    });
+    await scenario('launch release offline and see restored training state',async()=>{
+      await shell('am','force-stop',PACKAGE);
+      report.releaseLaunch=await shell('am','start','-W','-n',PACKAGE+'/.MainActivity');
+      await until(async()=>/topResumedActivity=.*org\.rivernotes\.poker\/\.MainActivity/.test(
+        await shell('dumpsys','activity','activities')),'resumed release Activity',60000);
+      const dumpPath='/data/local/tmp/gto-release-'+Date.now()+'.xml';
+      await until(async()=>{
+        const dumped=await shell('uiautomator','dump','--compressed',dumpPath);
+        if (!/dumped to/i.test(dumped)) return false;
+        const ui=await shell('cat',dumpPath);
+        return /GTO训练营/.test(ui) && /继续训练/.test(ui) && /权益复盘/.test(ui);
+      },'offline release dashboard and saved training state',60000);
+      report.visibleDashboard=['GTO训练营','继续训练','权益复盘'];
+    });
+    await scenario('release process exposes no WebView debugging endpoint',async()=>{
+      const pid=await shell('pidof',PACKAGE);
+      assert.match(pid,/^\d+$/);
+      report.releasePid=Number(pid);
+      const buildType=await shell('getprop','ro.build.type');
+      const osDebuggable=await shell('getprop','ro.debuggable');
+      const sockets=await shell('cat','/proc/net/unix');
+      assert.match(sockets,/^Num\s+RefCount\s+Protocol.*Inode\s+Path/m,'Cannot inspect guest Unix sockets');
+      const socket=sockets.split(/\r?\n/).some(line=>line.endsWith(' @webview_devtools_remote_'+pid));
+      const webview=await shell('dumpsys','webviewupdate');
+      const provider=webview.match(/Current WebView package \(name, version\):\s*\(([^)]+)\)/)?.[1];
+      assert.ok(provider,'Cannot identify the active Android WebView provider');
+      const fingerprint=await shell('getprop','ro.build.fingerprint');
+      report.releaseDebugging={buildType,osDebuggable,fingerprint,provider,debugSocket:socket};
+      if (socket && osDebuggable==='1' && ['userdebug','eng'].includes(buildType))
+        throw blocked('The '+buildType+' Android image enables WebView debugging even for this non-debuggable APK. Recheck on a user image.');
+      assert.ok(!socket,'Release WebView debugger is open');
+    });
+    report.offlineAfterRun=await offline();report.status='passed';return;
+  }
+  if (options.iterationDevice || options.iterationPerformance) {
+    report.installedSha256=await installedDigest();
+    assert.equal(report.installedSha256,crypto.createHash('sha256').update(fs.readFileSync(options.apk)).digest('hex'));
+    let js=await coldStart(false,true);
+    if (options.iterationPerformance) {
+      await js("document.querySelector('#open-strategy').click()");
+      await until(()=>js("typeof RiverRunner==='object'"),'loaded strategy page');
+      report.riverWorker=await require('../tools/bench_river_webview.cjs')(js,{onSample:sample=>{
+        console.log('WebView',sample.size,sample.repeat,sample.mode,sample.status || 'resumed');
+      }});
+    } else {
+      await require('./android-v7-lifecycle.cjs')({js,command,shell,until,report,scenario,coldStart,release});
+      await release();
+      js=await coldStart(false,true);
+      await scenario('Android DocumentsUI offline backup round-trip',()=>
+        require('./android-backup-saf.cjs')({js,shell,until,command,report}));
+    }
+    assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.exceptions,[]);
+    report.offlineAfterRun=await offline();report.status='passed';return;
+  }
+  if (options.prepareCamp || options.camp || options.campTiming || riverSuite || iterationSuite) {
     const camp=require('./android-camp.cjs')({coldStart,install,installedDigest,until,report,scenario,
       restoreSaved,saveAndStop,release,shell,baselinePath});
-    if (options.prepareCamp || options.prepareRiver) await camp.prepare(options.apk,riverSuite?5:4);
+    if (options.prepareIteration) await camp.prepare(options.apk,6);
+    else if (options.iteration) await camp.verify(options.apk,7);
+    else if (options.prepareCamp || options.prepareRiver) await camp.prepare(options.apk,riverSuite?5:4);
     else if (options.campTiming) await camp.timeFirstHand(options.apk);
     else await camp.verify(options.apk,riverSuite?6:5);
     assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);

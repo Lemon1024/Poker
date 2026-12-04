@@ -1,0 +1,1132 @@
+TAP version 13
+# Subtest: visible chip groups and omitted amounts account for every chip
+ok 1 - visible chip groups and omitted amounts account for every chip
+  ---
+  duration_ms: 6.678
+  type: 'test'
+  ...
+# Subtest: local portraits are distinct, complete and stably assigned by session
+ok 2 - local portraits are distinct, complete and stably assigned by session
+  ---
+  duration_ms: 19.9405
+  type: 'test'
+  ...
+# Subtest: all rooms persist separate role, room ability, individual traits and neutral aliases
+ok 3 - all rooms persist separate role, room ability, individual traits and neutral aliases
+  ---
+  duration_ms: 8.7348
+  type: 'test'
+  ...
+# Subtest: a fixed role actually changes ranges across all six skills, positions, stack depths and action histories
+ok 4 - a fixed role actually changes ranges across all six skills, positions, stack depths and action histories
+  ---
+  duration_ms: 111.8993
+  type: 'test'
+  ...
+# Subtest: a face-up teaching spot produces stable, interpretable style and sizing differences
+ok 5 - a face-up teaching spot produces stable, interpretable style and sizing differences
+  ---
+  duration_ms: 120.1704
+  type: 'test'
+  ...
+# Subtest: short all-in target and no-reopen call both follow engine bounds
+ok 6 - short all-in target and no-reopen call both follow engine bounds
+  ---
+  duration_ms: 0.7711
+  type: 'test'
+  ...
+# Subtest: the acting seat's earlier raise does not count as extra opponent pressure
+ok 7 - the acting seat's earlier raise does not count as extra opponent pressure
+  ---
+  duration_ms: 16.3578
+  type: 'test'
+  ...
+# Subtest: a shared royal flush recovers 43 chips by calling a 100-chip river bet
+ok 8 - a shared royal flush recovers 43 chips by calling a 100-chip river bet
+  ---
+  duration_ms: 49.5814
+  type: 'test'
+  ...
+# Subtest: a locked royal flush calls a river shove after a multiway check-raise
+ok 9 - a locked royal flush calls a river shove after a multiway check-raise
+  ---
+  duration_ms: 41.0557
+  type: 'test'
+  ...
+# Subtest: a locked royal flush calls a flop shove after a multiway check-raise
+ok 10 - a locked royal flush calls a flop shove after a multiway check-raise
+  ---
+  duration_ms: 16.7635
+  type: 'test'
+  ...
+# Subtest: a shared royal returns the short caller's main and side-pot shares only
+ok 11 - a shared royal returns the short caller's main and side-pot shares only
+  ---
+  duration_ms: 14.8536
+  type: 'test'
+  ...
+# Subtest: the same public river action distinguishes relative flushes, straights, full houses and quads
+ok 12 - the same public river action distinguishes relative flushes, straights, full houses and quads
+  ---
+  duration_ms: 95.1462
+  type: 'test'
+  ...
+# Subtest: dealing and policy are invariant to hidden-card permutations and extraneous analysis draws
+ok 13 - dealing and policy are invariant to hidden-card permutations and extraneous analysis draws
+  ---
+  duration_ms: 7.7485
+  type: 'test'
+  ...
+# Subtest: official session passes only a seat view and independently advances subsequent hands after review
+ok 14 - official session passes only a seat view and independently advances subsequent hands after review
+  ---
+  duration_ms: 48.8503
+  type: 'test'
+  ...
+# Subtest: every reference position sees 100 BB and all mixed reference depths on both table sizes
+ok 15 - every reference position sees 100 BB and all mixed reference depths on both table sizes
+  ---
+  duration_ms: 7.4366
+  type: 'test'
+  ...
+# Subtest: paired uncertainty uses within-deal differences and independent roster blocks
+ok 16 - paired uncertainty uses within-deal differences and independent roster blocks
+  ---
+  duration_ms: 1.3474
+  type: 'test'
+  ...
+# Subtest: independent royal checker counts only eligible contributions and known returns
+ok 17 - independent royal checker counts only eligible contributions and known returns
+  ---
+  duration_ms: 2.0384
+  type: 'test'
+  ...
+# Subtest: calibration counts malformed actions as legality failures
+ok 18 - calibration counts malformed actions as legality failures
+  ---
+  duration_ms: 0.9304
+  type: 'test'
+  ...
+# Subtest: chart alignment accepts any legal raise amount when the teaching primary is raise
+ok 19 - chart alignment accepts any legal raise amount when the teaching primary is raise
+  ---
+  duration_ms: 2.2277
+  type: 'test'
+  ...
+# Subtest: 6/9 handed blinds, option and street order use the original button after folds
+ok 20 - 6/9 handed blinds, option and street order use the original button after folds
+  ---
+  duration_ms: 19.1847
+  type: 'test'
+  ...
+# Subtest: everyone folding closes on current street with the unmatched amount refunded
+ok 21 - everyone folding closes on current street with the unmatched amount refunded
+  ---
+  duration_ms: 3.8123
+  type: 'test'
+  ...
+# Subtest: complete raises and short all-ins reopen rights separately at each seat
+ok 22 - complete raises and short all-ins reopen rights separately at each seat
+  ---
+  duration_ms: 2.5078
+  type: 'test'
+  ...
+# Subtest: unlimited full raises use street targets including chips already posted
+ok 23 - unlimited full raises use street targets including chips already posted
+  ---
+  duration_ms: 4.103
+  type: 'test'
+  ...
+# Subtest: all-in decisions finish before runout; 50/120/200 layers and independent winners
+ok 24 - all-in decisions finish before runout; 50/120/200 layers and independent winners
+  ---
+  duration_ms: 1.6434
+  type: 'test'
+  ...
+# Subtest: odd chips go clockwise left of button and folded chips remain in the same pot
+ok 25 - odd chips go clockwise left of button and folded chips remain in the same pot
+  ---
+  duration_ms: 2.6336
+  type: 'test'
+  ...
+# Subtest: three independent contested pots award different winners and refund the excess
+ok 26 - three independent contested pots award different winners and refund the excess
+  ---
+  duration_ms: 1.155
+  type: 'test'
+  ...
+# Subtest: short opening all-in after a check leaves a previous checker without a raise
+ok 27 - short opening all-in after a check leaves a previous checker without a raise
+  ---
+  duration_ms: 0.8942
+  type: 'test'
+  ...
+# Subtest: short BB retains nominal opening for multiple active seats; lone caller faces actual wager
+ok 28 - short BB retains nominal opening for multiple active seats; lone caller faces actual wager
+  ---
+  duration_ms: 1.0571
+  type: 'test'
+  ...
+# Subtest: hidden cards never enter public view, saved state resumes the identical hand
+ok 29 - hidden cards never enter public view, saved state resumes the identical hand
+  ---
+  duration_ms: 2.4993
+  type: 'test'
+  ...
+# Subtest: tutorial deals condition on exactly the supplied private hand
+ok 30 - tutorial deals condition on exactly the supplied private hand
+  ---
+  duration_ms: 2.6536
+  type: 'test'
+  ...
+# Subtest: unsafe chips are rejected before play
+ok 31 - unsafe chips are rejected before play
+  ---
+  duration_ms: 0.8355
+  type: 'test'
+  ...
+# Subtest: saved hand rejects duplicate cards, invalid actor and mismatched seat balances
+ok 32 - saved hand rejects duplicate cards, invalid actor and mismatched seat balances
+  ---
+  duration_ms: 6.6224
+  type: 'test'
+  ...
+# Subtest: 2000 seeded short/deep-stack games terminate and conserve every chip and card after each action
+ok 33 - 2000 seeded short/deep-stack games terminate and conserve every chip and card after each action
+  ---
+  duration_ms: 603.5595
+  type: 'test'
+  ...
+# Subtest: CO 54s at a full six-handed 100BB teaching spot uses the standard chart opening
+ok 34 - CO 54s at a full six-handed 100BB teaching spot uses the standard chart opening
+  ---
+  duration_ms: 11.4143
+  type: 'test'
+  ...
+# Subtest: nine-handed openings and the existing blind defense use their own published teaching nodes
+ok 35 - nine-handed openings and the existing blind defense use their own published teaching nodes
+  ---
+  duration_ms: 3.0098
+  type: 'test'
+  ...
+# Subtest: six-handed chart responds to BTN open and to a BTN 3-bet over CO
+ok 36 - six-handed chart responds to BTN open and to a BTN 3-bet over CO
+  ---
+  duration_ms: 2.1726
+  type: 'test'
+  ...
+# Subtest: roles choose only listed alternatives and leave the raise amount to dynamic sizing
+ok 37 - roles choose only listed alternatives and leave the raise amount to dynamic sizing
+  ---
+  duration_ms: 1.8817
+  type: 'test'
+  ...
+# Subtest: the chart keeps the action while position and sizing preference change the opening amount
+ok 38 - the chart keeps the action while position and sizing preference change the opening amount
+  ---
+  duration_ms: 2.735
+  type: 'test'
+  ...
+# Subtest: a matched 3-bet is larger out of position against the same CO opening amount
+ok 39 - a matched 3-bet is larger out of position against the same CO opening amount
+  ---
+  duration_ms: 3.1002
+  type: 'test'
+  ...
+# Subtest: a chart call is preserved and has no raise-sizing attribution
+ok 40 - a chart call is preserved and has no raise-sizing attribution
+  ---
+  duration_ms: 2.6893
+  type: 'test'
+  ...
+# Subtest: off-chart depths, bet sizes, callers and unavailable nine-handed nodes use fallback
+ok 41 - off-chart depths, bet sizes, callers and unavailable nine-handed nodes use fallback
+  ---
+  duration_ms: 2.3299
+  type: 'test'
+  ...
+# Subtest: cold 3-bets, facing a 4-bet and unreachable 3-bet responses receive no teaching attribution
+ok 42 - cold 3-bets, facing a 4-bet and unreachable 3-bet responses receive no teaching attribution
+  ---
+  duration_ms: 3.1924
+  type: 'test'
+  ...
+# Subtest: review states the same chart version and distinguishes the actual raise from the reference
+ok 43 - review states the same chart version and distinguishes the actual raise from the reference
+  ---
+  duration_ms: 2.1161
+  type: 'test'
+  ...
+# Subtest: postflop half pot produces raiseTo 78 and an actual payment of 73
+ok 44 - postflop half pot produces raiseTo 78 and an actual payment of 73
+  ---
+  duration_ms: 8.0046
+  type: 'test'
+  ...
+# Subtest: precision amount accepts safe integers only and keeps the prior commitment separate
+ok 45 - precision amount accepts safe integers only and keeps the prior commitment separate
+  ---
+  duration_ms: 53.1595
+  type: 'test'
+  ...
+# Subtest: minimum and maximum capping deduplicate presets and preserve raise rights
+ok 46 - minimum and maximum capping deduplicate presets and preserve raise rights
+  ---
+  duration_ms: 1.3803
+  type: 'test'
+  ...
+# Subtest: large-pot presets clamp before conversion and preserve exact half-up rounding
+ok 47 - large-pot presets clamp before conversion and preserve exact half-up rounding
+  ---
+  duration_ms: 1.1106
+  type: 'test'
+  ...
+# Subtest: one accepted all-in call can run out three streets, refund, and distribute two pools
+ok 48 - one accepted all-in call can run out three streets, refund, and distribute two pools
+  ---
+  duration_ms: 8.7302
+  type: 'test'
+  ...
+# Subtest: a normal final preflop action moves the old street bets before revealing the flop
+ok 49 - a normal final preflop action moves the old street bets before revealing the flop
+  ---
+  duration_ms: 1.3621
+  type: 'test'
+  ...
+# Subtest: three-way board tie counts fractional shares and excludes inaccessible side pots
+ok 50 - three-way board tie counts fractional shares and excludes inaccessible side pots
+  ---
+  duration_ms: 14.2837
+  type: 'test'
+  ...
+# Subtest: independent winners of projected main and side pot and unmatched refund
+ok 51 - independent winners of projected main and side pot and unmatched refund
+  ---
+  duration_ms: 7.181
+  type: 'test'
+  ...
+# Subtest: weighted colliding ranges sample the product distribution conditional on compatibility
+ok 52 - weighted colliding ranges sample the product distribution conditional on compatibility
+  ---
+  duration_ms: 107.9873
+  type: 'test'
+  ...
+# Subtest: stale Worker messages after a new hand, cancellation or changed selection cannot publish
+ok 53 - stale Worker messages after a new hand, cancellation or changed selection cannot publish
+  ---
+  duration_ms: 9.1641
+  type: 'test'
+  ...
+# Subtest: the key decision accounts for new chips risked by a raise and preserves marked review spots
+ok 54 - the key decision accounts for new chips risked by a raise and preserves marked review spots
+  ---
+  duration_ms: 0.852
+  type: 'test'
+  ...
+# Subtest: review focus separates the price of folding from chips actually invested
+ok 55 - review focus separates the price of folding from chips actually invested
+  ---
+  duration_ms: 1.8833
+  type: 'test'
+  ...
+# Subtest: settlement uses recorded awards separately from refunds and player net
+ok 56 - settlement uses recorded awards separately from refunds and player net
+  ---
+  duration_ms: 1.0119
+  type: 'test'
+  ...
+# Subtest: preflop review grades the raise action and reports its actual and reference amounts separately
+ok 57 - preflop review grades the raise action and reports its actual and reference amounts separately
+  ---
+  duration_ms: 5.0512
+  type: 'test'
+  ...
+# Subtest: preflop review matches the preceding open size before assessing the chosen action
+ok 58 - preflop review matches the preceding open size before assessing the chosen action
+  ---
+  duration_ms: 2.4136
+  type: 'test'
+  ...
+# Subtest: public two-player river root is reconstructed after a bet using actual positions, dead chips and effective stack
+ok 59 - public two-player river root is reconstructed after a bet using actual positions, dead chips and effective stack
+  ---
+  duration_ms: 12.6642
+  type: 'test'
+  ...
+# Subtest: unsupported river decisions do not open the restricted model
+ok 60 - unsupported river decisions do not open the restricted model
+  ---
+  duration_ms: 2.4936
+  type: 'test'
+  ...
+# Subtest: normal solver URLs remain independent, malformed battle input is rejected
+ok 61 - normal solver URLs remain independent, malformed battle input is rejected
+  ---
+  duration_ms: 2.3635
+  type: 'test'
+  ...
+# Subtest: buy-in is a transfer; deep winnings continue and cash out once
+ok 62 - buy-in is a transfer; deep winnings continue and cash out once
+  ---
+  duration_ms: 66.8936
+  type: 'test'
+  ...
+# Subtest: top-up is between hands, short stacks can continue, re-entry checks the current wallet
+ok 63 - top-up is between hands, short stacks can continue, re-entry checks the current wallet
+  ---
+  duration_ms: 26.4077
+  type: 'test'
+  ...
+# Subtest: lowest-room 17-chip same-table rebuy retains roster, button and hand numbering
+ok 64 - lowest-room 17-chip same-table rebuy retains roster, button and hand numbering
+  ---
+  duration_ms: 9.4024
+  type: 'test'
+  ...
+# Subtest: grants require a settled zero asset event, repeat bankruptcies have different identifiers
+ok 65 - grants require a settled zero asset event, repeat bankruptcies have different identifiers
+  ---
+  duration_ms: 122.4713
+  type: 'test'
+  ...
+# Subtest: committed hand resumes at each step with both RNG streams, same settlement and no repeated payout
+ok 66 - committed hand resumes at each step with both RNG streams, same settlement and no repeated payout
+  ---
+  duration_ms: 117.919
+  type: 'test'
+  ...
+# Subtest: queued exit with a preflop fold counts once and returns exactly the final stack
+ok 67 - queued exit with a preflop fold counts once and returns exactly the final stack
+  ---
+  duration_ms: 36.7553
+  type: 'test'
+  ...
+# Subtest: settled review retains decision sources only for robots that showed their hands
+ok 68 - settled review retains decision sources only for robots that showed their hands
+  ---
+  duration_ms: 17.2183
+  type: 'test'
+  ...
+# Subtest: automatic review uses the decision snapshot when the hero folds facing a free check
+ok 69 - automatic review uses the decision snapshot when the hero folds facing a free check
+  ---
+  duration_ms: 6.2378
+  type: 'test'
+  ...
+# Subtest: non-integer amounts, inconsistent accounts, old hand versions and unsupported snapshots fail closed
+ok 70 - non-integer amounts, inconsistent accounts, old hand versions and unsupported snapshots fail closed
+  ---
+  duration_ms: 15.138
+  type: 'test'
+  ...
+# Subtest: opponent ranges use visible blockers, position and the public betting size
+ok 71 - opponent ranges use visible blockers, position and the public betting size
+  ---
+  duration_ms: 26.8609
+  type: 'test'
+  ...
+# Subtest: sampled fold/call comparison requires action closure and is reproducible
+ok 72 - sampled fold/call comparison requires action closure and is reproducible
+  ---
+  duration_ms: 24.2007
+  type: 'test'
+  ...
+# Subtest: chip-award projections use the engine odd-chip order
+ok 73 - chip-award projections use the engine odd-chip order
+  ---
+  duration_ms: 1.0357
+  type: 'test'
+  ...
+# Subtest: all six rooms play consecutive official hands at both table sizes in both modes
+ok 74 - all six rooms play consecutive official hands at both table sizes in both modes
+  ---
+  duration_ms: 965.3935
+  type: 'test'
+  ...
+# Subtest: independent five-card oracle handles category and kicker boundaries
+ok 75 - independent five-card oracle handles category and kicker boundaries
+  ---
+  duration_ms: 107.6438
+  type: 'test'
+  ...
+# Subtest: three locked preflop seeds match reference; flop and turn exactly match independent counts
+ok 76 - three locked preflop seeds match reference; flop and turn exactly match independent counts
+  ---
+  duration_ms: 892.2067
+  type: 'test'
+  ...
+# Subtest: every uniform river row matches an independently scored legal opponent
+ok 77 - every uniform river row matches an independently scored legal opponent
+  ---
+  duration_ms: 98.1899
+  type: 'test'
+  ...
+# Subtest: weights, blockers and zero-weight hand filtering match fixture and individual rows
+ok 78 - weights, blockers and zero-weight hand filtering match fixture and individual rows
+  ---
+  duration_ms: 48.2349
+  type: 'test'
+  ...
+# Subtest: structurally and semantically invalid input raises an error before simulation
+ok 79 - structurally and semantically invalid input raises an error before simulation
+  ---
+  duration_ms: 1.7085
+  type: 'test'
+  ...
+# Subtest: flop and turn full ranges cover all legal combos; summaries match row means
+ok 80 - flop and turn full ranges cover all legal combos; summaries match row means
+  ---
+  duration_ms: 479.6331
+  type: 'test'
+  ...
+# Subtest: preflop sampling is reproducible and uses variance of split-pot returns
+ok 81 - preflop sampling is reproducible and uses variance of split-pot returns
+  ---
+  duration_ms: 17.566
+  type: 'test'
+  ...
+# Subtest: weighted flop aggregates two independently enumerated opponents
+ok 82 - weighted flop aggregates two independently enumerated opponents
+  ---
+  duration_ms: 156.5788
+  type: 'test'
+  ...
+# Subtest: WebView native null or undefined falls back to a resumable v6 checkpoint; a tombstone suppresses it
+ok 83 - WebView native null or undefined falls back to a resumable v6 checkpoint; a tombstone suppresses it
+  ---
+  duration_ms: 9.3253
+  type: 'test'
+  ...
+# Subtest: native checkpoint storage preserves a legacy read, native export/restore, and explicit deletion
+ok 84 - native checkpoint storage preserves a legacy read, native export/restore, and explicit deletion
+  ---
+  duration_ms: 18.5507
+  type: 'test'
+  ...
+# Subtest: resuming a different checkpoint preserves the other model and never deletes a newer snapshot
+ok 85 - resuming a different checkpoint preserves the other model and never deletes a newer snapshot
+  ---
+  duration_ms: 2.1885
+  type: 'test'
+  ...
+# Subtest: range upgrade keeps raw recovery, isolates old grades and retires the old round exactly once
+ok 86 - range upgrade keeps raw recovery, isolates old grades and retires the old round exactly once
+  ---
+  duration_ms: 6.1253
+  type: 'test'
+  ...
+# Subtest: answered events survive round changes and restart; spaced reviews reappear after one then three days
+ok 87 - answered events survive round changes and restart; spaced reviews reappear after one then three days
+  ---
+  duration_ms: 10.4468
+  type: 'test'
+  ...
+# Subtest: backup restores old results and exercises duplicate import, conflicting range and incompatible checkpoint
+ok 88 - backup restores old results and exercises duplicate import, conflicting range and incompatible checkpoint
+  ---
+  duration_ms: 41.6834
+  type: 'test'
+  ...
+# Subtest: corrupt sections and failed persistence leave prior data intact
+ok 89 - corrupt sections and failed persistence leave prior data intact
+  ---
+  duration_ms: 3.3376
+  type: 'test'
+  ...
+# Subtest: 2,400 history records search, edit and delete in pages; native list requests only one small page
+ok 90 - 2,400 history records search, edit and delete in pages; native list requests only one small page
+  ---
+  duration_ms: 170.6469
+  type: 'test'
+  ...
+# Subtest: backup cross-validates exact counts, methods, next-card blockers, seed and sample budget before writing
+ok 91 - backup cross-validates exact counts, methods, next-card blockers, seed and sample budget before writing
+  ---
+  duration_ms: 18.7299
+  type: 'test'
+  ...
+# Subtest: same-round restore advances to recorded answers and prevents scoring a synced question twice
+ok 92 - same-round restore advances to recorded answers and prevents scoring a synced question twice
+  ---
+  duration_ms: 19.6173
+  type: 'test'
+  ...
+# Subtest: same-chart legacy migration archives an unusable round and retains verifiable answers by original index
+ok 93 - same-chart legacy migration archives an unusable round and retains verifiable answers by original index
+  ---
+  duration_ms: 1.5222
+  type: 'test'
+  ...
+# Subtest: compatible checkpoint beyond iteration budget is rejected before any backup mutation
+ok 94 - compatible checkpoint beyond iteration budget is rejected before any backup mutation
+  ---
+  duration_ms: 31.9887
+  type: 'test'
+  ...
+# Subtest: chip target and time budget report distinct worker-compatible phases and statuses
+ok 95 - chip target and time budget report distinct worker-compatible phases and statuses
+  ---
+  duration_ms: 30.2396
+  type: 'test'
+  ...
+# Subtest: analytic 40% call EV includes zero frequencies and subtracts only decision-time cost
+ok 96 - analytic 40% call EV includes zero frequencies and subtracts only decision-time cost
+  ---
+  duration_ms: 67.4477
+  type: 'test'
+  ...
+# Subtest: folding after investing earlier in the tree has zero decision EV with chips conserved
+ok 97 - folding after investing earlier in the tree has zero decision EV with chips conserved
+  ---
+  duration_ms: 9.3628
+  type: 'test'
+  ...
+# Subtest: a best response chooses one action for a hand against all compatible opposing hands
+ok 98 - a best response chooses one action for a hand against all compatible opposing hands
+  ---
+  duration_ms: 5.0998
+  type: 'test'
+  ...
+# Subtest: multi-size actions return conditional EV only if the group is selected
+ok 99 - multi-size actions return conditional EV only if the group is selected
+  ---
+  duration_ms: 10.8341
+  type: 'test'
+  ...
+# Subtest: fingerprint ignores input order and changes with each model and precision condition
+ok 100 - fingerprint ignores input order and changes with each model and precision condition
+  ---
+  duration_ms: 17.3527
+  type: 'test'
+  ...
+# Subtest: the three supplied models meet the independent quality target and replay deterministically
+ok 101 - the three supplied models meet the independent quality target and replay deterministically
+  ---
+  duration_ms: 73.6483
+  type: 'test'
+  ...
+# Subtest: 169 numeric classes partition the deck; explicit range matches every uniform turn row
+ok 102 - 169 numeric classes partition the deck; explicit range matches every uniform turn row
+  ---
+  duration_ms: 191.6727
+  type: 'test'
+  ...
+# Subtest: numeric notation preserves overrides, blockers, empty weights and rejects ambiguous overlaps
+ok 103 - numeric notation preserves overrides, blockers, empty weights and rejects ambiguous overlaps
+  ---
+  duration_ms: 3.161
+  type: 'test'
+  ...
+# Subtest: training map has 35 distinct supported scenarios and does not write progress
+ok 104 - training map has 35 distinct supported scenarios and does not write progress
+  ---
+  duration_ms: 9.8054
+  type: 'test'
+  ...
+# Subtest: partial official rounds count answers but become complete only after ten valid submissions
+ok 105 - partial official rounds count answers but become complete only after ten valid submissions
+  ---
+  duration_ms: 16.385
+  type: 'test'
+  ...
+# Subtest: mastery uses recent results, ignores other range versions, and deduplicates repeated event ids
+ok 106 - mastery uses recent results, ignores other range versions, and deduplicates repeated event ids
+  ---
+  duration_ms: 20.9075
+  type: 'test'
+  ...
+# Subtest: changing an unfinished scenario does not award a completed round to either node
+ok 107 - changing an unfinished scenario does not award a completed round to either node
+  ---
+  duration_ms: 14.1536
+  type: 'test'
+  ...
+# Subtest: completion records with too few events or a mixed-scenario round do not award a fixed node
+ok 108 - completion records with too few events or a mixed-scenario round do not award a fixed node
+  ---
+  duration_ms: 6.2465
+  type: 'test'
+  ...
+# Subtest: a hand class aggregates frequency and conditional action EV with its own reach and strategy weights
+ok 109 - a hand class aggregates frequency and conditional action EV with its own reach and strategy weights
+  ---
+  duration_ms: 74.8567
+  type: 'test'
+  ...
+# Subtest: missing positive-weight action EV remains unknown without suppressing the known frequency
+ok 110 - missing positive-weight action EV remains unknown without suppressing the known frequency
+  ---
+  duration_ms: 49.1969
+  type: 'test'
+  ...
+# Subtest: zero strategy frequency, unreachable combinations, and illegal actions remain distinct
+ok 111 - zero strategy frequency, unreachable combinations, and illegal actions remain distinct
+  ---
+  duration_ms: 62.5443
+  type: 'test'
+  ...
+# Subtest: a single unplayed action may retain a fully specified counterfactual EV
+ok 112 - a single unplayed action may retain a fully specified counterfactual EV
+  ---
+  duration_ms: 54.6698
+  type: 'test'
+  ...
+# Subtest: complete physical combination coverage sums to 1326 and reaches are never inferred from absent records
+ok 113 - complete physical combination coverage sums to 1326 and reaches are never inferred from absent records
+  ---
+  duration_ms: 62.3625
+  type: 'test'
+  ...
+# Subtest: numeric imports reject bad frequency, nonfinite values, missing EV fields and incompatible EV units
+ok 114 - numeric imports reject bad frequency, nonfinite values, missing EV fields and incompatible EV units
+  ---
+  duration_ms: 161.3349
+  type: 'test'
+  ...
+# Subtest: context and supported action trees are validated, and scene matching cannot borrow another table's data
+ok 115 - context and supported action trees are validated, and scene matching cannot borrow another table's data
+  ---
+  duration_ms: 117.9021
+  type: 'test'
+  ...
+# Subtest: full betting history constrains minimum raises and an all-in node permits only fold or call
+ok 116 - full betting history constrains minimum raises and an all-in node permits only fold or call
+  ---
+  duration_ms: 92.1379
+  type: 'test'
+  ...
+# Subtest: five attributed public cases preserve the published frequencies, EVs and known zero-action EVs
+ok 117 - five attributed public cases preserve the published frequencies, EVs and known zero-action EVs
+  ---
+  duration_ms: 3.7104
+  type: 'test'
+  ...
+# Subtest: published examples do not become a full range or leak into a different seat, table or uncovered hand
+ok 118 - published examples do not become a full range or leak into a different seat, table or uncovered hand
+  ---
+  duration_ms: 1.2814
+  type: 'test'
+  ...
+# Subtest: profile names persist as visible text without changing other storage
+ok 119 - profile names persist as visible text without changing other storage
+  ---
+  duration_ms: 10.1577
+  type: 'test'
+  ...
+# Subtest: profile accepts sixteen visible groups and rejects hidden or multiline names
+ok 120 - profile accepts sixteen visible groups and rejects hidden or multiline names
+  ---
+  duration_ms: 4.1272
+  type: 'test'
+  ...
+# Subtest: unavailable preferences have a recoverable fallback
+ok 121 - unavailable preferences have a recoverable fallback
+  ---
+  duration_ms: 0.6094
+  type: 'test'
+  ...
+# Subtest: all 35 six-handed spots preserve every existing teaching recommendation and size
+ok 122 - all 35 six-handed spots preserve every existing teaching recommendation and size
+  ---
+  duration_ms: 68.3352
+  type: 'test'
+  ...
+# Subtest: nine-handed openings use eight distinct positional ranges
+ok 123 - nine-handed openings use eight distinct positional ranges
+  ---
+  duration_ms: 8.0792
+  type: 'test'
+  ...
+# Subtest: BB has no first-in opening, and nine-handed gaps have no substitute range
+ok 124 - BB has no first-in opening, and nine-handed gaps have no substitute range
+  ---
+  duration_ms: 1.1093
+  type: 'test'
+  ...
+# Subtest: coverage counts physical combinations and excludes hands outside the previous range
+ok 125 - coverage counts physical combinations and excludes hands outside the previous range
+  ---
+  duration_ms: 1.8963
+  type: 'test'
+  ...
+# Subtest: 35 legal spots each expose a complete and consistent 169-class range
+ok 126 - 35 legal spots each expose a complete and consistent 169-class range
+  ---
+  duration_ms: 87.6621
+  type: 'test'
+  ...
+# Subtest: representative position, blocker, defense and sizing recommendations
+ok 127 - representative position, blocker, defense and sizing recommendations
+  ---
+  duration_ms: 1.0236
+  type: 'test'
+  ...
+# Subtest: turn_weighted_blocker_v1 through the production engine
+ok 128 - turn_weighted_blocker_v1 through the production engine
+  ---
+  duration_ms: 9.5098
+  type: 'test'
+  ...
+# Subtest: turn_current_tie_v1 through the production engine
+ok 129 - turn_current_tie_v1 through the production engine
+  ---
+  duration_ms: 49.604
+  type: 'test'
+  ...
+# Subtest: flop_weighted_v1 through the production engine
+ok 130 - flop_weighted_v1 through the production engine
+  ---
+  duration_ms: 21.4664
+  type: 'test'
+  ...
+# Subtest: 1035 turn rows equal all 44 individual river showdowns; explicit equal weights match uniform
+ok 131 - 1035 turn rows equal all 44 individual river showdowns; explicit equal weights match uniform
+  ---
+  duration_ms: 329.8879
+  type: 'test'
+  ...
+# Subtest: blockers, zero weights and positive rescaling preserve effective turn range
+ok 132 - blockers, zero weights and positive rescaling preserve effective turn range
+  ---
+  duration_ms: 3.3164
+  type: 'test'
+  ...
+# Subtest: 4 board cards: runner reuses complete rows, rejects stale callbacks and excludes aborted work
+ok 133 - 4 board cards: runner reuses complete rows, rejects stale callbacks and excludes aborted work
+  ---
+  duration_ms: 22.3256
+  type: 'test'
+  ...
+# Subtest: 3 board cards: runner reuses complete rows, rejects stale callbacks and excludes aborted work
+ok 134 - 3 board cards: runner reuses complete rows, rejects stale callbacks and excludes aborted work
+  ---
+  duration_ms: 19.9013
+  type: 'test'
+  ...
+# Subtest: flop and turn next-card distributions obey total probability, including pure ties and blockers
+ok 135 - flop and turn next-card distributions obey total probability, including pure ties and blockers
+  ---
+  duration_ms: 17.4478
+  type: 'test'
+  ...
+# Subtest: hand calculation: range weights, cards removed, conditional calling hands and a zero-probability bet
+ok 136 - hand calculation: range weights, cards removed, conditional calling hands and a zero-probability bet
+  ---
+  duration_ms: 33.8938
+  type: 'test'
+  ...
+# Subtest: hand calculation: opponent bets update the posterior, and a raise charges only the outstanding amount
+ok 137 - hand calculation: opponent bets update the posterior, and a raise charges only the outstanding amount
+  ---
+  duration_ms: 5.5212
+  type: 'test'
+  ...
+# Subtest: unreached lines and hands have blank rates, with separate card-removal and policy reasons
+ok 138 - unreached lines and hands have blank rates, with separate card-removal and policy reasons
+  ---
+  duration_ms: 5.4235
+  type: 'test'
+  ...
+# Subtest: a one-size tree weights the whole acting range by previous actions as well as starting weights
+ok 139 - a one-size tree weights the whole acting range by previous actions as well as starting weights
+  ---
+  duration_ms: 5.2596
+  type: 'test'
+  ...
+# Subtest: each calling strength lists its three largest contributors as shares of all calls
+ok 140 - each calling strength lists its three largest contributors as shares of all calls
+  ---
+  duration_ms: 7.9716
+  type: 'test'
+  ...
+# Subtest: tiny joint range weights retain hand odds, conditional answers and opponent history
+ok 141 - tiny joint range weights retain hand odds, conditional answers and opponent history
+  ---
+  duration_ms: 5.6637
+  type: 'test'
+  ...
+# Subtest: a common subnormal call probability preserves conditional group proportions
+ok 142 - a common subnormal call probability preserves conditional group proportions
+  ---
+  duration_ms: 5.8599
+  type: 'test'
+  ...
+# Subtest: a possible reply below binary64 range differs from a truly absent reply
+ok 143 - a possible reply below binary64 range differs from a truly absent reply
+  ---
+  duration_ms: 3.7213
+  type: 'test'
+  ...
+# Subtest: a positive subnormal prior action preserves hand and range conditionals at its child
+ok 144 - a positive subnormal prior action preserves hand and range conditionals at its child
+  ---
+  duration_ms: 6.2606
+  type: 'test'
+  ...
+# Subtest: rational replay rejects a wrong conditional Q and a wrong reach
+ok 145 - rational replay rejects a wrong conditional Q and a wrong reach
+  ---
+  duration_ms: 51.9959
+  type: 'test'
+  ...
+# Subtest: independent multistreet replay with exact policy bits includes later betting
+ok 146 - independent multistreet replay with exact policy bits includes later betting
+  ---
+  duration_ms: 29.7966
+  type: 'test'
+  ...
+# Subtest: check-raise and triple-barrel exports match a separately reconstructed policy layout
+ok 147 - check-raise and triple-barrel exports match a separately reconstructed policy layout
+  ---
+  duration_ms: 1623.9255
+  type: 'test'
+  ...
+# Subtest: line game conserves paid stacks and deals each legal river once per private deal
+ok 148 - line game conserves paid stacks and deals each legal river once per private deal
+  ---
+  duration_ms: 273.401
+  type: 'test'
+  ...
+# Subtest: fixed 12 chapters and independent 60+6 course targets
+ok 149 - fixed 12 chapters and independent 60+6 course targets
+  ---
+  duration_ms: 3.9283
+  type: 'test'
+  ...
+# Subtest: river drill uses grouped actions and omits recommended amounts
+ok 150 - river drill uses grouped actions and omits recommended amounts
+  ---
+  duration_ms: 7.1029
+  type: 'test'
+  ...
+# Subtest: canonical hashes bind game conditions, not object order
+ok 151 - canonical hashes bind game conditions, not object order
+  ---
+  duration_ms: 3.6128
+  type: 'test'
+  ...
+# Subtest: reject bad amounts, board, joint blockers and additional eligible players
+ok 152 - reject bad amounts, board, joint blockers and additional eligible players
+  ---
+  duration_ms: 22.8847
+  type: 'test'
+  ...
+# Subtest: offline strategy transfer validates the entire pack before switching catalog
+ok 153 - offline strategy transfer validates the entire pack before switching catalog
+  ---
+  duration_ms: 1125.4992
+  type: 'test'
+  ...
+# Subtest: published evidence matches every unique, reachable decision and exact model
+ok 154 - published evidence matches every unique, reachable decision and exact model
+  ---
+  duration_ms: 104.8505
+  type: 'test'
+  ...
+# Subtest: one flop decision: IP cannot see which straight flush wins
+ok 155 - one flop decision: IP cannot see which straight flush wins
+  ---
+  duration_ms: 36.0695
+  type: 'test'
+  ...
+# Subtest: two streets of checks retain future betting, even when the flop is already decided
+ok 156 - two streets of checks retain future betting, even when the flop is already decided
+  ---
+  duration_ms: 25.7547
+  type: 'test'
+  ...
+# Subtest: turn reaches use root deal weights, blockers, both checks and exactly 45 live cards
+ok 157 - turn reaches use root deal weights, blockers, both checks and exactly 45 live cards
+  ---
+  duration_ms: 18.9672
+  type: 'test'
+  ...
+# Subtest: multistreet BR rejects invalid policies and third players
+ok 158 - multistreet BR rejects invalid policies and third players
+  ---
+  duration_ms: 3.0848
+  type: 'test'
+  ...
+# Subtest: restricted betting tree includes genuine raise/call and two barrel continuations
+ok 159 - restricted betting tree includes genuine raise/call and two barrel continuations
+  ---
+  duration_ms: 1312.0395
+  type: 'test'
+  ...
+# Subtest: polar river benchmark: only the bettor observes nuts vs air
+ok 160 - polar river benchmark: only the bettor observes nuts vs air
+  ---
+  duration_ms: 68.8859
+  type: 'test'
+  ...
+# Subtest: river inputs are distinct, two-handed, blocker-free, and include correct dead blinds
+ok 161 - river inputs are distinct, two-handed, blocker-free, and include correct dead blinds
+  ---
+  duration_ms: 25.4944
+  type: 'test'
+  ...
+# Subtest: budget exhaustion cannot publish, checkpoint restores the same DCFR average
+ok 162 - budget exhaustion cannot publish, checkpoint restores the same DCFR average
+  ---
+  duration_ms: 1336.6777
+  type: 'test'
+  ...
+# Subtest: conditional sizing average retains missing, known zero and single-size EV
+ok 163 - conditional sizing average retains missing, known zero and single-size EV
+  ---
+  duration_ms: 5.1666
+  type: 'test'
+  ...
+# Subtest: action scores the exact combination, never a hand-class EV ordering
+ok 164 - action scores the exact combination, never a hand-class EV ordering
+  ---
+  duration_ms: 1.448
+  type: 'test'
+  ...
+# Subtest: positive mixes, exact zeros, residuals and uncertain values are distinguished
+ok 165 - positive mixes, exact zeros, residuals and uncertain values are distinguished
+  ---
+  duration_ms: 2.7781
+  type: 'test'
+  ...
+# Subtest: frequency inputs enforce integers, sum and tied optimal rounding without altering TV
+ok 166 - frequency inputs enforce integers, sum and tied optimal rounding without altering TV
+  ---
+  duration_ms: 1.8288
+  type: 'test'
+  ...
+# Subtest: root quality gates local results but never supplies local uncertainty
+ok 167 - root quality gates local results but never supplies local uncertainty
+  ---
+  duration_ms: 0.8668
+  type: 'test'
+  ...
+# Subtest: fallback preserves serialized legacy exercise and backup identity
+ok 168 - fallback preserves serialized legacy exercise and backup identity
+  ---
+  duration_ms: 42.6591
+  type: 'test'
+  ...
+# Subtest: 3/10 restore preserves answer snapshots, duplicate and stale commits are rejected
+ok 169 - 3/10 restore preserves answer snapshots, duplicate and stale commits are rejected
+  ---
+  duration_ms: 13.2315
+  type: 'test'
+  ...
+# Subtest: skips rotate into frozen reserves, wrong answers count, repeat coverage cannot grow
+ok 170 - skips rotate into frozen reserves, wrong answers count, repeat coverage cannot grow
+  ---
+  duration_ms: 10.5102
+  type: 'test'
+  ...
+# Subtest: short rounds, favorites and mode-specific diagnostics respect first attempts
+ok 171 - short rounds, favorites and mode-specific diagnostics respect first attempts
+  ---
+  duration_ms: 10.6058
+  type: 'test'
+  ...
+# Subtest: full deck conditional runouts, average and exact restart
+ok 172 - full deck conditional runouts, average and exact restart
+  ---
+  duration_ms: 232.5761
+  type: 'test'
+  ...
+# Subtest: multi-street games use distinct role ranges and all eight starting textures
+ok 173 - multi-street games use distinct role ranges and all eight starting textures
+  ---
+  duration_ms: 3.0251
+  type: 'test'
+  ...
+# Subtest: all-check river EV is invariant to one-sided and two-sided tiny range scaling
+ok 174 - all-check river EV is invariant to one-sided and two-sided tiny range scaling
+  ---
+  duration_ms: 87.8657
+  type: 'test'
+  ...
+# Subtest: Kuhn analytical equilibrium has zero information-set BR gains
+ok 175 - Kuhn analytical equilibrium has zero information-set BR gains
+  ---
+  duration_ms: 63.428
+  type: 'test'
+  ...
+# Subtest: river_small_v1 converges under independent BR on both sides
+ok 176 - river_small_v1 converges under independent BR on both sides
+  ---
+  duration_ms: 118.8326
+  type: 'test'
+  ...
+# Subtest: river_weighted_v1 converges under independent BR on both sides
+ok 177 - river_weighted_v1 converges under independent BR on both sides
+  ---
+  duration_ms: 108.7786
+  type: 'test'
+  ...
+# Subtest: checkpoint continues the same iterations and rejects model changes
+ok 178 - checkpoint continues the same iterations and rejects model changes
+  ---
+  duration_ms: 16.96
+  type: 'test'
+  ...
+# Subtest: v6 CFR and discounted CFR checkpoints resume under their own algorithm
+ok 179 - v6 CFR and discounted CFR checkpoints resume under their own algorithm
+  ---
+  duration_ms: 9.0238
+  type: 'test'
+  ...
+# Subtest: amount scaling and global suit permutation preserve game value
+ok 180 - amount scaling and global suit permutation preserve game value
+  ---
+  duration_ms: 11.9962
+  type: 'test'
+  ...
+# Subtest: solver and independent evaluator reject inconsistent models and empty joint deals
+ok 181 - solver and independent evaluator reject inconsistent models and empty joint deals
+  ---
+  duration_ms: 12.7537
+  type: 'test'
+  ...
+# Subtest: 35 × 169 training decisions use the chart tiers and upstream reachability
+ok 182 - 35 × 169 training decisions use the chart tiers and upstream reachability
+  ---
+  duration_ms: 93.7838
+  type: 'test'
+  ...
+# Subtest: each fixed spot and the mixed round deal ten distinct reachable questions, including mixed decisions
+ok 183 - each fixed spot and the mixed round deal ten distinct reachable questions, including mixed decisions
+  ---
+  duration_ms: 178.6769
+  type: 'test'
+  ...
+# Subtest: duplicate answers and premature next do not advance or score; mixed actions and review are graded separately
+ok 184 - duplicate answers and premature next do not advance or score; mixed actions and review are graded separately
+  ---
+  duration_ms: 4.9124
+  type: 'test'
+  ...
+# Subtest: review deals up to ten distinct mistakes, keeps the selected question first and persists feedback
+ok 185 - review deals up to ten distinct mistakes, keeps the selected question first and persists feedback
+  ---
+  duration_ms: 5.527
+  type: 'test'
+  ...
+# Subtest: filtered review keeps the exact mode and both seats throughout a saved round
+ok 186 - filtered review keeps the exact mode and both seats throughout a saved round
+  ---
+  duration_ms: 2.7009
+  type: 'test'
+  ...
+# Subtest: invalid local progress is isolated from valid mistakes
+ok 187 - invalid local progress is isolated from valid mistakes
+  ---
+  duration_ms: 1.9274
+  type: 'test'
+  ...
+1..187
+# tests 187
+# suites 0
+# pass 187
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3018.9573

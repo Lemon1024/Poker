@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>我的 · 德扑训练营</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../web/style.css">
+  <link rel="stylesheet" href="../web/product.css">
+  <script defer src="../web/equity.js"></script>
+  <script defer src="../battle/config.js"></script>
+  <script defer src="../battle/engine.js"></script>
+  <script defer src="../battle/session.js"></script>
+  <script defer src="../battle/store.js"></script>
+  <script defer src="../web/player-profile.js"></script>
+  <script defer src="../web/navigation.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body class="product-page product-profile" data-page="profile">
+  <header class="product-header"><div class="product-frame">
+    <a class="product-brand" href="../index.html"><img src="../assets/brand/favicon.svg" width="34" height="34" alt="">德扑训练营</a>
+    <span class="product-offline">本地离线</span>
+  </div></header>
+  <main class="product-frame product-content">
+    <div class="product-heading"><h1 class="product-title">我的</h1></div>
+    <div class="profile-grid">
+      <div class="product-side">
+        <section class="product-panel" aria-labelledby="profile-name">
+          <div class="profile-heading">
+            <img src="../battle/assets/avatars/hero.webp" width="58" height="58" alt="">
+            <div><h2 id="profile-name">牌友</h2><p class="product-subtle">本地玩家</p></div>
+          </div>
+          <form id="profile-form" class="profile-form">
+            <label>用户名<input class="product-input" id="profile-input" type="text" autocomplete="off" aria-describedby="profile-name-help" required></label>
+            <button class="product-button" type="submit">保存用户名</button>
+          </form>
+          <p class="product-subtle" id="profile-name-help">可输入 1～16 个字符</p>
+          <p class="profile-feedback" id="profile-save-status" role="status"></p>
+        </section>
+        <section class="product-panel" aria-labelledby="profile-assets">
+          <h2 id="profile-assets">我的筹码</h2>
+          <dl class="profile-stats product-number">
+            <div><dt>钱包可用</dt><dd id="profile-wallet">—</dd></div>
+            <div><dt>桌上可下注</dt><dd id="profile-stack">—</dd></div>
+            <div id="profile-invested-group" hidden><dt>本手已投入</dt><dd id="profile-invested">—</dd></div>
+          </dl>
+          <p class="profile-feedback" id="profile-account-status" role="status">正在读取本地账户…</p>
+          <div class="product-actions profile-panel-links">
+            <a id="profile-play" class="product-button product-button--primary" href="../index.html#play">前往实战</a>
+          </div>
+        </section>
+        <section class="product-panel" aria-labelledby="profile-results">
+          <h2 id="profile-results">对局战绩</h2>
+          <dl class="profile-stats product-number">
+            <div><dt>已结算手数</dt><dd id="profile-hands">—</dd></div>
+            <div><dt>对局净收益</dt><dd id="profile-net">—</dd></div>
+            <div><dt>BB/100 手</dt><dd id="profile-bb100">—</dd></div>
+          </dl>
+        </section>
+      </div>
+      <section class="product-panel" aria-labelledby="profile-study">
+        <h2 id="profile-study">记录与学习</h2>
+        <div class="product-links">
+          <a class="product-link" href="../battle/index.html#history"><span>牌局记录</span><span aria-hidden="true">→</span></a>
+          <a class="product-link" href="../battle/index.html#mistakes"><span>对战复练本</span><span aria-hidden="true">→</span></a>
+          <a class="product-link" href="../training/index.html#review"><span>训练错题本</span><span aria-hidden="true">→</span></a>
+          <a class="product-link" href="../training/index.html#history"><span>学习记录</span><span aria-hidden="true">→</span></a>
+          <a class="product-link" href="../preflop/index.html"><span>GTO 策略库</span><span aria-hidden="true">→</span></a>
+          <a class="product-link" href="../equity.html#backup"><span>离线备份与恢复</span><span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <nav class="product-nav" data-product-nav data-root="../" aria-label="主导航"></nav>
+</body>
+</html>

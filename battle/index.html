@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>人机对战 · 德扑训练营</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../web/style.css">
+  <link rel="stylesheet" href="../web/camp.css">
+  <link rel="stylesheet" href="../web/product.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chips.css">
+  <script defer src="../web/navigation.js"></script>
+  <script defer src="../web/player-profile.js"></script>
+  <script defer src="../web/equity.js"></script>
+  <script defer src="../preflop/ranges.js"></script>
+  <script defer src="../preflop/library.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="preflop-policy.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="showdown-policy.js"></script>
+  <script defer src="bots.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="river.js"></script>
+  <script defer src="appearance.js"></script>
+  <script defer src="chips.js"></script>
+  <script defer src="table-layout.js"></script>
+  <script defer src="table-view.js"></script>
+  <script defer src="action-panel.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body data-page="home" class="product-page battle-page">
+  <header class="topbar"><div class="frame topbar-inner">
+    <a class="brand" href="../index.html"><img class="product-brand-icon" src="../assets/brand/favicon.svg" alt="" width="32" height="32">德扑训练营</a>
+    <nav aria-label="对战导航"><button id="lobby-nav" type="button">大厅</button><button id="history-nav" type="button">牌局记录</button></nav>
+  </div></header>
+  <main class="frame battle-frame">
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div id="battle-app" aria-busy="true"><h1>人机对战</h1><p>正在读取本地账户…</p></div>
+  </main>
+  <nav class="product-nav" data-product-nav data-root="../" aria-label="主导航"></nav>
+</body>
+</html>

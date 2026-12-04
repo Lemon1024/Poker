@@ -1,0 +1,229 @@
+{
+  "offline": true,
+  "home": "file:///D:/Agent%20project/Poker/index.html",
+  "tests": [
+    "首页到地图、旧翻前无推荐尺寸",
+    "6/9 来源隔离、九人中位 LJ 转牌、10/20 题切换",
+    "10 题键盘作答、收藏复练、学习同源与返回、3/10 刷新恢复及切换确认",
+    "全下只弃跟、有加注题跳过与选择、翻牌过牌下注、滑条数字同步与频率合计",
+    "公开案例 KQs 合理混合跟注、AA 纯策略"
+  ],
+  "layout": [
+    {
+      "screen": "map",
+      "viewport": 320,
+      "overflow": 0,
+      "height": 93.515625,
+      "width": 296,
+      "hit": true
+    },
+    {
+      "screen": "map",
+      "viewport": 390,
+      "overflow": 0,
+      "height": 93.515625,
+      "width": 362.6875,
+      "hit": true
+    },
+    {
+      "screen": "map",
+      "viewport": 430,
+      "overflow": 0,
+      "height": 93.515625,
+      "width": 399.890625,
+      "hit": true
+    },
+    {
+      "screen": "map",
+      "viewport": 768,
+      "overflow": 0,
+      "height": 104.640625,
+      "width": 351.125,
+      "hit": true
+    },
+    {
+      "screen": "map",
+      "viewport": 1366,
+      "overflow": 0,
+      "height": 104.640625,
+      "width": 357.328125,
+      "hit": true
+    },
+    {
+      "screen": "chapter",
+      "viewport": 320,
+      "overflow": 0,
+      "height": 44,
+      "width": 270,
+      "hit": true
+    },
+    {
+      "screen": "chapter",
+      "viewport": 390,
+      "overflow": 0,
+      "height": 44,
+      "width": 336.6875,
+      "hit": true
+    },
+    {
+      "screen": "chapter",
+      "viewport": 430,
+      "overflow": 0,
+      "height": 44,
+      "width": 373.890625,
+      "hit": true
+    },
+    {
+      "screen": "chapter",
+      "viewport": 768,
+      "overflow": 0,
+      "height": 44,
+      "width": 658.09375,
+      "hit": true
+    },
+    {
+      "screen": "chapter",
+      "viewport": 1366,
+      "overflow": 0,
+      "height": 44,
+      "width": 654,
+      "hit": true
+    },
+    {
+      "screen": "action",
+      "viewport": 320,
+      "overflow": 0,
+      "height": 44,
+      "width": 92,
+      "hit": true
+    },
+    {
+      "screen": "action",
+      "viewport": 390,
+      "overflow": 0,
+      "height": 44,
+      "width": 114.21875,
+      "hit": true
+    },
+    {
+      "screen": "action",
+      "viewport": 430,
+      "overflow": 0,
+      "height": 44,
+      "width": 126.625,
+      "hit": true
+    },
+    {
+      "screen": "action",
+      "viewport": 768,
+      "overflow": 0,
+      "height": 44,
+      "width": 226.65625,
+      "hit": true
+    },
+    {
+      "screen": "action",
+      "viewport": 1366,
+      "overflow": 0,
+      "height": 44,
+      "width": 226.65625,
+      "hit": true
+    },
+    {
+      "screen": "feedback",
+      "viewport": 320,
+      "overflow": 0,
+      "height": 44,
+      "width": 130,
+      "hit": true
+    },
+    {
+      "screen": "feedback",
+      "viewport": 390,
+      "overflow": 0,
+      "height": 44,
+      "width": 163.34375,
+      "hit": true
+    },
+    {
+      "screen": "feedback",
+      "viewport": 430,
+      "overflow": 0,
+      "height": 44,
+      "width": 181.9375,
+      "hit": true
+    },
+    {
+      "screen": "feedback",
+      "viewport": 768,
+      "overflow": 0,
+      "height": 44,
+      "width": 324.046875,
+      "hit": true
+    },
+    {
+      "screen": "feedback",
+      "viewport": 1366,
+      "overflow": 0,
+      "height": 44,
+      "width": 322,
+      "hit": true
+    },
+    {
+      "screen": "frequency",
+      "viewport": 320,
+      "overflow": 0,
+      "height": 44,
+      "width": 296,
+      "hit": true
+    },
+    {
+      "screen": "frequency",
+      "viewport": 390,
+      "overflow": 0,
+      "height": 44,
+      "width": 362.6875,
+      "hit": true
+    },
+    {
+      "screen": "frequency",
+      "viewport": 430,
+      "overflow": 0,
+      "height": 44,
+      "width": 399.890625,
+      "hit": true
+    },
+    {
+      "screen": "frequency",
+      "viewport": 768,
+      "overflow": 0,
+      "height": 44,
+      "width": 700,
+      "hit": true
+    },
+    {
+      "screen": "frequency",
+      "viewport": 1366,
+      "overflow": 0,
+      "height": 44,
+      "width": 700,
+      "hit": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "browser": "158.0.4370.45",
+  "feedbackMs": [
+    37,
+    38,
+    42,
+    38,
+    28,
+    35,
+    41,
+    30,
+    36,
+    34
+  ],
+  "passed": true
+}

@@ -1,9 +1,10 @@
 /* Full-tree, simultaneous CFR for two-player zero-sum river games. */
-function createRiverSolver(model, checkpoint) {
-  const algorithm = "simultaneous-cfr-v1";
+function createRiverSolver(model, checkpoint, algorithm = checkpoint?.algorithm ?? "simultaneous-dcfr-v1") {
   function requireGame(condition, message) {
     if (!condition) throw new Error(message);
   }
+  requireGame(["simultaneous-cfr-v1","simultaneous-dcfr-v1"].includes(algorithm), "不支持的检查点算法。");
+  const discounted=algorithm==="simultaneous-dcfr-v1";
   requireGame(model && typeof model === "object", "求解模型无效。");
   const kuhn = model.kind === "kuhn";
   requireGame(kuhn || model.kind === undefined || model.kind === "river", "不支持该博弈类型。");
@@ -187,6 +188,15 @@ function createRiverSolver(model, checkpoint) {
       freezeProfile();
       for (const deal of deals) traverse(root,deal,1,1);
       iterations++;
+      if (discounted) {
+        // DCFR(1.5, 0, 2), applied once after every full simultaneous iteration.
+        const t=iterations, power=t**1.5;
+        const positive=power/(power+1), strategyDiscount=(t/(t+1))**2;
+        for (let slot=0;slot<slots;slot++) {
+          regrets[slot]*=regrets[slot]>=0?positive:.5;
+          average[slot]*=strategyDiscount;
+        }
+      }
     }
   }
   function policy() {

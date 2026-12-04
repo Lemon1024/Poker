@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const {setTimeout:delay}=require('node:timers/promises');
 const controls = require('./card-controls.cjs');
 
 module.exports = function campTests({coldStart,install,installedDigest,until,report,scenario,
@@ -20,7 +21,8 @@ module.exports = function campTests({coldStart,install,installedDigest,until,rep
   }
   async function readCheckpoint(js) {
     return js(`(async()=>{
-      const data=localStorage.getItem(${JSON.stringify(checkpointKey)});
+      const data=typeof PokerCheckpoint==='undefined'?localStorage.getItem(${JSON.stringify(checkpointKey)}):
+        PokerCheckpoint.read(localStorage,window.RiverHistory);
       if (!data) return null;
       const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data));
       return {iterations:JSON.parse(data).checkpoint.iterations,
@@ -41,7 +43,7 @@ module.exports = function campTests({coldStart,install,installedDigest,until,rep
     const js=await coldStart(false,version>=5);
     const {click,fill,wait,navigate}=page(js);
     if (version>=5) {
-      await scenario('answer a hand in v5 and leave the training round unfinished',async()=>{
+      await scenario('answer a hand in '+old+' and leave the training round unfinished',async()=>{
         await navigate('#start-training','/training/index.html');
         await wait("!document.querySelector('#training-question').hidden",'active round');
         if (await js("document.querySelector('#training-feedback').hidden")) {
@@ -74,12 +76,21 @@ module.exports = function campTests({coldStart,install,installedDigest,until,rep
       }
       report.checkpoint=await readCheckpoint(js);
       assert.ok(report.checkpoint);
+      // The v6 WebView commits storage asynchronously. The upgrade fixture must be
+      // committed by v6 before installation. The v7 durability test has no delay.
+      if (version===6) await delay(6500);
     });
     await scenario('save a '+old+' hand through the app and immediately force-stop',async()=>{
       await navigate('a[href="../index.html"]','/index.html');
       if (version>=5) await navigate('#open-equity','/equity.html');
       await wait("document.querySelector('#job-status').textContent==='计算完成'",'completed '+old+' equity');
       await saveAndStop(js,'before '+next+' upgrade');
+    });
+    if (version===6) await scenario('verify the v6 checkpoint survived a process restart before upgrade',async()=>{
+      await release();
+      const reopened=await coldStart(true,true);
+      await page(reopened).navigate('#open-strategy','/strategy/index.html');
+      assert.deepEqual(await readCheckpoint(reopened),report.checkpoint);
     });
   }
   async function verify(apk,version=5) {
@@ -104,11 +115,23 @@ module.exports = function campTests({coldStart,install,installedDigest,until,rep
       before,after:report.apks[0].installedSha256,install:report.apks[0].installOutput},null,2)+'\n');
     const js=await scenario('open offline '+next+' dashboard',()=>coldStart(false,true));
     const {click,fill,wait,navigate}=page(js);
-    if (version>=6) await scenario('restore exact v5 answered question, round and mistakes in v6',async()=>{
+    if (version>=6) await scenario('restore answered question, round and mistakes from '+old+' in '+next,async()=>{
       await navigate('#start-training','/training/index.html');
       await wait("!document.querySelector('#training-feedback').hidden",'restored answered hand');
       report.training=await trainingSnapshot(js);
-      assert.deepEqual(report.training,baseline.training);
+      if (version===7) {
+        const original=await js("localStorage.getItem(TrainingSession.key+'.before.1.'+TrainingSession.read().rangeVersion)");
+        assert.ok(original);
+        assert.equal(crypto.createHash('sha256').update(original).digest('hex'),baseline.training.sha256);
+        const {sha256,...progress}=report.training;
+        const {sha256:oldDigest,...expected}=baseline.training;
+        assert.deepEqual(progress,expected);
+        const migrated=await js('TrainingSession.read()');
+        assert.equal(migrated.storageSchemaVersion,2);
+        assert.deepEqual(migrated.round.answers,JSON.parse(original).round.answers);
+        assert.deepEqual(migrated.mistakes,JSON.parse(original).mistakes);
+        report.training.migration={from:oldDigest,to:sha256,events:migrated.events.length};
+      } else assert.deepEqual(report.training,baseline.training);
       await navigate('#training-home','/index.html');
     });
     await scenario('reopen exact '+old+' hand and named range from '+next+' equity',async()=>{
@@ -128,7 +151,7 @@ module.exports = function campTests({coldStart,install,installedDigest,until,rep
     });
     await scenario('load the identical '+old+' river checkpoint in the '+next+' solver',async()=>{
       await js("history.back()");
-      await wait("location.pathname==='/index.html' && !document.querySelector('#open-strategy')?.hidden",'strategy-enabled home');
+      await wait("location.pathname==='/index.html' && document.querySelector('#open-strategy')?.hidden===false",'strategy-enabled home');
       await navigate('#open-strategy','/strategy/index.html');
       assert.deepEqual(await readCheckpoint(js),baseline.checkpoint);
       assert.equal(await js("document.querySelector('#gto-resume').disabled"),false);

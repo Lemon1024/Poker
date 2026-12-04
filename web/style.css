@@ -16,7 +16,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .topbar-inner,.top-actions,.brand,.offline,.quiet-button,.result-head,.result-foot,.equity,.dialog-head,.run-actions,.dialog-actions,.pagination {display:flex;align-items:center}
 .topbar-inner {height:70px;justify-content:space-between}
 .brand {font-size:20px;font-weight:750;letter-spacing:.04em;gap:11px}
-.brand-mark {display:grid;place-items:center;width:30px;height:35px;color:#fff;background:var(--green);border-radius:5px;font:24px/1 Georgia,serif;transform:rotate(-5deg)}
+img.brand-mark {display:block;flex:none}
 .top-actions {gap:24px}
 .offline {color:var(--muted);font-size:13px;gap:7px}
 .offline i,.outcomes i {display:inline-block;border-radius:100%;flex:none}

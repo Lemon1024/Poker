@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const createSolver = require('../strategy/solver.js');
 const evaluate = require('../strategy/evaluate.js');
 const {createRiverRun} = require('../strategy/runner.js');
-const small = require('../poker_mobile_codex_plan/fixtures/gto_river_small_v1.json');
-const weighted = require('../poker_mobile_codex_plan/fixtures/gto_river_weighted_v1.json');
+const small = require('../docs/archive/poker_mobile_codex_plan/fixtures/gto_river_small_v1.json');
+const weighted = require('../docs/archive/poker_mobile_codex_plan/fixtures/gto_river_weighted_v1.json');
 
 function close(actual, expected, tolerance = 1e-10) {
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} vs ${expected}`);
@@ -16,6 +16,40 @@ function solve(model, options = {}) {
   do { result = run.advance(); } while (!result);
   return result;
 }
+
+test('all-check river EV is invariant to one-sided and two-sided tiny range scaling', () => {
+  let baseline;
+  for (const [oopScale,ipScale] of [[1,1],[Number.MIN_VALUE,1],[1,2**-1022],
+    [2**-750,2**-750],[Number.MIN_VALUE,2**-1022]]) {
+    const model={...small,board:['2c','3d','7h','9s','Jc'],
+      oop_range:[{cards:['Ad','As'],weight:oopScale}],
+      ip_range:[{cards:['Qd','Qh'],weight:.75*ipScale},{cards:['9d','9h'],weight:ipScale}]};
+    const solver=createSolver(model);
+    const policy=solver.policy();
+    for (const history of ['root','check']) {
+      for (const row of Object.values(policy[history])) {
+        for (const action of Object.keys(row)) row[action]=Number(action==='check');
+      }
+    }
+    const result=evaluate(model,policy);
+    close(result.root_ev[0],300/7);
+    close(result.root_ev[1],400/7);
+    close(result.infos.check['Qd Qh'].reach,3/7);
+    solver.iterate(32);
+    const learned=solver.policy();
+    const measured=evaluate(model,learned);
+    if (!baseline) baseline={learned,result,measured};
+    for (const seat of [0,1]) {
+      close(result.best_response_ev[seat],baseline.result.best_response_ev[seat]);
+      close(measured.root_ev[seat],baseline.measured.root_ev[seat]);
+      close(measured.best_response_ev[seat],baseline.measured.best_response_ev[seat]);
+    }
+    for (const [path,hands] of Object.entries(learned))
+      for (const [hand,actions] of Object.entries(hands))
+        for (const [action,probability] of Object.entries(actions))
+          close(probability,baseline.learned[path][hand][action]);
+  }
+});
 
 test('Kuhn analytical equilibrium has zero information-set BR gains', () => {
   const model = {kind:'kuhn'};
@@ -74,6 +108,21 @@ test('checkpoint continues the same iterations and rejects model changes', () =>
   const result = solve(weighted, {checkpoint, maxIterations:38, target:1e-9});
   assert.equal(result.iterations, 38);
   assert.equal(result.status, 'iteration_limit');
+});
+
+test('v6 CFR and discounted CFR checkpoints resume under their own algorithm', () => {
+  for (const algorithm of ['simultaneous-cfr-v1','simultaneous-dcfr-v1']) {
+    const uninterrupted=createSolver(weighted,null,algorithm);
+    uninterrupted.iterate(19);
+    const checkpoint=uninterrupted.checkpoint();
+    const restored=createSolver(weighted,JSON.parse(JSON.stringify(checkpoint)));
+    restored.iterate(7);
+    uninterrupted.iterate(7);
+    assert.deepEqual(restored.checkpoint(),uninterrupted.checkpoint());
+    const other=algorithm==='simultaneous-cfr-v1'?'simultaneous-dcfr-v1':'simultaneous-cfr-v1';
+    assert.throws(()=>createSolver(weighted,checkpoint,other));
+    assert.throws(()=>createSolver(weighted,{...checkpoint,algorithm:'unknown'}));
+  }
 });
 
 test('amount scaling and global suit permutation preserve game value', () => {

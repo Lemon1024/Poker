@@ -8,7 +8,8 @@ const PokerRunner = (() => {
   function workerMain() {
     self.onmessage = ({data: {requestId, prepared, cached}}) => {
       const send = (type, fields) => self.postMessage({requestId,type,...fields});
-      const job = createPokerEngine().batches(prepared, Math.random, cached);
+      const computed = new Map();
+      const job = createPokerEngine().batches(prepared, undefined, cached, computed);
       function advance() {
         try {
           const start = performance.now();
@@ -16,7 +17,7 @@ const PokerRunner = (() => {
           let chunks = 0;
           do {
             step = job.next();
-            if (step.done) {send("result",{result:step.value}); return;}
+            if (step.done) {send("result",{result:step.value,computed}); return;}
             chunks++;
           } while (chunks < 8 && performance.now()-start < 8);
           send("progress",{percent:step.value});
@@ -57,9 +58,9 @@ const PokerRunner = (() => {
           if (data.type === "result" && prepared.position) {
             if (cachePosition !== prepared.position) cache.clear();
             cachePosition = prepared.position;
-            for (const row of data.result.rows) cache.set(row.cards.join(" "),row);
+            for (const [key,facts] of data.computed) cache.set(key,facts);
           }
-          finish(data);
+          finish(data.type === "result" ? {requestId,type:"result",result:data.result} : data);
         }
       };
       worker.onerror = event => {

@@ -1,0 +1,10 @@
+#battle-app .battle-chips { --battle-chip-size:26px; --battle-chip-step:2.5px; display:inline-flex; align-items:end; gap:3px; line-height:1; vertical-align:middle; }
+#battle-app .battle-chips:empty { display:none; }
+#battle-app .battle-chips-compact { --battle-chip-size:16px; --battle-chip-step:1.5px; gap:1px; }
+#battle-app .battle-chip-group { display:inline-flex; align-items:end; position:relative; min-width:var(--battle-chip-size); height:calc(var(--battle-chip-size) + (var(--battle-chip-layers) - 1) * var(--battle-chip-step)); }
+#battle-app .battle-chip-disc { position:absolute; inset-inline-start:0; bottom:calc(var(--battle-chip-layer) * var(--battle-chip-step)); width:var(--battle-chip-size); height:var(--battle-chip-size); filter:drop-shadow(0 1px 1px #05141899); }
+#battle-app .battle-chip-count, #battle-app .battle-chip-overflow { display:inline-block; color:#F2F6F4; background:#102226; border:1px solid #6E9291; border-radius:5px; padding:.12em .22em; font-size:.65rem; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#battle-app .battle-chip-count { position:relative; margin-inline-start:calc(var(--battle-chip-size) - 3px); }
+#battle-app .battle-chips-compact :is(.battle-chip-count,.battle-chip-overflow) { font-size:8px; }
+#battle-app .battle-chips-compact :is(.battle-chip-count,.battle-chip-overflow).is-long { font-size:0; padding:1px 2px; }
+#battle-app .battle-chips-compact :is(.battle-chip-count,.battle-chip-overflow).is-long::after { content:attr(data-mark); font-size:8px; }

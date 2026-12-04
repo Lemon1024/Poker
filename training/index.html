@@ -2,26 +2,55 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>翻前训练 · GTO训练营</title>
+  <title>场景练习 · 德扑训练营</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
   <link rel="stylesheet" href="../web/style.css">
   <link rel="stylesheet" href="../web/camp.css">
+  <link rel="stylesheet" href="../web/product.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="../preflop/ranges.js"></script>
   <script defer src="../preflop/advice.js"></script>
   <script defer src="session.js"></script>
+  <script defer src="../web/navigation.js"></script>
+  <script defer src="map.js"></script>
   <script defer src="ui.js"></script>
 </head>
-<body class="training-page">
+<body class="training-page product-page" data-page="home">
   <header class="training-header">
     <div class="training-bar">
-      <a href="../index.html" id="training-home" aria-label="返回 GTO训练营 首页"><b aria-hidden="true">♠</b> GTO训练营</a>
+      <a href="../index.html" id="training-home" aria-label="返回德扑训练营首页"><img class="brand-mark" src="../assets/brand/favicon.svg" width="32" height="32" alt="">德扑训练营</a>
+      <div class="training-header-links"><a class="training-lobby-link" href="#" aria-label="返回练习大厅">练习大厅</a>
       <a id="training-book" href="#review">错题本 <span id="training-count">0</span></a>
+      <a href="#history">学习记录</a></div>
     </div>
   </header>
   <main class="training-shell">
     <p id="training-storage-note" role="status" hidden></p>
+    <section id="training-hub" hidden aria-labelledby="training-hub-title">
+      <div class="training-hub-heading"><div><p class="training-kicker">PRACTICE / 场景练习</p><h1 id="training-hub-title">每次专注一个决定</h1></div></div>
+      <div class="training-resume-card"><div><strong>场景特训地图 · 12 章</strong><p>翻前到河牌，练动作、填频率、复练关注题。</p></div><a class="t-primary" id="training-scenarios" href="scenario.html">进入特训 →</a></div>
+      <h2>翻前教学 · 6 人 · 100 BB</h2>
+      <div class="training-hub-stats" aria-label="当前范围版本的学习进度"><div><strong id="training-total-answers">0</strong><span>已练手数</span></div><div><strong id="training-mastered-count">0 / 35</strong><span>掌握节点</span></div><div><strong id="training-due-count">0</strong><span>待复习手牌</span></div></div>
+      <div id="training-resume-panel" class="training-resume-card" hidden><span class="training-resume-dot" aria-hidden="true"></span><div><strong>继续上次的练习</strong><p id="training-resume-info"></p></div><a class="t-primary" id="training-resume" href="#play">继续 →</a></div>
+      <div class="training-launch-grid">
+        <article class="training-launch-card training-quick-card"><span class="training-launch-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M27 5 10 27h13l-2 16 17-24H25Z"/></svg></span><span class="training-card-eyebrow">QUICK START</span><h2>快速练习</h2><p>开池、防守与再加注混合出题，保持全面手感。</p><div class="training-launch-foot"><span>一轮 10 手</span><button type="button" id="training-quick-start" class="t-primary">开始快练 <span aria-hidden="true">→</span></button></div></article>
+        <article class="training-launch-card"><span class="training-launch-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 13h30M9 24h30M9 35h30"/><circle cx="18" cy="13" r="4"/><circle cx="30" cy="24" r="4"/><circle cx="21" cy="35" r="4"/></svg></span><span class="training-card-eyebrow">YOUR SCENARIO</span><h2>构建场景</h2><p>选择位置、对手和行动线，集中突破一个局面。</p><div class="training-launch-foot"><span>35 个支持场景</span><a class="t-secondary" id="training-build" href="#setup">选择场景 <span aria-hidden="true">→</span></a></div></article>
+      </div>
+      <section class="training-map-preview" aria-labelledby="training-road-title"><div class="training-section-head"><div><p class="training-card-eyebrow">TRAINING PATH</p><h2 id="training-road-title">你的训练地图</h2></div><a href="#map" id="training-open-map">查看地图 <span aria-hidden="true">→</span></a></div><div id="training-phase-preview"></div></section>
+      <div class="training-support-grid"><a class="training-support-card" href="#review"><span class="training-support-symbol" aria-hidden="true">↻</span><div><strong>错题复练</strong><span id="training-review-preview">从最近的疑问开始</span></div><b aria-hidden="true">→</b></a><button class="training-support-card" type="button" id="training-hub-weak"><span class="training-support-symbol" aria-hidden="true">◎</span><div><strong>弱项训练</strong><span id="training-weak-preview">根据已答记录选择局面</span></div><b aria-hidden="true">→</b></button><a class="training-support-card" href="#history"><span class="training-support-symbol" aria-hidden="true">▤</span><div><strong>学习记录</strong><span>回看位置、行动线与各轮表现</span></div><b aria-hidden="true">→</b></a></div>
+      <div class="product-actions" data-local-river-link><a class="product-button" id="training-river-topic" href="../strategy/learn.html#mode=drill">河牌专题练习 →</a></div>
+    </section>
+    <section id="training-map" hidden aria-labelledby="training-map-title">
+      <a class="training-back-link" href="#">← 练习大厅</a><div class="training-section-head"><div><p class="training-kicker">TRAINING PATH</p><h1 id="training-map-title">训练地图</h1><p class="training-hub-subtitle">从开池到防守。每个节点都对应一个可练习的真实场景。</p></div><span id="training-map-total" class="training-model-badge"></span></div>
+      <div class="training-path-layout"><div id="training-map-phases" role="tablist" aria-label="训练章节"></div><section class="training-path-panel" aria-labelledby="training-map-chapter-title"><div class="training-path-heading"><span class="training-chapter-number" id="training-map-chapter-number"></span><div><h2 id="training-map-chapter-title"></h2><p id="training-map-chapter-description"></p></div></div><div id="training-map-nodes" role="tabpanel"></div></section></div>
+      <details class="training-map-method"><summary>进度如何计算？</summary><p>练习次数来自本机当前范围版本的真实答题；完成轮次仅计算该场景已完成的 10 手专项训练。累计答题至少 20 次，且最近 10 次至少 8 次选择了教学表中的可接受行动，才显示“已掌握”。这是学习进度标记，不能代表实战胜率或精确 GTO 水平。</p></details>
+    </section>
+    <section id="training-setup" hidden aria-labelledby="training-setup-title">
+      <a class="training-back-link" href="#">← 练习大厅</a><div class="training-section-head"><div><p class="training-kicker">BUILD A SCENARIO</p><h1 id="training-setup-title">构建你的练习场景</h1><p class="training-hub-subtitle">固定一个决策位置，用不同手牌练习同一条行动线。</p></div></div>
+      <div class="training-builder-layout"><form id="training-setup-form" class="training-builder-panel"><div class="training-builder-condition"><span>6 人现金桌</span><span>100 BB</span><span>翻前</span></div><label>行动线<select id="training-setup-mode"><option value="open">前面全弃 · 主动开池</option><option value="vsOpen">一人开池 · 我的应对</option><option value="vsThreeBet">我开池后 · 遇到 3-bet</option></select></label><label>我的位置<select id="training-setup-hero"></select></label><label id="training-setup-opponent-field">对手位置<select id="training-setup-opponent"></select></label><p class="training-builder-note">位置选项只列出当前教学范围支持的组合。</p><button type="submit" class="t-primary" id="training-setup-start">开始 10 手专项练习 <span aria-hidden="true">→</span></button></form><section class="training-builder-preview"><div class="training-scenario-table" aria-label="所选练习场景的座位"><ul id="training-setup-seats"></ul><div class="training-scenario-center"><span aria-hidden="true">♠</span><strong>场景预览</strong><small>6-MAX / 100 BB</small></div></div><h2 id="training-setup-description"></h2><p id="training-setup-actions"></p><a id="training-setup-chart" href="../preflop/index.html">先查看这个范围 →</a></section></div>
+    </section>
     <section id="training-switch" hidden aria-labelledby="training-switch-title">
       <h2 id="training-switch-title">切换训练？</h2>
       <p id="training-switch-info"></p>
@@ -29,6 +58,7 @@
         <button id="training-confirm-switch" class="t-secondary">切换到新一轮</button></div>
     </section>
     <section id="training-question" hidden aria-labelledby="training-title">
+      <a class="training-back-link" href="#">← 保存进度，返回大厅</a>
       <div class="training-heading">
         <div><p class="training-kicker">6 人现金桌 · 100 BB</p><h1 id="training-title">翻前训练</h1></div>
         <div class="training-counter"><span id="training-progress"></span><progress id="training-meter" max="10" value="1" aria-label="本轮进度"></progress></div>
@@ -54,20 +84,31 @@
     <section id="training-summary" hidden aria-labelledby="training-summary-title">
       <p class="training-kicker">翻前训练</p><h1 id="training-summary-title">本轮完成</h1>
       <p id="training-summary-count"></p>
-      <dl id="training-scores"><div><dt>高频首选</dt><dd id="training-score-high">0</dd></div>
-        <div><dt>低频可选</dt><dd id="training-score-low">0</dd></div><div><dt>不建议</dt><dd id="training-score-avoid">0</dd></div></dl>
+      <dl id="training-scores"><div><dt>首选动作</dt><dd id="training-score-high">0</dd></div>
+        <div><dt>备选动作</dt><dd id="training-score-low">0</dd></div><div><dt>不建议</dt><dd id="training-score-avoid">0</dd></div></dl>
       <div class="training-buttons"><button id="training-again" class="t-primary">再练一轮</button>
-        <a href="#review" class="t-secondary">查看错题本</a></div>
+        <a href="#review" class="t-secondary">查看错题本</a><a href="#map" class="t-secondary">查看训练地图</a></div>
     </section>
     <section id="training-review" hidden aria-labelledby="training-review-title">
       <p class="training-kicker">翻前训练</p><h1 id="training-review-title">错题本</h1>
       <p id="training-review-note"></p>
       <label id="training-filter-field">复练局面<select id="training-filter"><option value="">全部局面</option></select></label>
       <div class="training-buttons"><button id="training-start-review" class="t-primary">复练错题</button>
-        <a href="#" id="training-return" class="t-secondary">返回训练</a></div>
+        <a href="#" id="training-return" class="t-secondary">返回练习大厅</a></div>
       <ul id="training-review-list"></ul>
+    </section>
+    <section id="training-history" hidden>
+      <a class="training-back-link" href="#">← 练习大厅</a>
+      <h1>学习记录</h1>
+      <label>范围版本 <select id="training-history-version"></select></label>
+      <p id="training-history-status"></p>
+      <div class="training-buttons"><button id="training-balanced" class="t-primary">均衡训练</button>
+        <button id="training-weak" class="t-secondary">弱项训练</button></div>
+      <h2>位置、行动线与手牌类别</h2><ul id="training-weakness"></ul>
+      <h2>各轮表现</h2><ol id="training-trend"></ol>
     </section>
     <p class="training-source">实战教学分档 · 范围表 <span id="training-version"></span></p>
   </main>
+  <nav class="product-nav" data-product-nav data-root="../" aria-label="主要导航"></nav>
 </body>
 </html>

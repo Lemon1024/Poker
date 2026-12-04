@@ -1,0 +1,194 @@
+/* Independent from existing training/history storage. All game writes share an IDB transaction. */
+const BattleStore = (() => {
+  "use strict";
+  const session = typeof module !== "undefined" && module.exports ? require("./session.js") : BattleSession;
+  const name = "river-notes.battle";
+  const version = 2;
+  const core = ["account","commands","events","hands"];
+
+  function migrate(request, from) {
+    const db = request.result, tx = request.transaction;
+    if (from === 0) {
+      db.createObjectStore("account");
+      db.createObjectStore("commands",{keyPath:"commandId"});
+      db.createObjectStore("events",{keyPath:"id"});
+      db.createObjectStore("hands",{keyPath:"id"}).createIndex("revision","version",{unique:true});
+      const account = session.initial();
+      tx.objectStore("account").add(account,"active");
+      tx.objectStore("events").add({id:"initial",type:"initialGrant",version:0,at:Date.now(),amount:account.wallet});
+    } else {
+      // Version 1 used the same four ledger stores; eligibility was computed on read.
+      // An existing database with missing account/history never qualifies as a new wallet.
+      for (const store of core) tx.objectStore(store);
+      const hands = tx.objectStore("hands");
+      if (!hands.indexNames.contains("revision")) hands.createIndex("revision","version",{unique:true});
+      const account = tx.objectStore("account");
+      const read = account.get("active");
+      read.onsuccess = () => {
+        try {
+          const a = read.result;
+          if (!a || a.schema !== 1) throw Error("旧账户结构不受支持。");
+          a.eligibleRooms = session.eligibility(a.wallet);
+          a.schema = 2;
+          session.check(a);
+          account.put(a,"active");
+        } catch (error) {
+          tx.abort();
+        }
+      };
+    }
+    db.createObjectStore("learning",{keyPath:"id"});
+  }
+  function transaction(db, stores, mode, body) {
+    return new Promise((resolve,reject) => {
+      // Older WebViews fall back to their standard transaction durability policy.
+      const tx = db.transaction(stores,mode,mode === "readwrite" ? {durability:"strict"} : undefined);
+      let result, failure;
+      const done = value => {result = value;};
+      const guard = work => event => {
+        try { work(event); }
+        catch (error) {
+          failure = error;
+          tx.abort();
+        }
+      };
+      tx.oncomplete = () => resolve(result);
+      tx.onabort = () => reject(failure || tx.error || Error("事务中止，未保存改动。"));
+      guard(() => body(tx,done,guard))();
+    });
+  }
+  function rangeBefore(value) {
+    if (value === Infinity) return null;
+    if (!Number.isSafeInteger(value) || value < 0) throw Error("历史游标无效。");
+    return IDBKeyRange.upperBound(value,true);
+  }
+  function api(db) {
+    const fetchOne = (table,key) => transaction(db,[table],"readonly",(tx,done,guard) => {
+      const read = tx.objectStore(table).get(key);
+      read.onsuccess = guard(() => done(read.result ?? null));
+    });
+    function loadAccount(tx,guard,callback) {
+      const account = tx.objectStore("account").get("active");
+      account.onsuccess = guard(() => {
+        const a = account.result;
+        session.check(a);
+        if (!a.lastHandId) {callback(a);return;}
+        // Look up keys only. Full archived hands and event histories stay outside the action path.
+        const last = tx.objectStore("hands").getKey(a.lastHandId);
+        last.onsuccess = guard(() => {
+          if (last.result !== a.lastHandId) throw Error("找不到最近一次结算记录，已停止写入。");
+          if (!a.bankruptcy) {callback(a);return;}
+          const events = tx.objectStore("events");
+          const broke = events.getKey(a.bankruptcy);
+          const relief = events.getKey("relief:" + a.bankruptcy);
+          relief.onsuccess = guard(() => {
+            if (broke.result !== a.bankruptcy || relief.result !== undefined) {
+              throw Error("补给状态与账本事件不符，已停止写入。");
+            }
+            callback(a);
+          });
+        });
+      });
+    }
+    function history(limit=30,beforeVersion=Infinity) {
+      if (!Number.isSafeInteger(limit) || limit < 1) return Promise.reject(Error("历史页数无效。"));
+      return transaction(db,["hands"],"readonly",(tx,done,guard) => {
+        const result = [];
+        const request = tx.objectStore("hands").index("revision").openCursor(rangeBefore(beforeVersion),"prev");
+        request.onsuccess = guard(() => {
+          const cursor = request.result;
+          if (cursor) result.push(cursor.value);
+          if (cursor && result.length < limit) cursor.continue();
+          else done(result);
+        });
+      });
+    }
+    // Preserve request identity even if the caller changes its form controls during the transaction.
+    function execute(input) {
+      const encoded = JSON.stringify(input,(_,value) =>
+        value && typeof value === "object" && !Array.isArray(value)
+          ? Object.fromEntries(Object.keys(value).sort().map(k => [k,value[k]])) : value);
+      const c = JSON.parse(encoded);
+      return transaction(db,[...core,"learning"],"readwrite",(tx,done,guard) => {
+        const commands = tx.objectStore("commands"), account = tx.objectStore("account");
+        const prior = commands.get(c.commandId);
+        prior.onsuccess = guard(() => {
+          loadAccount(tx,guard,a => {
+            if (prior.result) {
+              if (prior.result.encoded !== encoded) throw Error("命令标识已用于其他操作。");
+            } else {
+              const {events,record} = session.apply(a,c);
+              // add() rejects duplicated financial events or hands and rolls back all associated writes.
+              for (const e of events) tx.objectStore("events").add(e);
+              if (record) {
+                tx.objectStore("hands").add(record);
+                if (record.autoReviewReason) tx.objectStore("learning").add({id:record.id,version:record.version});
+              }
+              commands.add({commandId:c.commandId,encoded,version:a.version});
+              account.put(a,"active");
+            }
+            done(session.project(a));
+          });
+        });
+      });
+    }
+    function mark(id,flag=true) {
+      return transaction(db,["hands","learning"],"readwrite",(tx,done,guard) => {
+        const read = tx.objectStore("hands").get(id);
+        read.onsuccess = guard(() => {
+          if (!read.result) throw Error("找不到已结算的牌局。");
+          const learning = tx.objectStore("learning");
+          if (flag) learning.put({id,version:read.result.version});
+          else learning.delete(id);
+          done(!!flag);
+        });
+      });
+    }
+    function mistakes() {
+      return transaction(db,["hands","learning"],"readonly",(tx,done,guard) => {
+        const ids = tx.objectStore("learning").getAll();
+        ids.onsuccess = guard(() => {
+          const sorted = ids.result.sort((a,b) => b.version-a.version);
+          const result = [];
+          for (const {id} of sorted) {
+            const read = tx.objectStore("hands").get(id);
+            read.onsuccess = guard(() => {
+              if (!read.result) throw Error("学习记录缺少对应牌局。");
+              result.push(read.result);
+            });
+          }
+          done(result);
+        });
+      });
+    }
+    function read() {
+      return transaction(db,["account","hands","events"],"readonly",(tx,done,guard) =>
+        loadAccount(tx,guard,a => done(session.project(a))));
+    }
+    return {read,
+      execute,history,hand:id => fetchOne("hands",id),mark,mistakes,close:() => db.close()};
+  }
+  function open() {
+    return new Promise((resolve,reject) => {
+      const request = indexedDB.open(name,version);
+      let failure;
+      request.onupgradeneeded = event => {
+        try {migrate(request,event.oldVersion);}
+        catch (error) {failure=error;request.transaction.abort();}
+      };
+      request.onblocked = () => {
+        failure = Error("请关闭旧版本的对战页面，然后重新打开。");
+        reject(failure);
+      };
+      request.onerror = () => reject(failure || request.error || Error("无法打开对战数据。"));
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => db.close();
+        if (failure) db.close();
+        else resolve(api(db));
+      };
+    });
+  }
+  return {open};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = BattleStore;

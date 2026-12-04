@@ -1,26 +1,71 @@
-platform,build,input,effective_combos,cached_rows,elapsed_ms,max_engine_chunk_ms,max_ui_frame_gap_ms,cancel_handler_ms,peak_rss_kib,memory_scope
-Windows x64 Node v24.16.0,source,uniform cold,1035,0,53.085,5.701,,,47612,whole Node process
-Windows x64 Node v24.16.0,source,uniform cold,1035,0,25.563,2.112,,,45456,whole Node process
-Windows x64 Node v24.16.0,source,uniform cold,1035,0,25.394,2.346,,,45340,whole Node process
-Windows x64 Node v24.16.0,source,uniform cold,1035,0,32.816,3.395,,,45544,whole Node process
-Windows x64 Node v24.16.0,source,uniform cold,1035,0,28.127,2.583,,,45448,whole Node process
-Chrome/157.0.8103.79,source,weighted cold,2,0,10.3,,7,,,not sampled per request
-Chrome/157.0.8103.79,source,weights only,2,2,11.8,,7,,,not sampled per request
-Chrome/157.0.8103.79,source,expand to uniform,1035,2,45.2,,8.3,,,not sampled per request
-Chrome/157.0.8103.79,source,cancel after exact progress,1035,0,16.2,,7,0.2,,not sampled per request
-Chrome/157.0.8103.79,source,uniform cold,1035,0,44.7,,7.1,,,not sampled per request
-Chrome/157.0.8103.79,source,current tie,1,1,12,,7.2,,,not sampled per request
-Edg/157.0.4341.60,v3 APK assets,weighted cold,2,0,11.8,,6.9,,,not sampled per request
-Edg/157.0.4341.60,v3 APK assets,weights only,2,2,11.8,,6.4,,,not sampled per request
-Edg/157.0.4341.60,v3 APK assets,expand to uniform,1035,2,45,,7,,,not sampled per request
-Edg/157.0.4341.60,v3 APK assets,cancel after exact progress,1035,0,16.8,,7,0.2,,not sampled per request
-Edg/157.0.4341.60,v3 APK assets,uniform cold,1035,0,45.6,,7,,,not sampled per request
-Edg/157.0.4341.60,v3 APK assets,current tie,1,1,10,,6.6,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,weighted cold,2,0,125.8,,50.5,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,weights only,2,2,150,,50,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,expand to uniform,1035,2,518.9,,83.23,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,cancel after exact progress,1035,0,182.3,,33.4,0.9,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,uniform cold,1035,0,359.8,,122,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,current tie,1,1,133.1,,33.3,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,recompute after foreground,1,1,136.3,,33.3,,,not sampled per request
-Android 15 API 35 x86_64 AVD,v3 debug signed APK,all scenarios before cold restart,,,,,,,242760,app PID high-water RSS; excludes isolated renderer
+platform,build,input,effective_combos,cached_rows,elapsed_ms,max_engine_chunk_ms,max_ui_frame_gap_ms,cancel_handler_ms,peak_rss_kib,memory_scope,range_per_seat,repeat,iterations,target_pot_fraction,measured_pot_fraction,solver_prep_ms,cfr_ms_per_iter,ev_and_both_br_ms_per_evaluation,pause_ms,resume_to_progress_ms,status
+Windows x64 Node v24.16.0,source,uniform cold,1035,0,53.085,5.701,,,47612,whole Node process,,,,,,,,,,,
+Windows x64 Node v24.16.0,source,uniform cold,1035,0,25.563,2.112,,,45456,whole Node process,,,,,,,,,,,
+Windows x64 Node v24.16.0,source,uniform cold,1035,0,25.394,2.346,,,45340,whole Node process,,,,,,,,,,,
+Windows x64 Node v24.16.0,source,uniform cold,1035,0,32.816,3.395,,,45544,whole Node process,,,,,,,,,,,
+Windows x64 Node v24.16.0,source,uniform cold,1035,0,28.127,2.583,,,45448,whole Node process,,,,,,,,,,,
+Chrome/157.0.8103.79,source,weighted cold,2,0,10.3,,7,,,not sampled per request,,,,,,,,,,,
+Chrome/157.0.8103.79,source,weights only,2,2,11.8,,7,,,not sampled per request,,,,,,,,,,,
+Chrome/157.0.8103.79,source,expand to uniform,1035,2,45.2,,8.3,,,not sampled per request,,,,,,,,,,,
+Chrome/157.0.8103.79,source,cancel after exact progress,1035,0,16.2,,7,0.2,,not sampled per request,,,,,,,,,,,
+Chrome/157.0.8103.79,source,uniform cold,1035,0,44.7,,7.1,,,not sampled per request,,,,,,,,,,,
+Chrome/157.0.8103.79,source,current tie,1,1,12,,7.2,,,not sampled per request,,,,,,,,,,,
+Edg/157.0.4341.60,v3 APK assets,weighted cold,2,0,11.8,,6.9,,,not sampled per request,,,,,,,,,,,
+Edg/157.0.4341.60,v3 APK assets,weights only,2,2,11.8,,6.4,,,not sampled per request,,,,,,,,,,,
+Edg/157.0.4341.60,v3 APK assets,expand to uniform,1035,2,45,,7,,,not sampled per request,,,,,,,,,,,
+Edg/157.0.4341.60,v3 APK assets,cancel after exact progress,1035,0,16.8,,7,0.2,,not sampled per request,,,,,,,,,,,
+Edg/157.0.4341.60,v3 APK assets,uniform cold,1035,0,45.6,,7,,,not sampled per request,,,,,,,,,,,
+Edg/157.0.4341.60,v3 APK assets,current tie,1,1,10,,6.6,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,weighted cold,2,0,125.8,,50.5,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,weights only,2,2,150,,50,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,expand to uniform,1035,2,518.9,,83.23,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,cancel after exact progress,1035,0,182.3,,33.4,0.9,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,uniform cold,1035,0,359.8,,122,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,current tie,1,1,133.1,,33.3,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,recompute after foreground,1,1,136.3,,33.3,,,not sampled per request,,,,,,,,,,,
+Android 15 API 35 x86_64 AVD,v3 debug signed APK,all scenarios before cold restart,,,,,,,242760,app PID high-water RSS; excludes isolated renderer,,,,,,,,,,,
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,60,,449.882,,,,58940,whole child high-water including warmup,8,1,16384,0.001,0.0008196883882632733,0.5891,0.02549,2.3971,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,60,,59.511,,,,59156,whole child high-water including warmup,8,1,1024,0.001,0.0009855469834826635,2.3929,0.03757,3.2689,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,60,,46.519,,,,59116,whole child high-water including warmup,8,2,1024,0.001,0.0009855469834826635,0.5044,0.03153,2.4042,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,60,,435.064,,,,58656,whole child high-water including warmup,8,2,16384,0.001,0.0008196883882632733,1.9905,0.02467,2.2105,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,60,,415.22,,,,59248,whole child high-water including warmup,8,3,16384,0.001,0.0008196883882632733,1.3465,0.02345,2.3189,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,60,,49.43,,,,59412,whole child high-water including warmup,8,3,1024,0.001,0.0009855469834826635,0.7146,0.03199,2.8579,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,930,,3227.869,,,,66784,whole child high-water including warmup,32,1,8192,0.001,0.0008057477680240765,1.5502,0.37846,14.1992,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,930,,516.201,,,,66888,whole child high-water including warmup,32,1,1024,0.001,0.0005067222676735029,3.2698,0.4231,15.2319,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,930,,503.677,,,,66808,whole child high-water including warmup,32,2,1024,0.001,0.0005067222676735029,1.9643,0.4146,14.8211,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,930,,3035.591,,,,66904,whole child high-water including warmup,32,2,8192,0.001,0.0008057477680240765,1.3699,0.35574,14.0329,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,930,,3060.96,,,,66564,whole child high-water including warmup,32,3,8192,0.001,0.0008057477680240765,1.7753,0.35857,14.1801,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,930,,486.959,,,,66796,whole child high-water including warmup,32,3,1024,0.001,0.0005067222676735029,2.4489,0.40176,14.0579,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,3768,,12360.388,,,,97752,whole child high-water including warmup,64,1,8192,0.001,0.000695402039148405,4.833,1.45777,48.0865,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,3768,,3356.913,,,,85588,whole child high-water including warmup,64,1,2048,0.001,0.0003487775838042495,4.4978,1.49041,48.598,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,3768,,3483.609,,,,81868,whole child high-water including warmup,64,2,2048,0.001,0.0003487775838042495,3.8116,1.54768,49.8065,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,3768,,13150.737,,,,96540,whole child high-water including warmup,64,2,8192,0.001,0.000695402039148405,3.2254,1.55617,47.2186,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-cfr-v1,river solve,3768,,13495.663,,,,97120,whole child high-water including warmup,64,3,8192,0.001,0.000695402039148405,4.6566,1.59587,49.0737,,,converged
+win32 10.0.26200 x64 Node v24.16.0,simultaneous-dcfr-v1,river solve,3768,,3318.171,,,,86292,whole child high-water including warmup,64,3,2048,0.001,0.0003487775838042495,4.0343,1.48266,44.9145,,,converged
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,8,1,128,1e-12,,,,,5,184.1,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0,,not measured,8,2,128,1e-12,,,,,5.9,189.4,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,8,3,128,1e-12,,,,,4.7,168.9,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,32,1,64,1e-12,,,,,33.1,203,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,32,2,64,1e-12,,,,,46.4,209.1,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,32,3,55,1e-12,,,,,42.3,200,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0,,not measured,64,1,22,1e-12,,,,,79.2,240.9,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,64,2,25,1e-12,,,,,76.3,251.1,resumed then cancelled
+Chrome 158.0.8127.37,simultaneous-dcfr-v1,real offline Worker lifecycle,,,,,,0.1,,not measured,64,3,23,1e-12,,,,,81.3,228.9,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,169.6,,,,,not measured,8,1,1024,0.001,0.0009855469834826635,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,1.1,,not measured,8,1,128,1e-12,,,,,15.9,202.2,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,164.4,,,,,not measured,8,2,1024,0.001,0.0009855469834826635,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.2,,not measured,8,2,64,1e-12,,,,,16.2,228.6,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,165,,,,,not measured,8,3,1024,0.001,0.0009855469834826635,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.3,,not measured,8,3,64,1e-12,,,,,1.4,213.7,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,1039.5,,,,,not measured,32,1,1024,0.001,0.0005067222676735029,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.3,,not measured,32,1,25,1e-12,,,,,105.4,303.2,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,943.3,,,,,not measured,32,2,1024,0.001,0.0005067222676735029,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.4,,not measured,32,2,21,1e-12,,,,,101,304.4,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,942.6,,,,,not measured,32,3,1024,0.001,0.0005067222676735029,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.3,,not measured,32,3,9,1e-12,,,,,83,296,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,5461.2,,,,,not measured,64,1,2048,0.001,0.0003487775838042495,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.2,,not measured,64,1,6,1e-12,,,,,185.3,344.2,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,5452.8,,,,,not measured,64,2,2048,0.001,0.0003487775838042495,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,1.2,,not measured,64,2,9,1e-12,,,,,164.9,375,resumed then cancelled
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker 15s budget,,,5173.4,,,,,not measured,64,3,2048,0.001,0.0003487775838042495,,,,,,converged
+Android 15 API35 WebView 124.0.6367.219 (WHPX AVD),simultaneous-dcfr-v1,offline river Worker lifecycle,,,,,,0.4,,not measured,64,3,7,1e-12,,,,,183.4,367.4,resumed then cancelled

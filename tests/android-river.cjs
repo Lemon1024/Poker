@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const {measuredDeck,checkGrid,solve,rootResponses} = require('./river-v6-browser.cjs');
-const equal = require('../poker_mobile_codex_plan/fixtures/gto_river_small_v1.json');
-const weighted = require('../poker_mobile_codex_plan/fixtures/gto_river_weighted_v1.json');
+const equal = require('../docs/archive/poker_mobile_codex_plan/fixtures/gto_river_small_v1.json');
+const weighted = require('../docs/archive/poker_mobile_codex_plan/fixtures/gto_river_weighted_v1.json');
 
 // The CSS boxes and touch events come from the installed Android WebView.
 module.exports = async function verifyRiver({js,p,scenario,report,setViewport}) {
