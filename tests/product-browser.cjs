@@ -11,11 +11,14 @@ fs.mkdirSync(output, {recursive: true});
 process.env.TEMP = process.env.TMP = process.env.TMPDIR = output;
 const {chromium} = require(process.env.POKER_PLAYWRIGHT || "playwright");
 const report = {viewports: [], flows: [], errors: [], external: []};
-const viewports = [[320, 568], [360, 640], [390, 844], [412, 915], [768, 1024], [915, 412]];
+const viewports = [[320, 568], [320, 640], [360, 780], [430, 932], [1366, 768], [360, 640], [390, 844], [412, 915], [768, 1024], [915, 412]];
 const url = value => new URL(value, entry).href;
 const nav = page => page.getByRole("navigation", {name: "主导航"});
 const navItem = (page, name) => nav(page).getByRole("link", {name, exact: true});
-const readyHome = page => page.locator("#home-setup").waitFor();
+async function readyHome(page) {
+  await page.waitForFunction(() => !document.querySelector("#home-setup").hidden);
+  if (!await page.locator("#play").evaluate(node=>node.open)) await page.locator("#play summary").click();
+}
 const readyProfile = page => page.waitForFunction(() => {
   const wallet = document.getElementById("profile-wallet");
   return wallet && wallet.textContent !== "—";
@@ -43,6 +46,7 @@ function snapshot(page) {
 
 async function activeNav(page, label) {
   const current = nav(page).locator("[aria-current=page]");
+  await current.first().waitFor();
   assert.equal(await current.count(), 1);
   assert.equal(await current.textContent(), label);
   assert.deepEqual(await nav(page).getByRole("link").allTextContents(), ["首页", "GTO", "我的"]);
@@ -66,6 +70,17 @@ async function responsive(browser) {
       await page.goto(entry.href);
       await readyHome(page);
       await activeNav(page, "首页");
+      for(const id of ["open-fixed","open-strategy"])assert.ok(await page.locator("#"+id).isVisible());
+      if(width===390){
+        await page.locator("#open-fixed").click();
+        assert.equal(await page.locator("#mode-fixed").getAttribute("aria-pressed"),"true");
+        await page.locator("#mode-range").click();
+        await page.goBack();
+        await page.locator("#open-strategy").click();
+        await page.waitForURL(/strategy\/index.html/);
+        await page.goBack();
+        await readyHome(page);
+      }
       assert.equal(await page.locator(".home-room").count(), 6);
       assert.equal(await page.locator(".product-brand img").evaluate(img => img.complete && img.naturalWidth > 0), true);
       await shot(page, `home-${width}x${height}.png`);
@@ -98,7 +113,7 @@ async function productFlow(browser) {
     await readyHome(page);
     const initial = await snapshot(page);
     assert.deepEqual([initial.wallet, initial.grants, initial.hands, initial.session], [200, 200, 0, null]);
-    await page.getByText("第六场", {exact: true}).click();
+    await page.getByText("大师场", {exact: true}).click();
     assert.equal(await button(page, "开始对战").isDisabled(), true);
     assert.equal(await button(page, "领取起步筹码").isVisible(), false);
     await page.getByText("新手场", {exact: true}).click();
@@ -106,6 +121,7 @@ async function productFlow(browser) {
     await page.getByText("挑战", {exact: true}).click();
     await navItem(page, "我的").click();
     await readyProfile(page);
+    await page.locator("#profile-edit").click();
     await page.getByRole("textbox", {name: "用户名"}).fill("<b>青竹</b>");
     await button(page, "保存用户名").click();
     await accept(page, "#profile-name", "<b>青竹</b>");
@@ -134,7 +150,10 @@ async function productFlow(browser) {
     await button(page, "开始发牌").click();
     await page.locator('[data-testid="battle-fold"]:enabled').waitFor();
     assert.equal(await nav(page).isVisible(), false);
-    await page.getByText("<b>青竹</b>", {exact: true}).first().waitFor();
+    const hero = page.locator(".battle-hero-seat .battle-seat-button");
+    await hero.waitFor();
+    assert.equal((await hero.getAttribute("aria-label")).split("，")[0], "<b>青竹</b>");
+    assert.equal(await hero.locator("b").count(), 0);
     const active = await snapshot(page);
 
     await navItem(other, "我的").click();
@@ -234,6 +253,7 @@ async function shortBuyIn(browser) {
       };
     }));
     await page.reload();
+    await readyHome(page);
     await button(page, "剩余筹码入场").waitFor();
     assert.equal(await page.locator("#home-buyin").textContent(), "本次带入 137");
     assert.equal(await button(page, "领取起步筹码").isVisible(), false);

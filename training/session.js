@@ -270,6 +270,6 @@ const TrainingSession = (() => {
   }
 
   return {key,spots,questionKey,sameSpot,getSpot,grade,fresh,start,submit,next,read,write,ongoing,resumeLabel,sourceKind,
-    learning,reviewQueue,handGroup,migrate,validQuestion};
+    learning,reviewQueue,handGroup,migrate,validQuestion,isUnavailable:state=>protectedStates.has(state)};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = TrainingSession;

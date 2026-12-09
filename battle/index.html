@@ -15,13 +15,24 @@
   <script defer src="../web/player-profile.js"></script>
   <script defer src="../web/equity.js"></script>
   <script defer src="../preflop/ranges.js"></script>
+  <script defer src="../preflop/nine-handed-teaching.js"></script>
   <script defer src="../preflop/library.js"></script>
   <script defer src="config.js"></script>
   <script defer src="engine.js"></script>
   <script defer src="preflop-policy.js"></script>
   <script defer src="review.js"></script>
   <script defer src="showdown-policy.js"></script>
+  <script defer src="board-texture.js"></script>
+  <script defer src="bluff-policy.js"></script>
+  <script defer src="opponent-model.js"></script>
+  <script defer src="../strategy/local-model.js"></script>
+  <script defer src="../strategy/local-results.js"></script>
+  <script defer src="river-policy.js"></script>
+  <script defer src="response-model.js"></script>
   <script defer src="bots.js"></script>
+  <script defer src="stable-bots.js"></script>
+  <script defer src="value-bots.js"></script>
+  <script defer src="value-release.js"></script>
   <script defer src="session.js"></script>
   <script defer src="store.js"></script>
   <script defer src="river.js"></script>
@@ -33,10 +44,10 @@
   <script defer src="motion.js"></script>
   <script defer src="ui.js"></script>
 </head>
-<body data-page="home" class="product-page battle-page">
+<body data-page="home" class="poker-app product-page battle-page">
   <header class="topbar"><div class="frame topbar-inner">
     <a class="brand" href="../index.html"><img class="product-brand-icon" src="../assets/brand/favicon.svg" alt="" width="32" height="32">德扑训练营</a>
-    <nav aria-label="对战导航"><button id="lobby-nav" type="button">大厅</button><button id="history-nav" type="button">牌局记录</button></nav>
+    <nav aria-label="对战导航"><button id="lobby-nav" type="button">对战大厅</button></nav>
   </div></header>
   <main class="frame battle-frame">
     <p id="notice" role="status" aria-live="polite"></p>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>GTO 策略库 · 德扑训练营</title>
+  <title>GTO 策略 · 德扑训练营</title>
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../web/style.css">
   <link rel="stylesheet" href="../web/camp.css">
@@ -13,118 +13,41 @@
   <script defer src="../web/navigation.js"></script>
   <script defer src="ranges.js"></script>
   <script defer src="advice.js"></script>
+  <script defer src="nine-handed-teaching.js"></script>
   <script defer src="library.js"></script>
-  <script defer src="strategy-data.js"></script>
-  <script defer src="public-examples.js"></script>
   <script defer src="ui.js"></script>
 </head>
-<body class="product-page gto-page" data-page="gto">
+<body class="poker-app product-page gto-page" data-page="gto">
   <header class="topbar"><div class="frame topbar-inner">
-    <a class="product-brand" href="../index.html"><img src="../assets/brand/favicon.svg" width="32" height="32" alt="">德扑训练营</a>
+    <div><h1>GTO 策略</h1><small>翻前教学参考 · 非求解器输出</small></div>
     <a id="preflop-home" class="quiet-button" href="../index.html">返回首页</a>
   </div></header>
   <main class="frame">
-    <div class="intro preflop-intro">
-      <div><span class="preflop-eyebrow">STRATEGY STUDY</span><h1>策略学习</h1><p>选位置与手牌，查看 Fold / Call / Raise 的频率和 EV。</p></div>
-      <span class="preflop-data-label" id="preflop-data-label">教学参考</span>
-    </div>
-    <div class="product-actions" data-local-river-link><a class="product-button" id="preflop-river-study" href="../strategy/learn.html">河牌策略与本地求解 →</a></div>
-    <section class="panel preflop-controls" aria-label="设置翻前局面">
-      <div class="preflop-setup">
-        <div class="preflop-size" role="group" aria-label="桌型">
-          <button type="button" data-size="6" aria-pressed="true">6 人桌</button>
-          <button type="button" data-size="9" aria-pressed="false">9 人桌</button>
-        </div>
-        <div class="preflop-fields">
-          <label>场景<select id="preflop-mode">
-            <option value="open">主动开池</option>
-            <option value="vsOpen">面对开池</option>
-            <option value="vsThreeBet">面对 3-bet</option>
-          </select></label>
-          <label>我的位置<select id="preflop-hero"></select></label>
-          <label id="preflop-opponent-field" hidden><span id="preflop-opponent-label">对手位置</span>
-            <select id="preflop-opponent"></select></label>
-        </div>
-        <p id="preflop-line" aria-live="polite"></p>
-        <p id="preflop-current-conditions" class="hint"></p>
+    <p id="legacy-note" role="status" hidden>旧来源链接已切换至内置教学，未加载公开案例或导入结果。</p>
+    <section aria-label="设置翻前局面">
+      <div class="preflop-size"><button data-size="6">六人桌</button><button data-size="9">九人桌</button></div>
+      <div class="scenes"><button data-mode="open">无人入池</button><button data-mode="vsOpen">面对加注</button><button data-mode="vsThreeBet">面对再加注</button></div>
+      <div class="roles">
+        <label>我<select id="preflop-hero" aria-label="我的位置"></select></label>
+        <label id="preflop-opponent-field">对手<select id="preflop-opponent"></select></label>
       </div>
-      <div class="preflop-position-map">
+      <details id="position-map"><summary id="preflop-line"></summary>
         <div id="preflop-table" role="group" aria-label="点选我的位置"></div>
-        <p class="preflop-position-key"><span><i></i>我的位置</span><span><i></i>对手位置</span></p>
-      </div>
+        <p id="seat-rule"></p>
+        <p>翻前从 UTG 顺时针行动。翻后从庄家左侧第一名仍在局中的玩家开始，BB 对 SB 时 BB 后行动。</p>
+      </details>
+      <p id="role-note"></p>
     </section>
-    <section class="preflop-data-pickers" aria-label="策略数据选择">
-      <label>策略来源<select id="preflop-source-select"><option value="">内置教学参考 · 暂无频率 / EV</option></select></label>
-      <label id="preflop-node-field" hidden>具体节点<select id="preflop-node-select"></select></label>
-      <button type="button" id="preflop-import-trigger" class="quiet-button">导入策略数据</button>
+    <section class="matrix-panel" aria-label="起手牌矩阵">
+      <div id="preflop-matrix" role="grid" aria-label="169 种起手牌"></div>
+      <div class="key"><span data-mark="raise">加注</span><span data-mark="call">跟注</span><span data-mark="fold">弃牌</span><span data-mark="outside">未开池</span><span>◥ 可选</span></div>
+      <small>T = 10　s = 同花　o = 不同花</small>
     </section>
-    <div id="preflop-public-quick" class="preflop-public-quick" role="group" aria-label="公开策略案例"></div>
-    <div class="preflop-workspace">
-      <section class="panel preflop-range" aria-labelledby="preflop-range-title">
-        <div class="preflop-range-heading">
-          <h2 id="preflop-range-title">起手牌矩阵</h2>
-          <label class="preflop-search" id="preflop-search-field"><span class="preflop-sr-only">快速查牌</span>
-            <input id="preflop-search" type="search" placeholder="99 / A5s / AKo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        </div>
-        <p id="preflop-unavailable" role="status" hidden></p>
-        <div id="preflop-range-content">
-          <p id="preflop-key" class="hint"></p>
-          <details class="preflop-filters">
-            <summary>筛选高亮</summary>
-            <div class="preflop-fields">
-              <label>行动<select id="preflop-action"></select></label>
-              <label>教学分档<select id="preflop-frequency">
-                <option value="both">首选与备选</option><option value="high">仅首选</option><option value="low">仅备选</option>
-              </select></label>
-            </div>
-          </details>
-          <div id="preflop-summary" aria-live="polite"><strong></strong><span></span></div>
-          <div id="preflop-matrix" role="group" aria-label="169 种起手牌"></div>
-        </div>
-      </section>
-      <div class="range-sidebar">
-        <section class="panel preflop-detail" id="preflop-detail" aria-labelledby="preflop-detail-title">
-          <div class="preflop-detail-heading"><div><span class="preflop-eyebrow">SELECTED HAND</span><h2 id="preflop-detail-title">手牌动作详情</h2></div>
-            <label class="hand-select"><span class="preflop-sr-only">所选手牌</span><select id="preflop-hand"></select></label>
-          </div>
-          <p id="preflop-value-status" class="hint" aria-live="polite">当前教学数据没有求解频率和 EV。</p>
-          <table class="preflop-action-values" aria-label="所选手牌的动作频率与EV">
-            <thead><tr><th scope="col">动作</th><th scope="col">频率</th><th scope="col">EV <small>(BB)</small></th><th scope="col" class="preflop-availability-heading">状态</th></tr></thead>
-            <tbody id="preflop-numeric-actions">
-              <tr data-action="fold"><th scope="row"><i></i><span>Fold <small>弃牌</small></span></th><td data-field="frequency">—</td><td data-field="ev">—</td><td data-field="availability">暂无数据</td></tr>
-              <tr data-action="call"><th scope="row"><i></i><span>Call <small>跟注</small></span></th><td data-field="frequency">—</td><td data-field="ev">—</td><td data-field="availability">当前不可选</td></tr>
-              <tr data-action="raise"><th scope="row"><i></i><span>Raise <small>加注</small></span></th><td data-field="frequency">—</td><td data-field="ev">—</td><td data-field="availability">暂无数据</td></tr>
-            </tbody>
-          </table>
-          <p class="preflop-value-foot">“—”表示缺失或不适用，真实的 0 会显示为 0。不会从教学分档推算频率或 EV。</p>
-          <details id="preflop-teaching" class="preflop-teaching" open>
-            <summary>内置教学参考</summary>
-            <div aria-live="polite"><ul id="preflop-tiers"></ul><p id="preflop-reason"></p></div>
-            <a class="preflop-practice" id="preflop-practice" href="../training/index.html">练这个局面 →</a>
-            <p id="preflop-practice-note" class="hint" hidden>九人场景练习暂未收录。</p>
-            <details class="preflop-coverage-details"><summary>查看教学范围覆盖</summary><div id="preflop-coverage" aria-live="polite"></div></details>
-          </details>
-          <details id="preflop-conditions">
-            <summary>条件与数据来源</summary>
-            <dl id="preflop-metadata"></dl>
-          </details>
-        </section>
-        <section class="panel compare-panel" id="preflop-compare" hidden aria-labelledby="compare-title">
-          <h2 id="compare-title">位置对照</h2>
-          <label>对照位置<select id="preflop-compare-opponent"></select></label>
-          <div id="preflop-compare-cards" class="compare-cards"></div>
-        </section>
-      </div>
-    </div>
-    <details class="panel preflop-import-manager" id="preflop-import-manager">
-      <summary>导入与管理策略数据</summary>
-      <p>导入你有权使用的策略 JSON。数据会保存在本机；文件需包含完整节点条件、来源、1326 个组合的到达权重、动作频率与 EV。</p>
-      <p>导入检查确认格式与条件一致，不证明来源的求解质量。节点缺失时不会套用其他位置的数据。</p>
-      <input type="file" id="preflop-import-file" accept=".json,application/json" aria-label="选择策略 JSON 文件">
-      <button type="button" id="preflop-remove-data" class="quiet-button" disabled>移除所选导入数据</button>
-      <p id="preflop-import-status" role="status" aria-live="polite"></p>
-    </details>
-    <p class="hint preflop-foot">教学范围表 <span id="preflop-version">1.0.0</span></p>
+    <section id="preflop-detail">
+      <div aria-live="polite"><h2 id="preflop-identity"></h2><strong id="preflop-summary"></strong><p id="preflop-reason"></p></div>
+      <a id="preflop-practice" class="product-button">练这个局面 →</a>
+      <p id="preflop-practice-note">九人教学，暂无对应练习</p>
+    </section>
   </main>
   <nav class="product-nav" data-product-nav data-root="../" aria-label="主导航"></nav>
 </body>

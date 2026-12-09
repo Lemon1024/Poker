@@ -20,7 +20,7 @@
 
   function selectView(view) {
     for (const name of ["hub","map","setup","question","summary","review","switch","history"]) $(name).hidden = name !== view;
-    $("count").textContent = String(session.reviewQueue(state).length);
+    $("count").textContent = session.isUnavailable(state)?"—":String(session.reviewQueue(state).length);
     document.body.dataset.trainingView=view;
   }
   function refresh() {
@@ -74,37 +74,59 @@
     if (text !== undefined) node.textContent=text;
     return node;
   }
-  function displayHub() {
+  let hubRequest=0;
+  async function displayHub() {
+    const request=++hubRequest;
     selectView("hub");
-    const data=TrainingMap.progress(state), due=session.reviewQueue(state).length;
-    $("total-answers").textContent=data.answers.toLocaleString("zh-CN");
-    $("mastered-count").textContent=data.mastered+" / "+data.total;
-    $("due-count").textContent=due;
-    const running=session.ongoing(state.round);
-    $("resume-panel").hidden=!running;
-    if (running) {
-      const r=state.round, label={mixed:"混合快练",fixed:spotName(r.questions[0]),weak:"弱项训练",review:"错题复练"}[r.type];
-      $("resume-info").textContent=label+" · 第 "+(r.index+1)+" / "+r.questions.length+" 手";
+    $("more").open=false;
+    $("resume-panel").hidden=$("quick-start").hidden=$("read-error").hidden=true;
+    const unavailable=session.isUnavailable(state);
+    if(unavailable){
+      $("storage-note").hidden=false;
+      $("storage-note").textContent="翻前教学存档暂不可读，原记录已保留。请重新打开页面后重试。";
     }
-    $("review-preview").textContent=due ? due+" 手牌等待复习" : "暂无待复习手牌，继续积累练习";
-    const weak=[...session.learning(state).values()].filter(item=>item.misses).length;
-    $("hub-weak").disabled=!weak;
-    $("weak-preview").textContent=weak ? "根据 "+weak+" 道曾答错手牌安排练习" : "有答题记录后，为你定位薄弱点";
-    $("phase-preview").replaceChildren(...TrainingMap.phases.map(phase=>{
-      const rows=[...data.entries.values()].filter(entry=>entry.node.mode===phase.id);
-      const done=rows.filter(entry=>entry.mastered).length;
-      const link=element("a","training-phase-card");link.href="#map";
-      link.onclick=()=>{mapPhase=phase.id;};
-      const number=element("span","training-phase-number",phase.number);
-      const content=element("div","training-phase-copy");
-      content.append(element("strong","",phase.name),element("span","",done+" / "+rows.length+" 已掌握"));
-      const meter=element("span","training-phase-meter");
-      meter.setAttribute("aria-hidden","true");
-      meter.style.setProperty("--phase-percent",Math.round(done/rows.length*100)+"%");
-      link.append(number,content,element("span","training-phase-arrow","→"),meter);
-      return link;
-    }));
+    const data=unavailable?null:TrainingMap.progress(state);
+    $("total-answers").textContent=data?data.answers.toLocaleString("zh-CN"):"—";
+    $("mastered-count").textContent=data?data.mastered+" / "+data.total:"—";
+    $("hub-weak").disabled=unavailable||![...session.learning(state).values()].some(item=>item.misses);
+    $("hub-weak").textContent=$("hub-weak").disabled?"弱项训练（暂无错题）":"弱项训练";
+    const rounds=[];
+    if (!unavailable && session.ongoing(state.round)) {
+      const r=state.round;
+      const label={mixed:"混合快练",fixed:spotName(r.questions[0]),weak:"弱项训练",review:"错题复练"}[r.type];
+      rounds.push({r,label,href:"#play"});
+    }
+    let saved;
+    try {saved=await ScenarioState.read();} catch {saved=null;}
+    if(request!==hubRequest || $("hub").hidden)return;
+    $("read-error").hidden=!!saved;
+    if(saved && ScenarioState.ongoing(saved)){
+      const r=saved.round,q=r.questions[r.index];
+      const title=Scenarios.families.find(f=>f.id===q?.familyId)?.title;
+      if(q && title && r.answers && ["action","frequency"].includes(r.mode)){
+        const street={flop:"翻牌",turn:"转牌",river:"河牌",preflop:"翻前"}[q.street];
+        rounds.push({r,label:[title,q.heroSeat,street].filter(Boolean).join(" · "),href:"scenario.html#play"});
+      }
+    }
+    const [latest,other]=rounds.sort((a,b)=>(b.r.started||0)-(a.r.started||0));
+    const quick=$("quick-start");
+    (latest?$("more").querySelector(".hub-tools"):$("launch")).append(quick);
+    quick.classList.toggle("t-primary",!latest);
+    quick.hidden=unavailable;
+    if(!latest)return;
+    const {r,label,href}=latest, count=r.questions.length;
+    $("resume-info").textContent=label+" · 已答 "+r.answers.length+" / "+count;
+    $("resume-progress").max=count;
+    $("resume-progress").value=r.answers.length;
+    $("resume").href=href;
+    $("other").hidden=!other;
+    if(other){
+      $("other").href=other.href;
+      $("other").textContent="继续另一轮 · "+other.label;
+    }
+    $("resume-panel").hidden=false;
   }
+  $("retry").onclick=displayHub;
   function displayMap() {
     selectView("map");
     const data=TrainingMap.progress(state);
@@ -388,7 +410,7 @@
     if (event.key === session.key || event.key === null) refresh();
   });
   window.addEventListener("pageshow",event=>{
-    if (event.persisted) refresh();
+    if (event.persisted && !refresh() && !$("hub").hidden) displayHub();
   });
   $("storage-note").textContent = "本机存储暂不可用，本次训练可继续，离开后可能无法恢复。";
   $("verdict").tabIndex = -1;

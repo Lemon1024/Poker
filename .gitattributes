@@ -1,0 +1,64 @@
+# The v11.3 asset manifests and frozen AI inputs hash the checked-out bytes.
+# Preserve their release line endings even when core.autocrlf changes.
+/*.html text eol=crlf
+assets/brand/favicon.svg text eol=lf
+data/training/*.js text eol=lf
+profile/*.html text eol=crlf
+profile/*.js text eol=crlf
+web/*.js text eol=lf
+web/*.css text eol=lf
+web/product.css text eol=crlf
+web/home.js text eol=crlf
+web/app.js text eol=crlf
+web/navigation.js text eol=crlf
+web/player-profile.js text eol=crlf
+preflop/*.js text eol=crlf
+preflop/index.html text eol=crlf
+preflop/strategy-data.js text eol=lf
+preflop/public-examples.js text eol=lf
+training/*.js text eol=lf
+training/*.css text eol=crlf
+training/index.html text eol=crlf
+training/scenario.html text eol=lf
+training/ui.js text eol=crlf
+training/scenario-ui.js text eol=crlf
+strategy/*.js text eol=lf
+strategy/*.css text eol=lf
+strategy/index.html text eol=crlf
+strategy/learn.html text eol=lf
+strategy/style.css text eol=crlf
+strategy/ui.js text eol=crlf
+battle/index.html text eol=crlf
+battle/style.css text eol=crlf
+battle/chips.css text eol=lf
+battle/*.js text eol=lf
+battle/config.js text eol=crlf
+battle/engine.js text eol=crlf
+battle/bots.js text eol=crlf
+battle/session.js text eol=crlf
+battle/store.js text eol=crlf
+battle/review.js text eol=crlf
+battle/preflop-policy.js text eol=crlf
+battle/showdown-policy.js text eol=crlf
+battle/table-view.js text eol=crlf
+battle/action-panel.js text eol=crlf
+battle/ui.js text eol=crlf
+tools/simulate-ai-population.cjs text eol=lf
+tools/ai-simulation-metrics.cjs text eol=lf
+tools/build_android.py text eol=lf
+tools/android_release.py text eol=crlf
+android/AndroidManifest.xml text eol=crlf
+android/res/**/*.xml text eol=lf
+android/src/**/*.java text eol=crlf
+
+# Two legacy assets mix LF and CRLF in the published package.
+web/backup.js -text -eol whitespace=cr-at-eol
+preflop/style.css -text whitespace=cr-at-eol
+
+# Only the JS references needed for offline tests are versioned here.
+.work/ai-quality-v2-baseline/**/*.js text eol=crlf
+.work/ai-quality-v2-baseline/web/equity.js text eol=lf
+.work/ai-quality-v2-baseline/battle/opponent-model.js text eol=lf
+.work/ai-quality-v2-baseline/battle/bluff-policy.js text eol=lf
+.work/ai-quality-v2-baseline/battle/board-texture.js text eol=lf
+.work/ai-quality-v21-baseline/battle/stable-bots.js text eol=lf

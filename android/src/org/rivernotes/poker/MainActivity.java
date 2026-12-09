@@ -195,9 +195,10 @@ public final class MainActivity extends Activity {
             if (!hasStrategy && (PREFLOP.equals(page) || TRAINING.equals(page))) {
                 view.evaluateJavascript("document.querySelectorAll('[data-local-river-link]').forEach(function(node){node.hidden=true;});", null);
             }
-            if (hasStrategy && HOME.equals(page)) {
+            if (!hasStrategy && HOME.equals(page)) {
                 view.evaluateJavascript("var link=document.getElementById('open-strategy');"
-                        + "if(link)link.hidden=false;", null);
+                        + "if(link){link.removeAttribute('href');link.setAttribute('aria-disabled','true');"
+                        + "link.querySelector('span').textContent='此精简版不含河牌研究';}", null);
             }
         }
 
@@ -230,12 +231,21 @@ public final class MainActivity extends Activity {
                 case "/training/scenario.css":
                 case "/battle/style.css":
                 case "/battle/chips.css":
+                case "/strategy/decision.css":
                 case "/strategy/style.css":
                 case "/strategy/learn.css": mime = "text/css"; break;
                 case "/preflop/ranges.js":
                 case "/battle/config.js":
                 case "/battle/engine.js":
+                case "/battle/board-texture.js":
+                case "/battle/bluff-policy.js":
+                case "/battle/opponent-model.js":
+                case "/battle/river-policy.js":
+                case "/battle/response-model.js":
                 case "/battle/bots.js":
+                case "/battle/stable-bots.js":
+                case "/battle/value-bots.js":
+                case "/battle/value-release.js":
                 case "/battle/preflop-policy.js":
                 case "/battle/showdown-policy.js":
                 case "/battle/session.js":
@@ -250,6 +260,7 @@ public final class MainActivity extends Activity {
                 case "/battle/appearance.js":
                 case "/battle/ui.js":
                 case "/preflop/advice.js":
+                case "/preflop/nine-handed-teaching.js":
                 case "/preflop/library.js":
                 case "/preflop/strategy-data.js":
                 case "/preflop/public-examples.js":
@@ -271,6 +282,7 @@ public final class MainActivity extends Activity {
                 case "/strategy/insights.js":
                 case "/strategy/runner.js":
                 case "/strategy/solver.js":
+                case "/strategy/decision.js":
                 case "/strategy/ui.js":
                 case "/strategy/learn.js":
                 case "/strategy/local-model.js":
@@ -295,6 +307,14 @@ public final class MainActivity extends Activity {
                 case "/battle/assets/avatars/avatar-10.webp":
                 case "/battle/assets/avatars/avatar-11.webp":
                 case "/battle/assets/avatars/avatar-12.webp":
+                case "/assets/profile/avatars/ace.webp":
+                case "/assets/profile/avatars/heart.webp":
+                case "/assets/profile/avatars/spade.webp":
+                case "/assets/profile/avatars/club.webp":
+                case "/assets/profile/avatars/diamond.webp":
+                case "/assets/profile/avatars/star.webp":
+                case "/assets/profile/avatars/crown.webp":
+                case "/assets/profile/avatars/moon.webp":
                 case "/battle/assets/avatars/hero.webp": mime = "image/webp"; break;
                 case "/assets/brand/favicon.svg": mime = "image/svg+xml"; break;
                 case "/favicon.ico": return emptyResponse(204, "No Content");

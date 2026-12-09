@@ -1,6 +1,6 @@
 # 翻前策略数据来源与 JSON 导入格式
 
-本格式用于「学」中的翻前策略查询。场景特训题包和自定义河牌模型分别使用[特训离线转移流程](../reports/scenario-training/IMPLEMENTATION.md)和[河牌模型输入](LOCAL_RIVER.md)，不能在这里导入。
+本文归档 v10 的导入格式和旧界面操作。v11 的「学」只显示内置定性教学，已移除导入与查询入口。既有数据仍保存在原库中。场景特训题包和自定义河牌模型分别使用[特训离线转移流程](../reports/scenario-training/IMPLEMENTATION.md)和[河牌模型输入](LOCAL_RIVER.md)，不能在这里导入。
 
 ## 三类来源
 

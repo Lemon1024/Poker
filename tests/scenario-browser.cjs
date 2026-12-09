@@ -26,7 +26,7 @@ async function run(browser) {
   await click("#entry-train");
   await $("#training-hub").waitFor();
   assert.equal(await $("#training-scenarios").count(),1,"lobby must have a visible scenario map entry");
-  await click("#training-build");
+  await click("#training-more>summary");await click("#training-build");
   assert.doesNotMatch(await $("#training-setup").innerText(),/可开到|加到/);
   await click("#training-setup-start");
   assert.equal(await $('#training-actions [data-move="raise"]').innerText(),"加注");
@@ -37,7 +37,7 @@ async function run(browser) {
   const original=await page.evaluate(()=>localStorage.getItem(TrainingSession.key));
   await click("#training-scenarios");
   await $("#map").waitFor();
-  assert.equal(await $("[data-family]").count(),12);
+  assert.equal(await $("[data-category]").count(),3);
   await shot("map");
   report.tests.push("首页到地图、旧翻前无推荐尺寸");
   const widths=[[320,568],[390,844],[430,932],[768,1024],[1366,768]];
@@ -69,6 +69,8 @@ async function run(browser) {
     await $("#map").waitFor();
   };
   const chapter=async(id="SRP-BTN-BB")=>{
+    if(id==="PF"){await click("[data-category=PF]");await $("#unit").waitFor();return;}
+    await click("[data-category='"+id.split("-")[0]+"']");
     await click('[data-family="'+id+'"]');
     await $("#chapter").waitFor();
   };
@@ -81,25 +83,17 @@ async function run(browser) {
   };
   const next=async()=>{await click("#next");await $("#feedback").waitFor({state:"detached"});};
   const state=()=>page.evaluate(()=>ScenarioState.read());
-  await layout("map","[data-family='SRP-BTN-BB']");
-  await $("#source").selectOption("6");
-  assert.equal(await $("[data-family='SRP-BTN-MP']").count(),0);
-  await $("#source").selectOption("9");
-  assert.equal(await $("[data-family]").count(),2);
+  await layout("map","[data-category=SRP]");
+  assert.equal(await $("#source,[data-pool],[data-heroview],[data-mode]").count(),0);
   await chapter("SRP-BTN-MP");
-  await $("#clear").waitFor();
-  await shot("missing");
-  await click("#clear");
-  await $("#source").selectOption("custom");
   await click("[data-heroview='OOP']");
-  await chapter("SRP-BTN-MP");
   assert.match(await $("#chapter").innerText(),/你在 LJ/);
   await click("[data-street=turn]");await start();
   assert.match(await $(".felt").innerText(),/我 · LJ/);
   assert.equal(await $(".board .card").count(),4);
   await end();
-  await click("[data-heroview='IP']");
   await chapter();
+  await click("[data-heroview='IP']");
   await click("[data-street=river]");
   await click("[data-count='20']");
   await $("#start").filter({hasText:"20 题"}).waitFor();
@@ -107,7 +101,7 @@ async function run(browser) {
   await layout("chapter","#start");await shot("chapter");
   await start();
   await layout("action","[data-move]");await shot("action");
-  report.tests.push("6/9 来源隔离、九人中位 LJ 转牌、10/20 题切换");
+  report.tests.push("无效标准来源隐藏、九人中位 LJ 转牌、10/20 题切换");
   const seen=new Set();
   for(let i=0;i<10;i++) {
     await $("[data-move]").first().waitFor();
@@ -140,7 +134,7 @@ async function run(browser) {
       const frozen=await state();
       await backMap();await page.reload();await $("#resume").waitFor();
       await shot("resume");
-      await chapter("3BP-BTN-BB");await click("#start");
+      await chapter("3BP-BTN-BB");await click("[data-street=river]");await click("#start");
       await $("#switch").waitFor();await click("#resume");
       await $("#progress").waitFor();assert.equal(await $("#progress").innerText(),"第 4 / 10 题");
       assert.deepEqual(await state(),frozen);
@@ -148,18 +142,18 @@ async function run(browser) {
   }
   await $("#summary").waitFor();
   assert.equal((await state()).events.length,10);
-  await click("#return");await chapter();
+  await click("#return");await chapter();await click("[data-street=river]");await click("#unit-settings>summary");
   await $("#review").selectOption("original");await start();
   assert.equal((await state()).round.review,true);
   await end();
   report.tests.push("10 题键盘作答、收藏复练、学习同源与返回、3/10 刷新恢复及切换确认");
-  await chapter();
+  await chapter();await click("[data-street=river]");await click("#unit-settings>summary");
   await $("#topic").selectOption("R08");await start();
   assert.deepEqual(await $("[data-move]").allTextContents(),["弃牌","跟注"]);
   assert.equal((await state()).round.questions[0].otherBB,0);
   await shot("all-in");
   await end();
-  await chapter();await $("#topic").selectOption("R02");await start();
+  await chapter();await click("[data-street=river]");await click("#unit-settings>summary");await $("#topic").selectOption("R02");await start();
   for(let i=0;i<9&&!await $("[data-move=raise]").count();i++){
     const id=(await state()).revision;await click("#skip");
     await page.waitForFunction(async rev=>(await ScenarioState.read()).revision>rev,id);
@@ -167,7 +161,7 @@ async function run(browser) {
   assert.equal(await $("[data-move=raise]").innerText(),"加注");
   await click("[data-move=raise]");await $("#feedback").waitFor();
   await exposed("#feedback");await shot("raise");await next();await end();
-  await chapter();await click("[data-street=flop]");
+  await chapter();await click("[data-street=flop]");await click("#unit-settings>summary");
   await $("#topic").selectOption("F01");await click("[data-mode=frequency]");
   await start();
   assert.equal(await $(".board .card").count(),3);

@@ -20,10 +20,6 @@
 .river-decision-inputs > * {min-width: 0}
 .river-decision-inputs select {padding-inline: 8px; font-size: 13px}
 .river-situation {display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 12px; background: #122d2a; border-radius: 9px}
-.river-situation > div > span {color: var(--product-muted); font-size: 12px}
-.river-cards {display: flex; gap: 4px}
-.river-card {min-width: 28px; padding: 4px; background: #eff4f2; border-radius: 4px; color: #15302a; font-weight: 800; text-align: center}
-.river-card[data-suit="d"], .river-card[data-suit="h"] {color: #a22b48}
 .river-situation-line {margin: 8px 0 12px; color: var(--product-muted); overflow-wrap: anywhere}
 .river-action-table {width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left}
 .river-action-table th, .river-action-table td {border-bottom: 1px solid var(--product-border); padding: 8px 4px}
@@ -41,3 +37,17 @@
 .river-drill-nav {margin-top: 12px}
 .river-learn [hidden] {display: none !important}
 .river-learn[data-river-mode="drill"] .river-decision {grid-row: 1}
+
+.river-learn-layout,.river-decision,.river-model {min-width:0; grid-template-columns:minmax(0,1fr)}
+#river-best,#river-breakdown h3 {font-size:18px; margin:12px 0 6px; color:#b8f0c9}
+#river-odds,#river-common,#river-values-note {margin:7px 0; line-height:1.6}
+#river-study .river-action-table :is(th,td) {white-space:normal; overflow-wrap:anywhere}
+@media(min-width:900px) {
+  .river-learn-layout {grid-template-columns:minmax(270px,1fr) minmax(0,2fr)}
+  .river-learn[data-river-mode="drill"] .river-decision {grid-column:2}
+}
+@media(max-width:440px) {
+  .river-decision-inputs {grid-template-columns:minmax(0,1fr)}
+  .river-learn .river-action-table {font-size:12px}
+  .river-learn .river-decision {padding:11px}
+}

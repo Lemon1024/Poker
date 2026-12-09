@@ -4,6 +4,7 @@ const Session = require("../battle/session.js");
 const Config = require("../battle/config.js");
 
 test("all six rooms play consecutive official hands at both table sizes in both modes",()=>{
+  assert.deepEqual(Config.rooms.map(r=>r.name),["新手场","基础场","进阶场","挑战场","精英场","大师场"]);
   assert.deepEqual(Config.rooms.map(r=>[r.sb,r.bb,r.buyIn,r.cap]),[
     [1,2,200,200],[2,4,400,400],[5,10,1000,1000],[10,20,2000,2000],[25,50,5000,5000],[50,100,10000,10000]]);
   assert.deepEqual([Config.ante,Config.rake],[0,0]);

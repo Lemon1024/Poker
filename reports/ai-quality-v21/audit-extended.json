@@ -1,0 +1,103 @@
+{
+  "signature": "a4d923cc34d282602c4623b4a6a3a68a1842de11f9ccc724ddb956e1a4a2cd89",
+  "stage": "extended",
+  "pairs": 800000,
+  "groupsChecked": 64,
+  "replayed": [
+    [
+      "6-18",
+      1460
+    ],
+    [
+      "6-40",
+      1461
+    ],
+    [
+      "6-100",
+      1462
+    ],
+    [
+      "6-160",
+      1463
+    ],
+    [
+      "9-18",
+      1464
+    ],
+    [
+      "9-40",
+      1465
+    ],
+    [
+      "9-100",
+      1466
+    ],
+    [
+      "9-160",
+      1467
+    ]
+  ],
+  "fields": [
+    "mixed",
+    "tight",
+    "balanced",
+    "station",
+    "lag",
+    "maniac"
+  ],
+  "heroSeats": [
+    "6/0",
+    "6/1",
+    "6/2",
+    "6/3",
+    "6/4",
+    "6/5",
+    "9/4",
+    "9/5",
+    "9/6",
+    "9/7",
+    "9/8",
+    "9/0",
+    "9/1",
+    "9/2",
+    "9/3"
+  ],
+  "descriptiveOnly": {
+    "same raise counts and VPIP": {
+      "pairs": 787491,
+      "differentNet": 2279,
+      "netBB": 34410.5,
+      "contributionBB100": 4.3013125
+    },
+    "more postflop raises": {
+      "pairs": 11992,
+      "differentNet": 8936,
+      "netBB": 21448,
+      "contributionBB100": 2.681
+    },
+    "fewer postflop raises": {
+      "pairs": 506,
+      "differentNet": 498,
+      "netBB": -2105.5,
+      "contributionBB100": -0.2631875
+    },
+    "VPIP changed": {
+      "pairs": 4,
+      "differentNet": 3,
+      "netBB": 2.5,
+      "contributionBB100": 0.0003125
+    },
+    "fewer preflop raises": {
+      "pairs": 2,
+      "differentNet": 2,
+      "netBB": -8.5,
+      "contributionBB100": -0.0010625
+    },
+    "more preflop raises": {
+      "pairs": 5,
+      "differentNet": 4,
+      "netBB": -7,
+      "contributionBB100": -0.000875
+    }
+  }
+}

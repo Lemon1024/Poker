@@ -26,7 +26,7 @@ async function run() {
     const button=name=>page.getByRole("button",{name,exact:true});
     const shot=name=>page.screenshot({path:path.join(directory,name+".png")});
     await page.goto(pathToFileURL(path.join(build,"battle","index.html")).href);
-    await page.getByLabel("对战模式").selectOption("challenge");
+    await page.getByLabel("对战模式").selectOption("training");
     await button("带入 200").click();
     await button("开始发牌").waitFor();
     await page.evaluate(()=>new Promise((resolve,reject)=>{
@@ -89,6 +89,9 @@ async function run() {
     await control("battle-raise").click();
     await shot("side-pot-1-sizes");
     await control("battle-raise-range").fill("200");
+    assert.equal(await control("battle-raise-input").inputValue(),"200");
+    assert.equal(await control("battle-confirm-action").isVisible(),false);
+    await control("battle-raise").click();
     await control("battle-confirm-action").waitFor();
     assert.match(await page.locator(".battle-action-dialog").innerText(),/本次投入 200，本街累计到 200，剩余 0/);
     await shot("side-pot-2-confirm");
@@ -98,17 +101,26 @@ async function run() {
     await page.waitForFunction(()=>window.presentation.includes("award"));
     if (await page.locator('[data-motion-step="award"]').isVisible()) await shot("side-pot-4-award");
     await control("battle-settlement").waitFor();
-    const visible=page.locator(".battle-settlement-bar");
+    const visible=page.locator(".battle-result");
+    assert.equal(await page.locator(".battle-table-stage").isVisible(),true);
+    assert.equal(await page.locator(".battle-pot-amount").textContent(),"290");
+    assert.equal(await page.locator(".battle-card-row-board [role=img]").count(),5);
+    assert.equal(await page.locator(".battle-result h2:focus").count(),0);
+    assert.ok(await page.evaluate(()=>{
+      const rect=s=>document.querySelector(s).getBoundingClientRect();
+      return rect(".battle-table-stage").bottom<=rect(".battle-result").top &&
+        rect(".battle-result").bottom<=rect(".battle-table-footer").top && rect(".battle-settlement-actions").bottom<=rect(".battle-current-review").top;
+    }));
     assert.match(await visible.innerText(),/本手 (?:[+−][\d,]+ 筹码)|本手净额 0 筹码/);
-    assert.deepEqual(await visible.getByRole("button").allTextContents(),["下一手","整手复盘"]);
+    assert.deepEqual(await page.locator(".battle-settlement-actions").getByRole("button").allTextContents(),["下一手","退桌"]);
     assert.equal(await page.getByText(/主池 150/).isVisible(),false);
     assert.equal(await button("下一手").isVisible(),true);
     await shot("side-pot-5-settlement");
-    await control("battle-pot").click();
-    const recap=await page.locator(".battle-drawer[open] .recap").innerText();
+    await page.getByText("本手明细",{exact:true}).click();
+    const recap=await page.locator(".battle-between-actions details[open] .recap").innerText();
     assert.match(recap,/主池 150/);
     assert.match(recap,/边池 1 140/);
-    assert.match(recap,/你 收回未跟注筹码 80/);
+    assert.match(recap,/收回未跟注筹码 80/);
     assert.match(recap,/本手净输赢/);
     assert.match(recap,/获池/);
     await shot("side-pot-6-settlement-details");
@@ -121,7 +133,7 @@ async function run() {
     assert.ok(report.heroBetLandingError<1,"the hero's animated chips land at the displayed wager anchor");
     for (const kind of ["deal","fold","all-in","refund","collect","flop","turn","river","award"]) assert.ok(events.includes(kind),kind);
     assert.equal(await page.evaluate(()=>window.backgroundSnapped),true);
-    await button("关闭").click();
+    await page.getByText("本手明细",{exact:true}).click();
     await button("整手复盘").click();
     const focus=page.locator(".battle-review-focus");
     assert.equal(await focus.count(),1);

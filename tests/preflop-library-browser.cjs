@@ -1,152 +1,84 @@
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const {pathToFileURL} = require("node:url");
-const {chromium} = require(process.env.POKER_PLAYWRIGHT || "playwright");
-
-const root = path.resolve(__dirname, "..");
-const entry = process.env.POKER_ENTRY || path.join(root, "index.html");
-const gto = pathToFileURL(path.join(path.dirname(entry), "preflop", "index.html")).href;
-const directory = process.env.POKER_REPORT_DIR || path.join(root, ".work", "gto-library");
-const screenshots = path.join(directory, "after", "gto");
-const reportFile = path.join(directory, "gto-library-browser.json");
-const sizes = [[320, 568], [360, 640], [390, 844], [412, 915], [768, 1024], [1366, 768], [1920, 1080]];
-fs.mkdirSync(screenshots, {recursive: true});
-process.env.TEMP = process.env.TMP = process.env.TMPDIR = directory;
-
-const report = {browser: null, layout: [], checks: [], external: [], errors: []};
-const cell = hand => '[data-hand="' + hand + '"]';
-const tableSize = size => '.preflop-size [data-size="' + size + '"]';
-
-async function geometry(page, size, width, height) {
-  const layout = await page.evaluate(() => {
-    const bounds = node => node.getBoundingClientRect();
-    const seats = [...document.querySelectorAll("#preflop-table button")];
-    const matrix = bounds(document.querySelector("#preflop-matrix"));
-    const hits = seats.map(seat => {
-      const {left, top, width, height} = bounds(seat);
-      return {width, height};
-    });
-    const overlaps = seats.flatMap((seat, index) => seats.slice(index + 1).filter(other => {
-      const a = bounds(seat), b = bounds(other);
-      return Math.min(a.right, b.right) > Math.max(a.left, b.left) + 0.5 &&
-        Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top) + 0.5;
-    }).map(other => [seat.dataset.position, other.dataset.position]));
-    return {
-      scrollWidth: document.documentElement.scrollWidth, matrixLeft: matrix.left, matrixRight: matrix.right,
-      matrixTop: matrix.top, handClasses: document.querySelectorAll(".preflop-cell").length, hits, overlaps
-    };
-  });
-  const label = width + "×" + height + ", " + size + " seats";
-  assert.ok(layout.scrollWidth <= width, label + " page fits viewport");
-  assert.ok(layout.matrixLeft >= 0 && layout.matrixRight <= width, label + " matrix fits viewport");
-  assert.equal(layout.handClasses, 169, label + " 169 hand classes");
-  assert.equal(layout.hits.length, size, label + " seat count");
-  assert.ok(layout.hits.every(hit => hit.width >= 44 && hit.height >= 44), label + " each seat has a 44px target");
-  assert.deepEqual(layout.overlaps, [], label + " seats do not overlap");
-  for (const seat of await page.locator("#preflop-table button").all()) {
-    await seat.evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
-    assert.ok(await seat.evaluate(node=>{
-      const r=node.getBoundingClientRect();
-      return node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
-    }),label+" each position remains reachable by scrolling");
-  }
-  await page.locator(cell("A5s")).tap();
-  assert.equal(await page.locator(cell("A5s")).getAttribute("aria-pressed"), "true", label + " matrix remains reachable by scrolling");
-  assert.equal(await page.locator("#preflop-hand").inputValue(),"A5s");
-  await page.evaluate(() => window.scrollTo(0, 0));
-  return layout;
-}
-
-async function missingNode(page) {
-  assert.equal(await page.locator("#preflop-matrix").isVisible(),true,"missing data preserves the hand grid");
-  assert.equal(await page.locator("#preflop-matrix .preflop-cell").count(),169);
-  assert.equal(await page.locator('#preflop-matrix .preflop-cell[data-mark="missing"]').count(),169);
-  assert.deepEqual(await page.locator('#preflop-numeric-actions [data-field="frequency"], #preflop-numeric-actions [data-field="ev"]').allTextContents(),
-    Array(6).fill("—"),"a missing node cannot borrow another node's numbers");
-}
-
-async function main() {
-  const browser = await chromium.launch({headless: true,
-    channel: process.env.POKER_BROWSER ? undefined : "chrome", executablePath: process.env.POKER_BROWSER,
-    args: ["--disable-breakpad", "--disable-crash-reporter"]});
-  report.browser = browser.version();
+const assert=require("node:assert/strict");
+const path=require("node:path"),fs=require("node:fs");
+const {pathToFileURL}=require("node:url");
+const {chromium}=require(process.env.POKER_PLAYWRIGHT || "playwright");
+const root=path.dirname(process.env.POKER_ENTRY||path.resolve(__dirname,"../index.html"));
+const url=pathToFileURL(path.join(root,"preflop/index.html")).href;
+const out=process.env.POKER_REPORT_DIR||path.resolve(__dirname,"../reports/v11/browser");
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+  const b=await chromium.launch({executablePath:process.env.POKER_BROWSER});
   try {
-    const context = await browser.newContext({offline: true, hasTouch: true, reducedMotion: "reduce"});
-    const page = await context.newPage();
-    page.on("pageerror", error => report.errors.push(error.message));
-    page.on("request", request => {
-      if (/^(https?|wss?):/.test(request.url())) report.external.push(request.url());
-    });
-    page.on("requestfailed", request => report.errors.push(request.url() + " " + request.failure().errorText));
-    page.on("console", message => {
-      if (message.type() === "error") report.errors.push(message.text());
-    });
-    async function openChart(hash) {
-      await page.goto("about:blank");
-      await page.goto(gto + hash);
-    }
-
-    for (const [width, height] of sizes) {
-      await page.setViewportSize({width, height});
-      for (const size of [6, 9]) {
-        await openChart("#size=" + size + "&mode=open&hero=UTG&hand=99");
-        await page.locator("#preflop-matrix .preflop-cell").first().waitFor();
-        const layout = await geometry(page, size, width, height);
-        const filename = "gto-" + size + "-" + width + "x" + height + ".png";
-        await page.screenshot({path: path.join(screenshots, filename), fullPage: true});
-        report.layout.push({size, width, height, matrixTop: layout.matrixTop,
-          screenshot: path.posix.join("after", "gto", filename)});
+    const p=await b.newPage({offline:true,hasTouch:true,reducedMotion:"reduce"});
+    p.setDefaultTimeout(4000);
+    const errors=[],q=s=>p.locator(s);
+    p.on("pageerror",e=>errors.push(e.message));
+    p.on("requestfailed",r=>errors.push(r.url()));
+    await p.goto(url);
+    assert.equal(await q("#preflop-metadata").count(),0);
+    assert.doesNotMatch(await q("body").textContent(),/教学条件与覆盖情况/);
+    assert.match(await q("body").innerText(),/翻前教学参考 · 非求解器输出/);
+    assert.equal(await q("#preflop-hand,#preflop-picker,#preflop-search,#preflop-source-select,#preflop-import-manager,#preflop-numeric-actions,#preflop-public-quick").count(),0);
+    assert.equal(await q("#preflop-hero").inputValue(),"BTN");
+    for(const [width,height] of [[320,640],[360,780],[390,844],[430,932],[1366,768]]){
+      await p.setViewportSize({width,height});
+      for(const size of [6,9]){
+        await q('button[data-size="'+size+'"]').tap();
+        assert.equal(await q(".preflop-cell").count(),169);
+        assert.equal(await q("#preflop-matrix [tabindex='0']").count(),1);
+        assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+          [...document.querySelectorAll(".preflop-cell")].every(n=>n.scrollWidth<=n.clientWidth+1 && n.getBoundingClientRect().right<=innerWidth)));
+        await q("#position-map summary").tap();
+        const seats=await q("#preflop-table button").evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
+        assert.equal(seats.length,size);
+        for(const [i,a] of seats.entries()){
+          assert.ok(a.width>=44&&a.height>=44);
+          for(const c of seats.slice(i+1)) assert.ok(a.right<=c.left||c.right<=a.left||a.bottom<=c.top||c.bottom<=a.top);
+        }
+        await q("#position-map summary").tap();
+        for(const hand of ["AA","AKs","AKo","72o","22","A2s"]){
+          const cell=q('[data-hand="'+hand+'"]');
+          await cell.tap();
+          assert.equal(await cell.getAttribute("aria-selected"),"true");
+          assert.match(await q("#preflop-summary").innerText(),new RegExp(hand));
+        }
+        await q('[data-hand="AA"]').press("ArrowRight");
+        await p.keyboard.press("Enter");
+        assert.equal(await q(".preflop-cell[aria-selected=true]").innerText(),"AKs");
+        await p.evaluate(()=>scrollTo(0,0));
+        await p.screenshot({path:path.join(out,'gto-'+size+'-'+width+'.png'),fullPage:true});
       }
     }
-
-    await page.setViewportSize({width: 390, height: 844});
-    await openChart("#mode=open&hero=UTG&hand=55");
-    assert.equal(await page.locator(cell("55")).getAttribute("data-mark"), "raise");
-    await page.locator(tableSize(9)).tap();
-    assert.equal(await page.locator(cell("55")).getAttribute("data-mark"), "fold");
-    assert.equal(await page.locator("#preflop-hero option").count(), 8);
-    assert.match(await page.locator("#preflop-coverage").textContent(), /首选覆盖率 · 完整起手牌 1326 组合/);
-    assert.match(await page.locator("#preflop-key").textContent(), /细条标示备选，不表示求解概率/);
-    assert.equal(await page.locator("#preflop-practice").isVisible(), false);
-    assert.equal(await page.locator("#preflop-practice").getAttribute("href"), null);
-    await page.locator('#preflop-table [data-position="BB"]').tap();
-    assert.equal(await page.locator("#preflop-mode").inputValue(), "vsOpen");
-    assert.match(await page.locator("#preflop-line").textContent(), /9 人桌.*BB 对 SB.*面对开池/);
-    assert.match(await page.locator("#preflop-metadata").textContent(), /开池累计 3 BB/);
-    await page.locator("#preflop-search").fill("ako");
-    assert.equal(await page.locator("#preflop-hand").inputValue(), "AKo");
-    assert.equal(await page.locator(cell("AKo")).getAttribute("aria-pressed"), "true");
-    await page.locator('#preflop-conditions summary').tap();
-    assert.match(await page.locator("#preflop-metadata").textContent(), /教学复用.*牌张分布未建模/);
-    await page.locator("#preflop-opponent").selectOption("BTN");
-    await missingNode(page);
-    assert.match(await page.locator("#preflop-unavailable").textContent(), /该场景暂未收录/);
-    await page.locator("#preflop-mode").selectOption("vsThreeBet");
-    await missingNode(page);
-    report.checks.push("Nine-handed positions, distinct bands, coverage, search, SB defense, provenance and honest gaps");
-
-    await page.locator(tableSize(6)).tap();
-    await page.locator("#preflop-hero").selectOption("UTG");
-    await page.locator("#preflop-opponent").selectOption("BB");
-    assert.match(await page.locator("#preflop-coverage").textContent(), /此前开池范围/);
-    await page.locator("#preflop-hand").selectOption("72o");
-    assert.equal(await page.locator(cell("72o")).getAttribute("data-mark"), "outside");
-    assert.equal(await page.locator("#preflop-practice").getAttribute("href"),
-      "../training/index.html#mode=vsThreeBet&hero=UTG&opponent=BB");
-    await page.locator("#preflop-practice").tap();
-    await page.locator('#training-question').waitFor();
-    assert.equal(await page.locator("#training-question").getAttribute("data-mode"), "vsThreeBet");
-    assert.equal(await page.locator("#training-question").getAttribute("data-hero"), "UTG");
-    assert.equal(await page.locator("#training-question").getAttribute("data-opponent"), "BB");
-    report.checks.push("Six-handed reachable-range coverage and original exact training hash");
-    assert.deepEqual(report.errors, [], "browser errors");
-    assert.deepEqual(report.external, [], "offline strategy library requests no external resources");
-  } finally {
-    fs.writeFileSync(reportFile, JSON.stringify(report, null, 2));
-    await browser.close();
-  }
-  console.log("GTO library: " + report.layout.length + " viewport scenarios and " + report.checks.length + " interaction sets");
-}
-
-main().catch(error => {console.error(error); process.exitCode = 1;});
+    const count=await p.evaluate(()=>{
+      let count=0;
+      const select=(name,value)=>{const n=document.querySelector("#preflop-"+name);n.value=value;n.dispatchEvent(new Event("change"));};
+      for(const size of [6,9]){
+        document.querySelector('button[data-size="'+size+'"]').click();
+        for(const mode of ["open","vsOpen","vsThreeBet"]){
+          document.querySelector('[data-mode="'+mode+'"]').click();
+          for(const h of PreflopLibrary.heroOptions(size,mode)){
+            select("hero",h);
+            for(const v of mode==="open"?[null]:PreflopLibrary.opponentOptions(size,mode,h)){
+              if(v) select("opponent",v);
+              const spot=PreflopLibrary.getSpot(size,mode,h,v);
+              const cells=[...document.querySelectorAll(".preflop-cell")];
+              if(cells.length!==169||cells.some((cell,i)=>{
+                const a=PreflopLibrary.recommend(spot,PreflopRanges.hands[i]);
+                return cell.dataset.hand!==PreflopRanges.hands[i]||cell.dataset.mark!==(a.reachable?a.primary:"outside");
+              })) throw Error([size,mode,h,v].join("/"));
+              count++;
+            }
+          }
+        }
+      }
+      return count;
+    });
+    assert.equal(count,115);
+    await p.goto(url+"#datasetId=old&size=9&mode=vsThreeBet&hero=UTG%2B1&opponent=BB&hand=72o");
+    await q("#legacy-note").waitFor();
+    assert.match(await q("#preflop-summary").innerText(),/未开池/);
+    assert.equal(await q("#preflop-practice").isVisible(),false);
+    assert.deepEqual(errors,[]);
+    console.log(b.version(),count,"nodes, 19435 cell comparisons, five viewports passed");
+  } finally {await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

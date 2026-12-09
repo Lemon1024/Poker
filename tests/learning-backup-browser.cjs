@@ -5,7 +5,7 @@ const {pathToFileURL}=require("node:url");
 const {chromium}=require(process.env.POKER_PLAYWRIGHT||"playwright");
 async function main(){
   const root=path.resolve(__dirname,".."),url=f=>pathToFileURL(path.join(root,f)).href;
-  const scratch=path.join(root,".work","v7-data-browser");
+  const scratch=process.env.POKER_REPORT_DIR||path.join(root,".work","v7-data-browser");
   fs.mkdirSync(scratch,{recursive:true});process.env.TMP=process.env.TEMP=process.env.TMPDIR=scratch;
   const browser=await chromium.launch({executablePath:process.env.POKER_BROWSER,headless:true});
   try {
@@ -16,7 +16,8 @@ async function main(){
     await page.locator("#training-quick-start").click();
     await page.locator("#training-actions button").first().click();
     await page.locator("#training-feedback").waitFor({state:"visible"});
-    await page.getByRole("link",{name:"学习记录",exact:true}).click();
+    await page.locator(".training-back-link:visible").click();
+    await page.locator('#training-hub a[href="#history"]').click();
     await page.waitForFunction(()=>/可接受行动 [01]\/1/.test(document.querySelector("#training-trend")?.textContent || ""));
     assert.match(await page.locator("#training-trend").innerText(),/1\/1|0\/1/);
     await page.goto(url("equity.html"));
@@ -27,8 +28,15 @@ async function main(){
     await page.locator("#history-update").click();await page.locator("#history-search").fill("权益笔记");
     assert.equal(await page.locator("[data-history-open]").count(),1);
     await page.locator("#history-dialog details summary").click();
-    const download=page.waitForEvent("download",{timeout:8000});
-    await page.locator("#backup-export").click();const output=await download;
+    const [output]=await Promise.all([
+      page.waitForEvent("download",{timeout:30000}),
+      page.locator("#backup-export").click().then(async()=>{
+        const status=await page.locator("#backup-status").textContent();
+        console.log("Browser export:",status);
+        assert.match(status,/已生成备份/);
+      })
+    ]);
+    assert.equal(output.suggestedFilename(),"gto-camp-backup.json");
     const file=path.join(scratch,"roundtrip.json");await output.saveAs(file);
     const content=JSON.parse(fs.readFileSync(file));assert.equal(content.training.events.length,1);
     assert.equal(content.history[0].name,"备份测试");

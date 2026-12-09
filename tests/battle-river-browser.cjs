@@ -32,7 +32,7 @@ async function main() {
     await page.goto(pathToFileURL(path.join(build,"strategy","index.html")).href);
     await page.evaluate(text=>localStorage.setItem(PokerCheckpoint.key,text),checkpoint);
     await page.goto(pathToFileURL(path.join(build,"battle","index.html")).href);
-    await page.getByLabel("对战模式").selectOption("challenge");
+    await page.getByLabel("对战模式").selectOption("training");
     const button=name=>page.getByRole("button",{name,exact:true});
     await button("带入 200").click();await button("开始发牌").click();
     const act=page.getByTestId("battle-passive").and(page.locator("button:enabled"));
@@ -44,6 +44,10 @@ async function main() {
     }
     const account=()=>page.evaluate(async()=>{const db=await BattleStore.open();try{return await db.read();}finally{db.close();}});
     const settled=await account();
+    const beforeRiver=settled.session.hand.history.filter(x=>x.street!=="river");
+    const pot=beforeRiver.reduce((s,x)=>s+x.amount,0);
+    const stack=200-beforeRiver.filter(x=>x.seat===0).reduce((s,x)=>s+x.amount,0);
+    assert.deepEqual([pot,stack],[34,184]);
     await button("整手复盘").click();
     await page.getByText(/^所有决策（\d+）$/).click();
     const choose=page.getByLabel("选择决策");
@@ -52,9 +56,9 @@ async function main() {
     await page.getByRole("link",{name:"在河牌策略页设置双方范围"}).click();
     await page.locator("#gto-battle-context").waitFor();
     const study=await page.evaluate(()=>BattleRiver.parse(location.hash));
-    assert.deepEqual(study,{board:["Qd","3h","Qs","5d","6h"],pot:24,stack:191,bb:2,oop:3,ip:1});
+    assert.deepEqual(study,{board:["Qd","3h","Qs","5d","6h"],pot,stack,bb:2,oop:3,ip:1});
     const g=id=>page.locator("#gto-"+id);
-    assert.equal(await g("pot").inputValue(),"24");assert.equal(await g("stack").inputValue(),"191");
+    assert.equal(await g("pot").inputValue(),String(pot));assert.equal(await g("stack").inputValue(),String(stack));
     assert.equal(await g("oop").locator("button").count(),0);assert.equal(await g("ip").locator("button").count(),0);
     assert.equal(await g("opens").inputValue(),"");
     async function range(side,text) {
@@ -71,7 +75,7 @@ async function main() {
     await g("resume").waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem(PokerCheckpoint.key)),checkpoint);
     await g("resume").click();
     await page.waitForFunction(()=>document.getElementById("gto-badge").textContent==="已达标",undefined,{timeout:90000});
-    const measured={error:await g("error").innerText(),iterations:await g("iterations").innerText(),algorithm:await g("algorithm").innerText()};
+    const measured={error:await g("error").innerText(),iterations:await g("iterations").textContent(),algorithm:await g("algorithm").textContent()};
     assert.ok(parseFloat(measured.error)<=0.1);assert.equal(await page.evaluate(()=>localStorage.getItem(PokerCheckpoint.key)),checkpoint);
     await page.goto(pathToFileURL(path.join(build,"battle","index.html")).href);
     assert.deepEqual(await account(),settled);

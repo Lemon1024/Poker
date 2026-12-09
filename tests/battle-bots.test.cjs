@@ -89,11 +89,15 @@ test("short all-in target and no-reopen call both follow engine bounds",()=>{
   assert.deepEqual(bots.decide(view,normal,3).action,{type:"call"});
 });
 
-test("the acting seat's earlier raise does not count as extra opponent pressure",()=>{
+test("a response to our open is a three-bet, not a second opposing player",()=>{
   const view=fixture({bet:8,raises:1});
   const ownRaise={seat:view.seat,street:view.street,type:"raise"};
   const previousRaise={...view,history:[ownRaise,...view.history]};
-  assert.deepEqual(tally(previousRaise,normal),tally(view,normal));
+  const a=bots.context(view),b=bots.context(previousRaise);
+  assert.equal(b.raises,2);
+  assert.equal(b.aggressor,a.aggressor);
+  assert.deepEqual(b.pressure.map(x=>x.seat),a.pressure.map(x=>x.seat));
+  assert.ok(tally(previousRaise,normal).fold>tally(view,normal).fold);
 });
 
 function cardIds(labels) {

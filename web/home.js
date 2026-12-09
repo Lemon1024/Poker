@@ -44,7 +44,8 @@
   function render() {
     const session = state?.session;
     el("home-wallet").textContent = state ? money(state.wallet) : "—";
-    el("home-session-hint").textContent = session ? "你有一场进行中的对局，可继续回到牌桌" : "选择一种方式，开始今天的训练";
+    el("home-retry").hidden = !!state;
+    el("play").hidden = !!session || !state;
     el("home-session").hidden = !session;
     el("home-relief").hidden = !state?.bankruptcy;
     el("home-claim").disabled = busy;
@@ -63,16 +64,12 @@
     start.textContent = short ? "剩余筹码入场" : "开始对战";
     el("home-buyin").textContent = buy ? "本次带入 " + money(buy) : "此场需要 " + money(roomFor(roomId).buyIn) + " 筹码";
     el("home-after").textContent = buy ? "入场后钱包 " + money(state.wallet - buy) : "钱包余额不足";
-    el("home-mode").textContent = mode === "training" ? "公开对手风格，手后复盘" : "隐藏对手风格，手后复盘";
+    el("home-mode").textContent = mode === "training" ? "公开对手风格，手后复盘" : "隐藏对手风格，仅显示结算";
   }
 
   function refreshLocal() {
+    PokerProfile.showAvatar(el("home-avatar"));
     el("home-name").textContent = PokerProfile.read().name;
-    el("start-training").textContent = TrainingSession.resumeLabel();
-    const due = TrainingSession.reviewQueue(TrainingSession.read()).length;
-    el("home-review-count").textContent = "（" + due + "）";
-    el("home-due-count").textContent = due;
-    if (!window.RiverHistory) el("open-strategy").hidden = false;
   }
 
   async function refresh() {
@@ -130,10 +127,44 @@
     void execute("enter", choices());
   });
   el("home-claim").addEventListener("click", () => void execute("claim"));
-  el("entry-play").addEventListener("click", () => {
-    const target = el("play");
-    target.classList.remove("home-board--arrived");
-    requestAnimationFrame(() => target.classList.add("home-board--arrived"));
+  el("home-retry").onclick = refresh;
+  const showQuickStart = () => { if (location.hash === "#play") el("play").open = true; };
+  window.addEventListener("hashchange", showQuickStart);
+  showQuickStart();
+
+  watchPractice((teaching, scenario) => {
+    const today = new Date().toDateString();
+    el("home-today").textContent = teaching && scenario
+      ? [...teaching.events, ...scenario.events].filter(e => e.time != null && new Date(e.time).toDateString() === today).length
+      : "—";
+    const rounds = [];
+    if (TrainingSession.ongoing(teaching?.round)) {
+      const r = teaching.round;
+      rounds.push({round:r, label:"翻前教学 · " + r.questions[r.index].hero, href:"training/index.html#play"});
+    }
+    if (scenario && ScenarioState.ongoing(scenario)) {
+      const r = scenario.round, q = r.questions[r.index];
+      const street = {preflop:"翻前", flop:"翻牌", turn:"转牌", river:"河牌"}[q.street];
+      const family = Scenarios.families.find(f => f.id === q.familyId);
+      const label = [family?.title || q.familyId, q.heroSeat, street].filter(Boolean).join(" · ");
+      rounds.push({round:r, label, href:"training/scenario.html#play"});
+    }
+    const [current, other] = rounds.sort((a,b) => (b.round.started || 0) - (a.round.started || 0));
+    const start = el("start-training");
+    start.textContent = current ? "继续练习" : teaching && scenario ? "开始场景练习" : "查看练习大厅";
+    start.href = current?.href || "training/index.html";
+    el("home-round").hidden = !current;
+    el("other-round").hidden = !other;
+    if (current) {
+      const {answers, questions} = current.round;
+      el("home-progress").max = questions.length;
+      el("home-progress").value = answers.length;
+      el("home-context").textContent = current.label + " · 已答 " + answers.length + " / " + questions.length;
+    }
+    if (other) {
+      el("other-round").href = other.href;
+      el("other-round").textContent = "继续另一轮 · " + other.label;
+    }
   });
   const activate = () => { refreshLocal(); void refresh(); };
   if (channel) channel.onmessage = () => void refresh();

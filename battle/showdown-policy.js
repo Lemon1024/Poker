@@ -1,5 +1,5 @@
 /* Only a seat view enters this range model. Each weight is a rule-based likelihood, not a fitted frequency. */
-const BattleShowdownPolicy = (() => {
+function createBattleShowdownPolicy() {
   const node = typeof module !== 'undefined' && module.exports;
   const engine = node ? require('./engine.js') : BattleEngine;
   const score = (node ? require('../web/equity.js') : createPokerEngine)().score;
@@ -100,6 +100,7 @@ const BattleShowdownPolicy = (() => {
   }
 
   return {choose,publicRanges,closesBetting};
-})();
+}
+const BattleShowdownPolicy = createBattleShowdownPolicy();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = BattleShowdownPolicy;

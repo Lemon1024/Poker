@@ -16,7 +16,6 @@ const {chromium} = require(process.env.POKER_PLAYWRIGHT || "playwright");
 const report = {status:"running", checks:[], layout:[], screenshots:[], errors:[], external:[]};
 const url = relative => new URL(relative, entry).href;
 const viewports = [[320,568],[390,844],[1366,768]];
-const field = (page, action, name) => page.locator(`#preflop-numeric-actions [data-action="${action}"] [data-field="${name}"]`);
 const trainingState = page => page.evaluate(() => TrainingSession.read());
 const trainingBytes = page => page.evaluate(() => localStorage.getItem(TrainingSession.key));
 
@@ -77,57 +76,7 @@ async function fits(page, name, selectors=[]) {
 }
 
 async function readyLearning(page) {
-  await page.waitForFunction(()=>typeof PreflopStrategyData!=="undefined" &&
-    typeof PreflopPublicExamples!=="undefined" &&
-    document.querySelectorAll("#preflop-matrix .preflop-cell").length===169);
-}
-
-async function expectUnknown(page) {
-  for (const action of ["fold","call","raise"]) {
-    assert.equal((await field(page,action,"frequency").textContent()).trim(),"—",action+" frequency must remain unknown");
-    assert.equal((await field(page,action,"ev").textContent()).trim(),"—",action+" EV must remain unknown");
-  }
-}
-
-function numericText(text) {
-  return Number(text.trim().replace(/−/g,"-").replace(/\s*(?:%|BB|bb)\s*$/,""));
-}
-
-async function expectValues(page, expected) {
-  for (const [action,[frequency,ev]] of Object.entries(expected)) {
-    if (frequency===null) assert.equal((await field(page,action,"frequency").textContent()).trim(),"—");
-    else {
-      const text=(await field(page,action,"frequency").textContent()).trim();
-      assert.ok(text.includes("%"),"frequency has an explicit percent unit");
-      assert.equal(numericText(text),frequency,action+" frequency");
-    }
-    const text=(await field(page,action,"ev").textContent()).trim();
-    if (ev===null) assert.equal(text,"—",action+" EV must remain unknown");
-    else {
-      assert.equal(numericText(text),ev,action+" EV in BB");
-      assert.match(text,/\d+\.\d{2}/,"known EV has two decimals, including zero");
-    }
-  }
-}
-
-async function scene(page, {size=6,mode,hero,opponent,hand}) {
-  await page.locator(`.preflop-size [data-size="${size}"]`).click();
-  await page.locator("#preflop-mode").selectOption(mode);
-  await page.locator("#preflop-hero").selectOption(hero);
-  if (mode!=="open") await page.locator("#preflop-opponent").selectOption(opponent);
-  await page.locator("#preflop-hand").selectOption(hand);
-  assert.equal(await page.locator("#preflop-hand").inputValue(),hand);
-}
-
-async function upload(page, data, name="synthetic-test-fixture.json") {
-  await page.locator("#preflop-import-file").setInputFiles({name,mimeType:"application/json",
-    buffer:Buffer.from(JSON.stringify(data))});
-}
-
-async function chooseImported(page, data) {
-  await page.waitForFunction(id=>[...document.querySelector("#preflop-source-select").options].some(option=>option.value===id),data.id);
-  await page.locator("#preflop-source-select").selectOption(data.id);
-  await page.locator("#preflop-node-select").selectOption(data.nodes[0].id);
+  await page.waitForFunction(()=>document.querySelectorAll("#preflop-matrix .preflop-cell").length===169);
 }
 
 async function navigationAndLayout(browser) {
@@ -135,7 +84,7 @@ async function navigationAndLayout(browser) {
     for (const [width,height] of viewports) {
       await page.setViewportSize({width,height});
       await page.goto(entry.href);
-      await page.locator("#home-setup").waitFor();
+      await page.waitForFunction(()=>!document.querySelector("#home-setup").hidden);
       assert.deepEqual(await page.locator(".home-room-head > span").allTextContents(),["场次","盲注","带入"]);
       const rooms=await page.locator(".home-room-content").evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent.trim())));
       assert.equal(rooms.length,6);
@@ -144,30 +93,32 @@ async function navigationAndLayout(browser) {
         room.name,room.sb+"/"+room.bb,new Intl.NumberFormat("zh-CN").format(room.buyIn)
       ]));
       assert.deepEqual(rooms,configuredRooms,"room fields match the live configuration without invented difficulty");
-      for (const [id,href] of [["entry-play","#play"],["entry-train","training/index.html"],["entry-learn","preflop/index.html"]]) {
+      for (const [id,href] of [["entry-play","battle/index.html#lobby"],["entry-train","training/index.html"],["entry-learn","preflop/index.html"]]) {
         assert.equal(await page.locator("#"+id+" svg").count(),1);
         assert.equal(await page.locator("#"+id).getAttribute("href"),href);
       }
       await fits(page,"home-"+width,["#entry-play","#entry-train","#entry-learn"]);
       await shot(page,"home-"+width+"x"+height);
       await page.locator("#entry-play").click();
-      await page.waitForURL(value=>value.hash==="#play");
+      await page.waitForURL(value=>value.hash==="#lobby");
+      await page.goBack();
+      await page.locator("#play summary").click();
       assert.equal(await page.locator("#home-setup").isVisible(),true);
       await page.locator("#entry-train").click();
       await page.locator("#training-hub").waitFor();
       const fresh=await trainingState(page);
       assert.equal(fresh.round,null,"opening the training lobby must not create a round");
       assert.equal(fresh.events.length,0);
-      await fits(page,"training-hub-"+width,["#training-quick-start","#training-build"]);
+      await fits(page,"training-hub-"+width,["#training-quick-start","#training-scenarios"]);
       await shot(page,"training-hub-"+width+"x"+height);
       const stored=await trainingBytes(page);
-      await page.locator("#training-build").click();
+      await page.locator("#training-more>summary").click();await page.locator("#training-build").click();
       await page.locator("#training-setup").waitFor();
       await fits(page,"training-setup-"+width,["#training-setup-mode","#training-setup-hero","#training-setup-start"]);
       assert.equal(await page.locator("#training-setup-seats li").count(),6);
       await shot(page,"training-setup-"+width+"x"+height);
       await trainingLobby(page);
-      await page.locator("#training-open-map").click();
+      await page.locator("#training-more>summary").click();await page.locator("#training-open-map").click();
       await page.locator("#training-map").waitFor();
       assert.equal(await page.locator("[data-training-node]").count(),5);
       await fits(page,"training-map-"+width,['[data-training-node="open/UTG/"]']);
@@ -181,7 +132,7 @@ async function navigationAndLayout(browser) {
       await page.locator("#training-home").click();
       await page.locator("#entry-learn").click();
       await readyLearning(page);
-      await fits(page,"learning-"+width,["#preflop-mode","#preflop-source-select"]);
+      await fits(page,"learning-"+width,['[data-mode="open"]',"#preflop-hero"]);
       const matrix=await page.locator("#preflop-matrix").boundingBox();
       assert.ok(matrix.x>=0 && matrix.x+matrix.width<=width+0.5,"the 13-column matrix fits the viewport");
       await shot(page,"learning-"+width+"x"+height);
@@ -211,7 +162,7 @@ async function trainingLifecycle(browser) {
   await isolated(browser,"training-lifecycle",async page=>{
     await page.goto(url("training/index.html"));
     await page.locator("#training-hub").waitFor();
-    await page.locator("#training-build").click();
+    await page.locator("#training-more>summary").click();await page.locator("#training-build").click();
     await page.locator("#training-setup-mode").selectOption("vsOpen");
     await page.locator("#training-setup-hero").selectOption("BTN");
     await page.locator("#training-setup-opponent").selectOption("UTG");
@@ -231,7 +182,7 @@ async function trainingLifecycle(browser) {
     await page.locator("#training-question").waitFor();
     assert.deepEqual([(await trainingState(page)).round.id,(await trainingState(page)).round.index],[roundId,3]);
     await trainingLobby(page);
-    await page.locator("#training-open-map").click();
+    await page.locator("#training-more>summary").click();await page.locator("#training-open-map").click();
     await page.locator("#training-map-tab-vsOpen").click();
     const node=page.locator('[data-training-node="vsOpen/BTN/UTG"]');
     assert.deepEqual(await node.evaluate(button=>[button.dataset.attempts,button.dataset.rounds,button.dataset.mastery]),["3","0","false"]);
@@ -256,7 +207,7 @@ async function trainingLifecycle(browser) {
     assert.equal(mixed.round.type,"mixed");
     assert.equal(mixed.round.questions.length,10);
     await trainingLobby(page);
-    await page.locator("#training-open-map").click();
+    await page.locator("#training-more>summary").click();await page.locator("#training-open-map").click();
     await page.locator("#training-map-tab-open").click();
     await page.locator('[data-training-node="open/UTG/"]').click();
     await page.locator("#training-switch").waitFor();
@@ -264,7 +215,7 @@ async function trainingLifecycle(browser) {
     await page.locator("#training-keep").click();
     assert.equal((await trainingState(page)).round.id,mixed.round.id);
     await trainingLobby(page);
-    await page.locator("#training-open-map").click();
+    await page.locator("#training-more>summary").click();await page.locator("#training-open-map").click();
     await page.locator('[data-training-node="open/UTG/"]').click();
     await page.locator("#training-confirm-switch").click();
     await page.locator("#training-question").waitFor();
@@ -308,88 +259,57 @@ async function studyData(browser) {
   await isolated(browser,"study-data",async page=>{
     await page.goto(url("preflop/index.html"));
     await readyLearning(page);
-    assert.equal(await page.locator("#preflop-source-select").inputValue(),"@public");
-    assert.equal(await page.locator("#preflop-hand").inputValue(),"KQs");
-    assert.equal(await page.locator("#preflop-hero").inputValue(),"BB");
-    assert.equal(await page.locator("#preflop-opponent").inputValue(),"BTN");
-    await expectValues(page,{fold:[0,0],call:[33.9,1.19],raise:[66.1,1.19]});
-    assert.equal(await page.locator("#preflop-public-quick [data-example]").count(),5);
-    await scene(page,{mode:"vsOpen",hero:"BB",opponent:"BTN",hand:"AA"});
-    await expectValues(page,{fold:[0,0],call:[0,6.19],raise:[100,10.47]});
-    await page.locator("#preflop-hand").selectOption("A2s");
-    await expectValues(page,{fold:[0,0],call:[100,0.46],raise:[0,0.43]});
-    await page.locator("#preflop-hand").selectOption("72o");
-    await expectUnknown(page);
-    await scene(page,{mode:"open",hero:"BTN",hand:"J3s"});
-    await expectValues(page,{fold:[48.3,0],call:[null,null],raise:[51.7,0]});
-    assert.match(await field(page,"call","availability").textContent(),/不可选/);
-    await scene(page,{mode:"open",hero:"UTG",hand:"QJo"});
-    await expectValues(page,{fold:[41.6,0],call:[null,null],raise:[58.4,0]});
-    await scene(page,{size:9,mode:"open",hero:"UTG",hand:"QJo"});
-    await expectUnknown(page);
-    await page.locator("#preflop-source-select").selectOption("");
-    await expectUnknown(page);
-    await shot(page,"learning-missing-numeric-data");
-    report.checks.push("default public KQs and all five cited cases match published frequencies/EV",
-      "public data is partial: uncovered hand/table remain unknown", "teaching source never invents frequency or EV");
-
-    const data=fixtures.dataset();
-    await scene(page,{mode:"vsOpen",hero:"BTN",opponent:"UTG",hand:"AKs"});
-    await upload(page,data);
-    await chooseImported(page,data);
-    await expectValues(page,{fold:[33.3,0],call:[23.3,-0.43],raise:[43.3,5.08]});
-    for (const [width,height] of viewports) {
-      await page.setViewportSize({width,height});
-      await fits(page,"imported-data-"+width,["#preflop-source-select","#preflop-node-select"]);
-      await page.locator("#preflop-detail").scrollIntoViewIfNeeded();
-      await shot(page,"learning-imported-"+width+"x"+height);
-    }
-    await page.setViewportSize({width:390,height:844});
-    await page.locator("#preflop-opponent").selectOption("CO");
-    await expectUnknown(page);
-    await scene(page,{size:9,mode:"vsOpen",hero:"BTN",opponent:"UTG",hand:"AKs"});
-    await expectUnknown(page);
-    await scene(page,{mode:"vsOpen",hero:"BTN",opponent:"UTG",hand:"AKs"});
-    await expectValues(page,{fold:[33.3,0],call:[23.3,-0.43],raise:[43.3,5.08]});
-    await page.locator("#preflop-hand").selectOption("72o");
-    await expectUnknown(page);
-    await page.locator("#preflop-hand").selectOption("AA");
-    await expectValues(page,{fold:[0,0],call:[0,0],raise:[100,99]});
-    await page.locator("#preflop-hand").selectOption("AKs");
-
-    const bad=fixtures.dataset();
-    fixtures.combo(bad.nodes[0],["As","Ks"]).actions[0].frequency=0.9;
-    await upload(page,bad,"invalid-synthetic-fixture.json");
-    await page.waitForFunction(()=>document.querySelector("#preflop-import-status").dataset.error==="true" &&
-      !document.querySelector("#preflop-import-file").disabled);
-    await expectValues(page,{fold:[33.3,0],call:[23.3,-0.43],raise:[43.3,5.08]});
-    const stored=await page.evaluate(async id=>{
-      const rows=await PreflopStrategyData.createRepository().list();
-      return rows.find(row=>row.id===id);
-    },data.id);
-    assert.deepEqual(stored,data,"invalid re-import cannot replace valid saved data");
+    assert.equal(await page.locator("#preflop-hero").inputValue(),"BTN");
+    assert.equal(await page.locator("#preflop-source-select,#preflop-numeric-actions,#preflop-hand,#preflop-import-file,#preflop-public-quick").count(),0);
+    await page.locator('[data-mode="vsOpen"]').click();
+    await page.locator("#preflop-hero").selectOption("BB");
+    await page.locator("#preflop-opponent").selectOption("BTN");
+    await page.locator('.preflop-cell[data-hand="KQs"]').click();
+    assert.doesNotMatch(await page.locator("#preflop-summary").innerText(),/%|EV/i);
+    // Exercise the retained data API explicitly, outside the teaching UI.
+    await page.addScriptTag({url:url("preflop/strategy-data.js")});
+    await page.addScriptTag({url:url("preflop/public-examples.js")});
+    const publicCases=await page.evaluate(()=>PreflopPublicExamples.examples.map(({nodeId,hand})=>{
+      const {actions}=PreflopPublicExamples.handDetail(nodeId,hand);
+      return [hand, ...["fold","call","raise"].map(a=>[actions[a].frequency,actions[a].ev])];
+    }));
+    assert.deepEqual(publicCases,[
+      ["KQs",[0,0],[.339,1.188],[.661,1.187]],["AA",[0,0],[0,6.19],[1,10.47]],
+      ["A2s",[0,0],[1,.46],[0,.43]],["J3s",[.483,0],[null,null],[.517,0]],
+      ["QJo",[.416,0],[null,null],[.584,0]]
+    ]);
+    assert.equal(await page.evaluate(()=>PreflopPublicExamples.handDetail("bb-vs-btn","72o").status),"missing");
+    await repositoryAtomicity(page);
+    const data=fixtures.dataset(),bad=fixtures.dataset();
+    fixtures.combo(bad.nodes[0],["As","Ks"]).actions[0].frequency=.9;
+    const result=await page.evaluate(async ([data,bad])=>{
+      const api=PreflopStrategyData, repo=api.createRepository();
+      await repo.save(data);
+      let rejected=false;
+      try {await repo.save(bad);} catch {rejected=true;}
+      const details=hand=>api.handDetail(data,data.nodes[0].id,hand);
+      return {rejected,stored:await repo.list(),aks:details("AKs").actions,aa:details("AA").actions,missing:details("72o").status};
+    },[data,bad]);
+    assert.ok(result.rejected);
+    assert.deepEqual(result.stored,[data]);
+    assert.equal(result.missing,"unreachable");
+    assert.equal(result.aa.raise.ev,99);
+    assert.equal(result.aa.fold.frequency,0);
+    assert.equal(result.aa.fold.ev,0);
+    assert.deepEqual(["fold","call","raise"].map(a=>[
+      +(result.aks[a].frequency*100).toFixed(1),+result.aks[a].ev.toFixed(2)
+    ]),[[33.3,0],[23.3,-.43],[43.3,5.08]]);
+    await page.goto(url("preflop/index.html#datasetId="+data.id+"&mode=vsOpen&hero=BTN&opponent=UTG&hand=AKs"));
+    await readyLearning(page);
+    await page.locator("#legacy-note").waitFor();
+    assert.doesNotMatch(await page.locator("#preflop-summary").innerText(),/%|EV/i);
     await page.reload();
     await readyLearning(page);
-    await chooseImported(page,data);
-    await expectValues(page,{fold:[33.3,0],call:[23.3,-0.43],raise:[43.3,5.08]});
-
-    const unknownEV=fixtures.dataset();unknownEV.id="synthetic-missing-ev";
-    fixtures.combo(unknownEV.nodes[0],["As","Ks"]).actions.find(action=>action.id==="raise_1000").ev=null;
-    await upload(page,unknownEV);
-    await chooseImported(page,unknownEV);
-    await expectValues(page,{fold:[33.3,0],call:[23.3,-0.43],raise:[43.3,null]});
-    const opening=fixtures.openingDataset();opening.id="synthetic-opening-fixture";
-    await scene(page,{mode:"open",hero:"UTG",hand:"AKs"});
-    await upload(page,opening);
-    await chooseImported(page,opening);
-    await expectValues(page,{fold:[25,0],call:[null,null],raise:[75,2]});
-    assert.match(await field(page,"call","availability").textContent(),/不可选/);
-    const actionLabels=await page.locator("#preflop-numeric-actions th").allTextContents();
-    assert.ok(actionLabels.every(label=>!/[0-9]/.test(label)),"the learning action labels do not recommend a betting amount");
-    report.checks.push("JSON import, correct weighted hand EV and percent/BB presentation",
-      "scene/table/unreachable-hand isolation; zero remains numeric",
-      "invalid import preservation, reload persistence, partial EV and illegal-call display");
-    await repositoryAtomicity(page);
+    await page.addScriptTag({url:url("preflop/strategy-data.js")});
+    assert.deepEqual(await page.evaluate(()=>PreflopStrategyData.createRepository().list()),[data]);
+    report.checks.push("teaching view excludes data controls and solver values",
+      "all five public examples and unknown hands retain their source semantics",
+      "weighted EV, invalid import preservation, old route fallback and reload persistence");
   });
 }
 
@@ -401,6 +321,11 @@ async function studyData(browser) {
     await navigationAndLayout(browser);
     await trainingLifecycle(browser);
     await studyData(browser);
+    await isolated(browser,"training-chart",async page=>{
+      await page.goto(entry.href);
+      await require("./training-browser.cjs")({page,report,reportFile:suffix=>path.join(output,"chart"+suffix),
+        scenario:async(label,work)=>{await work();report.checks.push(label);}});
+    });
     assert.deepEqual(report.errors,[],"browser errors");
     assert.deepEqual(report.external,[],"offline pages must not load remote data or assets");
     report.status="passed";

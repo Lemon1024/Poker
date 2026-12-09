@@ -16,7 +16,7 @@ function createBattleAnalysis(score) {
     return pots;
   }
 
-  function estimate(view, samples, seed, ranges = {}, {pots = contestedPots(view), splitAwards} = {}) {
+  function estimate(view, samples, seed, ranges = {}, {pots = contestedPots(view), splitAwards, onSample} = {}) {
     if (!Number.isSafeInteger(samples) || samples < 1 || samples > 100000) throw Error("样本数无效");
     let state = seed >>> 0;
     function random() {
@@ -73,6 +73,7 @@ function createBattleAnalysis(score) {
       const board = view.board.slice();
       while (board.length < 5) board.push(draw());
       const strength = hands.map(hand => score(hand,board));
+      if(onSample)onSample(strength);
       let won = 0;
       for (const pot of pots) {
         const best = Math.max(...pot.eligible.map(i => strength[i]));
@@ -136,7 +137,7 @@ const BattleReview = (() => {
     if (winners.length === 1) {
       outcome = seatName(winners[0]) + "获池" + (record.showdown === false ? " · 其余玩家弃牌" : " · 摊牌结果");
     } else if (winners.length > 1) {
-      outcome = pots.length === 1 ? "平分底池" : "多人获池";
+      outcome = winners.map(seatName).join("、") + (pots.length === 1 ? "平分底池" : "多人获池");
     }
     return {net:record.net,outcome,pots,refunds:record.refunds || [],stack:record.stack,wallet:record.wallet,
       cashout:record.cashout,shown:record.shown || []};
@@ -226,6 +227,17 @@ const BattleReview = (() => {
     }
     return {start,cancel};
   }
-  return {explain,keyDecision,decisionAmounts,settlement,focus,runner};
+  function botReason(basis) {
+    const names={protection:"保护性下注",value:"价值下注","thin-value":"薄价值下注","semi-bluff":"半诈唬","pure-bluff":"纯诈唬",
+      steal:"偷盲","re-steal":"反偷盲",cbet:"持续下注","delayed-cbet":"延迟持续下注",probe:"试探下注",
+      "turn-barrel":"转牌继续施压","triple-barrel":"河牌第三枪","river-barrel":"河牌继续施压",
+      "check-raise":"过牌加注",control:"过牌控制底池",defend:"防守跟注",fold:"弃牌",
+      certain:"确定分池收益",fallback:"安全回退"};
+    return [names[basis.strategyClass],names[basis.line],basis.budgetFallback?"预算不足":"",
+      basis.boardTexture==="scare"?"公共牌改变了范围优势":"",
+      basis.modelSource==="opponent-adjusted"?"参考此前公开行动":"",
+      basis.modelSource==="solver"?"受限河牌模型":""].filter(Boolean).join(" · ");
+  }
+  return {botReason,explain,keyDecision,decisionAmounts,settlement,focus,runner};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = {createBattleAnalysis,BattleReview};

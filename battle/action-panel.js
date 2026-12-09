@@ -18,7 +18,7 @@ const BattleActionPanel = (() => {
     return {target,additional,remaining:hero.stack-additional,error:""};
   }
 
-  function presets(view,family="pot") {
+  function presets(view,family=view.street) {
     const {legal} = view;
     if (!legal.canRaise) return [];
     const min = BigInt(legal.minRaiseTo), max = BigInt(legal.maxRaiseTo);
@@ -34,7 +34,7 @@ const BattleActionPanel = (() => {
     } else {
       const afterCall = BigInt(view.pot) + BigInt(legal.callAmount);
       candidates = [["1/3 池",bet+ratio(afterCall,1n,3n)],["1/2 池",bet+ratio(afterCall,1n,2n)],
-        ["3/4 池",bet+ratio(afterCall,3n,4n)],["1 池",bet+afterCall]];
+        ["满池",bet+afterCall]];
     }
     const choices = new Map();
     for (const [label, candidate] of candidates) {
@@ -72,17 +72,14 @@ const BattleActionPanel = (() => {
     editor.dataset.testid = "battle-raise-editor";
     editor.id = `${id}-editor`;
     raise.setAttribute("aria-controls",editor.id);
-    const shortcuts = node("div","battle-raise-presets");
-    shortcuts.id = `${id}-presets`;
-    shortcuts.setAttribute("role","group");
+    const choices = node("div","battle-raise-presets");
+    choices.setAttribute("role","group");
+    choices.setAttribute("aria-label","快捷尺度");
     const sizing = node("div","battle-raise-sizing");
-    const minus = button("battle-step","−","battle-raise-decrement");
-    minus.setAttribute("aria-label","减少一筹码");
-    const plus = button("battle-step","+","battle-raise-increment");
-    plus.setAttribute("aria-label","增加一筹码");
     const range = node("input","battle-raise-range");
     range.type = "range";
-    range.step = "1";
+    // An exact typed or preset value need not fall on the drag grid.
+    range.step = "any";
     range.dataset.testid = "battle-raise-range";
     range.setAttribute("aria-label","本街累计投入");
     const label = node("label","battle-raise-input-label","本街累计");
@@ -94,7 +91,7 @@ const BattleActionPanel = (() => {
     input.dataset.testid = "battle-raise-input";
     input.setAttribute("aria-describedby",`${id}-preview ${id}-error`);
     label.append(input);
-    sizing.append(minus,range,plus,label);
+    sizing.append(range,label);
     const feedback = node("div","battle-raise-feedback");
     const preview = node("div","battle-raise-preview");
     preview.id = `${id}-preview`;
@@ -103,13 +100,10 @@ const BattleActionPanel = (() => {
     error.setAttribute("role","status");
     feedback.append(preview,error);
     const secondary = node("div","battle-raise-secondary");
-    const familyToggle = button("battle-raise-preset-family","翻前尺寸","battle-preflop-presets");
-    familyToggle.setAttribute("aria-controls",shortcuts.id);
-    familyToggle.setAttribute("aria-label","翻前尺寸与底池比例");
     const allIn = button("battle-all-in","全下","battle-all-in");
-    const collapse = button("battle-raise-collapse","收起","battle-raise-close");
-    secondary.append(familyToggle,allIn,collapse);
-    editor.append(shortcuts,sizing,feedback,secondary);
+    const collapse = button("battle-raise-collapse","取消","battle-raise-close");
+    secondary.append(allIn,collapse);
+    editor.append(choices,sizing,feedback,secondary);
 
     const dialog = node("dialog","battle-action-dialog");
     const heading = node("h2","","确认操作");
@@ -127,7 +121,7 @@ const BattleActionPanel = (() => {
     element.append(row,editor,dialog);
 
     let context = {}, decision, draft, opened = false, intent, submitting = false, submitError = "";
-    let family = "pot";
+
     const blocked = () => !context.view || context.disabled || submitting || context.view.actor !== context.view.seat;
     const canRaise = () => !blocked() && context.view?.legal.canRaise;
     const closeIntent = (restoreFocus=false) => {
@@ -166,30 +160,25 @@ const BattleActionPanel = (() => {
       if (!editable) return;
 
       const min = legal.minRaiseTo, max = legal.maxRaiseTo;
-      const target = result.target ?? Number(range.value);
+      range.dataset.step = String(Math.max(1,Math.round((max-min)/200)));
       range.min = String(min);
       range.max = String(max);
       if (result.target !== undefined && range.value !== String(result.target)) range.value = String(result.target);
       range.setAttribute("aria-valuetext",`本街累计 ${money(Number(range.value))}`);
       range.setAttribute("aria-disabled",String(min === max));
       range.disabled = !allowed || min === max;
-      minus.disabled = !allowed || target <= min;
-      plus.disabled = !allowed || target >= max;
+      for (const item of choices.children) {
+        item.disabled = !allowed;
+        item.setAttribute("aria-pressed",String(Number(item.dataset.target)===result.target));
+      }
       input.disabled = !allowed;
       input.setAttribute("aria-invalid",String(Boolean(result.error)));
-      for (const shortcut of shortcuts.children) {
-        shortcut.disabled = !allowed;
-        shortcut.setAttribute("aria-pressed",String(Number(shortcut.dataset.raiseTarget) === result.target));
-      }
-      familyToggle.hidden = view.street !== "preflop";
-      familyToggle.disabled = !allowed;
-      familyToggle.textContent = family === "pot" ? "翻前尺寸" : "底池比例";
-      familyToggle.setAttribute("aria-pressed",String(family === "preflop"));
+      label.firstChild.textContent = openBet ? "下注至" : "加注至";
       allIn.disabled = !allowed;
       allIn.textContent = `全下 ${money(hero.stack)}`;
       collapse.disabled = Boolean(context.disabled || submitting);
       preview.textContent = result.error ? "—" :
-        `本次再投入 ${money(result.additional)} · 操作后剩余 ${money(result.remaining)}${result.remaining === 0 ? " · 全下" : ""}`;
+        `本次投入 ${money(result.additional)} · 剩余 ${money(result.remaining)}${result.remaining === 0 ? " · 全下" : ""}`;
       const errorText = submitError || result.error || "";
       if (error.textContent !== errorText) error.textContent = errorText;
       confirm.disabled = blocked();
@@ -198,7 +187,7 @@ const BattleActionPanel = (() => {
     function edit(raw,source,opener,offerConfirmation=false) {
       if (!canRaise() || !opened) return;
       const value = String(raw);
-      draft = {raw:value,source,result:amount(context.view,value)};
+      draft = {version:context.accountVersion,raw:value,source,result:amount(context.view,value)};
       if (input.value !== value) input.value = value;
       submitError = "";
       render();
@@ -269,6 +258,9 @@ const BattleActionPanel = (() => {
       if (!opened) {
         opened = true;
         edit(draft.raw,draft.source,raise);
+        requestAnimationFrame(()=>{
+          if (opened) element.scrollIntoView({block:"nearest",behavior:"instant"});
+        });
       } else if (draft.result.remaining === 0) {
         openIntent({type:"raise",raiseTo:draft.result.target},raise);
       } else if (!draft.result.error) submit({type:"raise",raiseTo:draft.result.target});
@@ -276,31 +268,31 @@ const BattleActionPanel = (() => {
     for (const action of [fold,passive,raise]) action.onkeydown = event => {
       if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
     };
-    range.oninput = () => edit(range.value,"slider",range);
-    range.onchange = () => edit(range.value,"slider",range,true);
+    range.oninput = () => {
+      const min=Number(range.min), max=Number(range.max), step=Number(range.dataset.step);
+      const raw=Number(range.value);
+      const snapped=raw===max ? max : Math.min(max,min+Math.round((raw-min)/step)*step);
+      edit(snapped,"slider",range);
+    };
+    range.onkeydown = event => {
+      const min=Number(range.min), max=Number(range.max), step=Number(range.dataset.step);
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1,PageDown:-10,PageUp:10}[event.key];
+      if (!delta && !["Home","End"].includes(event.key)) return;
+      event.preventDefault();
+      const target=event.key==="Home" ? min : event.key==="End" ? max : Number(range.value)+delta*step;
+      edit(Math.min(max,Math.max(min,target)),"slider",range);
+    };
     input.oninput = () => edit(input.value,"precision",input);
     input.onkeydown = event => {
       if (event.key !== "Enter") return;
       event.preventDefault();
       if (!event.repeat) edit(input.value,"precision",input,true);
     };
-    const adjust = (change,opener) => {
-      if (!canRaise()) return;
-      const {minRaiseTo,maxRaiseTo} = context.view.legal;
-      const target = draft?.result.target ?? Number(range.value);
-      if ((change < 0 && target <= minRaiseTo) || (change > 0 && target >= maxRaiseTo)) return;
-      edit(target+change,"step",opener,true);
-    };
-    minus.onclick = () => adjust(-1,minus);
-    plus.onclick = () => adjust(1,plus);
-    familyToggle.onclick = () => {
-      if (!canRaise() || context.view.street !== "preflop") return;
-      family = family === "pot" ? "preflop" : "pot";
-      renderShortcuts();
-      render();
-    };
     allIn.onclick = () => edit(context.view.legal.maxRaiseTo,"all-in",allIn,true);
     collapse.onclick = () => { opened = false; closeIntent(); render(); raise.focus({preventScroll:true}); };
+    element.addEventListener("keydown",event => {
+      if (event.key === "Escape" && opened && !dialog.open) collapse.click();
+    });
     back.onclick = () => closeIntent(true);
     confirm.onkeydown = event => { if (event.repeat) event.preventDefault(); };
     confirm.onclick = event => {
@@ -311,33 +303,28 @@ const BattleActionPanel = (() => {
     dialog.addEventListener("cancel",event => { event.preventDefault(); closeIntent(true); });
     dialog.addEventListener("close",() => { if (!dialog.open && intent) closeIntent(true); });
 
-    function renderShortcuts() {
-      const {view} = context;
-      shortcuts.setAttribute("aria-label",family === "pot" ? "底池比例" : "翻前尺寸");
-      shortcuts.replaceChildren(...(view ? presets(view,family) : []).map(preset => {
-        const b = button("battle-raise-preset",preset.allIn ? `${preset.label} · 全下 ${money(view.players[view.seat].stack)}` :
-          `${preset.label} · ${money(preset.target)}`);
-        b.dataset.raiseTarget = String(preset.target);
-        b.title = `本街累计 ${money(preset.target)}`;
-        b.onclick = () => edit(preset.target,"preset",b,true);
-        return b;
-      }));
-    }
-
     function update(next) {
       const {view,sessionId,accountVersion} = next;
       const nextDecision = view && JSON.stringify([sessionId,view.id,view.version,view.actor]);
       if (decision !== nextDecision || context.accountVersion !== accountVersion || next.disabled) closeIntent();
       context = next;
-      if (decision !== nextDecision) {
+      if (decision !== nextDecision || draft?.version !== accountVersion) {
         decision = nextDecision;
         const target = view?.legal.minRaiseTo;
         opened = false;
-        family = "pot";
+
         submitError = "";
         draft = target == null ? null : {raw:String(target),source:"minimum",result:amount(view,target)};
+        if (draft) draft.version = accountVersion;
         input.value = draft?.raw ?? "";
-        renderShortcuts();
+        choices.replaceChildren(...(target==null ? [] : presets(view)).map(option=>{
+          const item=button("battle-preset",option.label);
+          item.dataset.target=String(option.target);
+          item.setAttribute("aria-label",option.label+"，"+money(option.target)+(option.allIn?"，全下":""));
+          item.onclick=()=>edit(option.target,"preset",item);
+          return item;
+        }));
+
       }
       render();
     }

@@ -427,4 +427,4 @@ function main() {
 }
 
 if (require.main===module) main();
-module.exports={dealAt,interval,guaranteedRoyalGain,legalDecision,chartOutcome};
+module.exports={reference,dealAt,interval,guaranteedRoyalGain,legalDecision,chartOutcome};

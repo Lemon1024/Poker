@@ -1,0 +1,20 @@
+{
+  "debug": {
+    "name": "poker-strategy-android-v14-debug-2.apk",
+    "sha256": "68583685827641f6398e8c90767e56e9e45cf576a9975c8d08f7f5f852527c9c",
+    "bytes": 1036948,
+    "assets": 137,
+    "debuggable": true
+  },
+  "release": {
+    "name": "poker-strategy-android-v14-release-2.apk",
+    "sha256": "20bb4281219b76895e295c87e6eca6d281c44d5207c7ae51d9d0c79a62173b49",
+    "bytes": 1036948,
+    "assets": 137,
+    "debuggable": false
+  },
+  "previousApksIntact": 25,
+  "matchesOldCertificate": true,
+  "frozen": "a4d923cc34d282602c4623b4a6a3a68a1842de11f9ccc724ddb956e1a4a2cd89",
+  "assetsIdentical": true
+}

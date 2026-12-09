@@ -60,7 +60,7 @@ async function layout(page, width) {
 async function flows(page) {
   await page.setViewportSize(opening(390));
   await showHome(page);
-  await page.locator("#entry-play").click();
+  await page.locator("#play summary").click();
   await page.locator("#home-start").click();
   await page.waitForURL(/battle\/index\.html/);
   await showHome(page);
@@ -68,8 +68,8 @@ async function flows(page) {
   const official = await ledger(page);
   assert.ok(official.table.session);
   const map = await mapData(page);
-  await page.locator("#entry-learn").click();
-  await page.locator("#preflop-river-study").click();
+  await page.locator("#open-strategy").click();
+  await page.locator('a[href="learn.html"]').click();
   await onState(page,"done");
   assert.match(await stateText(page), /随包预计算/);
   const modelHashes = new Set();
@@ -77,6 +77,8 @@ async function flows(page) {
   for (const id of ["value", "bluff", "blocker"]) {
     await locator(page,"model").selectOption(id);
     await onState(page,"done");
+    assert.equal(await locator(page,"matrix").locator("button").count(),169);
+    assert.ok(await locator(page,"comparison").locator(".decision-track").count()>=2);
     assert.match(await locator(page,"actions").textContent(), /100\.0%|\d+\.\d%/);
     await locator(page,"conditions").locator("summary").click();
     const metadata = await locator(page,"metadata").textContent();
@@ -134,7 +136,7 @@ async function flows(page) {
   await locator(page,"drill").waitFor();
   await locator(page,"back").click();
   await page.locator("#training-hub").waitFor();
-  await page.locator("#training-river-topic").click();
+  await page.locator("#training-more>summary").click();await page.locator("#training-river-topic").click();
   await locator(page,"drill").waitFor();
   await locator(page,"return").click();
   await locator(page,"model").selectOption("custom");
@@ -149,6 +151,7 @@ async function flows(page) {
   assert.match(await stateText(page), /命中本机缓存.*达到迭代上限/);
   await locator(page,"editor").locator("summary").click();
   await locator(page,"json").fill(JSON.stringify({...input,config:{targetBB:1e-8,maxIterations:200000,maxTimeMs:10000}}));
+  assert.equal(await locator(page,"results").isVisible(),false);
   await locator(page,"run").click();
   await locator(page,"cancel").click();
   await onState(page,"cancelled");

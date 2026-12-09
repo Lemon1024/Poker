@@ -66,19 +66,28 @@
     const range=(source,first)=>source.map((hand,i)=>({cards:hand.split(" "),weight:i===0&&weighted?first:1}));
     setModel({board:["Qd","8s","2s","7h","3c"],root_pot:100,remaining_stacks:{oop:100,ip:100},
       oop_range:range(oop,.25),ip_range:range(ip,.5),betting_model:{open_bets:[50,100],raise_to_after_open:{50:[100]}}});
+    showPreset(which);
+  }
+  function showPreset(which) {
+    // No synthetic third choice in the native Android picker.
     $("preset").value=which;
+    $("custom").hidden=!!$("preset").value;
   }
   function note(text="") { $("feedback").textContent=text;$("feedback").hidden=!text; }
   const pct = n=>n>0 && n*100<.00005?"<0.0001%":Number.isFinite(n)?(n*100).toFixed(4)+"%":"—";
   const chips = n=>Number.isFinite(n)?n.toFixed(4):"—";
-  function message(status,badge) { $("status").textContent=status;$("badge").textContent=badge; }
+  function message(status,badge) {
+    $("solve").hidden=badge==="待求解" && !sameModel();
+    $("status").textContent=status;
+    $("badge").textContent=badge;
+  }
   function sameModel() {
     if (!saved) return false;
     try {return savedForm===JSON.stringify(modelFromForm());} catch {return false;}
   }
   function controls() {
     const running=!!job, matches=sameModel();
-    $("run").disabled=running;$("pause").hidden=!running;$("pause").disabled=!!pausing;
+    $("run").hidden=running;$("run").disabled=running;$("pause").hidden=!running;$("pause").disabled=!!pausing;
     $("cancel").hidden=!running;$("resume").hidden=running || !matches;
     $("load").hidden=running || !saved || matches;
   }
@@ -88,13 +97,14 @@
   }
   function clearResult(text="选择基准或编辑局面后开始求解。") {
     stop();result=null;queryInsights=null;currentInsight=null;$("results").hidden=true;
+    $("analysis").open=false;$("technical").open=false;
     $("hand").replaceChildren();$("recommendation").hidden=true;
     $("responses").replaceChildren();$("response-size").replaceChildren();
     $("readout").removeAttribute("data-state");
     for (const name of ["error","chips","algorithm","iterations","root-ev"]) $(name).textContent="—";
     message(text,"待求解");note();controls();
   }
-  function edited() {$("preset").value="custom";clearResult("局面已变更，请重新求解。");}
+  function edited() {showPreset("custom");clearResult("局面已变更，请重新求解。");}
   function actionText(action) {
     const [kind,amount]=action.split(":");
     const labels={check:"过牌",fold:"弃牌",call:"跟注",bet:"下注",raise:"加到"};
@@ -104,11 +114,7 @@
     if (history==="root") return "河牌开始 · 先行动方先表态";
     return history.split("/").map((move,i)=>(i%2?"后行动方":"先行动方")+actionText(move)).join(" → ");
   }
-  function classFor(hand) {
-    const [a,b]=hand.split(" "), x=a[0],y=b[0];
-    if (x===y) return x+y;
-    return (ranks.indexOf(x)<ranks.indexOf(y)?x+y:y+x)+(a[1]===b[1]?"s":"o");
-  }
+  const classFor=RiverDecision.handClass;
   const rankFace = c => c[0] === "T" ? "10" : c[0];
   function prettyHand(hand) {return hand.split(" ").map(c=>rankFace(c)+suits[c[1]]).join(" ");}
   const compactNumber=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:2});
@@ -117,11 +123,6 @@
     return n>0 && n<.005?"<0.01":compactNumber.format(n);
   }
   function percent(n) {return Number.isFinite(n)?quantity(n*100)+"%":"—";}
-  function paragraph(text,style) {
-    const p=node("p",text);
-    p.className=style;
-    return p;
-  }
   function paintEquities(stats) {
     const labels={win:"独赢",tie:"平局",loss:"输牌",equity:"底池权益"};
     $("equity-breakdown").replaceChildren(...Object.entries(labels).map(([key,label])=>{
@@ -130,88 +131,42 @@
       return item;
     }));
   }
-  function actionCard(move) {
-    const card=document.createElement("article");
-    card.dataset.action=move.action;
-    card.append(node("h4",actionText(move.action)),
-      paragraph("本次投入 "+quantity(move.amount)+" 筹码，占当前底池 "+percent(move.potFraction),"size-amount"),
-      paragraph("采用 "+percent(move.frequency),"size-frequency"),
-      paragraph(move.gap===null?"平均收益差 —":move.gap===0?"平均收益最高":"平均少拿 "+quantity(move.gap)+" 筹码","size-gap"));
-    return card;
-  }
-  function recommendation(moves) {
-    const ranked=moves.slice().sort((a,b)=>b.frequency-a.frequency);
-    const [first,second]=ranked;
-    if (second && second.frequency>=.1)
-      return "模型常用"+actionText(first.action)+"（"+percent(first.frequency)+"）和"+actionText(second.action)+
-        "（"+percent(second.frequency)+"），两者的平均收益相差 "+quantity(Math.abs(first.ev-second.ev))+" 筹码。";
-    return "模型最常选"+actionText(first.action)+"，采用频率为 "+percent(first.frequency)+"。";
-  }
-  function responseGroup(label,fraction,contributors) {
-    const group=document.createElement("div");
-    group.className="response-group";
-    group.append(node("strong",label+"  "+percent(fraction)));
-    if (contributors?.length) {
-      const hands=contributors.map(item=>prettyHand(item.hand)+" "+percent(item.share)).join("、");
-      group.append(node("small","占这次回应的比重："+hands));
-    }
-    return group;
-  }
   function paintReplies() {
-    const size=$("response-size").value;
-    const branch=currentInsight.responses[size];
-    const panel=$("responses");
-    panel.replaceChildren();
-    if (!branch) return;
-    if (!branch.reachable) {
-      panel.append(paragraph("这手牌按当前策略不会走到这条下注分支，无法统计对手的回应。","hint"));
-      return;
-    }
-    for (const reply of branch.replies) {
-      const continues=reply.action!=="fold";
-      const row=document.createElement(continues?"details":"div");
-      row.dataset.response=reply.action;
-      row.className="response-row";
-      const label=node(continues?"summary":"span",actionText(reply.action));
-      const frequency=node("span",reply.possible && reply.frequency===0?"<0.01%":percent(reply.frequency));
-      frequency.className="response-frequency";label.append(frequency);row.append(label);
-      if (continues) {
-        if (!reply.possible) row.append(paragraph("这个回应的概率为零，没有可统计的对手组合。","hint"));
-        else for (const [key,title] of Object.entries({stronger:"比你强",tie:"与你打平",weaker:"比你弱"})) {
-          const group=reply.groups[key];
-          row.append(responseGroup(title,group.fraction,group.top));
-        }
-      }
-      panel.append(row);
-    }
+    RiverDecision.replies($("responses"),currentInsight.responses[$("response-size").value],actionText,percent,prettyHand);
   }
   function paintReadout(view) {
     const final=result.status==="converged" && result.evaluation.pot_fraction<=result.target;
-    const ready=final && view.reachable;
+    const comparison=RiverDecision.compare(view.actions,final && view.reachable);
+    const ready=!!comparison.best;
+    RiverDecision.cards($("cards"),result.model.board);
+    RiverDecision.cards($("pocket"),$("hand").value.split(" "));
+    $("quality").textContent=final?"已达标":"仅供参考";
     $("readout").dataset.state=view.reachable?(final?"ready":"approximate"):"unreachable";
-    $("actor").textContent=(view.actor==="oop"?"先行动方（OOP）":"后行动方（IP）")+"行动 · "+prettyHand($("hand").value);
+    $("actor").textContent=(view.actor==="oop"?"先行动方（OOP）":"后行动方（IP）")+"行动";
     $("recommendation").hidden=!ready;
-    $("recommendation").textContent=ready?recommendation(view.actions):"";
+    $("recommendation").textContent=ready?"最高频率动作 · "+actionText(comparison.common.action)+" · "+percent(comparison.common.frequency):"";
     const notices=[];
+    if (view.reachable && !ready && final) notices.push("行动评估不完整，仅供参考。");
     if (!final) notices.push("当前是阶段估计，实测模型误差为起始底池的 "+pct(result.evaluation.pot_fraction)+"，目标为 "+percent(result.target)+"。");
     if (!view.reachable) notices.push(view.blocked?
       "这手牌没有可达的对手组合。排除与公共牌、这手牌冲突的牌后，对手范围里没有剩余组合。":
       "这手牌无法到达当前节点。此前行动中至少有一步，使这手牌与所有相容对手组合走到这里的概率为零。");
     $("interpretation-note").textContent=notices.join(" ");
     $("interpretation-note").hidden=!notices.length;
-    $("decision-context").textContent="当前底池有 "+quantity(view.pot)+" 筹码。"+
+    $("decision-context").textContent="当前底池有 "+quantity(view.pot)+" 筹码，行动方剩余 "+quantity(result.model.remaining_stacks[view.actor]-(view.pot-result.model.root_pot-view.toCall)/2)+" 筹码。"+
       (view.toCall?"":"你可以免费过牌。");
     $("pot-odds").textContent=view.toCall?
       "跟注还需补 "+quantity(view.toCall)+"，跟注后底池共 "+quantity(view.finalPot)+"。打平需要 "+
       percent(view.threshold)+" 权益（"+quantity(view.toCall)+" ÷ "+quantity(view.finalPot)+"）。":"";
     paintEquities(view.showdown);
-    $("size-comparison").replaceChildren(...view.actions.map(actionCard));
-    const mix=$("range-mix");mix.replaceChildren();
-    if (!view.rangePossible) mix.textContent="双方范围都走不到这个节点，无法统计行动频率。";
-    else for (const [action,frequency] of Object.entries(view.rangeMix)) {
-      const item=node("span",actionText(action)+" "+percent(frequency));
-      item.dataset.action=action;mix.append(item);
+    RiverDecision.paint(comparison,{container:$("size-comparison"),best:$("best"),label:actionText,percent,unit:"筹码",
+      description:move=>"本次投入 "+quantity(move.amount)+" 筹码 · 底池的 "+percent(move.potFraction)});
+    if (ready) {
+      const label=actionText(comparison.best.action);
+      $("best").textContent="最高 EV 动作 · "+label+"  /  EV "+quantity(comparison.best.ev)+" 筹码"+
+        (comparison.highlight?"":" · 多个动作接近，仅供参考");
     }
+    RiverDecision.mix($("range-mix"),view,actionText,percent);
     const choose=$("response-size"), previous=choose.value, sizes=Object.keys(view.responses);
     choose.replaceChildren(...sizes.map(a=>new Option(actionText(a),a)));
     if (sizes.includes(previous)) choose.value=previous;
@@ -220,7 +175,16 @@
   }
   function paintActions() {
     const history=$("history").value, hand=$("hand").value;
-    for (const button of $("matrix").children) button.setAttribute("aria-pressed",String(button.dataset.class===classFor(hand)));
+    for (const button of $("matrix").children)
+      button.setAttribute("aria-pressed",String(!button.disabled && button.dataset.class===classFor(hand)));
+    const matches=Object.entries(result.evaluation.infos[history]).filter(([key,info])=>
+      classFor(key)===classFor(hand) && (info.reach>0 || Number.isFinite(info.log_reach)));
+    $("combos").replaceChildren(...matches.map(([key])=>{
+      const button=node("button",prettyHand(key));
+      button.type="button";button.setAttribute("aria-pressed",String(hand===key));
+      button.onclick=()=>{$("hand").value=key;paintActions();};
+      return button;
+    }));
     currentInsight=queryInsights(history,hand);
     paintReadout(currentInsight);
     const info=result.evaluation.infos[history]?.[hand];
@@ -232,7 +196,7 @@
       const row=document.createElement("tr");
       row.dataset.action=action;
       row.append(node("td",actionText(action)),node("td",weights?pct(frequency):"—"),
-        node("td",weights?chips(info.action_ev[action]):"—"));
+        node("td",weights?chips(info.action_ev?.[action]):"—"));
       return row;
     }));
   }
@@ -246,27 +210,15 @@
     };
     $("hand").replaceChildren(...hands.map(hand=>new Option(prettyHand(hand),hand)));
     $("hand").value=hands.includes(previous)?previous:(hands.find(reached)||hands[0]);
-    const classes=new Map();
-    for (const hand of hands) {const c=classFor(hand);classes.set(c,(classes.get(c)||0)+1);}
-    const cells=document.createDocumentFragment();
-    for (const [i,x] of Array.from(ranks).entries()) {
-      for (const [j,y] of Array.from(ranks).entries()) {
-        const c=i===j?x+y:i<j?x+y+"s":y+x+"o";
-        const b=node("button",c);b.type="button";b.dataset.class=c;b.disabled=!classes.has(c);
-        b.setAttribute("aria-label",c+" · "+(classes.get(c)||0)+" 个组合");
-        b.onclick=()=>{
-          if (classFor($("hand").value)!==c) {
-            const matches=hands.filter(h=>classFor(h)===c);
-            $("hand").value=matches.find(reached)||matches[0];
-          }
-          paintActions();
-        };cells.append(b);
-      }
-    }
-    $("matrix").replaceChildren(cells);paintActions();
+    RiverDecision.matrix($("matrix"),hands.filter(reached),matches=>{
+      if (!matches.includes($("hand").value)) $("hand").value=matches[0];
+      paintActions();
+    },$("hand").value);
+    paintActions();
   }
   function display(value, status, badge) {
     result=value;queryInsights=createRiverInsights(value);
+    $("settings").open=false;
     const evaluation=value.evaluation;
     $("error").textContent=pct(evaluation.pot_fraction);$("chips").textContent=chips(evaluation.exploitability)+" 筹码";
     $("algorithm").textContent=value.algorithm;$("iterations").textContent=value.iterations.toLocaleString("zh-CN");
@@ -297,21 +249,22 @@
       model=modelFromForm();
       limit=number($("limit").value,"迭代上限",1,10000000);time=number($("seconds").value,"时限（秒）",1,86400);
       if (resume && !sameModel()) throw Error("请先载入对应的暂停局面。");
-    } catch (e) {note(e.message);return;}
+    } catch (e) {$("settings").open=true;note(e.message);return;}
     clearResult();
-    message(resume?"从已保存迭代继续。":"开始构建河牌行动树。","求解中");
+    message(resume?"正在从检查点继续计算。":"正在计算当前局面的策略。","计算中");
     try {
       job=RiverRunner.start(model,{target,maxIterations:limit,checkpoint:resume?saved.checkpoint:undefined},msg=>{
         if (!job || msg.requestId!==job.requestId) return;
         if (msg.type==="progress") {
           $("iterations").textContent=msg.iterations.toLocaleString("zh-CN");
           $("error").textContent=pct(msg.pot_fraction);
-          if (!pausing) message(msg.measuredIterations!=null?"上次独立验算于第 "+msg.measuredIterations+" 轮。":"正在等待首次独立验算。","求解中");
+          if (!pausing && msg.phase==="evaluating") message("独立评估当前策略…","评估中");
+          else if (!pausing) message("正在计算当前局面的策略。","计算中");
           return;
         }
         const reason=pausing;job=null;pausing="";clearTimeout(timer);
         if (msg.type==="paused") {
-          saved={model,checkpoint:msg.checkpoint,maxIterations:limit,seconds:time,preset:$("preset").value};
+          saved={model,checkpoint:msg.checkpoint,maxIterations:limit,seconds:time,preset:$("preset").value||"custom"};
           savedForm=JSON.stringify(model);
           let notice="暂停点保留在当前研究页，关闭本页后结束。";
           if (!battleStudy) {
@@ -321,16 +274,16 @@
             } catch {notice="本机未能保存检查点。本页仍可继续，关闭后将丢失。";}
           }
           const timed=reason==="timeout";
-          display(msg.result,timed?"达到时限，当前策略尚未达标。":"已暂停，可从当前迭代继续。",timed?"超时未达标":"已暂停");
+          display(msg.result,timed?"达到时限，结果仅供参考。":"阶段结果仅供参考，可从检查点继续。",timed?"超时未达标":"已暂停");
           if (notice) note(notice);
           paintSavedInputs();
         } else if (msg.type==="result") {
           const converged=msg.result.status==="converged";
-          display(msg.result,converged?"独立最佳响应已验证目标误差。":"达到迭代上限，当前策略尚未达标。",converged?"已达标":"迭代未达标");
+          display(msg.result,converged?"本次计算已达到误差目标。":"达到迭代上限，结果仅供参考。",converged?"已达标":"迭代未达标");
           if (converged) discardSavedIfMatched();
         } else if (msg.type==="error") {
           const messages={EMPTY_JOINT_RANGE:"双方没有互不冲突的有效手牌配对。",EMPTY_EFFECTIVE_RANGE:"至少一方没有可用的正权重组合。"};
-          message("求解失败，请检查输入。","失败");note(messages[msg.message]||msg.message);
+          $("settings").open=true;message("求解失败，请检查输入。","失败");note(messages[msg.message]||msg.message);
         } else message("已取消本次求解。","已取消");
         controls();
       });
@@ -340,7 +293,7 @@
 
   function loadCheckpoint() {
     if (!saved) return;
-    setModel(saved.model);$("preset").value=saved.preset;
+    setModel(saved.model);showPreset(saved.preset);
     $("limit").value=saved.maxIterations;$("seconds").value=saved.seconds;
     try {
       const form=modelFromForm();
@@ -443,6 +396,9 @@
     } catch(error) {$("picker-error").textContent=error.message;}
   }
 
+  $("form").addEventListener("invalid",event=>{
+    if ($("settings").contains(event.target)) $("settings").open=true;
+  },true);
   $("form").onsubmit=event=>{event.preventDefault();start(false);};
   for (const name of ["pot","stack","opens","raises"]) $(name).oninput=edited;
   for (const side of ["oop","ip"]) {
@@ -478,7 +434,7 @@
       select.onchange=()=>{
         if (select.value==="") return;
         const entry=entries[Number(select.value)];
-        stop();setModel(entry.model);$("preset").value="custom";
+        stop();setModel(entry.model);showPreset("custom");
         $("limit").value=entry.maxIterations;$("seconds").value=entry.seconds;
         if (entry.checkpoint) {saved=entry;loadCheckpoint();}
         else clearResult("已恢复备份中的局面输入，请重新开始求解。");
@@ -493,13 +449,13 @@
     const s=battleStudy;
     setModel({board:s.board,root_pot:s.pot,remaining_stacks:{oop:s.stack,ip:s.stack},
       oop_range:[],ip_range:[],betting_model:{open_bets:[]}});
-    $("preset").value="custom";$("preset").disabled=true;
+    showPreset("custom");$("preset").disabled=true;
     $("pot").readOnly=$("stack").readOnly=true;
     $("pause").textContent="暂停本页求解";
     $("battle-context").hidden=false;
     $("battle-context").textContent="来自已结算牌局的河牌起点。"+s.oop+" 号位先行动，"+s.ip+
       " 号位后行动，大盲 "+s.bb+"。双方范围与允许的首注、加注由你设定。结果仅适用于这些范围和行动，暂停点仅在本页保留。";
-    document.getElementById("range-editor").open=true;
+    $("settings").open=true;
     clearResult("请填写双方研究范围与首注金额，再开始求解。");
     return;
   }

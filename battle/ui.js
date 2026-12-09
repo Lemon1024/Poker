@@ -2,7 +2,6 @@
   "use strict";
   const root = document.querySelector("#battle-app");
   const notice = document.querySelector("#notice");
-  const historyNav = document.querySelector("#history-nav");
   const lobbyNav = document.querySelector("#lobby-nav");
   const analysis = BattleReview.runner();
   const money = n => Number(n).toLocaleString("zh-CN");
@@ -13,8 +12,9 @@
   const actionNames = {fold:"弃牌",check:"过牌",call:"跟注",raise:"加到",sb:"小盲",bb:"大盲"};
   const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("poker-battle-v1") : null;
   let db, state, screen = "lobby", busy = false, refreshing = 0, timer, refreshQueued = false;
-  let size = 6, mode = "training", lastRecord, markedOnly = false, historyRows = [], moreHistory = false;
-  let reviewRecord, reviewFocus, selected = 0, teaching = null, historyRequest = 0;
+  let selectedRoom = BattleConfig.rooms[0]?.id;
+  let size = 6, mode = "training", lastRecord;
+  let reviewRecord, reviewFocus, selected = 0, teaching = null;
   let tableUI = null, suspendMotionPaint = false, viewportWithoutKeyboard = 0;
   let fast = readFastPreference();
 
@@ -71,7 +71,9 @@
   }
   function setScreen(next) {
     if (next === screen) return;
-    clearTimeout(timer); analysis.cancel(); historyRequest++; teaching = null; screen = next;
+    clearTimeout(timer); analysis.cancel(); teaching = null;
+    if (!["teaching","review"].includes(next)) reviewRecord = reviewFocus = null;
+    screen = next;
     clearTable(); msg();
   }
   function liveHand() { return state?.session?.hand && !state.session.hand.finished; }
@@ -85,6 +87,7 @@
     if (!tableUI) return;
     const previous = tableUI;
     tableUI = null;
+    previous.observer.disconnect();
     previous.drawer.close();
     previous.motion.destroy();
     previous.actions.destroy();
@@ -94,18 +97,16 @@
     clearTimeout(timer); analysis.cancel();
     root.setAttribute("aria-busy",String(busy || motionActive()));
     lobbyNav.setAttribute("aria-current",screen === "lobby" ? "page" : "false");
-    historyNav.setAttribute("aria-current",screen === "history" || screen === "review" ? "page" : "false");
-    historyNav.disabled = Boolean(liveHand()) || !state || busy;
     lobbyNav.disabled = busy || !state;
     if (!state) return;
     if (screen === "table" && !state.session) setScreen("lobby");
-    if (liveHand() && ["review","history","teaching"].includes(screen)) setScreen("table");
+    if (["review","teaching"].includes(screen) && !allowed(reviewRecord)) setScreen(state.session?"table":"lobby");
+    document.body.dataset.battleScreen=screen;
     if (screen === "table") table();
     else if (screen === "teaching") teachingPage();
     else {
       clearTable(); root.replaceChildren();
       if (screen === "lobby") lobby();
-      else if (screen === "history") historyPage();
       else if (screen === "review") reviewPage();
       if (busy) root.querySelectorAll("button,select,input").forEach(node => node.disabled = true);
     }
@@ -128,16 +129,18 @@
       const next = await db.read();
       if (seq !== refreshing || busy || (state && next.version < state.version)) return;
       if (state && next.version === state.version) return;
-      state = next; cancelMotion();
+      state = next; cancelMotion(); analysis.cancel();
+      if (["review","teaching"].includes(screen) && !allowed(reviewRecord)) paint();
       try { await loadLast(); }
       finally { if (state === next && !busy) paint(); }
     } catch (e) { msg("读档失败，请重新打开对战页。" + e.message); }
   }
   async function loadLast() {
     const id = state.lastHandId;
+    if (!state.session?.hand?.finished || id!==state.session.hand.id) { lastRecord=null; return; }
     if (!id || lastRecord?.id === id) return;
     const last = await db.hand(id);
-    if (state.lastHandId === id) lastRecord = last;
+    if (state.session?.hand?.id === id && state.lastHandId === id) lastRecord = last;
   }
   async function send(type,payload={}) {
     if (busy || !state || motionActive()) return;
@@ -161,17 +164,15 @@
       msg(e.code === "STALE" ? "另一窗口已推进对局，已读取最新状态。" : e.message);
     } finally {
       busy = false;
-      const canAnimate = committed && screen === "table" && tableUI && !fast && !document.hidden &&
-        (!tableUI.skipHand || tableUI.skipHand!==state.session?.hand?.id);
+      const canAnimate = committed && screen === "table" && tableUI && !document.hidden;
       const record = lastRecord?.id === state.lastHandId ? lastRecord : null;
       const sequence = canAnimate ? BattleMotion.derive({type,before,after:state,record}) : null;
-      if (!sequence || !tableUI.motion.play(sequence)) paint();
+      if (!sequence || !tableUI.motion.play(sequence,{fast:fast || tableUI.skipHand===state.session?.hand?.id})) paint();
       if (refreshQueued) { refreshQueued = false; void refresh(); }
     }
   }
   function lobby() {
-    root.append(title("人机对战","100 BB · 无前注 · 无抽水"),
-      metrics([["钱包余额",money(state.wallet)],["累计对局净收益",signed(state.net)],["已结算手数",money(state.hands)],["历史最高可达场次",roomFor(state.highestRoom)?.name || "—"]]));
+    root.append(group("battle-wallet",el("span","","钱包余额"),el("strong","",money(state.wallet))));
     if (state.session) {
       const s = state.session;
       root.append(group("panel-block",el("h2","",roomFor(s.roomId).name+" · "+s.size+" 人桌"),
@@ -180,24 +181,44 @@
     }
     if (state.bankruptcy) root.append(group("panel-block",el("h2","","筹码已归零"),el("p","subtitle","领取起步筹码后可以重新进入新手场。"),
       group("actions",button("领取 "+BattleConfig.reliefGrant+" 筹码",()=>send("claim"),"primary"))));
-    if (lastRecord && !state.session && lastRecord.id === state.lastHandId) appendRecap(lastRecord);
-    const panel = group("panel-block",el("h2","","选择练习场"));
+    if (state.session || state.bankruptcy) return;
+    const panel = group("panel-block battle-room-panel",el("h2","","选择练习场"));
     panel.append(group("controls",
       select("桌型",[[6,"6 人桌"],[9,"9 人桌"]],size,v=>{size=Number(v);paint();}),
       select("对战模式",[["training","训练模式"],["challenge","挑战模式"]],mode,v=>{mode=v;paint();})),
-      el("p","subtitle",mode==="training"?"入桌后可查看机器人风格与倾向。":"本桌仅公开座位、昵称和牌桌行动。"));
+      el("p","subtitle",mode==="training"?"可查看对手风格，结算后可复盘本手。":"隐藏对手风格，手后仅显示结算。"));
     const list = group("rooms");
-    for (const room of BattleConfig.rooms) {
-      const buy = BattleSession.buyIn(room.id,state.wallet);
-      list.append(group("room-row",group("",el("strong","",room.name),el("small","mobile-blind","盲注 "+room.sb+"/"+room.bb)),
-        group("blind",el("b","",room.sb+" / "+room.bb),el("small","","小盲 / 大盲")),
-        group("room-stack",el("b","",money(room.buyIn)),el("small","","买入 / 补码上限 "+money(room.cap))),
-        button(state.session ? "请先退桌" : buy ? "带入 "+money(buy) : "筹码不足",
-          ()=>send("enter",{roomId:room.id,size,mode}),buy&&!state.session?"primary":"secondary",!buy||Boolean(state.session))));
+    list.setAttribute("role","radiogroup");
+    list.setAttribute("aria-label","盲注与带入");
+    if (!BattleConfig.rooms.some(room=>room.id===selectedRoom&&BattleSession.buyIn(room.id,state.wallet))) {
+      selectedRoom=BattleConfig.rooms.find(room=>BattleSession.buyIn(room.id,state.wallet))?.id;
     }
-    panel.append(list); root.append(panel);
+    const enter=button("",()=>send("enter",{roomId:selectedRoom,size,mode}),"primary battle-enter");
+    const updateLabel=()=>{
+      const buy=selectedRoom && BattleSession.buyIn(selectedRoom,state.wallet);
+      enter.textContent=buy ? "带入 "+money(buy) : "筹码不足";
+      enter.disabled=!buy;
+    };
+    for (const room of BattleConfig.rooms) {
+      const buy=BattleSession.buyIn(room.id,state.wallet);
+      const field=el("input");
+      field.type="radio";
+      field.name="battle-room";
+      field.value=String(room.id);
+      field.checked=room.id===selectedRoom;
+      field.disabled=!buy;
+      field.onchange=()=>{selectedRoom=room.id;updateLabel();};
+      const row=el("label","room-row");
+      row.append(group("",el("strong","",room.name),el("small","mobile-blind","盲注 "+room.sb+"/"+room.bb)),
+        group("blind",el("b","",room.sb+" / "+room.bb),el("small","","小盲 / 大盲")),
+        group("room-stack",el("b","",money(buy||room.buyIn)),el("small","",buy&&buy<room.buyIn?"短带入 · 上限 "+money(room.cap):"带入")),
+        group("battle-room-choice",el("span","",buy?"":"筹码不足"),field));
+      list.append(row);
+    }
+    updateLabel();
+    panel.append(list,enter); root.append(panel);
   }
-  function publicName(s,seat) { return seat === 0 ? ((typeof PokerProfile !== "undefined" && PokerProfile.read().name) || "你") : s.roster[seat]?.name || "座位 "+(seat+1); }
+  function publicName(s,seat) { return seat === 0 ? ((typeof PokerProfile !== "undefined" && PokerProfile.read().name) || "你") : s.roster[seat]?.name || "玩家 "+(seat+1); }
   function actionText(a) {
     if (a.type === "raise") return "加到 "+money(a.raiseTo ?? a.streetBet);
     return (actionNames[a.type] || a.type) + (a.amount > 0 ? " "+money(a.amount) : "");
@@ -205,7 +226,7 @@
   function log(history,names,botBases=[]) {
     const list = details("完整行动线（"+history.length+"）");
     const sources = new Map(botBases.map(({index,basis})=>[history[index],basis]));
-    const labels = {certain_showdown:"确定分池收益",estimated_showdown:"范围加权摊牌估算",heuristic:"规则启发式"};
+    const labels = {solver:"受限求解",certain_showdown:"确定分池收益",estimated_showdown:"范围加权摊牌估算",heuristic:"规则启发式"};
     for (const [street,label] of Object.entries(streets)) {
       const entries = history.filter(action=>action.street === street);
       if (!entries.length) continue;
@@ -216,7 +237,7 @@
         const source = basis?.type === "teaching_range" ? `${basis.source} · 版本 ${basis.version}` : labels[basis?.type];
         if (source) {
           const sizing = a.type === "raise" && basis.sizing === "dynamic" ? " · 动态加注尺度" : "";
-          row.append(el("span","muted"," · "+source+sizing));
+          row.append(el("span","muted"," · "+[source+sizing,BattleReview.botReason(basis)].filter(Boolean).join(" · ")));
         }
         lines.append(row);
       }
@@ -246,11 +267,11 @@
         openDrawer(table,"结算详情",settlementDetails(BattleReview.settlement(settlement)));
         return;
       }
-      openDrawer(table,"总底池",el("p","","总底池 "+money(pot)),
+      openDrawer(table,"总底池",el("p","","总底池 "+money(pot)+" · 桌面筹码图为汇总"),
         el("p","","已归集 "+money(collected)+" · 各座本街下注 "+money(pot-collected)),breakdown(collected));
       return;
     }
-    openDrawer(table,name,el("p","","剩余筹码 "+money(stack)),breakdown(stack),
+    openDrawer(table,name,el("p","","剩余筹码 "+money(stack)+" · 筹码汇总"),breakdown(stack),
       el("p","","本街下注 "+money(streetBet)),...(streetBet?[breakdown(streetBet)]:[]));
   }
   function setFast(value) {
@@ -269,7 +290,6 @@
     if (practice) menu.append(button("结束练习并返回复盘",()=>openReview(reviewRecord)));
     else {
       menu.append(button("大厅",()=>{setScreen("lobby");paint();}));
-      if (!live) menu.append(button("牌局记录",()=>void historyList()));
       if (live) menu.append(button(s.leavePending?"已预约手末退桌":"本手结束后退桌",()=>{
         table.drawer.close(); cancelMotion(); void send("leave");
       },"secondary",s.leavePending||busy));
@@ -328,7 +348,16 @@
     const quick=button("快进本手",()=>{owner.skipHand=state.session?.hand?.id;cancelMotion();paint();},"secondary");
     quick.dataset.testid="battle-skip-motion";
     const shortcuts=group("battle-quick-actions",quick);
-    const footer=group("battle-table-footer",actions.element,between,shortcuts);
+    const contextBar=group("battle-context-bar",tableView.parts.actor,tableView.parts.caption,tableView.parts.potDetails);
+    const compactBoard=group("battle-compact-board");
+    const footer=group("battle-table-footer",compactBoard,contextBar,actions.element,between,shortcuts);
+    const lastAction=group("battle-last-action");
+    const recordPanel=details("本手记录");
+    recordPanel.classList.add("battle-record-panel");
+
+    const resultPanel=group("battle-result");
+    resultPanel.hidden=true;
+    resultPanel.setAttribute("aria-live","polite");
     const drawer=el("dialog","battle-drawer");
     const drawerTitle=el("h2","battle-drawer-title"); drawerTitle.id="battle-drawer-title";
     drawer.setAttribute("aria-labelledby",drawerTitle.id);
@@ -336,8 +365,13 @@
     const drawerBody=group("battle-drawer-content");
     drawer.append(group("battle-drawer-header",drawerTitle,drawerClose),drawerBody);
     drawer.addEventListener("close",()=>{if (!drawer.open) drawerBody.replaceChildren();});
-    const shell=group("battle-table-shell",status,tableView.element,footer,drawer);
-    const motion=BattleMotion.create({root:shell,onChange(_active,frame){
+    const shell=group("battle-table-shell",status,tableView.element,resultPanel,footer,lastAction,recordPanel,drawer);
+    const observer=new ResizeObserver(()=>{
+      shell.style.setProperty("--dock-height",footer.getBoundingClientRect().height+"px");
+    });
+    observer.observe(footer);
+    Object.assign(owner,{observer,compactBoard,contextBar,recordPanel,resultPanel,lastAction});
+    const motion=BattleMotion.create({root:shell,onFeedback:tableView.feedback,onChange(_active,frame){
       owner.frame=frame;
       if (tableUI===owner && !suspendMotionPaint) paint();
     }});
@@ -355,8 +389,38 @@
     ui.accountVersion=practice?h?.version:state.version;
     ui.handVersion=h?.version;
     ui.heading.textContent=practice?"教学重打":room.name+" · "+s.size+" 人桌";
-    ui.meta.textContent=(practice?s.size+" 人 · ":"")+"盲注 "+room.sb+" / "+room.bb+" · "+modeName(s.mode);
+    const displayedStreet=ui.frame?.street??h?.street;
+    ui.meta.textContent=(practice?s.size+" 人 · ":"")+"盲注 "+room.sb+" / "+room.bb+" · "+modeName(s.mode)+(streets[displayedStreet]?" · "+streets[displayedStreet]:"");
     ui.tableView.update({session:s,view:h,record:rec,locked,frame:ui.frame});
+    const isResult=Boolean(rec && !ui.motion.active && !practice);
+    ui.shell.classList.toggle("is-settled",isResult);
+    ui.resultPanel.hidden=!isResult;
+    ui.contextBar.hidden=isResult;
+
+    ui.recordPanel.hidden=isResult||!h;
+    if(ui.recordHand!==h?.id){ui.recordHand=h?.id;ui.recordPanel.open=false;}
+    const history=h?.history || [];
+    const historyKey=h?.id+":"+history.length+":"+publicName(s,0);
+    ui.lastAction.hidden=!history.length || isResult || Boolean(ui.frame);
+    const latest=history.at(-1);
+    if (latest) {
+      const seat=publicName(s,latest.seat);
+      const cost=h.actor===0 && h.legal.call ? "还需跟注 "+money(h.legal.callAmount) : "";
+      ui.lastAction.replaceChildren(el("span","",seat+" "+actionText(latest)),el("strong","",cost));
+    }
+    if (ui.historyKey!==historyKey) {
+      ui.compactBoard.replaceChildren(cards(h?.hole || []),cards(h?.board || [],5),
+        el("span","","底池 "+money(h?.pot ?? 0)));
+      const lines=el("ol","battle-record-list");
+      for (const action of history) {
+        const player=publicName(s,action.seat);
+        lines.append(el("li","",streets[action.street]+" · "+player+" "+actionText(action)));
+      }
+      if (!history.length) lines.append(el("li","muted","等待发牌"));
+      ui.recordPanel.replaceChildren(ui.recordPanel.firstElementChild,lines);
+      ui.historyKey=historyKey;
+      lines.scrollTop=lines.scrollHeight;
+    }
     ui.actions.update({view:h,sessionId:s.id,accountVersion:ui.accountVersion,disabled:locked});
     const canSkip=!practice&&h&&!h.finished&&(h.players[0].folded||!h.players[0].stack)&&ui.skipHand!==h.id&&!fast;
     ui.shortcuts.hidden=!canSkip;
@@ -368,7 +432,7 @@
       (!h||(h.finished&&lastRecord.id===h.id))?lastRecord:null;
     const ui=displayTable(s,h,rec);
     const locked=busy||ui.motion.active;
-    const key=JSON.stringify([!live,h?.id,rec?.id,s.stacks[0],state.wallet,state.bankruptcy,locked]);
+    const key=JSON.stringify([!live,h?.id,rec?.id,s.stacks[0],state.wallet,state.bankruptcy,locked,publicName(s,0)]);
     if (ui.betweenKey===key) return;
     ui.betweenKey=key; ui.between.replaceChildren();
     if (live||ui.motion.active) return;
@@ -382,26 +446,41 @@
       else moves.push(button("退桌并返还筹码",()=>send("leave"),"primary"));
     }
     if (rec) {
-      const result = BattleReview.settlement(rec,seat=>seat===0?"你":publicName(s,seat));
-      const review = button("整手复盘",()=>openReview(rec));
-      review.dataset.testid="battle-settlement";
-      moves.push(review);
-      ui.between.append(group("battle-settlement-bar",settlementHeadline(result),group("battle-settlement-actions",...moves)));
+      const topUp=Math.min(state.wallet,room.cap-s.stacks[0]);
+      if (topUp>0 && s.stacks[0]>0) moves.push(button("补码 "+money(topUp),()=>send("topUp")));
+      if (s.stacks[0]>0 || state.bankruptcy || BattleSession.buyIn(room.id,state.wallet))
+        moves.push(button("退桌",()=>send("leave")));
+      const result = BattleReview.settlement(rec,seat=>publicName(s,seat));
+      ui.resultPanel.replaceChildren(el("h2","","本手结束"),settlementHeadline(result));
+      ui.between.append(group("battle-settlement-actions",...moves));
+      if (allowed(rec)) {
+        const focus=BattleReview.focus(rec)[0];
+        const note=focus ? group("battle-key-action",el("strong","",streets[focus.street]+" · 你选择"+decisionCaption(rec.decisions[focus.index])),
+          el("p","subtitle",focus.reason),el("small","muted",focus.basis)) : el("p","muted","本手没有需要你主动选择的行动。");
+        const review=button("整手复盘",()=>openReview(rec));
+        review.dataset.testid="battle-settlement";
+        ui.between.append(group("battle-current-review",note,review));
+      }
+      ui.between.append(details("本手明细",settlementDetails(result)),log(rec.history,i=>publicName(s,i)));
     } else {
-      if (h?.finished) ui.between.append(el("p","battle-settlement-pending","本手已结束，正在读取结算记录…"));
+      if (h?.finished) {
+        ui.between.append(el("p","battle-settlement-pending","本手已结束，尚未读取到结算记录。"),
+          button("重新读取",async()=>{try {await loadLast();paint();} catch(e) {msg(e.message);}}));
+        return;
+      }
       ui.between.append(...moves);
     }
     for (const move of moves) move.disabled=locked;
   }
   function settlementHeadline(result) {
     const {net,outcome}=result;
-    const amount = net === 0 ? "本手净额 0 筹码" : "本手 "+(net>0?"+":"−")+money(Math.abs(net))+" 筹码";
+    const amount = net === 0 ? "持平 · 本手净额 0 筹码" : "本手 "+(net>0?"+":"−")+money(Math.abs(net))+" 筹码";
     return group("battle-settlement-headline",el("strong","battle-settlement-net "+(net>0?"is-positive":net<0?"is-negative":""),amount),
       el("span","battle-settlement-outcome",outcome));
   }
   function settlementDetails(result) {
     const section = group("recap battle-recap-details",el("p","","本手净输赢 "+signed(result.net)+" 筹码"));
-    const seatName = seat => seat===0?"你":`${seat+1} 号位`;
+    const seatName = seat => publicName(screen==="teaching"?teaching:state.session,seat);
     for (const [index,pot] of result.pots.entries()) {
       const awards = pot.awards.map(({seat,amount})=>seatName(seat)+" 获池 "+money(amount));
       section.append(el("p","",(index?"边池 "+index:"主池")+" "+money(pot.amount)+" · "+awards.join("、")));
@@ -415,43 +494,11 @@
     }
     return section;
   }
-  function appendRecap(rec) {
-    const result = BattleReview.settlement(rec);
-    root.append(group("recap",el("h2","","本手结算"),settlementHeadline(result),
-      group("actions",button("整手复盘",()=>openReview(rec))),details("结算详情",settlementDetails(result))));
-  }
-  async function historyList(more=false) {
-    if (!db || busy || liveHand()) return;
-    setScreen("history");
-    const flag=markedOnly, request=++historyRequest;
-    try {
-      const rows=flag?await db.mistakes():await db.history(21,more?historyRows.at(-1).version:Infinity);
-      if (request!==historyRequest||screen!=="history"||flag!==markedOnly) return;
-      moreHistory=!flag&&rows.length>20;
-      historyRows=(more?historyRows:[]).concat(flag?rows:rows.slice(0,20));paint();
-    } catch(e){msg(e.message);}
-  }
-  function historyPage() {
-    root.append(title("牌局记录","已完成的正式牌局 · 各档盲注分别折算为 BB"));
-    const stats=el("table","stats-table"); const head=el("tr");
-    for(const x of ["场次 / 桌型 / 模式","手数","净收益","bb/100"]) head.append(el("th","",x));
-    stats.append(head);
-    for (const g of state.stats) {
-      const row=el("tr");
-      for (const x of [roomFor(g.roomId).name+" · "+g.size+" 人 · "+modeName(g.mode),g.hands,signed(g.net),(100*g.bbNet/g.hands).toFixed(1)]) row.append(el("td","",x));
-      stats.append(row);
-    }
-    const norm=state.stats.reduce((a,b)=>a+b.bbNet,0);
-    root.append(metrics([["总手数",money(state.hands)],["净收益",signed(state.net)],["综合 bb/100",state.hands?(norm*100/state.hands).toFixed(1):"—"]]),
-      group("panel-block",el("h2","","分组战绩"),stats,el("p","subtitle","短期盈亏受发牌波动影响，请结合样本手数阅读。")));
-    const list=group("panel-block",group("title-row",el("h2","",markedOnly?"复练本":"逐手记录"),button(markedOnly?"显示全部":"只看复练本",()=>{markedOnly=!markedOnly;historyList();})));
-    if (!historyRows.length) list.append(el("p","muted",markedOnly?"还没有标记的牌局。":"尚无已结算牌局。"));
-    for(const rec of historyRows) list.append(group("list-row",group("",el("strong","",roomFor(rec.roomId).name+" · "+rec.size+" 人 · "+modeName(rec.mode)),
-      el("p","subtitle",new Date(rec.at).toLocaleString("zh-CN")+"　"+signed(rec.net)+" 筹码")),button("查看复盘",()=>openReview(rec))));
-    if (moreHistory) list.append(button("加载更早牌局",()=>historyList(true)));root.append(list);
+  function allowed(record) {
+    return BattleSession.canReviewCurrentHand(state,record,busy || motionActive());
   }
   function openReview(rec) {
-    if (liveHand()) return;
+    if (!["table","teaching"].includes(screen) || !allowed(rec)) return;
     setScreen("review"); reviewRecord = rec; reviewFocus = BattleReview.focus(rec);
     selected = reviewFocus[0]?.index ?? 0;
     paint();
@@ -487,13 +534,14 @@
       }
     }
     function startEstimate() {
+      if (screen!=="review" || reviewRecord!==r || !allowed(r)) return;
       const index=selected, view=r.decisions[index].view;
       const result=el("p","study-note estimate","正在抽样…");
       result.setAttribute("aria-live","polite");
       answer.replaceChildren(el("p","subtitle",streets[view.street]+" · 第 "+(index+1)+" 次决策"),result,
         el("p","subtitle","假设对手可用底牌等权，按当前跟注额固定各池，忽略后续下注。估计量为摊牌时的底池份额。"));
       analysis.start(r.id,index,view,({result:data,error})=>{
-        if (!result.isConnected || !estimate.open || screen!=="review" || reviewRecord!==r || selected!==index) return;
+        if (!allowed(r) || !result.isConnected || !estimate.open || screen!=="review" || reviewRecord!==r || selected!==index) return;
         result.textContent=error?"抽样未完成 · "+error:data.share===null?"当前没有可估计份额的已匹配底池。":
           "摊牌权益估计 "+(data.share*100).toFixed(1)+"%（抽样标准误 "+(100*data.standardError).toFixed(1)+" 个百分点）。"+
           "可争底池 "+money(data.eligiblePot)+"，联合抽样 "+money(data.samples)+" 次。";
@@ -509,7 +557,7 @@
   }
   function reviewPage() {
     const r=reviewRecord;
-    const result=BattleReview.settlement(r);
+    const result=BattleReview.settlement(r,i=>publicName(state.session,i));
     const meta=roomFor(r.roomId).name+" · "+r.size+" 人桌 · "+modeName(r.mode)+" · 第 "+money(r.number)+" 手";
     const cardNotes=group("battle-review-cards",group("",el("small","muted","你的底牌"),cards(r.hole||[])),
       group("",el("small","muted","最终公共牌"),r.board?.length?cards(r.board):el("p","subtitle","未发公共牌")));
@@ -517,7 +565,7 @@
     const detailPanel=group("battle-review-sections");
     if (r.decisions.length) {
       const {decisions,estimate}=reviewEvidence(r);
-      detailPanel.append(decisions,details("摊牌与资金详情",settlementDetails(result)),log(r.history,i=>i===0?"你":(i+1)+" 号位",r.botBases),estimate);
+      detailPanel.append(decisions,details("摊牌与资金详情",settlementDetails(result)),log(r.history,i=>publicName(state.session,i),r.botBases),estimate);
       for (const item of reviewFocus) {
         const show=button("展开当时局面",()=>{
           selected=item.index;
@@ -534,16 +582,14 @@
       }
     } else {
       root.append(el("p","battle-review-empty","本手没有需要你主动选择的行动。"));
-      detailPanel.append(details("摊牌与资金详情",settlementDetails(result)),log(r.history,i=>i===0?"你":(i+1)+" 号位",r.botBases));
+      detailPanel.append(details("摊牌与资金详情",settlementDetails(result)),log(r.history,i=>publicName(state.session,i),r.botBases));
     }
     root.append(group("actions battle-review-actions",button("从本手起点重打",()=>startTeaching(r),"primary"),
-      button("加入复练本",async()=>{try{await db.mark(r.id,true);msg("已加入复练本。");}catch(e){msg(e.message);}}),
-      button(state.session?"返回牌桌":"返回大厅",()=>{setScreen(state.session?"table":"lobby");paint();})),detailPanel,
-      details("复练本管理",button("移出复练本",async()=>{try{await db.mark(r.id,false);msg("已移出复练本。");}catch(e){msg(e.message);}})));
+      button("返回牌桌",()=>{setScreen("table");paint();})),detailPanel);
   }
   function rand() {return crypto.getRandomValues(new Uint32Array(1))[0];}
   function startTeaching(r) {
-    if(liveHand()) return;
+    if(screen!=="review" || !allowed(r) || reviewRecord!==r) return;
     const room=roomFor(r.roomId),profiles=BattleBots.roster(r.roomId,r.size,rand());
     setScreen("teaching");
     teaching={id:"practice-"+rand(),roomId:r.roomId,profiles,rng:rand(),stacks:r.startStacks,size:r.size,mode:r.mode,
@@ -552,7 +598,7 @@
     paint();
   }
   function teachingAct(action) {
-    if (screen!=="teaching" || !teaching || teaching.hand.finished || teaching.hand.actor!==0) return;
+    if (!allowed(reviewRecord) || screen!=="teaching" || !teaching || teaching.hand.finished || teaching.hand.actor!==0) return;
     teaching.hand=BattleEngine.act(teaching.hand,action);paint();
   }
   function teachingPage() {
@@ -565,9 +611,11 @@
       if (h.finished) contents.unshift(el("p","study-note","教学手净额 "+signed(h.players[0].stack-t.stacks[0])));
       ui.between.replaceChildren(...contents);
     }
-    if (!h.finished&&h.actor!==0&&!document.hidden) timer=setTimeout(()=>{
-      if(teaching!==t||t.hand!==h)return;
-      const choice=BattleBots.decide(BattleEngine.view(h,h.actor),t.profiles[h.actor],t.rng);
+    if (!h.finished&&h.actor!==0&&!document.hidden) timer=setTimeout(async()=>{
+      const current=()=>allowed(reviewRecord)&&teaching===t&&t.hand===h&&!document.hidden;
+      if(!current())return;
+      const choice=await db.decide(BattleEngine.view(h,h.actor),t.profiles[h.actor],t.rng);
+      if(!current())return;
       t.rng=choice.rngState;
       t.hand=BattleEngine.act(h,choice.action);paint();
     },h.players[0].folded?15:160);
@@ -580,42 +628,48 @@
     if (!editing) viewportWithoutKeyboard=height;
     document.body.classList.toggle("battle-keyboard-open",Boolean(editing&&viewportWithoutKeyboard-height>80));
     document.body.style.setProperty("--battle-viewport",Math.floor(height)+"px");
+    const bottom=editing && viewport && viewport.scale<=1.05 ? Math.max(0,innerHeight-height-viewport.offsetTop) : 0;
+    tableUI.shell.style.setProperty("--keyboard-inset",bottom+"px");
   }
   function resized() {
     syncViewport();
     if (motionActive()) { cancelMotion(); paint(); }
   }
-  lobbyNav.onclick=async()=>{setScreen("lobby");await loadLast();paint();};
-  historyNav.onclick=()=>historyList();
-  window.addEventListener("focus",refresh);
+  lobbyNav.onclick=()=>{setScreen("lobby");paint();};
+  function syncAvatar() {
+    if (state && tableUI && !motionActive() && !busy) paint();
+    const hero=root.querySelector(".battle-hero-seat img");
+    const src=PokerProfile.avatarSrc(PokerProfile.readAvatar(),"../");
+    if (hero && hero.getAttribute("src")!==src) hero.src=src;
+  }
+  window.addEventListener("storage",event=>{
+    syncAvatar();
+  });
+  window.addEventListener("pageshow",syncAvatar);
+  window.addEventListener("focus",()=>{syncAvatar();void refresh();});
   window.addEventListener("resize",resized);
   window.visualViewport?.addEventListener("resize",resized);
+  window.visualViewport?.addEventListener("scroll",syncViewport);
   document.addEventListener("focusin",syncViewport);
   document.addEventListener("focusout",()=>requestAnimationFrame(syncViewport));
   window.addEventListener("pagehide",()=>{
     cancelMotion(); tableUI?.actions.cancel(); analysis.cancel(); clearTimeout(timer);
   });
   window.addEventListener("pageshow",event=>{
-    if (event.persisted && state) { paint(); void refresh(); }
+    if (event.persisted && state) {
+      if (["review","teaching"].includes(screen)) setScreen("lobby");
+      paint(); void refresh();
+    }
   });
   document.addEventListener("visibilitychange",()=>{
     cancelMotion();
-    if (state) paint();
-    if (!document.hidden) void refresh();
+    if (document.hidden) analysis.cancel();
+    else if (state) { paint(); void refresh(); }
   });
   if(channel)channel.onmessage=refresh;
   async function applyEntryRoute() {
     if (!state || busy) return;
     const route=location.hash.slice(1);
-    if (route==="history" || route==="mistakes") {
-      if (liveHand()) {
-        setScreen("table");paint();msg("请先完成当前手牌，结算后即可查看记录。");
-      } else {
-        markedOnly=route==="mistakes";
-        await historyList();
-      }
-      return;
-    }
     setScreen(state.session && route==="table" ? "table" : "lobby");
     paint();
   }

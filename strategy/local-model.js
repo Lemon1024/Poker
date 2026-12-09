@@ -1,5 +1,5 @@
 /* Versioned inputs and study queries for the exact, heads-up river model. */
-const PokerLocalRiver = (() => {
+function createPokerLocalRiver() {
   const schemaVersion = 1;
   const algorithm = "simultaneous-dcfr-v1";
   const solverVersion = "river-study-1/" + algorithm;
@@ -289,5 +289,6 @@ const PokerLocalRiver = (() => {
       betting_model:{open_bets:[10,20],raise_to_after_open:{10:[30]},max_raises_per_path:1}}}
   ];
   return {algorithm,solverVersion,defaultTargetBB,presets,normalize,prepare,record,validRecord,decisions,query};
-})();
+}
+const PokerLocalRiver=createPokerLocalRiver();
 if (typeof module!=="undefined" && module.exports) module.exports=PokerLocalRiver;

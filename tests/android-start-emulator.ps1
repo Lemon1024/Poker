@@ -6,6 +6,7 @@ param(
     [switch]$HiddenQt,
     [switch]$ShowWindow,
     [switch]$ResumeScenarioBoot,
+    [switch]$ResumeV11Boot,
     [switch]$PlayStoreUserImage,
     [ValidatePattern('^RiverNotes_[A-Za-z0-9_]+$')][string]$AvdName,
     [string]$EmulatorDirectory,
@@ -157,8 +158,10 @@ function Get-GuestBootId {
     $id=& $adb -s $serial shell cat /proc/sys/kernel/random/boot_id 2>$null
     if ($LASTEXITCODE -eq 0 -and $id -match '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { return $id }
 }
-if ($ResumeScenarioBoot) {
-    if ($name -ne "RiverNotes_Scenario_V10" -or $Port -ne 5612 -or $ShowWindow) { throw "Unexpected scenario device" }
+$resumeBoot = $ResumeScenarioBoot -or $ResumeV11Boot
+if ($resumeBoot) {
+    if ($ResumeV11Boot -and ($name -ne "RiverNotes_V11_1207" -or $Port -ne 5632 -or $ShowWindow)) { throw "Unexpected v11 device" }
+    if ($ResumeScenarioBoot -and ($name -ne "RiverNotes_Scenario_V10" -or $Port -ne 5612 -or $ShowWindow)) { throw "Unexpected scenario device" }
     $guest = & $adb -s $serial shell getprop ro.boot.qemu.avd_name
     if ($guest -ne $name) { throw "Not the scenario AVD" }
 } elseif ($devices -match "^$serial\s") {
@@ -209,14 +212,14 @@ $stamp=Get-Date -Format 'yyyyMMdd-HHmmss'
 $stdout=Join-Path $avdRoot "emulator-$stamp.stdout.log"
 $stderr=Join-Path $avdRoot "emulator-$stamp.stderr.log"
 $windowStyle=if ($ShowWindow) {'Normal'} else {'Hidden'}
-if (!$ResumeScenarioBoot) {
+if (!$resumeBoot) {
 $process=Start-Process -FilePath $emulator -ArgumentList $emulatorArgs -WorkingDirectory $project -WindowStyle $windowStyle -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
 Write-Output "Started $name, PID $($process.Id) serial $serial. Logs $stdout and $stderr"
 }
 $booted=$false
 $deadline=(Get-Date).AddMinutes($BootTimeoutMinutes)
 while ((Get-Date) -lt $deadline) {
-    if (!$ResumeScenarioBoot -and $process.HasExited) { throw "Emulator exited with code $($process.ExitCode). See $stderr and $stdout." }
+    if (!$resumeBoot -and $process.HasExited) { throw "Emulator exited with code $($process.ExitCode). See $stderr and $stdout." }
     $booted=Test-GuestBootCompleted
     if ($booted) { break }
     Start-Sleep -Seconds 5

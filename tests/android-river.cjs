@@ -75,8 +75,9 @@ module.exports = async function verifyRiver({js,p,scenario,report,setViewport}) 
     await setViewport(360);await wait('innerWidth===360','360px river display');
     await navigate('#open-strategy','/strategy/index.html');
     await run('equal');
-    assert.equal(await js("document.querySelector('#gto-advanced').open"),false);
+    assert.equal(await js("document.querySelector('#gto-analysis').open"),false);
     assert.equal((await optionValues('#gto-hand')).length,8);
+    await js.tap('#gto-analysis>summary');
     await js.tap('#gto-matrix [data-class="AQs"]');
     await select('#gto-hand','Qs As');
     await showdown({win:62.5,tie:12.5,loss:25,equity:68.75});
@@ -100,13 +101,13 @@ module.exports = async function verifyRiver({js,p,scenario,report,setViewport}) 
     }
     await run('weighted');
     await select('#gto-hand','Qs As');await responses(solve(weighted),'Qs As','bet:50');
-    await js.tap('#gto-advanced summary');
-    assert.equal(await js("document.querySelector('#gto-advanced').open"),true);
+    await js.tap('#gto-analysis summary');
+    assert.equal(await js("document.querySelector('#gto-analysis').open"),true);
     assert.ok((await read('#gto-actions')).length);
   });
   await scenario('a blocked hand has no recommendation even in a converged game',async()=>{
     await select('#gto-preset','equal');
-    await js.tap('#range-editor summary');
+    await js.tap('#gto-settings>summary');
     const remove='#gto-ip [data-hand]:not([data-hand="Ah Kh"])';
     while(await js('!!document.querySelector('+JSON.stringify(remove)+')')) {
       await click(remove);await click('#gto-delete-row');

@@ -279,7 +279,7 @@ if (process.env.POKER_BATTLE_DB_BROWSER === "1") {
     const work = fs.mkdtempSync(path.join(root,".work","battle-db-"));
     process.env.TEMP = process.env.TMP = process.env.TMPDIR = work;
     const pageFile = path.join(work,"store.html");
-    const files = ["web/equity.js","preflop/ranges.js","preflop/library.js","battle/config.js","battle/engine.js",
+    const files = ["web/equity.js","preflop/ranges.js","preflop/nine-handed-teaching.js","preflop/library.js","battle/config.js","battle/engine.js",
       "battle/preflop-policy.js","battle/review.js","battle/showdown-policy.js","battle/bots.js","battle/session.js","battle/store.js"];
     fs.writeFileSync(pageFile,'<!doctype html><meta charset="utf-8">\n' +
       files.map(f => '<script src="' + pathToFileURL(path.join(root,f)) + '"></script>').join("\n"));
@@ -438,11 +438,11 @@ if (process.env.POKER_BATTLE_DB_BROWSER === "1") {
       });
       assert.deepEqual(persisted,[[4,-4],[2,450]]);
       await statsPage.reload();
-      await statsPage.getByRole("button",{name:"牌局记录",exact:true}).click();
-      const metric = statsPage.locator(".stat").filter({hasText:"综合 bb/100"});
-      assert.equal(await metric.locator("strong").innerText(),"11200.0");
-      assert.deepEqual(await statsPage.locator(".stats-table tr td:last-child").allTextContents(),["22500.0","-100.0"]);
-      assert.equal(await statsPage.locator(".list-row").count(),2);
+      await statsPage.locator(".battle-wallet").waitFor();
+      assert.equal(await statsPage.locator(".stats-table,#history-nav").count(),0);
+      const stats=await statsPage.evaluate(async()=>{const db=await BattleStore.open();try{return (await db.read()).stats;}finally{db.close();}});
+      assert.deepEqual(stats.map(g=>g.bbNet*100/g.hands),[22500,-100]);
+      assert.equal(stats.reduce((sum,g)=>sum+g.bbNet,0)*100/2,11200);
       await statsContext.close();
 
       // A v1 ledger with history upgrades in place. An incomplete v1 upgrade aborts intact.

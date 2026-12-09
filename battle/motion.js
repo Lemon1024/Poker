@@ -1,10 +1,15 @@
 /* Presentation follows committed public hand snapshots. It never takes an action. */
 const BattleMotion = (() => {
   "use strict";
-  const duration = {deal:265,blinds:175,fold:160,pay:175,"all-in":210,refund:185,collect:185,
-    flop:175,turn:160,river:160,showdown:150,award:220};
+  const duration = {deal:265,blinds:430,check:540,fold:540,pay:440,"all-in":560,refund:530,collect:260,
+    flop:175,turn:160,river:160,showdown:350,award:460};
   const sum = values => values.reduce((total,value) => total+value,0);
   const transfer = (kind,from,to,amount) => ({kind,from,to,...(amount == null ? {} : {amount})});
+
+  const labels = {sb:["小盲","SB"],bb:["大盲","BB"],check:["过牌","CHECK"],fold:["弃牌","FOLD"],
+    call:["跟注","CALL"],bet:["下注","BET"],raise:["加注","RAISE"],"all-in":["全下","ALL-IN"],
+    "all-in-call":["全下跟注","ALL-IN CALL"],refund:["未跟注筹码退回","退回"],collect:["筹码归池",""],
+    showdown:["摊牌",""],award:["获池",""]};
 
   function derive({type,before,after,record}) {
     const oldSession = before?.session;
@@ -25,9 +30,25 @@ const BattleMotion = (() => {
       stacks:source.players.map(p => starting ? p.startStack : p.stack),
       folded:source.players.map(p => starting ? !p.startStack : p.folded),shown:[],dealing:starting};
     const steps = [];
-    function append(kind,transfers,patch) {
+    function feedback(entry,index) {
+      const {seat,amount,raiseTo}=entry;
+      const blind=["sb","bb"].includes(entry.type);
+      let actionType=entry.type;
+      if (!blind && amount>0 && amount===frame.stacks[seat]) actionType=raiseTo?"all-in":"all-in-call";
+      else if (raiseTo && !Math.max(...frame.streetBets)) actionType="bet";
+      const [label,tag]=labels[actionType];
+      const source=index==null?"settlement":blind?"blind":seat===0?"hero":"bot";
+      const value=raiseTo?"到 "+raiseTo:amount?" "+amount:"";
+      return {handId:hand.id,handVersion:hand.version,actionIndex:index,seat,actionType,label,tag,
+        street:entry.street??frame.street,amount,target:raiseTo,isHero:seat===0,source,
+        text:label+value+(raiseTo?"，本次追加 "+amount:"")};
+    }
+    function append(kind,transfers,patch,actions=[]) {
+      if (kind==="collect" || kind==="showdown") actions=[feedback({type:kind,seat:null})];
+      if (kind==="refund" || kind==="award") actions=transfers.map(t=>
+        feedback({type:kind,seat:Number(t.to.split(":")[1]),amount:t.amount}));
       const nextFrame = {...frame,...patch};
-      steps.push({kind,transfers,frame,nextFrame});
+      steps.push({kind,transfers,frame,nextFrame,actions,action:actions[0]});
       frame = nextFrame;
     }
     function pay(actions,kind) {
@@ -42,7 +63,8 @@ const BattleMotion = (() => {
         paid += amount;
         transfers.push(transfer("chip",`stack:${seat}`,`bet:${seat}`,amount));
       }
-      if (paid) append(kind,transfers,{stacks,streetBets:bets,totalPot:frame.totalPot+paid});
+      if (paid) append(kind,transfers,{stacks,streetBets:bets,totalPot:frame.totalPot+paid},
+        actions.map(a=>feedback(a,hand.history.indexOf(a))));
     }
 
     if (starting) {
@@ -56,14 +78,16 @@ const BattleMotion = (() => {
       append("deal",dealt,{dealing:false});
       pay(hand.history.filter(action => action.type === "sb" || action.type === "bb"),"blinds");
     } else {
-      const action = hand.history.at(-1);
-      if (!action || hand.history.length !== previous.history.length+1 || action.seat !== previous.actor) return null;
-      if (action.type === "fold") {
-        const folded = [...frame.folded];
-        folded[action.seat] = true;
-        append("fold",[transfer("card",`card:${action.seat}`,"discard")],{folded});
-      } else if (action.amount > 0) {
-        pay([action],action.amount === frame.stacks[action.seat] ? "all-in" : "pay");
+      const start=previous.history.length;
+      if (hand.history[start]?.seat!==previous.actor) return null;
+      for (let i=start;i<hand.history.length;i++) {
+        const action=hand.history[i];
+        if (action.type==="fold") {
+          const folded=[...frame.folded];
+          folded[action.seat]=true;
+          append("fold",[transfer("card",`card:${action.seat}`,"discard")],{folded},[feedback(action,i)]);
+        } else if (action.type==="check") append("check",[],{},[feedback(action,i)]);
+        else if (action.amount>0) pay([action],action.amount===frame.stacks[action.seat]?"all-in":"pay");
       }
     }
 
@@ -106,9 +130,9 @@ const BattleMotion = (() => {
     return steps.length ? {key:JSON.stringify([session.id,hand.id,hand.version]),version:after.version,steps} : null;
   }
 
-  function create({root,onChange}) {
+  function create({root,onChange,onFeedback=()=>{}}) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let run = null, timer, layer, lastVersion = -1;
+    let run = null, timer, pendingFrame, layer, lastVersion = -1;
 
     function clearLayer() {
       layer?.remove();
@@ -116,8 +140,11 @@ const BattleMotion = (() => {
     }
 
     function cancel() {
+      onFeedback([]);
       if (!run) return;
       clearTimeout(timer);
+      if (pendingFrame != null) window.cancelAnimationFrame(pendingFrame);
+      pendingFrame = null;
       clearLayer();
       run = null;
       onChange(false,null);
@@ -149,6 +176,7 @@ const BattleMotion = (() => {
       const step = sequence.steps[index];
       if (!step) { cancel(); return; }
       onChange(true,step.frame);
+      if (run===sequence) onFeedback(step.actions,true);
       if (run !== sequence) return;
       clearLayer();
       if (step.transfers.length) {
@@ -161,7 +189,15 @@ const BattleMotion = (() => {
         try { step.transfers.forEach((move,i) => renderTransfer(move,i,step)); }
         catch { clearLayer(); }
       }
-      timer = setTimeout(() => nextStep(sequence,index+1),duration[step.kind]);
+      // A busy WebView may queue the first paint behind an entire feedback interval.
+      // Start the dwell time on the rendering frame, never on the preceding DOM write.
+      const schedule = () => {
+        if (run !== sequence) return;
+        pendingFrame = null;
+        timer = setTimeout(() => nextStep(sequence,index+1),duration[step.kind]);
+      };
+      if (step.actions.length) pendingFrame = window.requestAnimationFrame(schedule);
+      else schedule();
     }
 
     preference.addEventListener("change",cancel);
@@ -170,7 +206,11 @@ const BattleMotion = (() => {
         if (!sequence || sequence.version <= lastVersion) return false;
         lastVersion = sequence.version;
         cancel();
-        if (fast || preference.matches || document.hidden || typeof Element.prototype.animate !== "function") return false;
+        if (document.hidden) return false;
+        if (fast || preference.matches || typeof Element.prototype.animate !== "function") {
+          onFeedback(sequence.steps.flatMap(s=>s.actions),false);
+          return false;
+        }
         run = sequence;
         nextStep(sequence,0);
         return true;

@@ -68,8 +68,8 @@ module.exports = async function trainingBrowser({page,scenario,report,reportFile
       if (i === 0) {
         await page.screenshot({path:reportFile('-training-feedback.png')});
         await $('#training-chart').tap();
-        assert.equal(await $('#preflop-hand').inputValue(),q.hand);
-        assert.equal(await $('#preflop-mode').inputValue(),q.mode);
+        assert.equal(await $('.preflop-cell[aria-selected="true"]').getAttribute('data-hand'),q.hand);
+        assert.equal(await $('[data-mode][aria-pressed="true"]').getAttribute('data-mode'),q.mode);
         assert.equal(await $('#preflop-hero').inputValue(),q.hero);
         if (q.opponent) assert.equal(await $('#preflop-opponent').inputValue(),q.opponent);
         await page.goBack();
@@ -79,11 +79,11 @@ module.exports = async function trainingBrowser({page,scenario,report,reportFile
       if (i === 2) {
         const answered = await page.evaluate(() => JSON.stringify(TrainingSession.read().round));
         await page.goto(home);
-        assert.match(await $('#start-training').innerText(),/继续.*3/);
+        await $('#home-context').waitFor({state:'visible'});
+        assert.match(await $('#home-context').innerText(),/已答 3/);
         await $('#start-training').tap();
-        await $('#training-hub').waitFor({state:'visible'});
+        await question.waitFor();
         assert.equal(await page.evaluate(() => JSON.stringify(TrainingSession.read().round)),answered);
-        await $('#training-resume').tap();
         assert.deepEqual((await deal()).q,q);
         assert.equal(await feedback.getAttribute('data-tier'),tier);
         await page.reload();
@@ -104,7 +104,7 @@ module.exports = async function trainingBrowser({page,scenario,report,reportFile
 
   await scenario('review filters two spots and removes only the corrected answer',async () => {
     await page.goto(home);
-    await $('.home-training a[href$="#review"]').tap();
+    await $('#entry-train').tap(); await $('#training-book').tap();
     await $('#training-review').waitFor({state:'visible'});
     const mistakes = $('#training-review-list [data-hand]');
     assert.equal(await mistakes.count(),2);
@@ -121,7 +121,7 @@ module.exports = async function trainingBrowser({page,scenario,report,reportFile
       assert.equal(await feedback.getAttribute('data-tier'),'high');
       await next.tap();
       await $('#training-summary').waitFor({state:'visible'});
-      await page.goto(home); await $('.home-training a[href$="#review"]').tap();
+      await page.goto(home); await $('#entry-train').tap(); await $('#training-book').tap();
       await $('#training-review').waitFor({state:'visible'});
       assert.equal(await mistakes.count(),1-index);
     }
@@ -129,47 +129,33 @@ module.exports = async function trainingBrowser({page,scenario,report,reportFile
   });
 
   await scenario('touch the last matrix row, compare BTN 99 and practice either opener',async () => {
-    const chart = $('#open-preflop');
-    await chart.tap();
-    await $('#preflop-source-select').selectOption('');
-    await $('#preflop-mode').selectOption('open');
-    const cell = name => $('#preflop-matrix [data-hand="'+name+'"]');
+    await $('#entry-learn').tap();
+    const cell = name => $('.preflop-cell[data-hand="'+name+'"]');
     await cell('22').tap();
-    assert.equal(await $('#preflop-hand').inputValue(),'22');
+    assert.equal(await cell('22').getAttribute('aria-selected'),'true');
     assert.match(await $('#preflop-summary').innerText(),/22/);
-    await $('#preflop-numeric-actions').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
-    assert.ok(await $('#preflop-numeric-actions').evaluate(n=>{
+    await $('#preflop-summary').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+    assert.ok(await $('#preflop-summary').evaluate(n=>{
       const r=n.getBoundingClientRect();
       return r.top>=0 && r.bottom<=innerHeight+1 && n.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
-    }),'selected hand action details are readable by scrolling from the last matrix row');
-    assert.deepEqual(await $('#preflop-numeric-actions [data-field="frequency"], #preflop-numeric-actions [data-field="ev"]').allTextContents(),
-      Array(6).fill('—'),'teaching bands cannot be presented as numeric frequency or EV');
-    await $('#preflop-mode').selectOption('vsOpen');
+    }),'hand summary is reachable');
+    await $('[data-mode="vsOpen"]').tap();
     await $('#preflop-hero').selectOption('BTN');
-    await $('#preflop-opponent').selectOption('UTG');
-    await $('#preflop-search').fill('99'); await $('#preflop-search').press('Enter');
-    await $('#preflop-compare-opponent').selectOption('CO');
-    assert.equal(await $('#preflop-hand').inputValue(),'99');
-    const panel = $('#preflop-compare');
-    const sides = panel.locator('article');
-    assert.equal(await sides.count(),2);
-    assert.match(await sides.first().locator('h3').innerText(),/99.*UTG/);
-    assert.equal(await sides.first().locator('strong').innerText(),'跟注');
-    assert.match(await sides.last().locator('h3').innerText(),/99.*CO/);
-    assert.equal(await sides.last().locator('strong').innerText(),'加注');
-    assert.doesNotMatch(await panel.locator('strong').allTextContents().then(values=>values.join(' ')),/\d\s*BB|加到/,
-      'learning action labels do not recommend a bet size');
-    await panel.screenshot({path:reportFile('-comparison.png')});
-    // Browser Back returns to the same comparison; both links must deal their own position.
+    await cell('99').tap();
     for (const opener of ['UTG','CO']) {
-      await panel.locator('a[href*="opponent='+opener+'"]').tap();
-      await $('#training-home').waitFor({state:'visible'});
+      await $('#preflop-opponent').selectOption(opener);
+      assert.equal(await cell('99').getAttribute('aria-selected'),'true');
+      assert.match(await $('#preflop-summary').innerText(),opener==='UTG'?/首选.*跟注/:/首选.*加注/);
+      assert.doesNotMatch(await $('#preflop-summary').innerText(),/%|EV|BB/);
+      await page.screenshot({path:reportFile('-vs-'+opener+'.png')});
+      await $('#preflop-practice').tap();
+      await $('#training-question:visible, #training-switch:visible').first().waitFor();
       await approveSwitch();
       const {q} = await deal();
       assert.equal(q.mode,'vsOpen'); assert.equal(q.hero,'BTN'); assert.equal(q.opponent,opener);
       await page.goBack();
-      assert.equal(await $('#preflop-hand').inputValue(),'99');
-      assert.equal(await $('#preflop-compare-opponent').inputValue(),'CO');
+      assert.equal(await cell('99').getAttribute('aria-selected'),'true');
+      assert.equal(await $('#preflop-opponent').inputValue(),opener);
     }
     await $('#preflop-home').tap();
   });

@@ -1,0 +1,43 @@
+2026-12-09  Edge 158.0.4370.61   node tests/battle-feedback-browser.cjs
+Initial run (exit 1)
+{
+  errors: [],
+  external: [],
+  cases: [
+    { size: 6, width: 390, actions: 9 },
+    { size: 9, width: 390, actions: 9 },
+    { size: 6, width: 320, actions: 9 },
+    { size: 9, width: 320, actions: 9 },
+    { size: 6, width: 768, actions: 9 },
+    { size: 9, width: 768, actions: 9 },
+    { size: 6, width: 1366, actions: 9 },
+    { size: 9, width: 1366, actions: 9 }
+  ]
+}
+locator.waitFor: Timeout 9500ms exceeded.
+Call log:
+  - waiting for locator('[data-seat="4"] .battle-feedback[data-action="raise"]:visible') to be visible
+
+    at run (<project>\tests\battle-feedback-browser.cjs:98:31)
+    at async <project>\tests\battle-feedback-browser.cjs:130:44 {
+  log: [
+    `  - waiting for locator('[data-seat="4"] .battle-feedback[data-action="raise"]:visible') to be visible`
+  ],
+  name: 'TimeoutError'
+}
+
+Isolated run, same test and timeout (exit 0)
+{
+  errors: [],
+  external: [],
+  cases: [
+    { size: 6, width: 390, actions: 9 },
+    { size: 9, width: 390, actions: 9 },
+    { size: 6, width: 320, actions: 9 },
+    { size: 9, width: 320, actions: 9 },
+    { size: 6, width: 768, actions: 9 },
+    { size: 9, width: 768, actions: 9 },
+    { size: 6, width: 1366, actions: 9 },
+    { size: 9, width: 1366, actions: 9 }
+  ]
+}

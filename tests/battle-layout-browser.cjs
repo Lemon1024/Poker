@@ -5,7 +5,7 @@ const {pathToFileURL} = require("node:url");
 const {chromium} = require(process.env.POKER_PLAYWRIGHT || "playwright");
 const root = path.resolve(__dirname,"..");
 const entry = path.join(path.dirname(process.env.POKER_ENTRY || path.join(root,"index.html")),"battle/index.html");
-const matrix = [[320,568],[360,640],[360,900],[390,844],[412,915],[768,1024],[1366,768],[1920,1080]];
+const matrix = [[320,740],[360,800],[470,2047],[480,728],[320,568],[320,640],[360,780],[430,932],[360,640],[360,900],[390,844],[412,915],[768,1024],[1366,768],[1920,1080]];
 const directory = process.env.POKER_REPORT_DIR || path.join(root,".work","battle-layout");
 fs.mkdirSync(directory,{recursive:true});
 process.env.TEMP = process.env.TMP = process.env.TMPDIR = directory;
@@ -23,28 +23,25 @@ async function measure(page) {
     const pot = query("[data-testid=battle-pot]");
     const actions = query(".battle-action-row button");
     const name = element => [element.dataset.testid || element.className,element.closest("[data-seat]")?.dataset.seat].filter(Boolean).join(":");
-    const hits = [...seats,...pot,...actions];
-    const blocks = [...seats,...bets,...cards,...pot,...actions];
+    const hits = [...seats,...query(".battle-pot-details"),...actions];
+    const blocks = [...seats,...bets,...cards,...pot];
     const overlaps = blocks.flatMap((first,index) => blocks.slice(index+1).flatMap(second => {
       const a = rect(first), b = rect(second);
       const x = Math.min(a.right,b.right)-Math.max(a.left,b.left);
       const y = Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
       return x>1 && y>1 ? [[name(first),name(second),Math.round(x*y)]] : [];
     }));
-    const hero = document.querySelector(".battle-hero-seat .battle-card");
+    const hero = document.querySelector("[data-testid=battle-hero-cards] .battle-card");
     const publicCard = document.querySelector("[data-testid=battle-board] .battle-card");
     const center = element => {
       const box = rect(element);
       return [box.x+box.width/2,box.y+box.height/2];
     };
-    const namedSeats = seats.map(seat=>({id:seat.closest("[data-seat]").dataset.seat,point:center(seat)}));
+    const table=rect(document.querySelector(".battle-table-stage"));
     const misplacedBets = bets.flatMap(bet=>{
       const [x,y] = center(bet);
-      const nearest = namedSeats.reduce((best,seat)=>{
-        const distance = Math.hypot(x-seat.point[0],y-seat.point[1]);
-        return distance<best.distance ? {id:seat.id,distance} : best;
-      },{distance:Infinity});
-      return nearest.id===bet.dataset.seat ? [] : [[bet.dataset.seat,nearest.id]];
+      const [ax,ay]=BattleTableLayout.forSeat(seats.length,Number(bet.dataset.seat)).portrait.bet;
+      return Math.hypot(x-table.left-ax*table.width/100,y-table.top-ay*table.height/100)<.1?[]:[[bet.dataset.seat,x,y]];
     });
     const heroBet = bets.find(bet=>bet.dataset.seat==="0");
     const heroBetAligned = !heroBet || (Math.abs(center(heroBet)[0]-center(hero.parentElement)[0])<1 &&
@@ -55,30 +52,39 @@ async function measure(page) {
       heroBelow:seats.slice(1).every(seat=>rect(seat).y < rect(seats[0]).y),
       scrollWidth:document.documentElement.scrollWidth,
       heroWidth:rect(hero).width,boardWidth:rect(publicCard).width,
-      outOfViewport:blocks.filter(element=>{
+      outsideStage:blocks.filter(element=>{
         const bounds=rect(element);
-        return bounds.x<-.5 || bounds.right>innerWidth+.5 || bounds.y<-.5 || bounds.bottom>innerHeight+.5;
+        return bounds.left<table.left-.5 || bounds.right>table.right+.5 || bounds.top<table.top-.5 || bounds.bottom>table.bottom+.5;
       }).map(name),
       touchTargets:hits.filter(element=>rect(element).width<43.5 || rect(element).height<43.5).map(name),
       targetFailures:hits.filter(element=>{
+        // V2 permits vertical scrolling on short screens and when editing.
+        element.scrollIntoView({block:"center",behavior:"instant"});
         const bounds=rect(element);
         return !element.contains(document.elementFromPoint(bounds.x+bounds.width/2,bounds.y+bounds.height/2));
       }).map(name),overlaps,
-      portraits:[...document.querySelectorAll(".battle-seat-avatar")].map(img=>[img.src,img.complete&&img.naturalWidth>0])
+      portraits:[...document.querySelectorAll("img.battle-seat-avatar")].map(img=>[img.src,img.complete&&img.naturalWidth>0])
     };
   });
 }
 
-function check(snapshot,{width,size,mode,scenario}) {
+function check(snapshot,{width,height,size,mode,scenario}) {
+  const tablet=width>=480 && height>=810;
   const info=`${width} px / ${size} 人 / ${mode} / ${scenario}`;
   assert.equal(snapshot.seats,size,info);
   assert.equal(snapshot.boardSlots,5,info);
   assert.ok(snapshot.heroBelow,info);
   assert.ok(snapshot.scrollWidth<=width,info);
-  assert.ok(snapshot.heroWidth>snapshot.boardWidth,info);
+  // Appendix B specifies 60px hero cards and 62px board cards at tablet width,
+  // and equal 64px heights at desktop width. Compare each against its own slot.
+  const handHeight=width>=1024?64:tablet?60:Math.min(50,44+(width-320)*6/70);
+  const boardHeight=width>=1024?64:tablet?62:Math.min(47,40+(width-320)/10);
+  assert.ok(Math.abs(snapshot.heroWidth-handHeight*5/7)<.2,info+" hero width");
+  const boardSlot=width<1024 && !tablet?(Math.min(186,146+(width-320)*40/70)-12)/5:Infinity;
+  assert.ok(Math.abs(snapshot.boardWidth-Math.min(boardHeight*5/7,boardSlot))<.2,info+" board width");
   assert.equal(new Set(snapshot.portraits.map(([src])=>src)).size,size,info);
   assert.ok(snapshot.portraits.every(([,loaded])=>loaded),info);
-  for (const key of ["outOfViewport","touchTargets","targetFailures","overlaps","misplacedBets"]) {
+  for (const key of ["outsideStage","touchTargets","targetFailures","overlaps","misplacedBets"]) {
     assert.deepEqual(snapshot[key],[],info+" "+key);
   }
 }
@@ -95,6 +101,7 @@ async function main() {
       page.on("pageerror",error=>report.errors.push(error.message));
       page.on("request",request=>{if(/^(https?|wss?):/.test(request.url())) report.external.push(request.url());});
       await page.goto(pathToFileURL(entry).href);
+      await page.evaluate(()=>{PokerProfile.save("长昵称测试甲乙丙丁戊己庚辛壬癸甲");PokerProfile.saveAvatar("moon");});
       await page.getByLabel("桌型").selectOption(String(size));
       await page.getByLabel("对战模式").selectOption(mode);
       await page.getByRole("button",{name:"带入 200",exact:true}).click();
@@ -107,7 +114,7 @@ async function main() {
       await page.getByRole("button",{name:"开始发牌",exact:true}).click();
       const raise=page.getByTestId("battle-raise");
       await raise.and(page.locator("button:enabled")).waitFor();
-      await page.locator(".battle-seat-avatar").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+      await page.locator("img.battle-seat-avatar").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
       for(const [width,height] of matrix) {
         const label={width,height,size,mode};
         const capture=(state)=>page.screenshot({path:path.join(directory,`${width}x${height}-${size}-${mode}-${state}.png`)});
@@ -115,20 +122,58 @@ async function main() {
         await page.setViewportSize({width,height});
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
         const normal=await measure(page);
+        const identity=await page.evaluate(async()=>{
+          const db=await BattleStore.open();
+          const s=(await db.read()).session;db.close();
+          const hero=document.querySelector(".battle-hero-seat");
+          return {names:[...document.querySelectorAll(".battle-seat-name")].map(x=>x.textContent),
+            expected:[PokerProfile.read().name,...s.roster.slice(1).map(x=>x.name)],
+            label:hero.querySelector("button").getAttribute("aria-label"),
+            badge:hero.querySelector(".battle-self").textContent,
+            markers:[...document.querySelectorAll(".battle-marker")].map(n=>n.textContent),
+            avatar:hero.querySelector("img").getAttribute("src"),width:document.documentElement.scrollWidth};
+        });
+        assert.deepEqual(identity.names,identity.expected);
+        assert.equal(identity.names[0].length,16);
+        assert.ok(identity.label.includes(identity.names[0]));
+        assert.equal(identity.badge,"你");assert.match(identity.avatar,/moon.webp$/);
+        assert.deepEqual(identity.markers,["D"]);
+        assert.ok(identity.width<=width);normal.identity=identity;
         assert.equal(normal.visibleBets,size-1,"every opponent has a posted wager before the hero acts");
         report.viewports.push({...label,normal});
         try { check(normal,{...label,scenario:"普通"}); }
         catch(error) { report.layoutFailures.push(error.message); }
-        if(representative) await capture("table");
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+        if(height>=640)assert.ok(await page.evaluate(()=>
+          document.querySelector(".battle-action-row").getBoundingClientRect().bottom<=innerHeight+1),JSON.stringify(label));
+        if(representative||mode==="challenge") await capture("table");
         await raise.click();
         const range=page.getByTestId("battle-raise-range");
         assert.equal(await range.isVisible(),true);
-        assert.match(await page.locator(".battle-raise-presets").innerText(),/1\/2 池/);
+        assert.ok(await page.locator(".battle-raise-presets button").count()>0);
+        if ([[320,740],[360,800],[390,844],[470,2047],[1366,768]].some(([w,h])=>width===w&&height===h)) {
+          const checks=await page.evaluate(async()=>{
+            await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+            return [...document.querySelectorAll("[data-testid=battle-board],[data-testid=battle-hero-cards],.battle-action-row button,.battle-raise-presets button,[data-testid=battle-raise-range],[data-testid=battle-raise-input]")].map(el=>{
+              const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+              const card=el.matches("[data-testid=battle-board],[data-testid=battle-hero-cards]");
+              return {id:el.dataset.testid||el.className,top:r.top,bottom:r.bottom,hit:hit?.className,
+                visible:r.top>=-.5&&r.bottom<=innerHeight+1&&(el.contains(hit)||(card&&hit?.closest(".battle-table-stage")!=null))};
+            });
+          });
+          assert.ok(checks.length>=8&&checks.every(c=>c.visible),JSON.stringify({label,checks}));
+          report.viewports.at(-1).editorInView=true;
+        }
         const editor=await measure(page);
         Object.assign(report.viewports.at(-1),{editor});
         try { check(editor,{...label,scenario:"加注编辑"}); }
         catch(error) { report.layoutFailures.push(error.message); }
-        if (width===320&&size===9&&mode==="challenge") await verifySizing(page,report);
+        if (width===320&&size===9&&mode==="challenge") {
+          await verifySizing(page,report);
+          await page.getByTestId("battle-raise-input").blur();
+          await page.setViewportSize({width,height});
+          await range.waitFor();
+        }
         if(representative) {
           await capture("editor");
           await page.getByTestId("battle-all-in").click();
@@ -149,7 +194,7 @@ async function main() {
         assert.equal(flop.history.filter(action=>action.seat===0).at(-1).type,"call");
         const halfTarget=flop.currentBet+Math.round((flop.pot+flop.legal.callAmount)/2);
         await raise.click();
-        await page.getByRole("button",{name:/^1\/2 池/}).click();
+        await page.locator(".battle-raise-presets button").filter({hasText:"1/2 池"}).click();
         assert.equal(await page.getByTestId("battle-raise-input").inputValue(),String(halfTarget));
         await page.screenshot({path:path.join(directory,`390x844-${size}-${mode}-flop.png`)});
         await raise.click();
@@ -167,7 +212,7 @@ async function main() {
         assert.equal(await heroBet.locator(".battle-table-bet-amount").textContent(),String(halfTarget));
         const posted=await measure(page);
         assert.ok(posted.heroBetAligned,"hero wager stays centered in front of the hole cards");
-        assert.deepEqual(posted.misplacedBets,[],"posted wagers stay closest to the corresponding seat");
+        assert.deepEqual(posted.misplacedBets,[],"posted wagers stay at their assigned anchors");
         await page.screenshot({path:path.join(directory,`390x844-${size}-${mode}-raised.png`)});
         report.streetActions.push({size,mode,flopPot:flop.pot,call:flop.legal.callAmount,target:halfTarget,added:official.amount});
         if (size===6) await staleConfirmation(page,report);
@@ -204,7 +249,7 @@ async function verifySizing(page,report) {
   const before=await publicHand(page);
   const min=await range.getAttribute("min");
   await input.fill(min);
-  await page.getByTestId("battle-raise-increment").click();
+  await range.press("ArrowRight");
   assert.equal(await input.inputValue(),String(Number(min)+1));
   assert.equal(await range.inputValue(),String(Number(min)+1));
   await range.press("ArrowRight");

@@ -1,9 +1,30 @@
 .topbar a {text-decoration:none}
 .research {padding-bottom:40px}
 .model-layout {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.research:has(.solve-card[hidden]) {max-width:680px}
+.model-layout:has(.solve-card[hidden]) {grid-template-columns:minmax(0,1fr)}
+.model-layout>section,.model-layout input {min-width:0}
 #gto-form {margin-top:16px}
+.model-preset {position:relative;display:block}
+#gto-custom {position:absolute;inset-inline-start:12px;bottom:11px;pointer-events:none;font-size:15px}
+#gto-board .card {flex:1;max-width:72px;height:clamp(64px,18vw,90px)}
+#gto-board .card b {font-size:clamp(23px,6vw,30px)}
+#gto-board .card span {font-size:20px}
+#gto-form .run-actions {border:0;padding-top:8px}
+#gto-run,#gto-pause {flex:1}
+#budget-editor {margin-top:16px;border-top:1px solid var(--line)}
+#gto-pot-odds:not(:empty) {margin-top:14px}
+#gto-analysis>summary {font-weight:650}
+#gto-analysis h4 {margin-top:14px}
+#gto-analysis .river-equities {margin:10px 0}
+#gto-analysis .river-section {padding-top:12px}
+#gto-analysis .section-head {flex-wrap:wrap}
+#gto-analysis.river-section {padding-top:0}
+#gto-settings>summary,#gto-analysis>summary {min-height:46px}
+#gto-readout .river-selectors label {color:inherit}
+#gto-readout #gto-best {font-size:clamp(16px,2.3vw,21px);margin-bottom:3px}
 #gto-form select,#gto-form input,#gto-form textarea,#gto-history,#gto-hand {display:block;width:100%;margin-top:5px}
-#gto-form>label,#gto-form details>label {margin-top:13px}
+#gto-form>label,#gto-form details label {margin-top:13px}
 .paired {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .paired label {min-width:0}
 #gto-board,#gto-opens,#gto-raises {font-family:Consolas,monospace}
@@ -36,26 +57,9 @@
 .river-equities dt {font-size:12px;color:#d1e0d3}
 .river-equities dd {font-size:clamp(14px,2.1vw,22px);font-weight:680}
 .river-section {padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
-.river-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:7px;margin-top:10px}
-.river-options article {padding:10px;background:#13231a;border:1px solid #3c5645;border-radius:9px;min-width:0}
-.river-options h4 {margin:0 0 6px;font-size:15px;color:#b7ecc5}
-.river-options p {margin-top:4px;font-size:13px;line-height:1.45}
-.size-gap {color:#c7d7c9}
 #gto-response-size {display:block;margin-top:4px}
 #gto-responses {margin-top:9px}
-#gto-responses>details,#gto-responses>.response-row {padding:9px 0;border-bottom:1px solid var(--line)}
-.response-frequency {margin-left:10px;color:#b6edc6;font-weight:700;font-variant-numeric:tabular-nums}
-#gto-responses summary,#gto-advanced summary {cursor:pointer;min-height:32px;font-weight:650}
-.response-group {margin:7px 0 0 13px;font-size:14px;line-height:1.55}
-.response-group small {display:block;color:var(--muted)}
-#gto-range-mix {display:flex;gap:6px 14px;flex-wrap:wrap;color:#c3e9ce;font-size:14px;margin-top:8px}
 .policy-layout {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:24px;margin-top:20px}
-.matrix-scroll {overflow:auto}
-#gto-matrix {display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin-top:10px;min-width:255px}
-#gto-matrix button {background:#eef0e9;color:#737c75;border:1px solid #e1e4da;border-radius:3px;padding:5px 0;font:600 clamp(9px,1vw,13px)/1.2 "Segoe UI",sans-serif}
-#gto-matrix button:disabled {opacity:.78}
-#gto-matrix button:not(:disabled) {background:#d5e9d5;color:#21523c;border-color:#9ab398}
-#gto-matrix button[aria-pressed=true] {color:white;background:var(--green);border-color:var(--green)}
 .hand-policy {min-width:0}
 .hand-policy .hint {margin-top:8px}
 #gto-action-table {margin-top:13px}
@@ -84,6 +88,31 @@
 @media(max-width:540px) {.range-sides {grid-template-columns:1fr}}
 @media(max-width:440px) {
   .river-selectors {grid-template-columns:1fr}
-  .river-options article {padding:8px}
-  .river-options {grid-template-columns:repeat(auto-fit,minmax(min(100%,78px),1fr))}
+}
+
+.research .intro {display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:22px 0 6px}
+.research .intro h1 {font-size:clamp(21px,3vw,32px)}
+.research .intro a {font-size:14px; min-height:44px; display:inline-flex; align-items:center}
+.research .model-layout {margin-top:14px}
+.research summary {cursor:pointer; min-height:44px; line-height:1.6}
+#gto-form details {padding:0; margin-top:8px}
+#gto-form summary,.solve-detail summary,#gto-analysis>summary {padding:11px 0}
+#gto-form .run-actions {margin-top:8px}
+#gto-form .run-actions button {min-height:44px}
+#gto-status {margin-top:8px}
+#gto-actor {margin:5px 0}
+#gto-recommendation {font-weight:650; margin-bottom:8px}
+#gto-actions td,#gto-action-table th {padding:8px 4px; white-space:normal; overflow-wrap:anywhere}
+@media(max-width:720px) {
+  .research .panel,.research .result-panel {padding:14px}
+  .research .intro {margin-top:14px}
+  .research .intro a {font-size:12px; padding:6px}
+  .solve-card .measure {padding:10px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .solve-card .measure strong {font-size:22px}
+  .solve-card .measure span,.solve-card .measure small {font-size:12px}
+  .research .strategy-results {padding:11px}
+  .river-readout {padding:10px}
+  .river-equities {grid-template-columns:1fr 1fr}
+  #gto-form,.research .strategy-results {margin-top:10px}
+  .policy-layout {gap:5px}
 }

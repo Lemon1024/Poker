@@ -1,5 +1,5 @@
 /* Shared by the offline table, replay and Node tests. Seats run clockwise. */
-const BattleEngine = (() => {
+function createBattleEngine() {
   const createEvaluator = typeof module !== 'undefined' && module.exports
     ? require('../web/equity.js') : createPokerEngine;
   const {score} = createEvaluator();
@@ -284,5 +284,6 @@ const BattleEngine = (() => {
   }
 
   return {startHand,legalActions,act,view,validate,potLayers,splitAwards};
-})();
+}
+const BattleEngine = createBattleEngine();
 if (typeof module !== 'undefined' && module.exports) module.exports = BattleEngine;

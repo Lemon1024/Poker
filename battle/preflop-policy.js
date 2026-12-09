@@ -1,5 +1,5 @@
 /* Resolve the public betting line against the project's teaching ranges. */
-const BattlePreflopPolicy = (() => {
+function createBattlePreflopPolicy() {
   "use strict";
   const charts = typeof module !== "undefined" && module.exports ? require("../preflop/library.js") : PreflopLibrary;
   const ranks = "23456789TJQKA";
@@ -21,6 +21,8 @@ const BattlePreflopPolicy = (() => {
     const mode = ["open","vsOpen","vsThreeBet"][previous.length];
     const hero = position(seat);
     const opponent = previous.length ? position(previous.at(-1).seat) : undefined;
+    // Keep the v10 battle policy: new nine-handed confrontations are study-only.
+    if (size === 9 && mode !== "open" && !(mode === "vsOpen" && hero === "BB" && opponent === "SB")) return null;
     const spot = library.getSpot(size,mode,hero,opponent);
     if (!spot || (previous.length && previous[0].streetBet !== Math.round(spot.openTo * bb)) ||
         (previous.length === 2 && previous[1].streetBet !== Math.round(spot.threeBetTo * bb))) return null;
@@ -36,8 +38,7 @@ const BattlePreflopPolicy = (() => {
     return {key,spot,hand,advice,raiseTo:Math.round(spot.raiseTo * bb)};
   }
 
-  function choose(view, {loose=0,aggressive=0} = {}) {
-    const match = context(view);
+  function choose(view, {loose=0,aggressive=0} = {}, match=context(view)) {
     if (!match) return null;
     const {spot,advice,key} = match;
     const {legal} = view;
@@ -57,5 +58,6 @@ const BattlePreflopPolicy = (() => {
   }
 
   return {context,choose};
-})();
+}
+const BattlePreflopPolicy = createBattlePreflopPolicy();
 if (typeof module !== "undefined" && module.exports) module.exports = BattlePreflopPolicy;

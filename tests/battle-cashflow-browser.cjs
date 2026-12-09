@@ -126,10 +126,11 @@ async function verifyTable(browser,size,mode,report) {
     assert.ok(actionsAtSettlement.length > folded.history.length);
     assert.deepEqual(actionsAtSettlement.slice(0,folded.history.length),folded.history);
 
+    if(mode==="training"){
     await button("整手复盘").click();
     await page.getByRole("heading",{name:"整手复盘",exact:true}).waitFor();
     await button("返回牌桌").click();
-    await control("battle-menu").click();
+    }else assert.equal(await button("整手复盘").count(),0);
     await button("补码 2").waitFor();
     await capture("3-settled-top-up");
     await button("补码 2").click();

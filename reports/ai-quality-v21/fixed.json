@@ -1,0 +1,25 @@
+{
+  "cases": 10368,
+  "changed": 96,
+  "changedOutsideFlop": 0,
+  "fallback": 0,
+  "priorRaisesLost": 0,
+  "classes": {
+    "semi-bluff": 96
+  },
+  "strong": {
+    "n": 2592,
+    "b": 2592,
+    "c": 2592
+  },
+  "flop": {
+    "n": 642,
+    "b": 642,
+    "c": 642
+  },
+  "sharedCache": {
+    "hits": 16340,
+    "misses": 9616,
+    "size": 128
+  }
+}

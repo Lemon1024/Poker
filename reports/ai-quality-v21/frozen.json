@@ -1,0 +1,40 @@
+{
+  "signature": "a4d923cc34d282602c4623b4a6a3a68a1842de11f9ccc724ddb956e1a4a2cd89",
+  "inputs": {
+    "tools/simulate-ai-population.cjs": "a502f96d12f79940394a38bd041a081e1b03e81395a7623acbcaf334a437b259",
+    "battle/engine.js": "77bbac103d54a9bea4e3bb60a0199c56c4f9c7fabd91ac6962c81c177a3457bc",
+    "web/equity.js": "fe13d2f48f9e98bc5ee72901a317e861817bcf0500fff9b8888912b4fa5285f7",
+    "battle/opponent-model.js": "9f246b4baf1fb009a85faa7a409f03fe681a16da2b22d28081be4dfc90957a99",
+    "battle/stable-bots.js": "c93b75506dd08f13a4b6d1ef22c3cfdf59fec905667bb710111952bc8538f3b1",
+    "battle/preflop-policy.js": "3cd5ecbf68488b7b79d25263b3d00aa363479ed32c91728eb57eca82511e415d",
+    "preflop/library.js": "01d32f5ac3f4cfd507dee2303da62e12126cdd7e9e5998c35f7bc9feab807bf7",
+    "preflop/ranges.js": "f42a2b867d3668c693855a87328493fcd7465ad19c8e5a31d4ffc8209b66691a",
+    "preflop/nine-handed-teaching.js": "784975d337d5063253361821b2c7379dcbd85fc81c1bb6f054089190d01a3c14",
+    "battle/showdown-policy.js": "e6390726ea5b52ae0cd6bce991a2892dec8026516924b516ece49b0eac1fcf59",
+    "battle/review.js": "a29b5c9f56bea39c325b0cfd409f81f925ea149f5e4672609a08f2370dc61272",
+    "battle/value-bots.js": "49a17af067cd4dfcf321ec9da61a25285d19da6d4359caa626f9da7f6b50fee1",
+    "battle/board-texture.js": "e1aabcab1ed740de90e53c462e0babbb207477bdcad8bf76e86128451eebf66b",
+    "battle/config.js": "1c3641c2f249d6412dbbd524b8de0e1251aec696a688e7ccb3e35bb3a8054825",
+    "tools/ai-simulation-metrics.cjs": "3d5eddb879e37dde6708653fd36c79eb4cdd040600fe88d80922d84d00eedd11"
+  },
+  "seeds": [
+    260209,
+    285254013,
+    570474223,
+    855662103
+  ],
+  "prefixes": [
+    0,
+    1073741824,
+    2147483648,
+    285212672,
+    1358954496,
+    2432696320,
+    570425344,
+    1644167168,
+    2717908992,
+    855638016,
+    1929379840,
+    3003121664
+  ]
+}

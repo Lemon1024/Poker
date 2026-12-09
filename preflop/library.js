@@ -1,8 +1,9 @@
 /* Read-only strategy library. Training continues to use the six-handed chart directly. */
-const PreflopLibrary = (() => {
+function createPreflopLibrary() {
   "use strict";
   const chart = typeof module !== "undefined" && module.exports ? require("./ranges.js") : PreflopRanges;
   const {hands, modes} = chart;
+  const nine = typeof module !== "undefined" && module.exports ? require("./nine-handed-teaching.js") : NineHandedTeaching;
   const positions = Object.freeze({
     6: chart.positions,
     9: Object.freeze(["UTG", "UTG+1", "UTG+2", "LJ", "HJ", "CO", "BTN", "SB", "BB"])
@@ -51,19 +52,20 @@ const PreflopLibrary = (() => {
       const openTo = hero === "SB" ? 3 : 2.5;
       spot = {mode, hero, actions: modes.open, openTo, raiseTo: openTo};
     } else {
-      return null;
+      spot = nine.resolve(mode,hero,opponent,positions[9]);
     }
 
     const metadata = Object.freeze({
       type: "teaching",
-      version: sixHanded ? chart.version : nineVersion,
+      version: sixHanded ? chart.version : spot.source ? nine.version : nineVersion,
       source: sixHanded ? "项目原创六人翻前教学表" : reuse
-        ? "教学复用：六人 1.0.0 的 BB 对 SB" : "项目原创九人位置开池教学表",
+        ? "教学复用：六人 1.0.0 的 BB 对 SB" : spot.source || "项目原创九人位置开池教学表",
       license: "项目自有教学内容，随本应用分发",
       effectiveStack: "100 BB",
       forcedBets: "0.5 / 1 BB · 无前注 · 无 straddle",
       rake: "抽水未建模",
       limitations: sixHanded ? "固定尺度；小盲无人入池时仅考虑加注或弃牌。"
+        : spot.source ? "单一对手、无跟注者；此前弃牌的条件牌张分布未建模。原创教学，未经专业 solver 验证。"
         : reuse ? "九人此前弃牌的条件牌张分布未建模。"
           : "固定尺度；小盲无人入池时仅考虑加注或弃牌。此前弃牌的条件牌张分布未建模。"
     });
@@ -71,8 +73,10 @@ const PreflopLibrary = (() => {
   }
 
   function recommend(spot, hand) {
-    if (spot.size === 6 || spot.mode === "vsOpen") return chart.recommend(spot, hand);
+    if (spot.size === 6 || (spot.mode === "vsOpen" && spot.hero === "BB" && spot.opponent === "SB"))
+      return chart.recommend(spot, hand);
     if (!hands.includes(hand)) throw Error("请选择有效的起手牌。");
+    if (spot.mode !== "open") return nine.recommend(spot,hand,openingBands);
     const [first, alternative] = openingBands[spot.hero];
     if (first.has(hand)) return {reachable: true, primary: "raise", low: [], tiers: {raise: "high", fold: "avoid"}};
     const low = alternative.has(hand);
@@ -97,5 +101,6 @@ const PreflopLibrary = (() => {
   }
 
   return Object.freeze({positions, heroOptions, opponentOptions, getSpot, recommend, combinations, coverage});
-})();
+}
+const PreflopLibrary = createPreflopLibrary();
 if (typeof module !== "undefined" && module.exports) module.exports = PreflopLibrary;

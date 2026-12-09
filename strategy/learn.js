@@ -9,7 +9,7 @@
   const initial = new URLSearchParams(location.hash.slice(1));
   let mode = initial.get("mode") === "drill" ? "drill" : "study";
   let selectedId, record, nodes = [], current, job;
-  let lookup = 0;
+  let lookup = 0, queryInsights, insight;
 
   function make(tag, text) {
     const element = document.createElement(tag);
@@ -55,13 +55,11 @@
     return list.map(card => card[0] + suit[card[1]]).join(" ");
   }
 
-  function drawCards(element, list) {
-    element.replaceChildren(...list.map(card => {
-      const tile = make("span", cards([card]));
-      tile.className = "river-card";
-      tile.dataset.suit = card[1];
-      return tile;
-    }));
+  const drawCards = RiverDecision.cards;
+
+  function frequency(value) {
+    if (!Number.isFinite(value)) return "—";
+    return value > 0 && value < .001 ? "<0.1%" : number(value * 100, 1) + "%";
   }
 
   function historyName(history, chipsPerBB, showAmounts = true) {
@@ -90,11 +88,57 @@
       groups(view).length >= 2 && groups(view).every(choice => Number.isFinite(choice.evBB));
   }
 
+  function label(action) {
+    const [kind, amount] = action.split(":");
+    const name = {check:"过牌",fold:"弃牌",call:"跟注",bet:"下注",raise:"加到"}[kind];
+    return amount ? name+" "+number(Number(amount)/current.context.chipsPerBB,4).replace(/\.?0+$/, "")+" BB" : name;
+  }
+
+  function renderReplies() {
+    RiverDecision.replies(get("responses"), insight?.responses[get("response-size").value],label,frequency,hand=>cards(hand.split(" ")));
+  }
+
+  function renderComparison() {
+    const {history} = current.context;
+    const ready = scoreable(current);
+    const view = RiverDecision.compare(current.choices.map(choice=>({...choice,ev:choice.evBB})),ready);
+    RiverDecision.paint(view,{container:get("comparison"),best:get("best"),label,percent:frequency,unit:"BB"});
+    get("common").textContent = view.common ? "最常选择 "+label(view.common.action)+" · "+frequency(view.common.frequency) : "";
+    const q = record.quality;
+    get("quality").textContent = (ready?"可练习":"仅供参考")+" · "+ended[q.stopReason]+" · "+q.iterations+" 次迭代";
+    get("breakdown").hidden = current.status !== "available";
+    get("odds").textContent = "";
+    insight = null;
+    if (current.status !== "available") return;
+    insight = queryInsights(history,current.combo);
+    const {win,tie,loss,equity} = insight.showdown;
+    get("odds").textContent = "独赢 "+frequency(win)+" · 平局 "+frequency(tie)+" · 输牌 "+frequency(loss)+
+      " · 底池权益 "+frequency(equity)+(insight.toCall ? " · 跟注门槛 "+frequency(insight.threshold) : "");
+    const sizes = Object.keys(insight.responses);
+    get("response-panel").hidden = sizes.length===0;
+    const previous = get("response-size").value;
+    fillSelect(get("response-size"),sizes.map(action=>[action,label(action)]));
+    if (sizes.includes(previous)) get("response-size").value=previous;
+    renderReplies();
+    RiverDecision.mix(get("mix"),insight,label,frequency);
+    const hands = nodes.find(n=>n.history===history).combos.filter(c=>c.status==="available").map(c=>c.combo);
+    const select = hand=>{get("hand").value=hand;renderDecision();};
+    RiverDecision.matrix(get("matrix"),hands,matches=>select(matches.includes(current.combo)?current.combo:matches[0]),current.combo);
+    get("combos").replaceChildren(...hands.filter(h=>RiverDecision.handClass(h)===RiverDecision.handClass(current.combo)).map(h=>{
+      const button = make("button", cards(h.split(" ")));
+      button.type="button";
+      button.setAttribute("aria-pressed",String(h===current.combo));
+      button.onclick=()=>select(h);
+      return button;
+    }));
+  }
+
   function renderActions() {
+    renderComparison();
     const rows = current.actions.map(action => {
       const row = document.createElement("tr");
       row.dataset.action = action.kind;
-      for (const value of [actionLabel[action.kind], action.frequency === null ? "—" : `${number(action.frequency * 100, 1)}%`,
+      for (const value of [actionLabel[action.kind], frequency(action.frequency),
         number(action.evBB), !action.available ? "当前不可选" : current.status !== "available" ? "暂无数值" :
           action.frequency === 0 && action.evBB !== null ? "反事实 EV" : "可选"]) row.append(make("td", value));
       return row;
@@ -102,7 +146,7 @@
     get("actions").replaceChildren(...rows);
     get("values-note").textContent = current.reason === "board_blocked" ? "这手牌被公共牌阻断。" : ({unreachable:"这手牌未到达此节点。",
       missing:"此组合暂无数值。", unsupported:"该决策不在模型覆盖内。"})[current.status] ||
-      "EV 从当前决定起算。多个下注或加注尺度合并显示，按采用该动作的频率加权。";
+      "EV 从当前决策起算，单位为 BB。差值为最高行动 EV 减去该动作 EV。分组 EV 按各尺度频率加权。";
     get("practice").disabled = !scoreable(current);
     if (!record.quality.trainingReady) get("values-note").textContent += " 当前质量状态仅供研究。";
   }
@@ -115,7 +159,7 @@
     const stops = `${ended[quality.stopReason] ?? ended[record.status]} · ${quality.iterations} 次迭代 · ${number(quality.elapsedMs, 1)} ms`;
     const coverageText = `牌面可用 ${coverageDetail.boardLegalCombos} 个物理组合，另有 ${coverageDetail.boardBlockedCombos} 个被阻断。求解使用下列双方范围与合法联合发牌。`;
     const rows = [
-      ["模型哈希", record.modelHash], ["版本", record.solverVersion], ["条件", "独立的假设河牌局，OOP 先行动，IP 后行动。起点在河牌首个动作之前，无抽水。"],
+      ["模型哈希", record.modelHash], ["版本", record.solverVersion], ["算法", provenance.algorithm], ["筹码换算", chipsPerBB+" 筹码 / BB"], ["条件", "独立的假设河牌局，OOP 先行动，IP 后行动。起点在河牌首个动作之前，无抽水。"],
       ["根底池 / 有效筹码", `${bb(model.root_pot)} / ${bb(model.remaining_stacks.oop)}`],
       ["组合覆盖", coverageText], ["OOP 输入范围", weights(model.oop_range)], ["IP 输入范围", weights(model.ip_range)],
       ["可利用度", `${number(quality.metricValue, 6)} BB/手 · 目标 ≤ ${number(quality.target, 4)}`],
@@ -151,7 +195,7 @@
     const gap = Math.max(0, best - choice.evBB);
     for (const button of get("answers").children) button.disabled = true;
     const title = make("strong", gap <= 0.02 ? "这个选择与最高 EV 的差距在 0.02 BB 内。" : `这个选择比最高动作 EV 低 ${number(gap)} BB。`);
-    const details = make("p", `${actionLabel[choice.kind]} 的 EV 为 ${number(choice.evBB)} BB，求解频率为 ${number(choice.frequency * 100, 1)}%。`);
+    const details = make("p", `${actionLabel[choice.kind]} 的 EV 为 ${number(choice.evBB)} BB，求解频率为 ${frequency(choice.frequency)}。`);
     get("feedback").replaceChildren(title, details);
     get("feedback").hidden = false;
     get("next").hidden = trainingQuestions().length < 2;
@@ -177,7 +221,7 @@
     drawCards(get("board"), context.board);
     drawCards(get("pocket"), hand ? hand.split(" ") : []);
     const actor = String(context.actor).toUpperCase();
-    get("situation").textContent = `${historyName(history, context.chipsPerBB)} · 你是 ${actor} · 底池 ${number(context.potBB)} BB · ${
+    get("situation").textContent = `${historyName(history, context.chipsPerBB)} · 你是 ${actor} · 底池 ${number(context.potBB)} BB · 剩余 ${number(context.remainingStackBB)} BB · ${
       context.toCallBB > 0 ? `待跟注 ${number(context.toCallBB)} BB` : "无人下注"}`;
     if (isDrill) renderDrill();
     else { renderActions(); renderMetadata(); }
@@ -191,6 +235,8 @@
 
   function showRecord(next, cacheType, history, hand) {
     record = next;
+    queryInsights = createRiverInsights(record);
+    get("editor").open = false;
     nodes = local.decisions(record);
     fillSelect(get("history"), nodes.map(node => [node.history, historyName(node.history, record.context.chipsPerBB)]));
     const preferred = nodes.find(node => node.history === history) ??
@@ -314,6 +360,14 @@
     status("cancelled", record ? "已取消本次计算。仍显示上次完成的结果。" : "已取消本次计算。");
   }
 
+  get("response-size").addEventListener("change",renderReplies);
+  get("json").addEventListener("input",()=>{
+    ++lookup;
+    current = record = insight = queryInsights = null;
+    get("results").hidden = true;
+    get("run").textContent = "本地计算";
+    status("idle","输入已修改，原结果失效，请重新计算。");
+  });
   get("model").addEventListener("change", () => selectModel(get("model").value));
   get("run").addEventListener("click", compute);
   get("cancel").addEventListener("click", cancel);

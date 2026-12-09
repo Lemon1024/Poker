@@ -62,6 +62,59 @@ const BattleStore = (() => {
     if (!Number.isSafeInteger(value) || value < 0) throw Error("历史游标无效。");
     return IDBKeyRange.upperBound(value,true);
   }
+  function decisionWorker() {
+    function run() {
+      self.onmessage = async ({data:{id,view,profile,seed}}) => {
+        const start = performance.now();
+        const {action,rngState,basis,diagnostic} = await BattleBots.decideWorker(view,profile,seed);
+        self.postMessage({id,choice:{action,rngState,basis},ms:performance.now()-start,
+          fallback:diagnostic.fallback || null});
+      };
+    }
+    // WebView only intercepts app assets for the page. Reuse the functions already
+    // loaded there so the Worker performs no fetch, even on the first offline run.
+    const factory=BattleUseCandidate?createBattleBots:createBattleStableBots;
+    const code = [createPokerLocalRiver,createPokerEngine,createBattleAnalysis,createPreflopRanges,
+      createNineHandedTeaching,createPreflopLibrary,createBattleEngine,
+      createBattlePreflopPolicy,createBattleShowdownPolicy,createBattleTexture,createBattleBluff,createBattleOpponents,createBattleRiverPolicy,createBattleResponse,factory,createBattleValueBots,
+      "const PokerLocalRiver=createPokerLocalRiver(),PokerLocalRiverResults="+JSON.stringify(PokerLocalRiverResults)+";",
+      "const PreflopRanges=createPreflopRanges(), NineHandedTeaching=createNineHandedTeaching(),",
+      "PreflopLibrary=createPreflopLibrary(), BattleEngine=createBattleEngine(),",
+      "BattlePreflopPolicy=createBattlePreflopPolicy(), BattleShowdownPolicy=createBattleShowdownPolicy(),",
+      "BattleTexture=createBattleTexture(),",
+      "BattleBluff=createBattleBluff(),",
+      "BattleOpponents=createBattleOpponents(),",
+      "BattleRiverPolicy=createBattleRiverPolicy(),",
+      "BattleResponse=createBattleResponse(),",
+      "BattleBots="+(BattleValueEnabled?"createBattleValueBots(createBattleStableBots())":factory.name+"()")+";",
+      "("+run.toString()+")();"].join("\n");
+    const url = URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+    let worker;
+    try {worker = new Worker(url);}
+    finally {URL.revokeObjectURL(url);}
+    const pending = new Map();
+    let seq = 0;
+    function stop() {
+      worker.terminate();
+      for (const finish of pending.values()) finish(null);
+    }
+    worker.onmessage = ({data}) => pending.get(data.id)?.(data.choice);
+    worker.onerror = worker.onmessageerror = stop;
+    function choose(view,profile,seed) {
+      return new Promise(resolve => {
+        const id = ++seq;
+        const timeout = setTimeout(stop,8000);
+        pending.set(id,choice => {
+          clearTimeout(timeout);
+          pending.delete(id);
+          resolve(choice);
+        });
+        worker.postMessage({id,view,profile,seed});
+      });
+    }
+    return {choose,stop};
+  }
+
   function api(db) {
     const fetchOne = (table,key) => transaction(db,[table],"readonly",(tx,done,guard) => {
       const read = tx.objectStore(table).get(key);
@@ -103,12 +156,45 @@ const BattleStore = (() => {
         });
       });
     }
+    let background;
+    const useWorker = typeof location !== "undefined" &&
+      location.origin === "https://appassets.androidplatform.net" && typeof Worker !== "undefined";
+    async function prepareBot(c) {
+      const a = await fetchOne("account","active"), s = a?.session, h = s?.hand;
+      if (!h || h.finished || !h.actor || a.version!==c.version || s.id!==c.sessionId ||
+          h.id!==c.handId || h.version!==c.handVersion) return;
+      const choice = await decide(session.botView(s,BattleEngine.view(h,h.actor)),s.roster[h.actor],s.botRng);
+      // apply() rechecks all revisions atomically. Never accept a choice supplied by a command.
+      return {bots:{decide:() => choice}};
+    }
+    async function decide(view,profile,seed) {
+      if (!useWorker) return BattleBots.decide(view,profile,seed);
+      let choice;
+      try {
+        background ??= decisionWorker();
+        choice = await background.choose(view,profile,seed);
+      } catch {
+        background?.stop();
+      }
+      if (!choice) {
+        background = undefined;
+        // Same deterministic, legal check/fold path as an exhausted simulation budget.
+        choice = BattleBots.decide(view,profile,seed,{samples:0});
+      }
+      return choice;
+    }
     // Preserve request identity even if the caller changes its form controls during the transaction.
     function execute(input) {
       const encoded = JSON.stringify(input,(_,value) =>
         value && typeof value === "object" && !Array.isArray(value)
           ? Object.fromEntries(Object.keys(value).sort().map(k => [k,value[k]])) : value);
       const c = JSON.parse(encoded);
+      if (c.type === "bot" && useWorker) {
+        return prepareBot(c).then(runtime => commit(c,encoded,runtime));
+      }
+      return commit(c,encoded);
+    }
+    function commit(c,encoded,runtime) {
       return transaction(db,[...core,"learning"],"readwrite",(tx,done,guard) => {
         const commands = tx.objectStore("commands"), account = tx.objectStore("account");
         const prior = commands.get(c.commandId);
@@ -117,7 +203,7 @@ const BattleStore = (() => {
             if (prior.result) {
               if (prior.result.encoded !== encoded) throw Error("命令标识已用于其他操作。");
             } else {
-              const {events,record} = session.apply(a,c);
+              const {events,record} = session.apply(a,c,runtime);
               // add() rejects duplicated financial events or hands and rolls back all associated writes.
               for (const e of events) tx.objectStore("events").add(e);
               if (record) {
@@ -165,8 +251,8 @@ const BattleStore = (() => {
       return transaction(db,["account","hands","events"],"readonly",(tx,done,guard) =>
         loadAccount(tx,guard,a => done(session.project(a))));
     }
-    return {read,
-      execute,history,hand:id => fetchOne("hands",id),mark,mistakes,close:() => db.close()};
+    return {read,decide,
+      execute,history,hand:id => fetchOne("hands",id),mark,mistakes,close:() => {background?.stop();db.close();}};
   }
   function open() {
     return new Promise((resolve,reject) => {

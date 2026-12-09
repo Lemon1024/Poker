@@ -6,9 +6,9 @@ const path=require("node:path");
 const {pathToFileURL}=require("node:url");
 const root=path.resolve(__dirname,"..");
 const work=fs.mkdtempSync(path.join(root,".work","scenario-storage-"));
-const output=path.join(root,"reports","scenario-training","storage-browser.json");
+const output=path.join(process.env.POKER_REPORT_DIR||path.join(root,"reports","scenario-training"),"storage-browser.json");
 const entry=path.join(work,"isolated.html");
-const scripts=["web/equity","preflop/ranges","preflop/library","training/session","battle/config","battle/engine",
+const scripts=["web/equity","preflop/ranges","preflop/nine-handed-teaching","preflop/library","training/session","battle/config","battle/engine",
   "battle/preflop-policy","battle/review","battle/showdown-policy","battle/bots","battle/session","battle/store",
   "training/grading","training/scenario-state","data/training/index","training/strategy-provider"];
 fs.writeFileSync(entry,'<!doctype html><meta charset=utf-8><base href="../../training/">'+scripts.map(s=>'<script src="../'+s+'.js"></script>').join(""));

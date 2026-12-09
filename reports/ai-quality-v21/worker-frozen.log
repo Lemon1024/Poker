@@ -1,0 +1,56 @@
+{
+  "candidate": false,
+  "value": true,
+  "switched": 3,
+  "tests": [
+    {
+      "id": 1,
+      "fields": [
+        "id",
+        "profile",
+        "seed",
+        "view"
+      ],
+      "otherCards": false,
+      "matches": true
+    },
+    {
+      "id": 2,
+      "fields": [
+        "id",
+        "profile",
+        "seed",
+        "view"
+      ],
+      "otherCards": false,
+      "matches": true
+    }
+  ],
+  "multi": [
+    {
+      "n": 3,
+      "match": true,
+      "fallback": false
+    },
+    {
+      "n": 6,
+      "match": true,
+      "fallback": false
+    },
+    {
+      "n": 9,
+      "match": true,
+      "fallback": false
+    }
+  ],
+  "mainCalls": 0,
+  "stale": "STALE",
+  "versionDelta": 1,
+  "replay": true,
+  "timeout": {
+    "safe": true,
+    "fallback": true,
+    "stopped": 1,
+    "unchanged": true
+  }
+}

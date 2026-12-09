@@ -20,7 +20,9 @@
   <script defer src="runner.js"></script>
   <script defer src="../web/checkpoint-store.js"></script>
   <script defer src="../battle/river.js"></script>
+  <script defer src="decision.js"></script>
   <script defer src="ui.js"></script>
+  <link rel="stylesheet" href="decision.css">
 </head>
 <body>
   <header class="topbar"><div class="frame topbar-inner">
@@ -28,104 +30,120 @@
     <a class="quiet-button" href="../index.html">返回首页</a>
   </div></header>
   <main class="frame research">
-    <div class="intro"><h1>河牌策略研究</h1><p>选好五张公共牌，比较过牌、下注和跟注能拿回多少筹码。先行动方（OOP）先表态，后行动方（IP）随后回应。</p><a class="quiet-button" href="learn.html">河牌策略学习</a></div>
+    <div class="intro"><h1>河牌策略研究</h1><a class="quiet-button" href="learn.html">河牌策略学习 ›</a></div>
+    <p class="hint">OOP 先行动，IP 后行动。选择五张公共牌，比较不同打法的预期收益。</p>
     <div class="model-layout">
       <section class="panel">
-        <h2>局面与行动树</h2>
+        <h2>研究局面</h2>
         <p id="gto-battle-context" class="hint" hidden></p>
         <form id="gto-form">
-          <label>载入基准<select id="gto-preset"><option value="equal">小范围 · 等权</option><option value="weighted">小范围 · 非等权</option><option value="custom" disabled>自定义局面</option></select></label>
-          <label id="gto-imports-field" hidden>已保留的求解局面<select id="gto-imports"><option value="">选择局面</option></select></label>
+          <label class="model-preset">模型<select id="gto-preset"><option value="equal">小范围 · 等权</option><option value="weighted">小范围 · 非等权</option></select><span id="gto-custom" hidden>已自定义</span></label>
           <h3 id="gto-board-label">河牌公共牌</h3>
           <div id="gto-board" class="cards-preview board-field" role="group" aria-labelledby="gto-board-label"></div>
           <div class="paired">
             <label>河牌开始时的底池<input id="gto-pot" type="number" min="1" step="1" required></label>
             <label>双方剩余筹码<input id="gto-stack" type="number" min="1" step="1" required></label>
           </div>
-          <details id="range-editor"><summary>编辑双方范围与下注尺度</summary>
-            <div class="paired"><button type="button" id="gto-oop-matrix" class="secondary">编辑 OOP 数值范围</button><button type="button" id="gto-ip-matrix" class="secondary">编辑 IP 数值范围</button></div>
-            <p class="hint">点击组合可更换手牌、调整权重或移除。</p>
-            <div class="paired range-sides">
-              <div><h3 id="oop-label">OOP 范围</h3><div id="gto-oop" class="hand-list" role="group" aria-labelledby="oop-label"></div><button id="gto-oop-pick" type="button" class="secondary edit-range">＋ 添加 OOP 组合</button></div>
-              <div><h3 id="ip-label">IP 范围</h3><div id="gto-ip" class="hand-list" role="group" aria-labelledby="ip-label"></div><button id="gto-ip-pick" type="button" class="secondary edit-range">＋ 添加 IP 组合</button></div>
-            </div>
-            <label>首注金额<input id="gto-opens" placeholder="50 100" required></label>
-            <label>面对首注可加到<input id="gto-raises" placeholder="50:100"></label>
-            <p class="hint">首注金额用空格分隔。加注写作「首注:加到」，例如 50:100。留空表示仅可跟注或弃牌。</p>
-          </details>
-          <details id="budget-editor"><summary>求解预算</summary>
-            <div class="paired">
-              <label>最多迭代数<input id="gto-limit" type="number" min="1" step="1" value="100000" required></label>
-              <label>时限（秒）<input id="gto-seconds" type="number" min="1" step="1" value="120" required></label>
-            </div>
-            <p class="hint">目标可利用度为根底池的 0.1%。达到时限可从检查点继续求解。</p>
-          </details>
           <div class="run-actions">
-            <button type="submit" id="gto-run" class="primary">开始牌局求解</button>
+            <button type="submit" id="gto-run" class="primary">开始计算</button>
             <button type="button" id="gto-pause" class="secondary" hidden>暂停并保存</button>
             <button type="button" id="gto-cancel" class="secondary" hidden>取消</button>
             <button type="button" id="gto-resume" class="secondary" hidden>从检查点继续</button>
             <button type="button" id="gto-load" class="secondary" hidden>载入暂停局面</button>
           </div>
+          <details id="gto-settings">
+            <summary>高级设置</summary>
+            <label id="gto-imports-field" hidden>已保留的求解局面<select id="gto-imports"><option value="">选择局面</option></select></label>
+            <section id="range-editor">
+              <h3>双方范围与下注树</h3>
+              <div class="paired"><button type="button" id="gto-oop-matrix" class="secondary">编辑 OOP 数值范围</button><button type="button" id="gto-ip-matrix" class="secondary">编辑 IP 数值范围</button></div>
+              <p class="hint">点击组合可更换手牌、调整权重或移除。</p>
+              <div class="paired range-sides">
+                <div><h3 id="oop-label">OOP 范围</h3><div id="gto-oop" class="hand-list" role="group" aria-labelledby="oop-label"></div><button id="gto-oop-pick" type="button" class="secondary edit-range">＋ 添加 OOP 组合</button></div>
+                <div><h3 id="ip-label">IP 范围</h3><div id="gto-ip" class="hand-list" role="group" aria-labelledby="ip-label"></div><button id="gto-ip-pick" type="button" class="secondary edit-range">＋ 添加 IP 组合</button></div>
+              </div>
+              <label>首注金额<input id="gto-opens" placeholder="50 100" required></label>
+              <label>面对首注可加到<input id="gto-raises" placeholder="50:100"></label>
+              <p class="hint">首注金额用空格分隔。加注写作「首注:加到」，例如 50:100。留空表示仅可跟注或弃牌。</p>
+            </section>
+            <section id="budget-editor">
+              <h3>计算预算</h3>
+              <div class="paired">
+                <label>最多迭代数<input id="gto-limit" type="number" min="1" step="1" value="100000" required></label>
+                <label>时限（秒）<input id="gto-seconds" type="number" min="1" step="1" value="120" required></label>
+              </div>
+              <p class="hint">误差目标为起始底池的 0.1%。暂停或达到时限后，可从检查点继续计算。</p>
+            </section>
+          </details>
         </form>
         <p class="feedback" id="gto-feedback" role="alert" hidden></p>
       </section>
-      <section class="result-panel solve-card">
+      <section class="result-panel solve-card" id="gto-solve" hidden>
         <div class="result-head"><h2>求解状态</h2><span class="method" id="gto-badge">待求解</span></div>
-        <div class="measure"><span>模型误差（占起始底池）</span><strong id="gto-error">—</strong><small>目标 ≤ 0.1%</small></div>
-        <dl class="solve-metrics">
+        <div class="measure"><span>模型误差</span><strong id="gto-error">—</strong><small>目标 ≤ 0.1%</small></div>
+        <details class="solve-detail" id="gto-technical"><summary>技术详情</summary><dl class="solve-metrics">
           <div><dt>模型误差折合筹码</dt><dd id="gto-chips">—</dd></div>
           <div><dt>已完成迭代</dt><dd id="gto-iterations">—</dd></div>
           <div><dt>算法版本</dt><dd id="gto-algorithm">—</dd></div>
           <div><dt>先行动方 / 后行动方的起始平均收益</dt><dd id="gto-root-ev">—</dd></div>
-        </dl>
+        </dl></details>
         <p id="gto-status" role="status">选择基准或编辑局面后开始求解。</p>
       </section>
     </div>
     <section id="gto-results" class="panel strategy-results" hidden>
-      <div class="section-head"><h2>这手牌现在怎么打</h2></div>
-      <div class="river-selectors">
-        <label>已经发生的行动<select id="gto-history"></select></label>
-        <label>行动方的两张牌<select id="gto-hand"></select></label>
-      </div>
+      <div class="section-head"><h2>当前决策</h2><span id="gto-quality" class="decision-quality"></span></div>
       <section id="gto-readout" class="river-readout" aria-label="当前手牌解读" aria-live="polite">
+        <div class="river-situation">
+          <div><span>公共牌</span><div id="gto-cards" class="river-cards"></div></div>
+          <div><span>行动方手牌</span><div id="gto-pocket" class="river-cards"></div></div>
+        </div>
+        <div class="river-selectors">
+          <label>已经发生的行动<select id="gto-history"></select></label>
+          <label>行动方的两张牌<select id="gto-hand"></select></label>
+        </div>
         <p id="gto-actor"></p>
-        <h3 id="gto-recommendation" hidden></h3>
-        <p id="gto-interpretation-note" hidden></p>
         <p id="gto-decision-context"></p>
-        <p id="gto-pot-odds"></p>
+        <h4>策略结论</h4>
+        <h3 id="gto-best" hidden></h3>
+        <p id="gto-recommendation" hidden></p>
+        <p id="gto-interpretation-note" hidden></p>
+      </section>
+      <section class="river-section" aria-labelledby="gto-options-title">
+        <h3 id="gto-options-title">动作比较</h3>
+        <div id="gto-size-comparison" class="decision-options"></div>
+      </section>
+      <p id="gto-pot-odds"></p>
+      <details id="gto-analysis" class="river-section">
+        <summary>展开范围与详细数据</summary>
+        <p class="hint">EV 以河牌起点的筹码为基准。差值为最高行动 EV 减去此动作 EV。整体模型误差不能衡量单个动作的精度。</p>
         <h4>和当前对手范围摊牌</h4>
         <dl id="gto-equity-breakdown" class="river-equities"></dl>
         <p class="hint">赢牌拿走整个底池，平局各拿一半。底池权益等于独赢率加上一半的平局率。</p>
-      </section>
-      <section class="river-section" aria-labelledby="gto-options-title">
-        <h3 id="gto-options-title">不同打法差多少</h3>
-        <p class="hint">收益差表示在同一局面反复这样打，每次比收益最高的动作平均少拿多少筹码。</p>
-        <div id="gto-size-comparison" class="river-options"></div>
-      </section>
-      <section id="gto-response-panel" class="river-section" aria-labelledby="gto-response-title" hidden>
-        <div class="section-head"><div><h3 id="gto-response-title">对手拿什么牌继续</h3><p class="hint">固定你的两张牌，查看对手在不同金额下的回应。</p></div>
-          <label>我的动作<select id="gto-response-size"></select></label>
+        <section id="gto-response-panel" class="river-section" aria-labelledby="gto-response-title" hidden>
+          <div class="section-head"><div><h3 id="gto-response-title">对手拿什么牌继续</h3><p class="hint">固定你的底牌与所选行动。各回应占相容对手到达权重的比例，展开查看该回应内的牌力分布。</p></div>
+            <label>我的动作<select id="gto-response-size"></select></label>
+          </div>
+          <div id="gto-responses" aria-live="polite"></div>
+        </section>
+        <div class="river-section">
+          <h3>行动方的整体范围</h3><p class="hint">一起看所有能走到这里的手牌。更常到达这里的组合占比更大。</p>
+          <div id="gto-range-mix"></div>
         </div>
-        <div id="gto-responses" aria-live="polite"></div>
-      </section>
-      <div class="river-section">
-        <h3>行动方的整体范围</h3><p class="hint">一起看所有能走到这里的手牌。更常到达这里的组合占比更大。</p>
-        <div id="gto-range-mix"></div>
-      </div>
-      <div class="policy-layout">
-        <div>
-          <h3>行动方范围矩阵</h3>
-          <p id="gto-matrix-help" class="hint">选择有底色的牌类，再查看具体花色。上三角为同花，下三角为非同花。</p>
-          <div class="matrix-scroll"><div id="gto-matrix" aria-label="行动方范围矩阵" aria-describedby="gto-matrix-help"></div></div>
+        <div class="policy-layout">
+          <div>
+            <h3>行动方范围矩阵</h3>
+            <p id="gto-matrix-help" class="hint">亮格可选，暗格无可达组合。上三角同花，下三角不同花。</p>
+            <div class="matrix-scroll"><div id="gto-matrix" class="decision-matrix" aria-label="行动方范围矩阵" aria-describedby="gto-matrix-help"></div></div>
+          </div>
+          <div><div id="gto-combos" class="decision-combos" aria-label="同牌类的可达组合"></div>
+          <div id="gto-advanced" class="hand-policy">
+            <h3>详细频率与行动 EV</h3>
+            <p class="hint" id="gto-reach"></p>
+            <table id="gto-action-table"><thead><tr><th scope="col">动作</th><th scope="col">行动频率</th><th scope="col">行动 EV</th></tr></thead><tbody id="gto-actions"></tbody></table>
+            <p class="hint">EV 表示在相同条件下反复这样打，平均能拿到多少筹码。这里从河牌开始时算起，扣除这一轮自己投入的筹码。</p>
+          </div></div>
         </div>
-        <details id="gto-advanced" class="hand-policy">
-          <summary>详细频率与行动 EV</summary>
-          <p class="hint" id="gto-reach"></p>
-          <table id="gto-action-table"><thead><tr><th scope="col">动作</th><th scope="col">行动频率</th><th scope="col">行动 EV</th></tr></thead><tbody id="gto-actions"></tbody></table>
-          <p class="hint">EV 表示在相同条件下反复这样打，平均能拿到多少筹码。这里从河牌开始时算起，扣除这一轮自己投入的筹码。</p>
-        </details>
-      </div>
+      </details>
     </section>
   </main>
   <dialog id="gto-picker" aria-labelledby="gto-picker-title">

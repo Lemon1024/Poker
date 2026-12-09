@@ -22,6 +22,15 @@ const help = [
   '  --camp-timing --apk <v5.apk> measures a trusted dashboard tap through the first visible training hand.',
   '  --battle --apk <v8-debug.apk> checks the two table sizes, Worker and force-stop recovery. Optional --upgrade <v8-release.apk> checks release startup.',
   '  --product --baseline <v8-debug.apk> --apk <v9-debug.apk> --upgrade <v9-release.apk> checks a v9 product upgrade on a fresh offline AVD.',
+  '  --ui-v2 --serial emulator-5626 --avd RiverNotes_UIV2_1207 --apk <v10-debug.apk> checks keyboard layout on the isolated offline guest.',
+  '  Use --before-replay-v111 followed by --replay-v111 for the final offline Worker and replay.',
+  '  Use --before-worker-v111 followed by --worker-v111 to verify an in-place code 12 update.',
+  '  AI 2.1: --prepare-ai21 with v13 debug, --check-ai21 and --play-ai21 with v14 debug, then --release-ai21 with v14 release on emulator-5656 / RiverNotes_AI21_1209 or emulator-5658 / RiverNotes_AI21_Final.',
+  '  Clean AI 2.1 release only: --release-ai21 on emulator-5660 / RiverNotes_AI21_User (API 35 user image).',
+  '  For v11.2 use --prepare-v112 with v12 debug-5, then --check-v112 and --release-v112 with code 13 packages.',
+  '  For v11.1 use --prepare-v111 on retained v11 debug-3, --check-v111 on code 12 debug and --release-v111 on code 12 release.',
+  '  Use --prepare-v11 with v10 debug, then --v11 with v11 debug, then --release-v11 with v11 release on emulator-5632 / RiverNotes_V11_1207.',
+  '  --avatar-v11 checks Android backgrounding. --v11-recheck exercises repeated immediate force-stops and a later v11 debug revision.',
   '  --scenario --serial emulator-5612 --avd RiverNotes_Scenario_V10 --apk <v10-debug.apk> checks offline scenario training on its own AVD.',
   '  For v6, use --prepare-river --apk <v5.apk>, then --river --apk <v6.apk> on the same dedicated AVD.',
   '  For v7, use --prepare-iteration --apk <v6.apk>, then --iteration --apk <v7-debug.apk> on the same dedicated AVD.',
@@ -45,6 +54,11 @@ for (let i=2;i<process.argv.length;i++) {
   if (key==='--camp-timing') { options.campTiming=true; continue; }
   if (key==='--battle') { options.battle=true; continue; }
   if (key==='--product') { options.product=true; continue; }
+  if (key==='--ui-v2') { options.uiV2=true; options.scenario=true; continue; }
+  if (['--prepare-ai21','--check-ai21','--play-ai21','--release-ai21'].includes(key)) {
+    options.ai21=true; options.scenario=true; options.v11=key.slice(2); continue;
+  }
+  if (['--prepare-v112','--check-v112','--release-v112','--before-replay-v111','--replay-v111','--before-worker-v111','--worker-v111','--prepare-v111','--check-v111','--release-v111','--prepare-v11','--v11','--avatar-v11','--v11-recheck','--release-v11'].includes(key)) { options.v11=key.slice(2); options.scenario=true; continue; }
   if (key==='--scenario') { options.scenario=true; continue; }
   if (key==='--prepare-river') { options.prepareRiver=true; continue; }
   if (key==='--river') { options.river=true; continue; }
@@ -65,7 +79,10 @@ const serialFile = (options.serial || '').replace(':','-');
 const baselinePath=path.join(root,'.work',(iterationSuite?'iteration-v6-':riverSuite?'river-v5-':'camp-v4-')+serialFile+'.json');
 const battleReportDir = options.battle && process.env.POKER_ANDROID_REPORT_DIR;
 const productReportDir = process.env.POKER_ANDROID_REPORT_DIR || path.join(root,'reports','product-ui','android');
-const reportPath = options.scenario ? path.join(root,'reports','scenario-training','android','runtime.json') :
+const reportPath = options.ai21 ? path.join(root,'reports','android-ai-v21',options.avd==='RiverNotes_AI21_Final'?'final':options.avd==='RiverNotes_AI21_User'?'user':'',options.v11+'-'+Date.now(),'runtime.json') :
+  options.v11 ? path.join(root,'reports',options.v11.endsWith('v112')?'v11.2':options.v11.endsWith('v111')?'v11.1':'v11','android',options.v11+'-'+Date.now(),'runtime.json') :
+  options.uiV2 ? path.join(root,'reports','ui-v2','android','runtime.json') :
+  options.scenario ? path.join(root,'reports','scenario-training','android','runtime.json') :
   options.product ? path.resolve(productReportDir,'android-product.json') :
   battleReportDir ? path.resolve(battleReportDir,'android-battle-ui.json') :
   options.prepareCamp || options.prepareRiver || options.prepareIteration ? baselinePath : path.join(root,'reports',
@@ -88,7 +105,7 @@ async function command(args, withSerial=true) {
   const argv = withSerial ? ['-s',options.serial,...args] : args;
   const record = {argv:['adb',...argv]}; report.commands.push(record);
   try {
-    const {stdout,stderr} = await run(adb,argv,{windowsHide:true,timeout:60000,maxBuffer:8*1024*1024});
+    const {stdout,stderr} = await run(adb,argv,{windowsHide:true,timeout:options.v11?180000:60000,maxBuffer:8*1024*1024});
     record.status=0;
     return (stdout || stderr || '').trim();
   } catch (error) {
@@ -136,8 +153,13 @@ async function installedDigest() {
 async function install(file,version,downgrade=false) {
   const artifact={file:path.basename(file),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')};
   (report.apks ||= []).push(artifact);
-  const output=await command(['install','-r',...(downgrade?['-d']:[]),path.resolve(file)]);
-  assert.match(output,/\bSuccess\b/); artifact.installOutput=output;
+  if(options.v11 && (await shell("pm","list","packages",PACKAGE)).split(/\r?\n/).includes("package:"+PACKAGE) &&
+      await installedDigest()===artifact.sha256) {
+    artifact.installOutput="Resumed with identical installed SHA-256";
+  } else {
+    const output=await command(['install','-r',...(downgrade?['-d']:[]),path.resolve(file)]);
+    assert.match(output,/\bSuccess\b/); artifact.installOutput=output;
+  }
   const digest=await installedDigest();
   assert.equal(digest,artifact.sha256,'Installed APK differs from input artifact');
   const manifest=await shell('dumpsys','package',PACKAGE);
@@ -203,7 +225,7 @@ async function attach(pid,camp=false) {
     const key=++id;
     return new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>{pending.delete(key);reject(Error('CDP timeout '+method+' '+(params.expression || '').slice(0,100)));},
-        extendedStartup && method==='Network.enable' ? 120000 : 30000);
+        options.v11 || (extendedStartup && method==='Network.enable') ? 120000 : 30000);
       pending.set(key,msg=>{ clearTimeout(timeout); msg.error ? reject(Error(msg.error.message)) : resolve(msg.result); });
       socket.send(JSON.stringify({id:key,method,params}));
     });
@@ -214,10 +236,11 @@ async function attach(pid,camp=false) {
     if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     return result.result.value;
   };
-  evaluate.tap=async (selector,arrival)=>{
+  evaluate.tap=async (selector,arrival,block="center")=>{
     const point=await evaluate('(async()=>{const el=document.querySelector('+JSON.stringify(selector)+');'+
-      'el.scrollIntoView({block:"center",inline:"center"});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));'+
-      'const box=el.getBoundingClientRect();window.__pokerTrustedTap=false;el.addEventListener("click",e=>{window.__pokerTrustedTap=e.isTrusted;},{once:true});'+
+      'el.scrollIntoView({block:'+JSON.stringify(block)+',inline:"nearest"});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));'+
+      'const box=el.getBoundingClientRect();if(!el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)))throw Error("Touch target covered: "+el.outerHTML.slice(0,120));'+
+      'window.__pokerTrustedTap=false;el.addEventListener("click",e=>{window.__pokerTrustedTap=e.isTrusted;},{once:true});'+
       'return {x:box.x+box.width/2,y:box.y+box.height/2};})()');
     await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
     await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
@@ -374,12 +397,23 @@ async function legacyRun() {
 }
 async function main() {
   if (!(await probe())) return;
-  if (options.scenario && (options.avd!=='RiverNotes_Scenario_V10' || options.serial!=='emulator-5612')) {
+  if (options.uiV2 && (options.avd!=='RiverNotes_UIV2_1207' || options.serial!=='emulator-5626')) {
+    throw blocked('Use the dedicated UI V2 emulator only.');
+  }
+  if (options.ai21 && !((options.avd==='RiverNotes_AI21_1209' && options.serial==='emulator-5656') ||
+      (options.avd==='RiverNotes_AI21_Final' && options.serial==='emulator-5658') ||
+      (options.v11==='release-ai21' && options.avd==='RiverNotes_AI21_User' && options.serial==='emulator-5660'))) {
+    throw blocked('Use the dedicated offline AI 2.1 test AVD only.');
+  }
+  if (options.v11 && !options.ai21 && (options.avd!=='RiverNotes_V11_1207' || options.serial!=='emulator-5632')) {
+    throw blocked('Use only the isolated RiverNotes_V11_1207 AVD on emulator-5632.');
+  }
+  if (options.scenario && !options.uiV2 && !options.v11 && (options.avd!=='RiverNotes_Scenario_V10' || options.serial!=='emulator-5612')) {
     throw blocked('Use only the isolated RiverNotes_Scenario_V10 AVD on emulator-5612.');
   }
   await scenario('identify named offline emulator',identify);
   if (options.scenario) {
-    await require('./android-scenario.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,output:path.dirname(reportPath)});
+    await require(options.v11 ? './android-v11.cjs' : options.uiV2 ? './ui-v2-android.cjs' : './android-scenario.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,output:path.dirname(reportPath)});
     assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);
     report.offlineAfterRun=await offline(); report.status='passed'; return;
   }

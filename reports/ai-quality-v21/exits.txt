@@ -1,0 +1,47 @@
+baseline-node 0 2026-12-09T12:32:34.9531371+08:00 2026-12-09T12:32:57.9879921+08:00 node --test tests/*.test.cjs
+red-incumbent 1 2026-12-09T12:36:04.0450325+08:00 2026-12-09T12:36:04.2106257+08:00 node --test tests/battle-value.test.cjs
+incumbent 0 2026-12-09T12:36:20.4964353+08:00 2026-12-09T12:36:22.6017471+08:00 node --test tests/battle-value.test.cjs tests/battle-ai-release.test.cjs tests/battle-ai-simulation.test.cjs
+single-node 0 2026-12-09T12:37:00.3593129+08:00 2026-12-09T12:37:56.9944425+08:00 node tools/probe-value-lines.cjs
+red-value 1 2026-12-09T12:38:39.8452913+08:00 2026-12-09T12:38:40.0358830+08:00 node --test tests/battle-value.test.cjs
+value-unit 1 2026-12-09T12:39:13.7980760+08:00 2026-12-09T12:39:13.9989093+08:00 node --test tests/battle-value.test.cjs tests/battle-ai-simulation.test.cjs
+value-unit-2 0 2026-12-09T12:39:29.5161863+08:00 2026-12-09T12:39:30.4606954+08:00 node --test tests/battle-value.test.cjs tests/battle-ai-simulation.test.cjs
+dev-passive 0 2026-12-09T12:39:30.4966721+08:00 2026-12-09T12:40:02.1886390+08:00 node tools/simulate-ai-population.cjs --stage development --seeds 0x2200beef --workers 12
+dev-multi 0 2026-12-09T12:40:02.1992870+08:00 2026-12-09T12:40:34.3413207+08:00 node tools/simulate-ai-population.cjs --stage development --seeds 0x2200beef --workers 12
+worker-preview-v21 0 2026-12-09T12:40:29.9255907+08:00 2026-12-09T12:40:39.2586276+08:00 node tests/battle-worker-browser.cjs
+worker-preview-stable 0 2026-12-09T12:40:39.3428382+08:00 2026-12-09T12:40:48.4354699+08:00 node tests/battle-worker-browser.cjs
+worker-preview-v2 0 2026-12-09T12:40:48.4935342+08:00 2026-12-09T12:40:57.9733407+08:00 node tests/battle-worker-browser.cjs
+dev-pressure 0 2026-12-09T12:40:34.3508428+08:00 2026-12-09T12:41:07.2060245+08:00 node tools/simulate-ai-population.cjs --stage development --seeds 0x2200beef --workers 12
+worker-preview- 0 2026-12-09T12:40:57.9940776+08:00 2026-12-09T12:41:07.9853448+08:00 node tests/battle-worker-browser.cjs
+dev-reraise 0 2026-12-09T12:41:07.2247384+08:00 2026-12-09T12:41:40.1937509+08:00 node tools/simulate-ai-population.cjs --stage development --seeds 0x2200beef --workers 12
+dev-combined 0 2026-12-09T12:41:40.2128555+08:00 2026-12-09T12:42:30.0740701+08:00 node tools/simulate-ai-population.cjs --stage development --seeds 0x2200beef --workers 12
+selected-node 0 2026-12-09T12:41:35.0654416+08:00 2026-12-09T12:43:03.3662591+08:00 node tools/probe-value-lines.cjs --selected
+selected-node-corrected 0 2026-12-09T12:43:21.9062738+08:00 2026-12-09T12:43:57.1568221+08:00 node tools/probe-value-lines.cjs --selected
+coverage 0 2026-12-09T12:43:57.1852039+08:00 2026-12-09T12:43:58.0983914+08:00 node --test tests/battle-value.test.cjs
+freeze 0 2026-12-09T12:44:12.9383088+08:00 2026-12-09T12:44:13.0618763+08:00 node reports/ai-quality-v21/check-freeze.cjs
+v21-unit 0 2026-12-09T12:44:13.0910572+08:00 2026-12-09T12:44:14.2004238+08:00 node --test tests/battle-value.test.cjs tests/battle-ai-release.test.cjs tests/battle-ai-simulation.test.cjs
+smoke 0 2026-12-09T12:44:14.2125566+08:00 2026-12-09T12:44:18.8421821+08:00 node tools/simulate-ai-population.cjs --stage smoke --seeds 0x33005e17 --workers 12
+audit-smoke 0 2026-12-09T12:44:18.8573563+08:00 2026-12-09T12:44:22.4961560+08:00 node reports/ai-quality-v21/audit-pairs.cjs smoke
+runtime-preview 0 2026-12-09T12:45:31.6085554+08:00 2026-12-09T12:45:33.4052094+08:00 node --test tests/battle-value-runtime.test.cjs
+node-preview 0 2026-12-09T12:45:33.4560302+08:00 2026-12-09T12:46:25.1334433+08:00 node --test tests/*.test.cjs
+fixed 0 2026-12-09T12:46:48.2871129+08:00 2026-12-09T12:47:10.9358511+08:00 node reports/ai-quality-v21/check-fixed.cjs
+feedback-preview 1 2026-12-09T12:47:11.0380121+08:00 2026-12-09T12:48:26.8113451+08:00 node tests/battle-feedback-browser.cjs
+standard 0 2026-12-09T12:44:22.5139191+08:00 2026-12-09T12:49:25.3632095+08:00 node tools/simulate-ai-population.cjs --stage standard --seeds 0x33005e17 --workers 12
+audit-standard 0 2026-12-09T12:49:25.3726834+08:00 2026-12-09T12:49:33.0551261+08:00 node reports/ai-quality-v21/audit-pairs.cjs standard
+performance 0 2026-12-09T12:49:50.2543058+08:00 2026-12-09T12:50:02.8963791+08:00 node tools/measure-battle-worker.cjs
+worker-frozen 0 2026-12-09T12:50:02.9227835+08:00 2026-12-09T12:50:10.5126794+08:00 node tests/battle-worker-browser.cjs
+feedback-isolated 0 2026-12-09T12:50:10.5200929+08:00 2026-12-09T12:51:15.1585124+08:00 node tests/battle-feedback-browser.cjs
+freeze-before-extended 0 2026-12-09T12:51:15.1748953+08:00 2026-12-09T12:51:15.2778107+08:00 node reports/ai-quality-v21/check-freeze.cjs
+extended 0 2026-12-09T12:51:15.2908103+08:00 2026-12-09T13:11:50.2658500+08:00 node tools/simulate-ai-population.cjs --stage extended --seeds 0x33005e17 --workers 12
+audit-extended 0 2026-12-09T13:11:50.4447350+08:00 2026-12-09T13:12:19.1288204+08:00 node reports/ai-quality-v21/audit-pairs.cjs extended
+freeze-after-extended 0 2026-12-09T13:12:19.1392746+08:00 2026-12-09T13:12:19.3190942+08:00 node reports/ai-quality-v21/check-freeze.cjs
+risk 0 2026-12-09T13:12:19.3297548+08:00 2026-12-09T13:12:43.7752245+08:00 node reports/ai-quality-v21/verify-risk.cjs
+gate 0 2026-12-09T13:12:43.7948219+08:00 2026-12-09T13:12:43.9081078+08:00 node reports/ai-quality-v21/release-gate.cjs
+freeze-after-release 0 2026-12-09T13:13:27.3916811+08:00 2026-12-09T13:13:27.5014571+08:00 node reports/ai-quality-v21/check-freeze.cjs
+release-targeted 0 2026-12-09T13:13:27.5133406+08:00 2026-12-09T13:13:28.9885026+08:00 node --test tests/battle-value*.test.cjs tests/battle-ai-release.test.cjs tests/battle-session.test.cjs
+release-all 0 2026-12-09T13:13:29.0109769+08:00 2026-12-09T13:13:50.2210411+08:00 node --test tests/*.test.cjs
+worker-released-default 0 2026-12-09T13:13:50.2344032+08:00 2026-12-09T13:13:58.1861365+08:00 node tests/battle-worker-browser.cjs
+worker-released-v21 0 2026-12-09T13:13:58.2125254+08:00 2026-12-09T13:14:05.9046050+08:00 node tests/battle-worker-browser.cjs
+worker-released-stable 0 2026-12-09T13:14:05.9159272+08:00 2026-12-09T13:14:13.5378284+08:00 node tests/battle-worker-browser.cjs
+worker-released-v2 0 2026-12-09T13:14:13.5586480+08:00 2026-12-09T13:14:21.2628685+08:00 node tests/battle-worker-browser.cjs
+feedback-default 0 2026-12-09T13:14:21.2832083+08:00 2026-12-09T13:15:27.4392366+08:00 node tests/battle-feedback-browser.cjs
+gate-recheck 0 2026-12-09T13:15:27.4493785+08:00 2026-12-09T13:15:28.5387715+08:00 node reports/ai-quality-v21/release-gate.cjs

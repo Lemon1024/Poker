@@ -4,7 +4,12 @@ const BattleSession = (() => {
   const node = typeof module !== "undefined" && module.exports;
   const config = node ? require("./config.js") : BattleConfig;
   const rules = () => node ? require("./engine.js") : BattleEngine;
-  const opponents = () => node ? require("./bots.js") : BattleBots;
+  const model = node ? require("./opponent-model.js") : BattleOpponents;
+  function botView(s,view) {
+    const study=s.riverStudy;
+    return {...view,...(study && {riverStudy:{id:study.id,hash:study.hash}}),reads:model.read(s.opponents,s.id,s.roster)};
+  }
+  const opponents = () => node ? require("./value-release.js") : BattleBots;
 
   function insist(condition, message) {
     if (!condition) throw Error(message);
@@ -162,8 +167,10 @@ const BattleSession = (() => {
       event("settled","settled:" + hand.id,{net,stack:s.stacks[0]});
       // Build history from a seat-limited view, retaining no seeds or opponent private cards.
       const publicHand = engine.view(hand,0);
+      s.opponents=model.update(s.opponents,s.id,s.roster,{handId:hand.id,bb,startStacks,button:s.button,history:publicHand.history,
+        board:publicHand.board,shown:hand.result.shown.map(({seat})=>({seat}))});
       const shownSeats = new Set(hand.result.shown.map(row=>row.seat));
-      const botBases = (s.botBases ?? []).filter(row=>shownSeats.has(publicHand.history[row.index]?.seat));
+      const botBases = (s.mode==="training"?s.botBases ?? []:[]).filter(row=>shownSeats.has(publicHand.history[row.index]?.seat));
       const freeFold = s.decisions.findIndex(d => d.view.legal.check && d.action.type === "fold");
       record = {id:hand.id,version:revision,sessionId:s.id,roomId:s.roomId,size:s.size,mode:s.mode,
         number:s.number,bb,button:s.button,at,net,stack:s.stacks[0],wallet:a.wallet,
@@ -220,7 +227,7 @@ const BattleSession = (() => {
         const view = engine.view(h,h.actor);
         let action;
         if (c.type === "bot") {
-          const choice = bots.decide(view,s.roster[h.actor],s.botRng);
+          const choice = bots.decide(botView(s,view),s.roster[h.actor],s.botRng);
           action = choice.action;
           s.botRng = choice.rngState;
           if (choice.basis) (s.botBases ??= []).push({index:h.history.length,basis:choice.basis});
@@ -275,6 +282,12 @@ const BattleSession = (() => {
     check(a);
     return {events,record};
   }
-  return {initial,check,project,command,buyIn,apply,eligibility};
+  function canReviewCurrentHand(account,record,locked) {
+    const s=account?.session, h=s?.hand;
+    return Boolean(locked===false && s?.mode==="training" && s.id && h?.finished===true &&
+      h.id && account.lastHandId===h.id && record?.id===h.id && record.sessionId===s.id &&
+      record.mode===s.mode && Number.isInteger(s.number) && s.number>0 && record.number===s.number);
+  }
+  return {botView,canReviewCurrentHand,initial,check,project,command,buyIn,apply,eligibility};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = BattleSession;

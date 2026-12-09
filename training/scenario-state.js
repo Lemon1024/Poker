@@ -118,6 +118,21 @@ const ScenarioState = (() => {
     return [...siblings.filter(q=>!seen.has(key(q))),...originals,...siblings.filter(q=>seen.has(key(q)))];
   }
 
+  const identity=q=>new URLSearchParams({questionId:q.questionId,resultId:q.resultId,modelHash:q.modelHash,
+    nodeId:q.nodeId,heroSeat:q.heroSeat,heroCards:q.heroCards?.join("")||q.hand,groupingVersion:q.groupingVersion,
+    resultVersion:q.resultVersion,board:q.board?.join("")||"",history:q.history}).toString();
+  function needsReview(e){
+    return e.grade.kind==="loss" || (e.grade.kind==="frequency"&&!e.grade.matched);
+  }
+  function reviewEntries(state,favorites=false){
+    const latest=new Map();
+    for(const e of state.events){
+      const key=(favorites?"":e.mode)+"/"+identity(e.question);
+      if(favorites||e.grade.kind!=="reference")latest.set(key,e);
+    }
+    return Array.from(latest.values()).reverse().filter(e=>favorites?state.favorites.includes(e.question.questionId):needsReview(e));
+  }
+
   function offsets(events) {
     const totals={};
     for (const e of events) {
@@ -191,6 +206,6 @@ const ScenarioState = (() => {
   }
   const read=()=>transact();
   const commit=(state,command)=>transact(state.revision,command);
-  return {read,commit,progress,review,summary,ongoing,fresh,reduce};
+  return {read,commit,progress,review,summary,ongoing,fresh,reduce,identity,needsReview,reviewEntries};
 })();
 if (typeof module!=="undefined" && module.exports) module.exports=ScenarioState;

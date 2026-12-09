@@ -15,7 +15,7 @@ ASSETS = ("index.html", "equity.html", "web/style.css", "web/camp.css", "web/hom
           "web/product.css", "web/navigation.js", "web/player-profile.js", "assets/brand/favicon.svg",
           "profile/index.html", "profile/ui.js",
           "strategy/solver.js")
-ASSETS += tuple("preflop/" + name for name in ("index.html", "style.css", "ranges.js", "advice.js", "library.js", "strategy-data.js", "public-examples.js", "ui.js"))
+ASSETS += tuple("preflop/" + name for name in ("index.html", "style.css", "ranges.js", "advice.js", "nine-handed-teaching.js", "library.js", "strategy-data.js", "public-examples.js", "ui.js"))
 ASSETS += tuple("training/" + name for name in ("index.html", "style.css", "session.js", "map.js", "ui.js"))
 ASSETS += tuple("training/" + name for name in ("scenario.html", "scenario.css", "scenario-ui.js",
                 "scenarios.js", "strategy-provider.js", "grading.js", "scenario-state.js"))
@@ -27,12 +27,14 @@ if len(cells) != 66 or not chunks or any(not re.fullmatch(r"[0-9a-f]{64}\.js", f
 ASSETS += (catalog,) + tuple("data/training/" + f for f in chunks)
 ASSETS += tuple("battle/" + name for name in (
     "index.html", "style.css", "chips.css", "config.js", "engine.js", "bots.js", "session.js", "store.js", "review.js", "river.js",
-    "preflop-policy.js", "showdown-policy.js",
+    "preflop-policy.js", "showdown-policy.js", "response-model.js", "stable-bots.js", "value-bots.js", "value-release.js", "river-policy.js", "opponent-model.js", "bluff-policy.js", "board-texture.js",
     "table-layout.js", "table-view.js", "action-panel.js", "motion.js", "chips.js", "appearance.js", "ui.js"))
 ASSETS += tuple(f"battle/assets/avatars/avatar-{i:02}.webp" for i in range(1, 13))
 ASSETS += ("battle/assets/avatars/hero.webp",)
+ASSETS += tuple(f"assets/profile/avatars/{name}.webp" for name in
+                ("ace", "heart", "spade", "club", "diamond", "star", "crown", "moon"))
 STRATEGY_ASSETS = tuple("strategy/" + name for name in (
-    "index.html", "style.css", "ui.js", "runner.js", "evaluate.js", "insights.js",
+    "index.html", "style.css", "ui.js", "decision.js", "decision.css", "runner.js", "evaluate.js", "insights.js",
     "learn.html", "learn.css", "learn.js", "local-model.js", "local-results.js", "local-store.js"))
 
 

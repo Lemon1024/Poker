@@ -1,0 +1,145 @@
+{
+  "refs": {
+    "final-prepare": "final/prepare-ai21-1796796686135/runtime.json",
+    "final-check": "final/check-ai21-1796796941251/runtime.json",
+    "first-play": "play-ai21-1796796675215/runtime.json",
+    "final-play": "final/play-ai21-1796797199320/runtime.json",
+    "first-release": "release-ai21-1796796887429/runtime.json",
+    "final-release": "final/release-ai21-1796797345117/runtime.json",
+    "user-release": "user/release-ai21-1796798117793/runtime.json"
+  },
+  "release": {
+    "name": "poker-strategy-android-v14-release-2.apk",
+    "sha256": "20bb4281219b76895e295c87e6eca6d281c44d5207c7ae51d9d0c79a62173b49",
+    "bytes": 1036948,
+    "assets": 137,
+    "debuggable": false
+  },
+  "first": {
+    "hands": 86,
+    "feedback": [
+      {
+        "size": 6,
+        "mode": "training",
+        "count": 13,
+        "hero-check": 1,
+        "hero-fold": 1,
+        "bot-check": 8,
+        "bot-fold": 3
+      },
+      {
+        "size": 9,
+        "mode": "challenge",
+        "count": 21,
+        "hero-check": 1,
+        "hero-fold": 1,
+        "bot-check": 16,
+        "bot-fold": 3
+      }
+    ],
+    "decisions": 1307,
+    "changedVsStable": 12,
+    "streets": {
+      "preflop": 619,
+      "flop": 340,
+      "turn": 217,
+      "river": 131
+    },
+    "classes": {
+      "value": 133,
+      "fold": 406,
+      "defend": 320,
+      "control": 408,
+      "thin-value": 29,
+      "pure-bluff": 5,
+      "protection": 5,
+      "certain": 1
+    },
+    "ms": {
+      "p50": 1.099999999976717,
+      "p95": 5.699999999953434,
+      "p99": 28.5,
+      "p100": 96.09999999997672
+    }
+  },
+  "final": {
+    "hands": 86,
+    "feedback": [
+      {
+        "size": 6,
+        "mode": "training",
+        "count": 13,
+        "hero-check": 1,
+        "hero-fold": 1,
+        "bot-check": 8,
+        "bot-fold": 3
+      },
+      {
+        "size": 9,
+        "mode": "challenge",
+        "count": 21,
+        "hero-check": 1,
+        "hero-fold": 1,
+        "bot-check": 16,
+        "bot-fold": 3
+      }
+    ],
+    "decisions": 1322,
+    "changedVsStable": 10,
+    "streets": {
+      "preflop": 623,
+      "flop": 349,
+      "turn": 220,
+      "river": 130
+    },
+    "classes": {
+      "value": 134,
+      "fold": 411,
+      "defend": 330,
+      "control": 404,
+      "thin-value": 34,
+      "certain": 1,
+      "pure-bluff": 4,
+      "protection": 4
+    },
+    "ms": {
+      "p50": 1.1999999999534339,
+      "p95": 11.100000000093132,
+      "p99": 275.70000000006985,
+      "p100": 2162
+    }
+  },
+  "native": [
+    {
+      "device": "RiverNotes_AI21_1209",
+      "webview": {
+        "build": "userdebug",
+        "systemDebug": "1",
+        "socket": true,
+        "provider": "Current WebView package (name, version): (com.android.webview, 124.0.6367.219)"
+      },
+      "settled": true
+    },
+    {
+      "device": "RiverNotes_AI21_Final",
+      "webview": {
+        "build": "userdebug",
+        "systemDebug": "1",
+        "socket": true,
+        "provider": "Current WebView package (name, version): (com.android.webview, 124.0.6367.219)"
+      },
+      "settled": true
+    },
+    {
+      "device": "RiverNotes_AI21_User",
+      "cleanInstall": true,
+      "webview": {
+        "build": "user",
+        "systemDebug": "0",
+        "socket": false,
+        "provider": "Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)"
+      },
+      "settled": true
+    }
+  ]
+}

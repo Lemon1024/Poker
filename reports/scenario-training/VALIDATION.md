@@ -15,13 +15,15 @@
 
 ## 产物和运行证据
 
+下表为 v10 验收时记录的文件名和摘要，本机已无这三个交付包。清单及原验收证据仍在，现行安装入口见[项目首页](../../README.md#开始使用)。
+
 桌面 ZIP 完整解压，打开 index.html。Android 使用 org.rivernotes.poker，versionCode 10，versionName 10.0。沿用开发证书，release 未启用应用调试。桌面、debug-2 与 release 的 118 项 Web 资产摘要一致，APK 和 ZIP 逐文件回读，含 33 个按对抗和街道加载的题块和索引。
 
 | 文件与清单 | SHA-256 |
 |---|---|
-| [桌面 ZIP](../../dist/poker-scenario-desktop-v10.zip) · [清单](../desktop-scenario-v10.json) | `ec487fe7388fbc90b0b82b1cf91b171337de140a73982435f612013894849f5a` |
-| [Android release](../../dist/poker-strategy-android-v10-release.apk) · [清单](../android-build-strategy-v10-release.json) | `bd6dbfa04607e7657ff1da7a413a24e991370bc229091522ed43814e55f0f338` |
-| [设备测试 debug](../../dist/poker-strategy-android-v10-debug-2.apk) · [清单](../android-build-strategy-v10-debug-2.json) | `3f237ec3e43b805a349b7a3c23fbcfe337c36d11a5d69cfe6e308561b3c06452` |
+| 桌面 ZIP `poker-scenario-desktop-v10.zip` · [清单](../desktop-scenario-v10.json) | `ec487fe7388fbc90b0b82b1cf91b171337de140a73982435f612013894849f5a` |
+| Android release `poker-strategy-android-v10-release.apk` · [清单](../android-build-strategy-v10-release.json) | `bd6dbfa04607e7657ff1da7a413a24e991370bc229091522ed43814e55f0f338` |
+| 设备测试 debug `poker-strategy-android-v10-debug-2.apk` · [清单](../android-build-strategy-v10-debug-2.json) | `3f237ec3e43b805a349b7a3c23fbcfe337c36d11a5d69cfe6e308561b3c06452` |
 
 - [核心测试](core.tap) 共 187 项，187 通过，0 跳过。release 构建再次运行全套测试。未改动对战策略。
 - [Edge 离线点击](ui/browser.json) 在 Edge 158.0.4370.45 使用隔离配置。地图、章节、动作、反馈和频率在 320、390、430、768、1366 五档共 25 个实测点无横向溢出，主控件中心命中且宽高至少 44 CSS 像素。10 次键盘提交到反馈可见为 28～42 ms。[全库加载和边界](ui/cases.json) 遍历 66 单元，单次单元查询最长约 297 ms，含首次加载。缺 EV 仅在测试页模拟。另有 [旧河牌专题回归](local-river-browser.json)。

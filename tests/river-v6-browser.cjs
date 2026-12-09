@@ -105,6 +105,11 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
       const slot=river?$('#gto-board [data-card]').first():$('#hero-preview [data-slot="0"]');
       const button=c=>deck.locator('[data-card="'+c+'"]');
       if (river) {
+        await gto('preset').waitFor();
+        assert.deepEqual(await gto('preset').locator('option').evaluateAll(ns=>ns.map(n=>n.value)),['equal','weighted']);
+        assert.ok(!await $('.solve-card').isVisible());
+        assert.equal(await $('#gto-settings #range-editor,#gto-settings #budget-editor').count(),2);
+        assert.equal(await gto('limit').isVisible(),false);
         // Free the lower end of the spade row before checking all four corners.
         await $('#gto-board [data-card="2s"]').tap();
         await button('5d').tap();
@@ -139,7 +144,7 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
         await slot.tap(); await button('Th').tap();
         assert.equal(await slot.getAttribute('data-card'),'Th');
       } else {
-        await $('#range-editor summary').tap(); await gto('oop-pick').tap();
+        await $('#gto-settings>summary').tap(); await gto('oop-pick').tap();
         assert.ok(await button('Th').isDisabled(),'board cards block a new range combination');
         await button('4d').tap(); assert.ok(await button('4d').isDisabled());
         await button('5h').tap(); await gto('picker-apply').tap();
@@ -158,7 +163,12 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
     await gto('run').tap(); await ready();
     record.solves.push({preset:which,elapsedMs:Math.round(performance.now()-began),
       iterations:await gto('iterations').innerText(),exploitability:await gto('error').innerText()});
-    assert.ok(await gto('recommendation').isVisible());
+    assert.match(await gto('recommendation').innerText(),/最高频率动作/);
+    assert.match(await gto('best').innerText(),/最高 EV 动作/);
+    assert.equal(await gto('iterations').isVisible(),false);
+    assert.equal(await gto('matrix').isVisible(),false);
+    assert.equal(await gto('matrix').locator('button').count(),169);
+    await $('#gto-analysis>summary').tap();
   }
   const percent = text => {
     const n=text.match(/(-?\d+(?:\.\d+)?)\s*%/);
@@ -202,7 +212,7 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
     await gto('board').locator('[data-card]').first().waitFor();
     await page.setViewportSize({width:360,height:800});
     await run('equal');
-    assert.equal(await gto('advanced').getAttribute('open'),null,'advanced figures initially collapsed');
+    assert.ok(await gto('advanced').isVisible());
     await gto('matrix').locator('[data-class="AQs"]').tap();
     await gto('hand').selectOption('Qs As');
     await stats({win:62.5,tie:12.5,loss:25,equity:68.75});
@@ -261,7 +271,7 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
 
   await scenario('a listed hand blocked by every opponent has no recommendation or showdown percentages',async () => {
     await gto('preset').selectOption('equal');
-    if (!await gto('ip').isVisible()) await $('#range-editor summary').tap();
+    if (!await gto('ip').isVisible()) await $('#gto-settings>summary').tap();
     const others=$('#gto-ip [data-hand]:not([data-hand="Ah Kh"])');
     assert.equal(await others.count(),7);
     for (let i=0;i<7;i++) {
@@ -277,6 +287,7 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
     assert.match(await gto('interpretation-note').innerText(),/没有可达|无法到达/);
     await gto('hand').selectOption('Qs As');
     assert.equal(await gto('readout').getAttribute('data-state'),'ready');
+    await $('#gto-analysis>summary').tap();
     await stats({win:100,tie:0,loss:0,equity:100});
   });
 
@@ -288,11 +299,12 @@ module.exports = async function riverBrowser({page,entry,scenario,report,reportF
     await gto('pause').tap();
     await page.waitForFunction(()=>document.querySelector('#gto-badge').textContent==='已暂停');
     assert.equal(await gto('recommendation').isVisible(),false);
-    if (!await gto('limit').isVisible()) await $('#budget-editor summary').tap();
+    if (!await gto('limit').isVisible()) await $('#gto-settings>summary').tap();
     await gto('limit').fill('1');
     await gto('run').tap();
     await page.waitForFunction(()=>document.querySelector('#gto-badge').textContent==='迭代未达标');
     assert.equal(await gto('recommendation').isVisible(),false);
+    assert.match(await gto('quality').innerText(),/仅供参考/);
     assert.equal(await gto('readout').getAttribute('data-state'),'approximate');
   });
 };

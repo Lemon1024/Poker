@@ -8,7 +8,7 @@ fs.mkdirSync(work,{recursive:true});
 process.env.TMPDIR=process.env.TEMP=process.env.TMP=work;
 (async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.POKER_BROWSER});
-  const out=path.resolve("reports/scenario-training/ui");
+  const out=process.env.POKER_REPORT_DIR||path.resolve("reports/scenario-training/ui");
   fs.mkdirSync(out,{recursive:true});
   try {
     const context=await browser.newContext({offline:true,viewport:{width:390,height:844}});

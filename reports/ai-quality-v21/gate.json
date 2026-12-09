@@ -1,0 +1,30 @@
+{
+  "verdict": "PASS",
+  "gates": {
+    "executed": true,
+    "frozen": true,
+    "complete": true,
+    "integrity": true,
+    "nonnegative": true,
+    "lowerBound": true,
+    "targets": true,
+    "rolesAndAbility": true,
+    "bluffs": true,
+    "value": true,
+    "worker": true,
+    "noJamInflation": true
+  },
+  "signature": "a4d923cc34d282602c4623b4a6a3a68a1842de11f9ccc724ddb956e1a4a2cd89",
+  "negative": [],
+  "targets": {
+    "stack/18": "positive",
+    "stack/40": "positive",
+    "target/flopValue": "positive",
+    "target/firstIn": "positive",
+    "target/flopCbet": "positive",
+    "target/blind": "positive"
+  },
+  "missing": [],
+  "jamDeltaPP": -0.011249999999999975,
+  "allinDeltaPP": -0.07125000000000013
+}

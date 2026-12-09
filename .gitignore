@@ -5,3 +5,11 @@ __pycache__/
 /dist/*.apk
 /dist/*.zip
 /tests/fixtures/upgrades/*.apk
+
+# Local simulation evidence. Keep summaries, audit scripts and release records.
+/reports/ai-quality-v2/blocks/
+/reports/ai-quality-v2/blocks.zip
+/reports/ai-quality-v2/blocks.zip.*.tmp
+/reports/ai-quality-v21/blocks/
+/reports/ai-quality-v21/blocks.zip
+/reports/ai-quality-v21/blocks.zip.*.tmp

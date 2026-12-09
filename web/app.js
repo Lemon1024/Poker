@@ -156,6 +156,8 @@
   function showInputs() {
     const fixed = mode === "fixed";
     const draft = drafts[mode];
+    if (location.hash==="#fixed")
+      document.querySelector(".intro h1").textContent=fixed?"翻前权益求解":"翻后范围权益";
     $("mode-fixed").setAttribute("aria-pressed",String(fixed));
     $("mode-range").setAttribute("aria-pressed",String(!fixed));
     $("villain-field").hidden = !fixed;

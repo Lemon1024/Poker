@@ -17,6 +17,9 @@
   <script defer src="local-model.js"></script>
   <script defer src="local-results.js"></script>
   <script defer src="local-store.js"></script>
+  <link rel="stylesheet" href="decision.css">
+  <script defer src="insights.js"></script>
+  <script defer src="decision.js"></script>
   <script defer src="learn.js"></script>
 </head>
 <body class="product-page product-home river-learn" data-page="gto">
@@ -38,7 +41,6 @@
           <summary>模型输入与预算</summary>
           <label>河牌模型 JSON<textarea class="product-input" id="river-json" rows="9" spellcheck="false" maxlength="32000"></textarea></label>
           <p class="product-subtle">可从预设修改公共牌、双方组合与权重、筹码、下注树和预算。金额用整数筹码，模型用 chipsPerBB 换算成 BB。</p>
-          <a class="river-inline-link" href="index.html">打开可视化研究工具</a>
         </details>
         <div class="product-actions">
           <button type="button" class="product-button product-button--primary" id="river-run">本地计算</button>
@@ -46,6 +48,7 @@
         </div>
         <p class="river-status" id="river-status" role="status">正在读取模型…</p>
         <p class="product-subtle" id="river-storage-note" hidden></p>
+        <a class="river-inline-link" href="index.html">河牌策略研究 ›</a>
       </section>
       <section class="product-panel river-decision" id="river-results" hidden aria-labelledby="river-decision-title">
         <div class="river-decision-head">
@@ -62,12 +65,31 @@
         </div>
         <p id="river-situation" class="river-situation-line"></p>
         <div id="river-study">
+          <div id="river-quality" class="decision-quality"></div>
+          <h3 id="river-best" hidden></h3>
+          <p id="river-common"></p>
+          <p id="river-odds"></p>
+          <p id="river-values-note" class="product-subtle"></p>
+          <div id="river-comparison" class="decision-options"></div>
+          <details><summary>动作分组与频率</summary>
           <table class="river-action-table" aria-label="动作频率与当前决策 EV">
             <thead><tr><th scope="col">动作</th><th scope="col">频率</th><th scope="col">EV（BB）</th><th scope="col">状态</th></tr></thead>
             <tbody id="river-actions"></tbody>
-          </table>
-          <p id="river-values-note" class="product-subtle"></p>
+          </table></details>
           <button type="button" class="product-button product-button--primary" id="river-practice" disabled>练这个决策</button>
+          <section id="river-breakdown">
+            <div id="river-response-panel">
+              <h3>对手回应</h3>
+              <label>我的动作<select class="product-input" id="river-response-size"></select></label>
+              <p class="product-subtle">固定当前底牌与行动，按相容对手到达权重统计。展开查看各回应中的牌力分布。</p>
+              <div id="river-responses"></div>
+            </div>
+            <h3>行动方的整体范围</h3>
+            <p class="product-subtle">按到达权重统计。亮格可查看具体花色，暗格没有可达组合。</p>
+            <div id="river-mix"></div>
+            <div id="river-matrix" class="decision-matrix" aria-label="范围矩阵"></div>
+            <div id="river-combos" class="decision-combos"></div>
+          </section>
           <details id="river-conditions">
             <summary>模型条件、范围与评估</summary>
             <dl id="river-metadata"></dl>

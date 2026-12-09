@@ -1,0 +1,23 @@
+[
+  {
+    "file": "poker-scenario-desktop-v13.zip",
+    "sha256": "488d3ac655e4bfa55a5a45ab292d6e961294c3e1150b2b06297714d4a4ebed4b",
+    "bytes": 935706,
+    "assets": 129,
+    "certificate": null
+  },
+  {
+    "file": "poker-strategy-android-v13-debug.apk",
+    "sha256": "39c35ba07fd9843799cccc6eaf36399bee3679b3070f808f1cf06a936121de8c",
+    "bytes": 995385,
+    "assets": 129,
+    "certificate": "9dfd897a34aa6e9247393a5e961d31b26179143edba8967c842a731bf29dbdf9"
+  },
+  {
+    "file": "poker-strategy-android-v13-release.apk",
+    "sha256": "e9826832337f65074093d6bf93fa07b439e7ed2ae3d1c3ec7c72f1e568fe4f4d",
+    "bytes": 995385,
+    "assets": 129,
+    "certificate": "9dfd897a34aa6e9247393a5e961d31b26179143edba8967c842a731bf29dbdf9"
+  }
+]

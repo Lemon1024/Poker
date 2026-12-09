@@ -1,5 +1,5 @@
 /* Original teaching ranges based on positional and sizing principles documented in the user guide. */
-const PreflopRanges = (() => {
+function createPreflopRanges() {
   const version = "1.0.0";
   const ranks = "AKQJT98765432";
   const positions = Object.freeze(["UTG","HJ","CO","BTN","SB","BB"]);
@@ -138,6 +138,7 @@ const PreflopRanges = (() => {
     return {reachable:true,primary,low,tiers};
   }
   return {version,positions,hands,modes,getSpot,recommend,expand};
-})();
+}
+const PreflopRanges = createPreflopRanges();
 
 if (typeof module !== "undefined" && module.exports) module.exports = PreflopRanges;

@@ -9,69 +9,102 @@
   <link rel="stylesheet" href="web/style.css">
   <link rel="stylesheet" href="web/product.css">
   <script defer src="preflop/ranges.js"></script>
+  <script defer src="preflop/nine-handed-teaching.js"></script>
   <script defer src="preflop/library.js"></script>
   <script defer src="training/session.js"></script>
+  <script defer src="training/grading.js"></script>
+  <script defer src="training/scenario-state.js"></script>
+  <script defer src="training/scenarios.js"></script>
   <script defer src="web/equity.js"></script>
   <script defer src="battle/config.js"></script>
   <script defer src="battle/engine.js"></script>
   <script defer src="battle/preflop-policy.js"></script>
   <script defer src="battle/review.js"></script>
   <script defer src="battle/showdown-policy.js"></script>
+  <script defer src="battle/board-texture.js"></script>
+  <script defer src="battle/bluff-policy.js"></script>
+  <script defer src="battle/opponent-model.js"></script>
+  <script defer src="strategy/local-model.js"></script>
+  <script defer src="strategy/local-results.js"></script>
+  <script defer src="battle/river-policy.js"></script>
+  <script defer src="battle/response-model.js"></script>
   <script defer src="battle/bots.js"></script>
+  <script defer src="battle/stable-bots.js"></script>
+  <script defer src="battle/value-bots.js"></script>
+  <script defer src="battle/value-release.js"></script>
   <script defer src="battle/session.js"></script>
   <script defer src="battle/store.js"></script>
   <script defer src="web/player-profile.js"></script>
   <script defer src="web/navigation.js"></script>
   <script defer src="web/home.js"></script>
 </head>
-<body class="product-page product-home" data-page="home">
+<body class="poker-app product-page landing product-home" data-page="home">
   <header class="product-header"><div class="product-frame">
     <a class="product-brand" href="index.html"><img src="assets/brand/favicon.svg" width="34" height="34" alt="">德扑训练营</a>
-    <span class="product-offline">本地离线</span>
-  </div></header>
-  <main class="product-frame product-content">
-    <div class="product-heading">
-      <div><p class="home-eyebrow">每天进步，从一手牌开始</p><h1 class="product-title">玩 · 练 · 学</h1></div>
-      <a class="product-button home-account" href="profile/index.html">
-        <img src="battle/assets/avatars/hero.webp" width="29" height="29" alt="">
+      <a class="home-account" href="profile/index.html">
+        <img id="home-avatar" src="battle/assets/avatars/hero.webp" width="32" height="32" alt="">
         <span id="home-name">牌友</span>
       </a>
-    </div>
+  </div></header>
+  <main class="product-frame product-content">
+    <h1 class="product-title">今天练什么？</h1>
     <nav class="home-paths" aria-label="玩练学入口">
-      <a class="home-path home-path--play" id="entry-play" href="#play">
+      <a class="home-path home-path--play" id="entry-play" href="battle/index.html#lobby">
         <span class="home-path-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="11" y="14" width="28" height="37" rx="6" transform="rotate(-12 11 14)" fill="currentColor" opacity=".18"/><rect x="25" y="10" width="28" height="39" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="m39 21 8 10c4 6-5 11-8 5-3 6-12 1-8-5l8-10Zm0 15v6m-4 0h8" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <span class="home-path-name">玩<span>人机对战</span></span>
         <span class="home-path-description">和不同风格的 AI 过招</span>
-        <span class="home-path-cta">进入牌桌 <span aria-hidden="true">↗</span></span>
+        <span class="home-path-cta" aria-hidden="true">›</span>
       </a>
       <a class="home-path home-path--train" id="entry-train" href="training/index.html">
         <span class="home-path-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="29" cy="35" r="20" stroke="currentColor" stroke-width="2.5" opacity=".45"/><circle cx="29" cy="35" r="11" stroke="currentColor" stroke-width="2.5"/><circle cx="29" cy="35" r="3.5" fill="currentColor"/><path d="m29 35 22-22m-1-6v12h12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 7 9 0 0 9-9 3Z" fill="currentColor" opacity=".22"/></svg></span>
         <span class="home-path-name">练<span>场景练习</span></span>
-        <span class="home-path-description">选定局面，练好每次决定</span>
-        <span class="home-path-cta">打开训练地图 <span aria-hidden="true">↗</span></span>
+        <span class="home-path-description">按位置与街道训练</span>
+        <span class="home-path-cta" aria-hidden="true">›</span>
       </a>
       <a class="home-path home-path--learn" id="entry-learn" href="preflop/index.html">
         <span class="home-path-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M32 17c-7-5-15-6-23-3v35c8-3 16-2 23 3 7-5 15-6 23-3V14c-8-3-16-2-23 3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 17v35M16 24l9 2m-9 7 9 2m14-9 9-2m-9 11 9-2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 15v33c7-2 14-2 21 3V18c-7-5-14-5-21-3Z" fill="currentColor" opacity=".13"/></svg></span>
-        <span class="home-path-name">学<span>策略学习</span></span>
-        <span class="home-path-description">按位置和手牌理解策略</span>
-        <span class="home-path-cta">查看频率与 EV <span aria-hidden="true">↗</span></span>
+        <span class="home-path-name">学<span>GTO 教学</span></span>
+        <span class="home-path-description">按位置查看翻前起手牌</span>
+        <span class="home-path-cta" aria-hidden="true">›</span>
       </a>
     </nav>
-    <div class="home-overview" aria-label="我的训练概览">
-      <p><span class="home-status-dot" aria-hidden="true"></span><span id="home-session-hint">选择一种方式，开始今天的训练</span></p>
-      <a href="training/index.html#review">待复练 <b id="home-due-count">0</b> 手 <span aria-hidden="true">→</span></a>
+    <section class="home-research" aria-labelledby="research-title">
+      <h2 id="research-title">策略研究</h2>
+      <a id="open-fixed" href="equity.html#fixed">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h2m4 0h2M8 17h2m4 0h2"/></svg>
+        <strong>翻前求解 · 权益计算</strong><span>两手牌胜率与摊牌权益（不提供下注策略）</span>
+      </a>
+      <a id="open-strategy" href="strategy/index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m6 5V5m6 11V8"/></svg>
+        <strong>河牌策略研究</strong><span>比较下注策略、行动频率与 EV</span>
+      </a>
+    </section>
+    <section class="home-resume" aria-label="练习进度">
+      <div id="home-round" hidden><h2>继续上次练习</h2>
+        <p id="home-context"></p><progress aria-label="本轮已答" id="home-progress"></progress>
+      </div>
+      <a id="start-training" class="product-button product-button--primary" href="training/index.html">开始场景练习</a>
+      <a id="other-round" class="product-link" hidden></a>
+    </section>
+    <div class="home-overview">
+      <span>今日练习 <b id="home-today">—</b> 题</span>
+      <a href="profile/index.html#profile-study">查看记录 <span aria-hidden="true">›</span></a>
     </div>
-    <div class="product-home-grid">
-      <section class="product-panel home-board" id="play" aria-labelledby="play-title">
-        <div class="home-panel-head">
-          <div><p class="home-section-label">玩 / PLAY</p><h2 id="play-title">人机对战</h2></div>
-          <p class="product-subtle product-number">钱包 <b id="home-wallet">—</b> 筹码</p>
-        </div>
+    <p id="progress-status" class="profile-feedback" role="status">正在读取练习进度…</p>
+    <button id="progress-retry" class="product-button" hidden>重试读取</button>
         <div class="home-session" id="home-session" hidden>
           <h3 id="home-session-title"></h3>
           <p class="product-subtle product-number" id="home-session-detail"></p>
-          <div class="product-actions"><a class="product-button product-button--primary" href="battle/index.html#table">继续对局</a></div>
+          <div class="product-actions"><a class="product-button" href="battle/index.html#table">继续对局</a></div>
         </div>
+    <div class="home-overview">
+      <span>虚拟钱包 <b id="home-wallet">—</b> 筹码</span>
+      <a id="open-equity" href="equity.html">权益复盘 <span aria-hidden="true">›</span></a>
+    </div>
+    <p class="home-feedback" id="home-status" role="status">正在读取本地账户…</p>
+    <button id="home-retry" class="product-button" hidden>重新读取账户</button>
+    <details id="play" class="home-board">
+      <summary>快捷开桌</summary>
         <form id="home-setup" aria-label="对战配置" hidden>
           <div class="home-options">
             <fieldset><legend>桌型</legend><div class="home-choice">
@@ -101,34 +134,8 @@
           <p class="product-subtle">筹码已用完，可以领取起步筹码。</p>
           <button type="button" class="product-button" id="home-claim">领取起步筹码</button>
         </div>
-        <p class="home-feedback" id="home-status" role="status" aria-atomic="true">正在读取本地账户…</p>
         <a class="product-link" id="open-battle" href="battle/index.html#lobby"><span>对战大厅</span><span aria-hidden="true">→</span></a>
-      </section>
-      <div class="product-side">
-        <section class="product-panel" aria-labelledby="train-title">
-          <p class="home-section-label">练 / PRACTICE</p>
-          <h2 id="train-title">场景练习</h2>
-          <p class="product-subtle home-training-note">从开池到应对 3-bet，在训练地图中逐个掌握。</p>
-          <div class="product-actions home-training">
-            <a id="start-training" class="product-button product-button--primary" href="training/index.html">开始训练</a>
-            <a class="product-button" href="training/index.html#review">错题本 <span id="home-review-count"></span></a>
-          </div>
-          <div class="product-links">
-            <a class="product-link" href="training/index.html#history"><span>学习记录</span><span aria-hidden="true">→</span></a>
-          </div>
-        </section>
-        <section class="product-panel" aria-labelledby="study-title">
-          <p class="home-section-label">学 / STUDY</p>
-          <h2 id="study-title">学习策略</h2>
-          <p class="product-subtle home-training-note">选位置、点手牌，对比弃牌、跟注与加注的频率和 EV。</p>
-          <div class="product-links">
-            <a class="product-link" id="open-preflop" href="preflop/index.html"><span>GTO 策略库</span><span aria-hidden="true">→</span></a>
-            <a class="product-link" id="open-equity" href="equity.html"><span>权益复盘</span><span aria-hidden="true">→</span></a>
-            <a class="product-link" id="open-strategy" href="strategy/index.html" hidden><span>河牌策略</span><span aria-hidden="true">→</span></a>
-          </div>
-        </section>
-      </div>
-    </div>
+    </details>
   </main>
   <nav class="product-nav" data-product-nav aria-label="主导航"></nav>
 </body>

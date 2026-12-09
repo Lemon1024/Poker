@@ -1,0 +1,35 @@
+{
+  "signature": "a4d923cc34d282602c4623b4a6a3a68a1842de11f9ccc724ddb956e1a4a2cd89",
+  "buckets": {
+    "neither": {
+      "pairs": 778087,
+      "deltaBB": 35229.5
+    },
+    "both": {
+      "pairs": 20487,
+      "deltaBB": 657
+    },
+    "candidate-only": {
+      "pairs": 428,
+      "deltaBB": -1468
+    },
+    "B-only": {
+      "pairs": 998,
+      "deltaBB": 19321.5
+    }
+  },
+  "jam": {
+    "deltaPP": -0.01125,
+    "ci95pp": [
+      -0.0175,
+      -0.005
+    ]
+  },
+  "allin": {
+    "deltaPP": -0.07125,
+    "ci95pp": [
+      -0.080875,
+      -0.062
+    ]
+  }
+}

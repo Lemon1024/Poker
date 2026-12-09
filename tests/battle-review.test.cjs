@@ -76,13 +76,13 @@ test("review focus separates the price of folding from chips actually invested",
 test("settlement uses recorded awards separately from refunds and player net",()=>{
   const pots = [{amount:150,awards:[{seat:1,amount:150}]},{amount:140,awards:[{seat:0,amount:140}]}];
   const record = {net:-20,pots,refunds:[{seat:0,amount:80}],showdown:true};
-  const result = BattleReview.settlement(record);
-  assert.equal(result.outcome,"多人获池");
+  const result = BattleReview.settlement(record,i=>["星河","青竹"][i]);
+  assert.equal(result.outcome,"青竹、星河多人获池");
   assert.equal(result.net,-20);
   assert.equal(result.pots[0].amount,150);
   assert.equal(result.pots[1].amount,140);
   assert.equal(result.refunds[0].amount,80);
-  assert.equal(BattleReview.settlement({net:0,pots:[{awards:[{seat:0,amount:1},{seat:2,amount:1}]}]}).outcome,"平分底池");
+  assert.equal(BattleReview.settlement({net:0,pots:[{awards:[{seat:0,amount:1},{seat:2,amount:1}]} ]},i=>["星河","青竹","远帆"][i]).outcome,"星河、远帆平分底池");
   assert.equal(BattleReview.settlement({net:1,pots:[{awards:[{seat:0,amount:3}]}],showdown:false}).outcome,"你获池 · 其余玩家弃牌");
 });
 test("preflop review grades the raise action and reports its actual and reference amounts separately",()=>{

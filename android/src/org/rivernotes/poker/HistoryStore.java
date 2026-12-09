@@ -16,11 +16,27 @@ import java.util.UUID;
 
 /** Keep list pages small even when a saved analysis contains over a thousand rows. */
 public final class HistoryStore extends SQLiteOpenHelper {
-    private final SharedPreferences oldRanges, checkpoints;
+    private final SharedPreferences oldRanges, checkpoints, profile;
+    private static final String AVATAR = "river-notes.player-avatar.v1";
     HistoryStore(Context context) {
         super(context, "equity-history.db", null, 2);
+        profile = context.getSharedPreferences("player-profile-v1", Context.MODE_PRIVATE);
         oldRanges = context.getSharedPreferences("opponent-ranges-v1", Context.MODE_PRIVATE);
         checkpoints = context.getSharedPreferences("strategy-checkpoint-v1", Context.MODE_PRIVATE);
+    }
+
+    // WebView localStorage may still be buffered when the process is stopped.
+    @JavascriptInterface public synchronized String readAvatar() {
+        return profile.getString(AVATAR, null);
+    }
+
+    @JavascriptInterface public synchronized boolean writeAvatar(String id) {
+        if (id == null || !id.matches("hero|ace|heart|spade|club|diamond|star|crown|moon")) return false;
+        String previous = readAvatar();
+        if (profile.edit().putString(AVATAR, id).commit()) return true;
+        // Even a failed commit can update the in-memory preference map.
+        profile.edit().putString(AVATAR, previous).commit();
+        return false;
     }
 
     @JavascriptInterface public String readActiveCheckpoint() {

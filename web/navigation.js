@@ -2,6 +2,29 @@
   "use strict";
   const nav = document.querySelector("[data-product-nav]");
   if (!nav) return;
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(() => {
+      document.body.style.setProperty("--nav-height", nav.offsetHeight + "px");
+    }).observe(nav);
+  }
+  // WebView adjustResize keeps the focused field above the IME, but does not
+  // account for our fixed navigation or the current decision dock.
+  function revealField() {
+    const field = document.activeElement;
+    if (!field?.matches(".poker-app input:is([type=number],[type=text],[type=search])")) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop || 0;
+    let bottom = top + (viewport?.height || innerHeight);
+    for (const bar of [nav, document.querySelector(".dock")]) {
+      if (!bar || bar.contains(field) || !bar.offsetHeight || getComputedStyle(bar).position !== "fixed") continue;
+      bottom = Math.min(bottom, bar.getBoundingClientRect().top);
+    }
+    const box = field.getBoundingClientRect();
+    if (box.bottom > bottom - 12 || box.top < top + 12) field.scrollIntoView({block:"center",behavior:"instant"});
+  }
+  const onResize = () => requestAnimationFrame(revealField);
+  window.addEventListener("resize", onResize);
+  window.visualViewport?.addEventListener("resize", onResize);
   const entries = [
     ["home", "首页", "index.html", "M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"],
     ["gto", "GTO", "preflop/index.html", "M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"],
@@ -11,7 +34,14 @@
   for (const [id, label, path, drawing] of entries) {
     const link = document.createElement("a");
     link.href = (nav.dataset.root || "") + path;
-    if (document.body.dataset.page === id) link.setAttribute("aria-current", "page");
+    if (document.body.dataset.page === id) {
+      link.setAttribute("aria-current", "page");
+      if (location.pathname === new URL(link.href).pathname) {
+        link.addEventListener("click", event => {
+          if (!event.ctrlKey && !event.metaKey && !event.shiftKey) event.preventDefault();
+        });
+      }
+    }
     const icon = document.createElementNS(svgNamespace, "svg");
     icon.setAttribute("viewBox", "0 0 24 24");
     icon.setAttribute("aria-hidden", "true");
@@ -24,3 +54,28 @@
     nav.append(link);
   }
 })();
+
+// Read both stores independently. A failed read must never look like zero progress.
+function watchPractice(render) {
+  const status = document.getElementById("progress-status");
+  const retry = document.getElementById("progress-retry");
+  let revision = 0;
+  async function refresh() {
+    const request = ++revision;
+    const old = TrainingSession.read();
+    const teaching = TrainingSession.isUnavailable(old) ? null : old;
+    const scenario = await ScenarioState.read().catch(() => null);
+    if (request !== revision) return;
+    const errors = [];
+    if (!teaching) errors.push("翻前练习");
+    if (!scenario) errors.push("场景特训");
+    status.textContent = errors.length ? errors.join("、") + "进度暂时无法读取，记录已保留。" : "";
+    retry.hidden = !errors.length;
+    render(teaching, scenario);
+  }
+  retry.onclick = refresh;
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("focus", refresh);
+  window.addEventListener("storage", event => { if (event.key === TrainingSession.key) refresh(); });
+  refresh();
+}
