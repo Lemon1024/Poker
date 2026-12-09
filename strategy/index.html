@@ -95,7 +95,8 @@
       <section id="gto-readout" class="river-readout" aria-label="当前手牌解读" aria-live="polite">
         <div class="river-situation">
           <div><span>公共牌</span><div id="gto-cards" class="river-cards"></div></div>
-          <div><span>行动方手牌</span><div id="gto-pocket" class="river-cards"></div></div>
+          <div><span id="gto-pocket-side">行动方手牌</span><div id="gto-pocket" class="river-cards"></div></div>
+          <button type="button" id="gto-edit-pocket" class="secondary">更换行动方手牌</button>
         </div>
         <div class="river-selectors">
           <label>已经发生的行动<select id="gto-history"></select></label>
@@ -151,7 +152,7 @@
     <div id="gto-picker-range"><label>编辑的组合<select id="gto-edit-row"></select></label><label>相对权重<input id="gto-edit-weight" type="number" min="0" max="1" step="any" value="1"></label><div id="gto-weights" aria-label="常用权重"></div></div>
     <div id="gto-picker-slots" class="picker-slots"></div><div id="gto-deck" class="deck"></div>
     <p id="gto-picker-error" class="feedback" role="alert"></p>
-    <div class="dialog-actions"><button id="gto-delete-row" type="button" class="secondary">移除组合</button><button id="gto-picker-apply" type="button" class="primary">应用选牌</button></div>
+    <div class="dialog-actions"><button id="gto-delete-row" type="button" class="secondary">移除组合</button><button id="gto-picker-cancel" type="button" class="secondary" hidden>取消</button><button id="gto-picker-apply" type="button" class="primary">应用选牌</button></div>
   </dialog>
 </body>
 </html>

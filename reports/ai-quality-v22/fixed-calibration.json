@@ -1,0 +1,5643 @@
+{
+  "cases": 10368,
+  "changes": {
+    "flop/raise→check": 91,
+    "flop/check→raise": 321,
+    "flop/raise→raise": 230,
+    "turn/raise→raise": 572,
+    "turn/raise→check": 46,
+    "river/raise→check": 183,
+    "river/raise→raise": 517,
+    "turn/check→raise": 80
+  },
+  "fallback": {},
+  "strong": {
+    "preflop": {
+      "n": 642,
+      "v21": 642,
+      "v22": 642,
+      "lost": 0
+    },
+    "flop": {
+      "n": 642,
+      "v21": 642,
+      "v22": 642,
+      "lost": 0
+    },
+    "turn": {
+      "n": 654,
+      "v21": 654,
+      "v22": 654,
+      "lost": 0
+    },
+    "river": {
+      "n": 654,
+      "v21": 654,
+      "v22": 654,
+      "lost": 0
+    }
+  },
+  "classes": {
+    "defend": 722,
+    "value": 2625,
+    "fold": 785,
+    "control": 4994,
+    "semi-bluff": 832,
+    "steal": 410
+  },
+  "examples": {
+    "flop/raise→check": {
+      "seed": 1679940635,
+      "profile": {
+        "role": "caller",
+        "ability": 0.46,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 7,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          26,
+          30
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "flop",
+        "board": [
+          18,
+          22,
+          44
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 31,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 5,
+            "folded": false,
+            "hole": [
+              26,
+              30
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 31,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 5,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 11,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 31,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 7
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 5,
+            "risk": 5,
+            "jam": false,
+            "fold": 0.6164529799043061,
+            "call": 0.34000883827751205,
+            "reraise": 0.04353818181818181,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.6164529799043061,
+                "call": 0.34000883827751205,
+                "raise": 0.04353818181818182
+              }
+            ],
+            "value": 8.533371941385889,
+            "calledShare": 0.5629897528631705,
+            "error": 0.05580126250046109,
+            "netRisk": 5,
+            "weakerCalls": 0,
+            "strongerFolds": 0.6112971999165493,
+            "strategyClass": "semi-bluff",
+            "line": "cbet",
+            "edge": 1.4318630806263961
+          },
+          {
+            "type": "raise",
+            "raiseTo": 7,
+            "risk": 7,
+            "jam": false,
+            "fold": 0.6473620708133971,
+            "call": 0.31237247464114826,
+            "reraise": 0.040265454545454604,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.6473620708133971,
+                "call": 0.3123724746411483,
+                "raise": 0.04026545454545455
+              }
+            ],
+            "value": 8.462275240675913,
+            "calledShare": 0.5949367088607594,
+            "error": 0.05558396528038337,
+            "netRisk": 7,
+            "weakerCalls": 0,
+            "strongerFolds": 0.6419477788587201,
+            "strategyClass": "semi-bluff",
+            "line": "cbet",
+            "edge": 1.36076637991642,
+            "passive": 7.101508860759493,
+            "rejected": null
+          },
+          {
+            "type": "raise",
+            "raiseTo": 31,
+            "risk": 31,
+            "jam": true,
+            "rejected": "range or exposure"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "check"
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 7.3068245931283915,
+            "ev": {
+              "total": 7.3068245931283915,
+              "uncertainty": 0.5465194927892126
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "cbet"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "cbet"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 4,
+            "value": 10.442781591555276,
+            "ev": {
+              "total": 10.442781591555276,
+              "uncertainty": 0.47625407407840126,
+              "foldBranch": 6.146450513501144,
+              "callBranch": 3.219239321608968,
+              "raiseBranch": 1.0770917564451654
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 4,
+            "jam": false,
+            "fraction": 0.36363636363636365,
+            "response": {
+              "fold": 0.558768228500104,
+              "call": 0.3838615738714375,
+              "raise": 0.05737019762845849
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.558768228500104,
+                "call": 0.3838615738714375,
+                "raise": 0.05737019762845849
+              }
+            ],
+            "calledShare": 0.683271281517448,
+            "weakerCalls": 0,
+            "edge": 3.1359569984268845,
+            "standardError": 0,
+            "equityError": 0.47625407407840126,
+            "line": "cbet",
+            "breakEven": 0.26666666666666666,
+            "rejected": null,
+            "utility": 2.814732306572705
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 6,
+            "value": 10.86515773445116,
+            "ev": {
+              "total": 10.86515773445116,
+              "uncertainty": 0.5184545866406215,
+              "foldBranch": 6.593899264454617,
+              "callBranch": 3.066396515154937,
+              "raiseBranch": 1.204861954841605
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 6,
+            "jam": false,
+            "fraction": 0.5454545454545454,
+            "response": {
+              "fold": 0.5994453876776924,
+              "call": 0.34546529414048943,
+              "raise": 0.055089318181818184
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5994453876776924,
+                "call": 0.34546529414048943,
+                "raise": 0.055089318181818184
+              }
+            ],
+            "calledShare": 0.677894125159831,
+            "weakerCalls": 0,
+            "edge": 3.558333141322768,
+            "standardError": 0,
+            "equityError": 0.5184545866406215,
+            "line": "cbet",
+            "breakEven": 0.35294117647058826,
+            "rejected": null,
+            "utility": 3.2644045737101135
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 7,
+            "value": 11.079720339438243,
+            "ev": {
+              "total": 11.079720339438243,
+              "uncertainty": 0.5315536148477148,
+              "foldBranch": 6.802454207518798,
+              "callBranch": 3.0046995602089805,
+              "raiseBranch": 1.2725665717104655
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 7,
+            "jam": false,
+            "fraction": 0.6363636363636364,
+            "response": {
+              "fold": 0.6184049279562543,
+              "call": 0.3276765562738013,
+              "raise": 0.053918515769944345
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6184049279562543,
+                "call": 0.3276765562738013,
+                "raise": 0.053918515769944345
+              }
+            ],
+            "calledShare": 0.677894125159831,
+            "weakerCalls": 0,
+            "edge": 3.7728957463098514,
+            "standardError": 0,
+            "equityError": 0.5315536148477148,
+            "line": "cbet",
+            "breakEven": 0.38888888888888884,
+            "rejected": null,
+            "utility": 5.456919901521781
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 8,
+            "value": 11.267155916782402,
+            "ev": {
+              "total": 11.267155916782402,
+              "uncertainty": 0.5409079497628473,
+              "foldBranch": 7.004005001169591,
+              "callBranch": 2.938759771006468,
+              "raiseBranch": 1.3243911446063432
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 8,
+            "jam": false,
+            "fraction": 0.7272727272727273,
+            "response": {
+              "fold": 0.6367277273790537,
+              "call": 0.3105431817118554,
+              "raise": 0.052729090909090906
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6367277273790537,
+                "call": 0.3105431817118554,
+                "raise": 0.052729090909090906
+              }
+            ],
+            "calledShare": 0.677894125159831,
+            "weakerCalls": 0,
+            "edge": 3.9603313236540103,
+            "standardError": 0,
+            "equityError": 0.5409079497628473,
+            "line": "cbet",
+            "breakEven": 0.42105263157894735,
+            "rejected": null,
+            "utility": 3.634322846681598
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 11,
+            "value": 11.265712177277798,
+            "ev": {
+              "total": 11.265712177277798,
+              "uncertainty": 0.6487742572997861,
+              "foldBranch": 7.5799657978152934,
+              "callBranch": 2.6509646374443543,
+              "raiseBranch": 1.0347817420181513
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 11,
+            "jam": false,
+            "fraction": 1,
+            "response": {
+              "fold": 0.6890877998013903,
+              "call": 0.26185257755710023,
+              "raise": 0.04905962264150943
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6890877998013903,
+                "call": 0.26185257755710023,
+                "raise": 0.04905962264150943
+              }
+            ],
+            "calledShare": 0.670902480632092,
+            "weakerCalls": 0,
+            "edge": 3.958887584149407,
+            "standardError": 0,
+            "equityError": 0.6487742572997861,
+            "line": "cbet",
+            "breakEven": 0.5,
+            "rejected": null,
+            "utility": 3.499847033722122
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 31,
+            "value": 12.752354856113577,
+            "ev": {
+              "total": 12.752354856113577,
+              "uncertainty": 1.0275561331528584,
+              "foldBranch": 8.23677866935833,
+              "callBranch": 4.515576186755247,
+              "raiseBranch": 0
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 31,
+            "jam": true,
+            "fraction": 2.8181818181818183,
+            "response": {
+              "fold": 0.7487980608507572,
+              "call": 0.2512019391492428,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.7487980608507572,
+                "call": 0.2512019391492428,
+                "raise": 0
+              }
+            ],
+            "calledShare": 0.670902480632092,
+            "weakerCalls": 0,
+            "edge": 5.445530262985185,
+            "standardError": 0,
+            "equityError": 1.0275561331528584,
+            "line": "cbet",
+            "breakEven": 0.7380952380952381,
+            "rejected": "jam-risk"
+          }
+        ]
+      }
+    },
+    "flop/check→raise": {
+      "seed": 3926763154,
+      "profile": {
+        "role": "maniac",
+        "ability": 0.46,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 7,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          26,
+          30
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "flop",
+        "board": [
+          18,
+          22,
+          44
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 31,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 5,
+            "folded": false,
+            "hole": [
+              26,
+              30
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 31,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 5,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 11,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 31,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "check"
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 7,
+            "risk": 7,
+            "jam": false,
+            "fold": 0.6473620708133971,
+            "call": 0.31237247464114826,
+            "reraise": 0.040265454545454604,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.6473620708133971,
+                "call": 0.3123724746411483,
+                "raise": 0.04026545454545455
+              }
+            ],
+            "value": 8.894357546579856,
+            "calledShare": 0.5949367088607594,
+            "error": 0.05558396528038337,
+            "netRisk": 7,
+            "weakerCalls": 0,
+            "strongerFolds": 0.6419477788587201,
+            "strategyClass": "semi-bluff",
+            "line": "cbet",
+            "edge": 1.7928486858203634
+          },
+          {
+            "type": "raise",
+            "raiseTo": 31,
+            "risk": 31,
+            "jam": true,
+            "rejected": "range or exposure"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 8
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 7.3068245931283915,
+            "ev": {
+              "total": 7.3068245931283915,
+              "uncertainty": 0.5465194927892126
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "cbet"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "cbet"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 4,
+            "value": 10.442781591555276,
+            "ev": {
+              "total": 10.442781591555276,
+              "uncertainty": 0.47625407407840126,
+              "foldBranch": 6.146450513501144,
+              "callBranch": 3.219239321608968,
+              "raiseBranch": 1.0770917564451654
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 4,
+            "jam": false,
+            "fraction": 0.36363636363636365,
+            "response": {
+              "fold": 0.558768228500104,
+              "call": 0.3838615738714375,
+              "raise": 0.05737019762845849
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.558768228500104,
+                "call": 0.3838615738714375,
+                "raise": 0.05737019762845849
+              }
+            ],
+            "calledShare": 0.683271281517448,
+            "weakerCalls": 0,
+            "edge": 3.1359569984268845,
+            "standardError": 0,
+            "equityError": 0.47625407407840126,
+            "line": "cbet",
+            "breakEven": 0.26666666666666666,
+            "rejected": null,
+            "utility": 2.814732306572705
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 6,
+            "value": 10.86515773445116,
+            "ev": {
+              "total": 10.86515773445116,
+              "uncertainty": 0.5184545866406215,
+              "foldBranch": 6.593899264454617,
+              "callBranch": 3.066396515154937,
+              "raiseBranch": 1.204861954841605
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 6,
+            "jam": false,
+            "fraction": 0.5454545454545454,
+            "response": {
+              "fold": 0.5994453876776924,
+              "call": 0.34546529414048943,
+              "raise": 0.055089318181818184
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5994453876776924,
+                "call": 0.34546529414048943,
+                "raise": 0.055089318181818184
+              }
+            ],
+            "calledShare": 0.677894125159831,
+            "weakerCalls": 0,
+            "edge": 3.558333141322768,
+            "standardError": 0,
+            "equityError": 0.5184545866406215,
+            "line": "cbet",
+            "breakEven": 0.35294117647058826,
+            "rejected": null,
+            "utility": 3.2644045737101135
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 7,
+            "value": 11.079720339438243,
+            "ev": {
+              "total": 11.079720339438243,
+              "uncertainty": 0.5315536148477148,
+              "foldBranch": 6.802454207518798,
+              "callBranch": 3.0046995602089805,
+              "raiseBranch": 1.2725665717104655
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 7,
+            "jam": false,
+            "fraction": 0.6363636363636364,
+            "response": {
+              "fold": 0.6184049279562543,
+              "call": 0.3276765562738013,
+              "raise": 0.053918515769944345
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6184049279562543,
+                "call": 0.3276765562738013,
+                "raise": 0.053918515769944345
+              }
+            ],
+            "calledShare": 0.677894125159831,
+            "weakerCalls": 0,
+            "edge": 3.7728957463098514,
+            "standardError": 0,
+            "equityError": 0.5315536148477148,
+            "line": "cbet",
+            "breakEven": 0.38888888888888884,
+            "rejected": null,
+            "utility": 3.476919901521781
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 8,
+            "value": 11.267155916782402,
+            "ev": {
+              "total": 11.267155916782402,
+              "uncertainty": 0.5409079497628473,
+              "foldBranch": 7.004005001169591,
+              "callBranch": 2.938759771006468,
+              "raiseBranch": 1.3243911446063432
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 8,
+            "jam": false,
+            "fraction": 0.7272727272727273,
+            "response": {
+              "fold": 0.6367277273790537,
+              "call": 0.3105431817118554,
+              "raise": 0.052729090909090906
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6367277273790537,
+                "call": 0.3105431817118554,
+                "raise": 0.052729090909090906
+              }
+            ],
+            "calledShare": 0.677894125159831,
+            "weakerCalls": 0,
+            "edge": 3.9603313236540103,
+            "standardError": 0,
+            "equityError": 0.5409079497628473,
+            "line": "cbet",
+            "breakEven": 0.42105263157894735,
+            "rejected": null,
+            "utility": 3.634322846681598
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 11,
+            "value": 11.265712177277798,
+            "ev": {
+              "total": 11.265712177277798,
+              "uncertainty": 0.6487742572997861,
+              "foldBranch": 7.5799657978152934,
+              "callBranch": 2.6509646374443543,
+              "raiseBranch": 1.0347817420181513
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 11,
+            "jam": false,
+            "fraction": 1,
+            "response": {
+              "fold": 0.6890877998013903,
+              "call": 0.26185257755710023,
+              "raise": 0.04905962264150943
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6890877998013903,
+                "call": 0.26185257755710023,
+                "raise": 0.04905962264150943
+              }
+            ],
+            "calledShare": 0.670902480632092,
+            "weakerCalls": 0,
+            "edge": 3.958887584149407,
+            "standardError": 0,
+            "equityError": 0.6487742572997861,
+            "line": "cbet",
+            "breakEven": 0.5,
+            "rejected": null,
+            "utility": 3.499847033722122
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 31,
+            "value": 12.752354856113577,
+            "ev": {
+              "total": 12.752354856113577,
+              "uncertainty": 1.0275561331528584,
+              "foldBranch": 8.23677866935833,
+              "callBranch": 4.515576186755247,
+              "raiseBranch": 0
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "semi-bluff",
+              "cbet"
+            ],
+            "raiseTo": 31,
+            "jam": true,
+            "fraction": 2.8181818181818183,
+            "response": {
+              "fold": 0.7487980608507572,
+              "call": 0.2512019391492428,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.7487980608507572,
+                "call": 0.2512019391492428,
+                "raise": 0
+              }
+            ],
+            "calledShare": 0.670902480632092,
+            "weakerCalls": 0,
+            "edge": 5.445530262985185,
+            "standardError": 0,
+            "equityError": 1.0275561331528584,
+            "line": "cbet",
+            "breakEven": 0.7380952380952381,
+            "rejected": "jam-risk"
+          }
+        ]
+      }
+    },
+    "flop/raise→raise": {
+      "seed": 3941338825,
+      "profile": {
+        "role": "caller",
+        "ability": 0.28,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 7,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          47,
+          45
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "flop",
+        "board": [
+          18,
+          22,
+          44
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 31,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 5,
+            "folded": false,
+            "hole": [
+              47,
+              45
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 31,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 5,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 11,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 31,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.2578947368421053
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.22421052631578947
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.23894736842105263
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.2305263157894737
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.5736842105263158
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.06526315789473684
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.2578947368421053
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.22421052631578947
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.23894736842105263
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.2305263157894737
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.5736842105263158
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.06526315789473684
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.2578947368421053
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.22421052631578947
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.23894736842105263
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.2305263157894737
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.5736842105263158
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.06526315789473684
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.2578947368421053
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.22421052631578947
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.23894736842105263
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.2305263157894737
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.5736842105263158
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.06526315789473684
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.2578947368421053
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.22421052631578947
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.23894736842105263
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.2305263157894737
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.5736842105263158
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.06526315789473684
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.2578947368421053
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.22421052631578947
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.23894736842105263
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.2305263157894737
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.5736842105263158
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.06526315789473684
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 5
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 5,
+            "risk": 5,
+            "jam": false,
+            "fold": 0.38073622200956936,
+            "call": 0.5757255961722488,
+            "reraise": 0.04353818181818181,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.38073622200956936,
+                "call": 0.5757255961722488,
+                "raise": 0.04353818181818182
+              }
+            ],
+            "value": 13.905649833020906,
+            "calledShare": 0.9863013698630136,
+            "error": 0.013698630136986318,
+            "netRisk": 5,
+            "weakerCalls": 0.5757255961722488,
+            "strongerFolds": 0,
+            "strategyClass": "value",
+            "line": "cbet"
+          },
+          {
+            "type": "raise",
+            "raiseTo": 11,
+            "risk": 11,
+            "jam": false,
+            "fold": 0.4734634947368422,
+            "call": 0.4928165052631579,
+            "reraise": 0.03371999999999997,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.4734634947368422,
+                "call": 0.4928165052631579,
+                "raise": 0.03372
+              }
+            ],
+            "value": 16.5386349185292,
+            "calledShare": 0.9863013698630136,
+            "error": 0.013698630136986318,
+            "netRisk": 11,
+            "weakerCalls": 0.4928165052631579,
+            "strongerFolds": 0,
+            "strategyClass": "value",
+            "line": "cbet"
+          },
+          {
+            "type": "raise",
+            "raiseTo": 31,
+            "risk": 31,
+            "jam": true,
+            "fold": 0.5244634947368423,
+            "call": 0.4655365052631577,
+            "reraise": 0.010000000000000009,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5244634947368423,
+                "call": 0.4655365052631577,
+                "raise": 0.01
+              }
+            ],
+            "value": 23.819906741897807,
+            "calledShare": 0.9452054794520548,
+            "error": 0.026820411243083847,
+            "netRisk": 31,
+            "weakerCalls": 0.4655365052631577,
+            "strongerFolds": 0,
+            "strategyClass": "value",
+            "line": "cbet"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 11
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 9.274571428571429,
+            "ev": {
+              "total": 9.274571428571429,
+              "uncertainty": 0.3834563351905044
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "cbet"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "cbet"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 4,
+            "value": 12.514089492155524,
+            "ev": {
+              "total": 12.514089492155524,
+              "uncertainty": 0.5222708152158394,
+              "foldBranch": 3.452366176659039,
+              "callBranch": 7.607321003113829,
+              "raiseBranch": 1.4544023123826553
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 4,
+            "jam": false,
+            "fraction": 0.36363636363636365,
+            "response": {
+              "fold": 0.31385147060536717,
+              "call": 0.6287783317661743,
+              "raise": 0.05737019762845849
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.31385147060536717,
+                "call": 0.6287783317661743,
+                "raise": 0.05737019762845849
+              }
+            ],
+            "calledShare": 0.8947941399693364,
+            "weakerCalls": 1,
+            "edge": 3.2395180635840948,
+            "standardError": 0,
+            "equityError": 0.5222708152158394,
+            "line": "cbet",
+            "breakEven": 0.26666666666666666,
+            "rejected": null,
+            "utility": 2.9217389890196284
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 6,
+            "value": 13.434871858971459,
+            "ev": {
+              "total": 13.434871858971459,
+              "uncertainty": 0.5858363314911018,
+              "foldBranch": 3.8998149276125087,
+              "callBranch": 7.981583563241039,
+              "raiseBranch": 1.5534733681179098
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 6,
+            "jam": false,
+            "fraction": 0.5454545454545454,
+            "response": {
+              "fold": 0.35452862978295535,
+              "call": 0.5903820520352265,
+              "raise": 0.055089318181818184
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.35452862978295535,
+                "call": 0.5903820520352265,
+                "raise": 0.055089318181818184
+              }
+            ],
+            "calledShare": 0.8962453614272281,
+            "weakerCalls": 1,
+            "edge": 4.16030043040003,
+            "standardError": 0,
+            "equityError": 0.5858363314911018,
+            "line": "cbet",
+            "breakEven": 0.35294117647058826,
+            "rejected": null,
+            "utility": 3.861755645958336
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 7,
+            "value": 13.851706472154403,
+            "ev": {
+              "total": 13.851706472154403,
+              "uncertainty": 0.6128219081768469,
+              "foldBranch": 4.108369870676692,
+              "callBranch": 8.14038073090164,
+              "raiseBranch": 1.60295587057607
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 7,
+            "jam": false,
+            "fraction": 0.6363636363636364,
+            "response": {
+              "fold": 0.37348817006151747,
+              "call": 0.5725933141685382,
+              "raise": 0.053918515769944345
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.37348817006151747,
+                "call": 0.5725933141685382,
+                "raise": 0.053918515769944345
+              }
+            ],
+            "calledShare": 0.896245361427228,
+            "weakerCalls": 1,
+            "edge": 4.577135043582974,
+            "standardError": 0,
+            "equityError": 0.6128219081768469,
+            "line": "cbet",
+            "breakEven": 0.38888888888888895,
+            "rejected": null,
+            "utility": 4.27052924002538
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 8,
+            "value": 14.234703953990147,
+            "ev": {
+              "total": 14.234703953990147,
+              "uncertainty": 0.6371955998787783,
+              "foldBranch": 4.309920664327486,
+              "callBranch": 8.284142580656878,
+              "raiseBranch": 1.640640709005781
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 8,
+            "jam": false,
+            "fraction": 0.7272727272727273,
+            "response": {
+              "fold": 0.39181096948431693,
+              "call": 0.5554599396065921,
+              "raise": 0.052729090909090906
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.39181096948431693,
+                "call": 0.5554599396065921,
+                "raise": 0.052729090909090906
+              }
+            ],
+            "calledShare": 0.896245361427228,
+            "weakerCalls": 1,
+            "edge": 4.960132525418718,
+            "standardError": 0,
+            "equityError": 0.6371955998787783,
+            "line": "cbet",
+            "breakEven": 0.42105263157894735,
+            "rejected": null,
+            "utility": 4.61672985507739
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 11,
+            "value": 15.196840731587445,
+            "ev": {
+              "total": 15.196840731587445,
+              "uncertainty": 0.742362738786929,
+              "foldBranch": 4.885881460973189,
+              "callBranch": 8.641707830210256,
+              "raiseBranch": 1.6692514404039984
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 11,
+            "jam": false,
+            "fraction": 1,
+            "response": {
+              "fold": 0.4441710419066535,
+              "call": 0.506769335451837,
+              "raise": 0.04905962264150943
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.4441710419066535,
+                "call": 0.506769335451837,
+                "raise": 0.04905962264150943
+              }
+            ],
+            "calledShare": 0.8977340291670822,
+            "weakerCalls": 1,
+            "edge": 5.922269303016016,
+            "standardError": 0,
+            "equityError": 0.742362738786929,
+            "line": "cbet",
+            "breakEven": 0.5,
+            "rejected": null,
+            "utility": 5.452965737443142
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 5,
+            "value": 13.000946677245015,
+            "ev": {
+              "total": 13.000946677245015,
+              "uncertainty": 0.5569047420010534,
+              "foldBranch": 3.6821485940809464,
+              "callBranch": 7.808851575629353,
+              "raiseBranch": 1.5099465075347163
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 5,
+            "jam": false,
+            "fraction": 0.45454545454545453,
+            "response": {
+              "fold": 0.33474078128008605,
+              "call": 0.6090189092421577,
+              "raise": 0.05624030947775629
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.33474078128008605,
+                "call": 0.6090189092421577,
+                "raise": 0.05624030947775629
+              }
+            ],
+            "calledShare": 0.896245361427228,
+            "weakerCalls": 1,
+            "edge": 3.7263752486735857,
+            "standardError": 0,
+            "equityError": 0.5569047420010534,
+            "line": "cbet",
+            "breakEven": 0.3125,
+            "rejected": null,
+            "utility": 5.396833353545076
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "flop",
+            "source": "heuristic",
+            "risk": 31,
+            "value": 22.67594721364914,
+            "ev": {
+              "total": 22.67594721364914,
+              "uncertainty": 1.3621576827222566,
+              "foldBranch": 5.5426943325162235,
+              "callBranch": 17.133252881132915,
+              "raiseBranch": 0
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "value",
+              "cbet"
+            ],
+            "raiseTo": 31,
+            "jam": true,
+            "fraction": 2.8181818181818183,
+            "response": {
+              "fold": 0.5038813029560203,
+              "call": 0.4961186970439797,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5038813029560203,
+                "call": 0.4961186970439797,
+                "raise": 0
+              }
+            ],
+            "calledShare": 0.8977340291670822,
+            "weakerCalls": 1,
+            "edge": 13.40137578507771,
+            "standardError": 0,
+            "equityError": 1.3621576827222566,
+            "line": "cbet",
+            "breakEven": 0.7380952380952381,
+            "rejected": "jam-risk"
+          }
+        ]
+      }
+    },
+    "turn/raise→raise": {
+      "seed": 2229182175,
+      "profile": {
+        "role": "standard",
+        "ability": 0.1,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 10,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          47,
+          45
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "turn",
+        "board": [
+          18,
+          22,
+          44,
+          51
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 27,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 9,
+            "folded": false,
+            "hole": [
+              47,
+              45
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 27,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 9,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 19,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 27,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 10
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 10,
+            "risk": 10,
+            "jam": false,
+            "fold": 0.5252941052631579,
+            "call": 0.42573957894736847,
+            "reraise": 0.048966315789473636,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5252941052631579,
+                "call": 0.4257395789473684,
+                "raise": 0.048966315789473684
+              }
+            ],
+            "value": 22.869480415897723,
+            "calledShare": 0.9552238805970149,
+            "error": 0.025456801952908722,
+            "netRisk": 10,
+            "weakerCalls": 0.41455654874380066,
+            "strongerFolds": 0.008161791488343097,
+            "strategyClass": "value",
+            "line": "turn-barrel"
+          },
+          {
+            "type": "raise",
+            "raiseTo": 19,
+            "risk": 19,
+            "jam": false,
+            "fold": 0.6058204210526316,
+            "call": 0.3537395789473684,
+            "reraise": 0.04044000000000003,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.6058204210526316,
+                "call": 0.3537395789473684,
+                "raise": 0.040440000000000004
+              }
+            ],
+            "value": 24.05519551948912,
+            "calledShare": 0.8955223880597015,
+            "error": 0.037651117843993505,
+            "netRisk": 19,
+            "weakerCalls": 0.33698390603071027,
+            "strongerFolds": 0.009412974382293327,
+            "strategyClass": "value",
+            "line": "turn-barrel"
+          },
+          {
+            "type": "raise",
+            "raiseTo": 27,
+            "risk": 27,
+            "jam": true,
+            "fold": 0.6568204210526316,
+            "call": 0.3103185263157895,
+            "reraise": 0.0328610526315789,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.6568204210526316,
+                "call": 0.31031852631578943,
+                "raise": 0.032861052631578944
+              }
+            ],
+            "value": 25.558144440043804,
+            "calledShare": 0.8955223880597015,
+            "error": 0.037651117843993505,
+            "netRisk": 27,
+            "weakerCalls": 0.291864113961131,
+            "strongerFolds": 0.010205390215128472,
+            "strategyClass": "value",
+            "line": "turn-barrel"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 19
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 16.681580791693705,
+            "ev": {
+              "total": 16.681580791693705,
+              "uncertainty": 0.5831152410102075
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "turn-barrel"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "turn-barrel"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 6,
+            "value": 20.851241678770513,
+            "ev": {
+              "total": 20.851241678770513,
+              "uncertainty": 0.7325075118644835,
+              "foldBranch": 8.124226337468983,
+              "callBranch": 10.552882786501952,
+              "raiseBranch": 2.1741325547995785
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "turn-barrel"
+            ],
+            "raiseTo": 6,
+            "jam": false,
+            "fraction": 0.3157894736842105,
+            "response": {
+              "fold": 0.4275908598667885,
+              "call": 0.5047110429672195,
+              "raise": 0.0676980971659919
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.4275908598667885,
+                "call": 0.5047110429672195,
+                "raise": 0.0676980971659919
+              }
+            ],
+            "calledShare": 0.9148824548169666,
+            "weakerCalls": 0.9591405116304712,
+            "edge": 4.169660887076809,
+            "standardError": 0,
+            "equityError": 0.7325075118644835,
+            "line": "turn-barrel",
+            "breakEven": 0.24,
+            "rejected": null,
+            "utility": 3.7766520457366792
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 10,
+            "value": 22.282860439441837,
+            "ev": {
+              "total": 22.282860439441837,
+              "uncertainty": 0.8495054375275649,
+              "foldBranch": 9.02419376923077,
+              "callBranch": 10.876873648148331,
+              "raiseBranch": 2.3817930220627352
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "turn-barrel"
+            ],
+            "raiseTo": 10,
+            "jam": false,
+            "fraction": 0.5263157894736842,
+            "response": {
+              "fold": 0.47495756680161944,
+              "call": 0.45962968883747823,
+              "raise": 0.06541274436090225
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.47495756680161944,
+                "call": 0.45962968883747823,
+                "raise": 0.06541274436090225
+              }
+            ],
+            "calledShare": 0.9097873969792449,
+            "weakerCalls": 0.9534709649223534,
+            "edge": 5.601279647748132,
+            "standardError": 0,
+            "equityError": 0.8495054375275649,
+            "line": "turn-barrel",
+            "breakEven": 0.3448275862068966,
+            "rejected": null,
+            "utility": 6.069022920849681
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 13,
+            "value": 23.131845919240906,
+            "ev": {
+              "total": 23.131845919240906,
+              "uncertainty": 0.8904191081345189,
+              "foldBranch": 9.638217943502825,
+              "callBranch": 11.091039278909555,
+              "raiseBranch": 2.402588696828528
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "turn-barrel"
+            ],
+            "raiseTo": 13,
+            "jam": false,
+            "fraction": 0.6842105263157895,
+            "response": {
+              "fold": 0.5072746286054118,
+              "call": 0.4291604829021707,
+              "raise": 0.06356488849241748
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5072746286054118,
+                "call": 0.4291604829021707,
+                "raise": 0.06356488849241748
+              }
+            ],
+            "calledShare": 0.9097873969792449,
+            "weakerCalls": 0.9534709649223534,
+            "edge": 6.450265127547201,
+            "standardError": 0,
+            "equityError": 0.8904191081345189,
+            "line": "turn-barrel",
+            "breakEven": 0.40625000000000006,
+            "rejected": null,
+            "utility": 5.97041552228776
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 14,
+            "value": 23.22323807835134,
+            "ev": {
+              "total": 23.22323807835134,
+              "uncertainty": 0.9662447737605079,
+              "foldBranch": 9.835469205673759,
+              "callBranch": 11.14388631147741,
+              "raiseBranch": 2.24388256120017
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "turn-barrel"
+            ],
+            "raiseTo": 14,
+            "jam": false,
+            "fraction": 0.7368421052631579,
+            "response": {
+              "fold": 0.5176562739828294,
+              "call": 0.4194168839119074,
+              "raise": 0.06292684210526316
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5176562739828294,
+                "call": 0.4194168839119074,
+                "raise": 0.06292684210526316
+              }
+            ],
+            "calledShare": 0.9097873969792449,
+            "weakerCalls": 0.9534709649223534,
+            "edge": 6.541657286657635,
+            "standardError": 0,
+            "equityError": 0.9662447737605079,
+            "line": "turn-barrel",
+            "breakEven": 0.42424242424242425,
+            "rejected": null,
+            "utility": 6.004202645179019
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 19,
+            "value": 24.01879731376957,
+            "ev": {
+              "total": 24.01879731376957,
+              "uncertainty": 1.0614654170007567,
+              "foldBranch": 10.784934153846155,
+              "callBranch": 11.108830540047569,
+              "raiseBranch": 2.1250326198758485
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "turn-barrel"
+            ],
+            "raiseTo": 19,
+            "jam": false,
+            "fraction": 1,
+            "response": {
+              "fold": 0.5676281133603239,
+              "call": 0.3727780404858299,
+              "raise": 0.05959384615384616
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5676281133603239,
+                "call": 0.3727780404858299,
+                "raise": 0.05959384615384616
+              }
+            ],
+            "calledShare": 0.9023589362999432,
+            "weakerCalls": 0.9449044664499515,
+            "edge": 7.337216522075867,
+            "standardError": 0,
+            "equityError": 1.0614654170007567,
+            "line": "turn-barrel",
+            "breakEven": 0.5,
+            "rejected": null,
+            "utility": 6.6338170040039435
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 27,
+            "value": 26.490080587065652,
+            "ev": {
+              "total": 26.490080587065652,
+              "uncertainty": 1.0870006500563705,
+              "foldBranch": 11.838663342465756,
+              "callBranch": 14.651417244599896,
+              "raiseBranch": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "turn-barrel"
+            ],
+            "raiseTo": 27,
+            "jam": true,
+            "fraction": 1.4210526315789473,
+            "response": {
+              "fold": 0.6230875443403029,
+              "call": 0.3769124556596971,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6230875443403029,
+                "call": 0.3769124556596971,
+                "raise": 0
+              }
+            ],
+            "calledShare": 0.9023589362999432,
+            "weakerCalls": 0.9449044664499515,
+            "edge": 9.808499795371947,
+            "standardError": 0,
+            "equityError": 1.0870006500563705,
+            "line": "turn-barrel",
+            "breakEven": 0.5869565217391305,
+            "rejected": "jam-risk"
+          }
+        ]
+      }
+    },
+    "turn/raise→check": {
+      "seed": 2427859917,
+      "profile": {
+        "role": "lag",
+        "ability": 0.1,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 10,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          26,
+          30
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "turn",
+        "board": [
+          18,
+          22,
+          44,
+          51
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 27,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 9,
+            "folded": false,
+            "hole": [
+              26,
+              30
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 27,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 9,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 19,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 27,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 12
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 12,
+            "risk": 12,
+            "jam": false,
+            "fold": 0.5431888421052631,
+            "call": 0.40973957894736845,
+            "reraise": 0.047071578947368464,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5431888421052631,
+                "call": 0.4097395789473685,
+                "raise": 0.04707157894736842
+              }
+            ],
+            "value": 9.89626361269442,
+            "calledShare": 0.3207219715376605,
+            "error": 0.05695959004313585,
+            "netRisk": 12,
+            "weakerCalls": 0,
+            "strongerFolds": 0.5396381493106994,
+            "strategyClass": "semi-bluff",
+            "line": "turn-barrel",
+            "edge": 2.9007619903712527
+          },
+          {
+            "type": "raise",
+            "raiseTo": 27,
+            "risk": 27,
+            "jam": true,
+            "rejected": "range or exposure"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "check"
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 8.46823880597015,
+            "ev": {
+              "total": 8.46823880597015,
+              "uncertainty": 1.0991426381715865
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "turn-barrel"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "turn-barrel"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 6,
+            "value": 12.374362271770998,
+            "ev": {
+              "total": 12.374362271770998,
+              "uncertainty": 1.2155308641209066,
+              "foldBranch": 8.162226337468981,
+              "callBranch": 3.6652154790957714,
+              "raiseBranch": 0.5469204552062455
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 6,
+            "jam": false,
+            "fraction": 0.3157894736842105,
+            "response": {
+              "fold": 0.4295908598667885,
+              "call": 0.5027110429672195,
+              "raise": 0.0676980971659919
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.4295908598667885,
+                "call": 0.5027110429672195,
+                "raise": 0.0676980971659919
+              }
+            ],
+            "calledShare": 0.45188294554433445,
+            "weakerCalls": 0,
+            "edge": 3.9061234658008477,
+            "standardError": 0,
+            "equityError": 1.2155308641209066,
+            "line": "turn-barrel",
+            "breakEven": 0.24,
+            "rejected": "pressure-risk"
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 10,
+            "value": 12.664340817868654,
+            "ev": {
+              "total": 12.664340817868654,
+              "uncertainty": 1.3875681183905564,
+              "foldBranch": 9.062193769230769,
+              "callBranch": 2.9445309783924922,
+              "raiseBranch": 0.6576160702453921
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 10,
+            "jam": false,
+            "fraction": 0.5263157894736842,
+            "response": {
+              "fold": 0.47695756680161944,
+              "call": 0.45762968883747823,
+              "raise": 0.06541274436090225
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.47695756680161944,
+                "call": 0.45762968883747823,
+                "raise": 0.06541274436090225
+              }
+            ],
+            "calledShare": 0.44414025211148583,
+            "weakerCalls": 0,
+            "edge": 4.196102011898503,
+            "standardError": 0,
+            "equityError": 1.3875681183905564,
+            "line": "turn-barrel",
+            "breakEven": 0.34482758620689663,
+            "rejected": "pressure-risk"
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 13,
+            "value": 12.958714308432654,
+            "ev": {
+              "total": 12.958714308432654,
+              "uncertainty": 1.4599235084202622,
+              "foldBranch": 9.676217943502825,
+              "callBranch": 2.5472896082921954,
+              "raiseBranch": 0.7352067566376336
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 13,
+            "jam": false,
+            "fraction": 0.6842105263157895,
+            "response": {
+              "fold": 0.5092746286054118,
+              "call": 0.4271604829021707,
+              "raise": 0.06356488849241748
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5092746286054118,
+                "call": 0.4271604829021707,
+                "raise": 0.06356488849241748
+              }
+            ],
+            "calledShare": 0.44415532590572093,
+            "weakerCalls": 0,
+            "edge": 4.490475502462504,
+            "standardError": 0,
+            "equityError": 1.4599235084202622,
+            "line": "turn-barrel",
+            "breakEven": 0.40625,
+            "rejected": "pressure-risk"
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 14,
+            "value": 12.396650156705114,
+            "ev": {
+              "total": 12.396650156705114,
+              "uncertainty": 1.5706577399802588,
+              "foldBranch": 9.873469205673759,
+              "callBranch": 2.4236509153408834,
+              "raiseBranch": 0.09953003569047048
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 14,
+            "jam": false,
+            "fraction": 0.7368421052631579,
+            "response": {
+              "fold": 0.5196562739828294,
+              "call": 0.4174168839119074,
+              "raise": 0.06292684210526316
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5196562739828294,
+                "call": 0.4174168839119074,
+                "raise": 0.06292684210526316
+              }
+            ],
+            "calledShare": 0.44415949525306264,
+            "weakerCalls": 0,
+            "edge": 3.9284113507349634,
+            "standardError": 0,
+            "equityError": 1.5706577399802588,
+            "line": "turn-barrel",
+            "breakEven": 0.42424242424242425,
+            "rejected": "pressure-risk"
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 19,
+            "value": 12.572164029741316,
+            "ev": {
+              "total": 12.572164029741316,
+              "uncertainty": 1.6884563909329509,
+              "foldBranch": 10.822934153846155,
+              "callBranch": 1.6549715683719126,
+              "raiseBranch": 0.0942583075232472
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 19,
+            "jam": false,
+            "fraction": 1,
+            "response": {
+              "fold": 0.5696281133603239,
+              "call": 0.3707780404858299,
+              "raise": 0.05959384615384616
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5696281133603239,
+                "call": 0.3707780404858299,
+                "raise": 0.05959384615384616
+              }
+            ],
+            "calledShare": 0.43386179951118464,
+            "weakerCalls": 0,
+            "edge": 4.103925223771165,
+            "standardError": 0,
+            "equityError": 1.6884563909329509,
+            "line": "turn-barrel",
+            "breakEven": 0.5,
+            "rejected": "pressure-risk"
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 12,
+            "value": 12.860543482319512,
+            "ev": {
+              "total": 12.860543482319512,
+              "uncertainty": 1.4377077525051867,
+              "foldBranch": 9.475628898155573,
+              "callBranch": 2.6751282513679477,
+              "raiseBranch": 0.7097863327959905
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 12,
+            "jam": false,
+            "fraction": 0.631578947368421,
+            "response": {
+              "fold": 0.49871731042924067,
+              "call": 0.43709042096821854,
+              "raise": 0.06419226860254083
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.49871731042924067,
+                "call": 0.43709042096821854,
+                "raise": 0.06419226860254083
+              }
+            ],
+            "calledShare": 0.444150768712115,
+            "weakerCalls": 0,
+            "edge": 4.392304676349362,
+            "standardError": 0,
+            "equityError": 1.4377077525051867,
+            "line": "turn-barrel",
+            "breakEven": 0.3870967741935484,
+            "rejected": "pressure-risk"
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 27,
+            "value": 13.62858052107112,
+            "ev": {
+              "total": 13.62858052107112,
+              "uncertainty": 1.7989159957074436,
+              "foldBranch": 11.876663342465754,
+              "callBranch": 1.7519171786053662,
+              "raiseBranch": 0
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 27,
+            "jam": true,
+            "fraction": 1.4210526315789473,
+            "response": {
+              "fold": 0.6250875443403029,
+              "call": 0.3749124556596971,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6250875443403029,
+                "call": 0.3749124556596971,
+                "raise": 0
+              }
+            ],
+            "calledShare": 0.4338749319426346,
+            "weakerCalls": 0,
+            "edge": 5.160341715100969,
+            "standardError": 0,
+            "equityError": 1.7989159957074436,
+            "line": "turn-barrel",
+            "breakEven": 0.5869565217391305,
+            "rejected": "jam-risk"
+          }
+        ]
+      }
+    },
+    "river/raise→check": {
+      "seed": 271556097,
+      "profile": {
+        "role": "lag",
+        "ability": 0.1,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 13,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          40,
+          29
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "river",
+        "board": [
+          46,
+          22,
+          0,
+          7,
+          49
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 23,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 13,
+            "folded": false,
+            "hole": [
+              40,
+              29
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 23,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 13,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 27,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "turn",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "river",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 23,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 11
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 11,
+            "risk": 11,
+            "jam": false,
+            "fold": 0.5204145224171539,
+            "call": 0.4217588109161794,
+            "reraise": 0.05782666666666669,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5204145224171539,
+                "call": 0.4217588109161794,
+                "raise": 0.057826666666666665
+              }
+            ],
+            "value": 9.084202325506965,
+            "calledShare": 0.014925373134328358,
+            "error": 0.014925373134328358,
+            "netRisk": 11,
+            "weakerCalls": 0.015534002595760566,
+            "strongerFolds": 0.4416892732852969,
+            "strategyClass": "pure-bluff",
+            "line": "triple-barrel",
+            "edge": 5.615467997148755
+          },
+          {
+            "type": "raise",
+            "raiseTo": 18,
+            "risk": 18,
+            "jam": false,
+            "fold": 0.5644885964912281,
+            "call": 0.38235140350877195,
+            "reraise": 0.053159999999999985,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5644885964912281,
+                "call": 0.38235140350877195,
+                "raise": 0.05316
+              }
+            ],
+            "value": 7.7615112961508235,
+            "calledShare": 0.014925373134328358,
+            "error": 0.014925373134328358,
+            "netRisk": 18,
+            "weakerCalls": 0.011127311482116098,
+            "strongerFolds": 0.4790960805705397,
+            "strategyClass": "pure-bluff",
+            "line": "triple-barrel",
+            "edge": 4.292776967792614,
+            "rejected": "pressure risk"
+          },
+          {
+            "type": "raise",
+            "raiseTo": 23,
+            "risk": 23,
+            "jam": true,
+            "rejected": "range or exposure"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "check"
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 4.242160978889829,
+            "ev": {
+              "total": 4.242160978889829,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "triple-barrel"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "triple-barrel"
+            ]
+          }
+        ]
+      }
+    },
+    "river/raise→raise": {
+      "seed": 2518378616,
+      "profile": {
+        "role": "careful",
+        "ability": 0.1,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 13,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          47,
+          45
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "river",
+        "board": [
+          46,
+          22,
+          0,
+          7,
+          49
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 23,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 13,
+            "folded": false,
+            "hole": [
+              47,
+              45
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 35,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 23,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 13,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 36,
+            "startStack": 36,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 27,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "turn",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "river",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 23,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.85
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.6978947368421052
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.6863157894736842
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.7436842105263158
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.17894736842105263
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.03894736842105263
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 13
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 13,
+            "risk": 13,
+            "jam": false,
+            "fold": 0.5330071150097465,
+            "call": 0.4104995516569202,
+            "reraise": 0.056493333333333284,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5330071150097465,
+                "call": 0.41049955165692015,
+                "raise": 0.056493333333333326
+              }
+            ],
+            "value": 33.0709075048733,
+            "calledShare": 1,
+            "error": 0,
+            "netRisk": 13,
+            "weakerCalls": 0.4104995516569202,
+            "strongerFolds": 0,
+            "strategyClass": "value",
+            "line": "triple-barrel"
+          },
+          {
+            "type": "raise",
+            "raiseTo": 23,
+            "risk": 23,
+            "jam": true,
+            "fold": 0.5959700779727095,
+            "call": 0.3542032553606238,
+            "reraise": 0.049826666666666686,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5959700779727095,
+                "call": 0.3542032553606238,
+                "raise": 0.049826666666666665
+              }
+            ],
+            "value": 36.29268820662768,
+            "calledShare": 1,
+            "error": 0,
+            "netRisk": 23,
+            "weakerCalls": 0.3542032553606238,
+            "strongerFolds": 0,
+            "strategyClass": "value",
+            "line": "triple-barrel"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 20
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 27,
+            "ev": {
+              "total": 27,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "triple-barrel"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "triple-barrel"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 9,
+            "value": 33.01604104230311,
+            "ev": {
+              "total": 33.01604104230311,
+              "uncertainty": 0,
+              "foldBranch": 11.923929393398751,
+              "callBranch": 17.343803068688672,
+              "raiseBranch": 3.748308580215683
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "triple-barrel"
+            ],
+            "raiseTo": 9,
+            "jam": false,
+            "fraction": 0.3333333333333333,
+            "response": {
+              "fold": 0.4416270145703241,
+              "call": 0.48177230746357425,
+              "raise": 0.07660067796610169
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.4416270145703241,
+                "call": 0.48177230746357425,
+                "raise": 0.07660067796610169
+              }
+            ],
+            "calledShare": 1,
+            "weakerCalls": 1,
+            "edge": 6.016041042303108,
+            "standardError": 0,
+            "equityError": 0,
+            "line": "triple-barrel",
+            "breakEven": 0.25,
+            "rejected": null,
+            "utility": 5.903541042303108
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 14,
+            "value": 34.91302888944267,
+            "ev": {
+              "total": 34.91302888944267,
+              "uncertainty": 0,
+              "foldBranch": 13.036037275717701,
+              "callBranch": 18.14112703039164,
+              "raiseBranch": 3.735864583333333
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "triple-barrel"
+            ],
+            "raiseTo": 14,
+            "jam": false,
+            "fraction": 0.5185185185185185,
+            "response": {
+              "fold": 0.4828161953969519,
+              "call": 0.4424665129363815,
+              "raise": 0.07471729166666666
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.4828161953969519,
+                "call": 0.4424665129363815,
+                "raise": 0.07471729166666666
+              }
+            ],
+            "calledShare": 1,
+            "weakerCalls": 1,
+            "edge": 7.913028889442671,
+            "standardError": 0,
+            "equityError": 0,
+            "line": "triple-barrel",
+            "breakEven": 0.34146341463414637,
+            "rejected": null,
+            "utility": 7.900528889442671
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 18,
+            "value": 36.12888131357806,
+            "ev": {
+              "total": 36.12888131357806,
+              "uncertainty": 0,
+              "foldBranch": 13.854605970809375,
+              "callBranch": 18.621422401592216,
+              "raiseBranch": 3.6528529411764703
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "triple-barrel"
+            ],
+            "raiseTo": 18,
+            "jam": false,
+            "fraction": 0.6666666666666666,
+            "response": {
+              "fold": 0.5131335544744213,
+              "call": 0.41380938670204925,
+              "raise": 0.0730570588235294
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5131335544744213,
+                "call": 0.41380938670204925,
+                "raise": 0.0730570588235294
+              }
+            ],
+            "calledShare": 1,
+            "weakerCalls": 1,
+            "edge": 9.128881313578063,
+            "standardError": 0,
+            "equityError": 0,
+            "line": "triple-barrel",
+            "breakEven": 0.4,
+            "rejected": null,
+            "utility": 9.016381313578062
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 20,
+            "value": 36.6620918259995,
+            "ev": {
+              "total": 36.6620918259995,
+              "uncertainty": 0,
+              "foldBranch": 14.248520463472115,
+              "callBranch": 18.8043808863369,
+              "raiseBranch": 3.6091904761904763
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "triple-barrel"
+            ],
+            "raiseTo": 20,
+            "jam": false,
+            "fraction": 0.7407407407407407,
+            "response": {
+              "fold": 0.5277229801285969,
+              "call": 0.4000932103475936,
+              "raise": 0.07218380952380953
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5277229801285969,
+                "call": 0.4000932103475936,
+                "raise": 0.07218380952380953
+              }
+            ],
+            "calledShare": 1,
+            "weakerCalls": 1,
+            "edge": 9.662091825999497,
+            "standardError": 0,
+            "equityError": 0,
+            "line": "triple-barrel",
+            "breakEven": 0.425531914893617,
+            "rejected": null,
+            "utility": 9.499591825999497
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 23,
+            "value": 37.3710101244359,
+            "ev": {
+              "total": 37.3710101244359,
+              "uncertainty": 0,
+              "foldBranch": 14.825335940879594,
+              "callBranch": 22.545674183556308,
+              "raiseBranch": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "triple-barrel"
+            ],
+            "raiseTo": 23,
+            "jam": true,
+            "fraction": 0.8518518518518519,
+            "response": {
+              "fold": 0.5490865163288738,
+              "call": 0.45091348367112616,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5490865163288738,
+                "call": 0.45091348367112616,
+                "raise": 0
+              }
+            ],
+            "calledShare": 1,
+            "weakerCalls": 1,
+            "edge": 10.371010124435898,
+            "standardError": 0,
+            "equityError": 0,
+            "line": "triple-barrel",
+            "breakEven": 0.46,
+            "rejected": null,
+            "utility": 6.353510124435898
+          },
+          {
+            "type": "raise",
+            "strategyClass": "value",
+            "street": "river",
+            "source": "heuristic",
+            "risk": 13,
+            "value": 34.57702607330696,
+            "ev": {
+              "total": 34.57702607330696,
+              "uncertainty": 0,
+              "foldBranch": 12.823126067527307,
+              "callBranch": 17.998280958160603,
+              "raiseBranch": 3.755619047619047
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "value",
+              "triple-barrel"
+            ],
+            "raiseTo": 13,
+            "jam": false,
+            "fraction": 0.48148148148148145,
+            "response": {
+              "fold": 0.47493059509360397,
+              "call": 0.44995702395401505,
+              "raise": 0.07511238095238094
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.47493059509360397,
+                "call": 0.44995702395401505,
+                "raise": 0.07511238095238094
+              }
+            ],
+            "calledShare": 1,
+            "weakerCalls": 1,
+            "edge": 7.5770260733069605,
+            "standardError": 0,
+            "equityError": 0,
+            "line": "triple-barrel",
+            "breakEven": 0.325,
+            "rejected": null,
+            "utility": 8.779526073306961
+          }
+        ]
+      }
+    },
+    "turn/check→raise": {
+      "seed": 548493846,
+      "profile": {
+        "role": "tag",
+        "ability": 0.46,
+        "appetite": 0,
+        "sizing": 0
+      },
+      "view": {
+        "id": "fixed",
+        "version": 10,
+        "finished": false,
+        "seat": 0,
+        "hole": [
+          26,
+          30
+        ],
+        "button": 0,
+        "actor": 0,
+        "smallBlindSeat": 1,
+        "bigBlindSeat": 2,
+        "sb": 1,
+        "bb": 2,
+        "currentBet": 0,
+        "street": "turn",
+        "board": [
+          18,
+          22,
+          44,
+          51
+        ],
+        "players": [
+          {
+            "seat": 0,
+            "stack": 71,
+            "startStack": 80,
+            "streetBet": 0,
+            "contribution": 9,
+            "folded": false,
+            "hole": [
+              26,
+              30
+            ]
+          },
+          {
+            "seat": 1,
+            "stack": 79,
+            "startStack": 80,
+            "streetBet": 0,
+            "contribution": 1,
+            "folded": true
+          },
+          {
+            "seat": 2,
+            "stack": 71,
+            "startStack": 80,
+            "streetBet": 0,
+            "contribution": 9,
+            "folded": false
+          },
+          {
+            "seat": 3,
+            "stack": 80,
+            "startStack": 80,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 4,
+            "stack": 80,
+            "startStack": 80,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          },
+          {
+            "seat": 5,
+            "stack": 80,
+            "startStack": 80,
+            "streetBet": 0,
+            "contribution": 0,
+            "folded": true
+          }
+        ],
+        "pot": 19,
+        "history": [
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "sb",
+            "amount": 1,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "bb",
+            "amount": 2,
+            "streetBet": 2
+          },
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "amount": 5,
+            "streetBet": 5,
+            "raiseTo": 5
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "amount": 0,
+            "streetBet": 1
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "amount": 3,
+            "streetBet": 5
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "raise",
+            "amount": 4,
+            "streetBet": 4,
+            "raiseTo": 4
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "amount": 4,
+            "streetBet": 4
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "amount": 0,
+            "streetBet": 0
+          }
+        ],
+        "legal": {
+          "fold": true,
+          "check": true,
+          "call": false,
+          "callAmount": 0,
+          "minRaiseTo": 2,
+          "maxRaiseTo": 71,
+          "canRaise": true
+        },
+        "reads": [
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.5605263157894737
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.43473684210526314
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.44947368421052625
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.4542105263157895
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.2973684210526316
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.07842105263157895
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.5605263157894737
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.43473684210526314
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.44947368421052625
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.4542105263157895
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.2973684210526316
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.07842105263157895
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.5605263157894737
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.43473684210526314
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.44947368421052625
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.4542105263157895
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.2973684210526316
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.07842105263157895
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.5605263157894737
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.43473684210526314
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.44947368421052625
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.4542105263157895
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.2973684210526316
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.07842105263157895
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.5605263157894737
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.43473684210526314
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.44947368421052625
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.4542105263157895
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.2973684210526316
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.07842105263157895
+            }
+          },
+          {
+            "foldSteal": {
+              "samples": 64,
+              "mean": 0.5605263157894737
+            },
+            "foldFlop": {
+              "samples": 64,
+              "mean": 0.43473684210526314
+            },
+            "foldTurn": {
+              "samples": 64,
+              "mean": 0.44947368421052625
+            },
+            "foldRiver": {
+              "samples": 64,
+              "mean": 0.4542105263157895
+            },
+            "wtsd": {
+              "samples": 64,
+              "mean": 0.2973684210526316
+            },
+            "threeBet": {
+              "samples": 64,
+              "mean": 0.07842105263157895
+            }
+          }
+        ]
+      },
+      "v21": {
+        "action": {
+          "type": "check"
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "risk": 0
+          },
+          {
+            "type": "raise",
+            "raiseTo": 11,
+            "risk": 11,
+            "jam": false,
+            "fold": 0.5740618315789473,
+            "call": 0.37791922105263165,
+            "reraise": 0.04801894736842105,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5740618315789473,
+                "call": 0.37791922105263165,
+                "raise": 0.04801894736842105
+              }
+            ],
+            "value": 10.606923426056227,
+            "calledShare": 0.3099722136461871,
+            "error": 0.051977160417567995,
+            "netRisk": 11,
+            "weakerCalls": 0,
+            "strongerFolds": 0.5703093295924901,
+            "strategyClass": "semi-bluff",
+            "line": "turn-barrel",
+            "edge": 4.202271949262978
+          },
+          {
+            "type": "raise",
+            "raiseTo": 12,
+            "risk": 12,
+            "jam": false,
+            "fold": 0.5830091999999999,
+            "call": 0.36991922105263164,
+            "reraise": 0.047071578947368464,
+            "branches": [
+              {
+                "seat": 2,
+                "fold": 0.5830091999999999,
+                "call": 0.3699192210526317,
+                "raise": 0.04707157894736842
+              }
+            ],
+            "value": 10.391179014041304,
+            "calledShare": 0.2973211657344716,
+            "error": 0.051360770806981135,
+            "netRisk": 12,
+            "weakerCalls": 0,
+            "strongerFolds": 0.5791982112514439,
+            "strategyClass": "semi-bluff",
+            "line": "turn-barrel",
+            "edge": 3.9865275372480555
+          },
+          {
+            "type": "raise",
+            "raiseTo": 71,
+            "risk": 71,
+            "jam": true,
+            "rejected": "range or exposure"
+          }
+        ]
+      },
+      "v22": {
+        "action": {
+          "type": "raise",
+          "raiseTo": 19
+        },
+        "candidates": [
+          {
+            "type": "check",
+            "strategyClass": "control",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 8.114163713080169,
+            "ev": {
+              "total": 8.114163713080169,
+              "uncertainty": 1.0111872597618048
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "control",
+              "turn-barrel"
+            ]
+          },
+          {
+            "type": "fold",
+            "strategyClass": "fold",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 0,
+            "value": 0,
+            "ev": {
+              "total": 0,
+              "uncertainty": 0
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "fold",
+              "turn-barrel"
+            ]
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 6,
+            "value": 13.347967287609709,
+            "ev": {
+              "total": 13.347967287609709,
+              "uncertainty": 0.9683604592027049,
+              "foldBranch": 9.237315861827955,
+              "callBranch": 2.999250482691637,
+              "raiseBranch": 1.1114009430901173
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 6,
+            "jam": false,
+            "fraction": 0.3157894736842105,
+            "response": {
+              "fold": 0.4861745190435766,
+              "call": 0.45022594148273914,
+              "raise": 0.0635995394736842
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.4861745190435766,
+                "call": 0.45022594148273914,
+                "raise": 0.0635995394736842
+              }
+            ],
+            "calledShare": 0.42945520051344843,
+            "weakerCalls": 0.008840577025854592,
+            "edge": 5.23380357452954,
+            "standardError": 0,
+            "equityError": 0.9683604592027049,
+            "line": "turn-barrel",
+            "breakEven": 0.24,
+            "rejected": null,
+            "utility": 4.506575647478486
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 10,
+            "value": 13.748552334082337,
+            "ev": {
+              "total": 13.748552334082337,
+              "uncertainty": 1.1204844724332284,
+              "foldBranch": 10.159355569230765,
+              "callBranch": 2.2750126562937742,
+              "raiseBranch": 1.3141841085577974
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 10,
+            "jam": false,
+            "fraction": 0.5263157894736842,
+            "response": {
+              "fold": 0.534702924696356,
+              "call": 0.4044807595141703,
+              "raise": 0.060816315789473684
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.534702924696356,
+                "call": 0.4044807595141703,
+                "raise": 0.060816315789473684
+              }
+            ],
+            "calledShare": 0.4212416360248148,
+            "weakerCalls": 0.007414487788497561,
+            "edge": 5.634388621002168,
+            "standardError": 0,
+            "equityError": 1.1204844724332284,
+            "line": "turn-barrel",
+            "breakEven": 0.3448275862068966,
+            "rejected": null,
+            "utility": 4.925317974833091
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 13,
+            "value": 14.214167620324236,
+            "ev": {
+              "total": 14.214167620324236,
+              "uncertainty": 1.1907957252280743,
+              "foldBranch": 10.786274152750808,
+              "callBranch": 1.8788986907350873,
+              "raiseBranch": 1.548994776838342
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 13,
+            "jam": false,
+            "fraction": 0.6842105263157895,
+            "response": {
+              "fold": 0.5676986396184636,
+              "call": 0.3736237517969682,
+              "raise": 0.05867760858456821
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5676986396184636,
+                "call": 0.3736237517969682,
+                "raise": 0.05867760858456821
+              }
+            ],
+            "calledShare": 0.42125455331410366,
+            "weakerCalls": 0.00741448778849756,
+            "edge": 6.1000039072440675,
+            "standardError": 0,
+            "equityError": 1.1907957252280743,
+            "line": "turn-barrel",
+            "breakEven": 0.40624999999999994,
+            "rejected": null,
+            "utility": 5.428105807071363
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 14,
+            "value": 14.352005603001475,
+            "ev": {
+              "total": 14.352005603001475,
+              "uncertainty": 1.205032310243538,
+              "foldBranch": 10.987243826186578,
+              "callBranch": 1.7571080862181359,
+              "raiseBranch": 1.6076536905967613
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 14,
+            "jam": false,
+            "fraction": 0.7368421052631579,
+            "response": {
+              "fold": 0.5782759908519252,
+              "call": 0.36376832088896555,
+              "raise": 0.057955688259109316
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.5782759908519252,
+                "call": 0.36376832088896555,
+                "raise": 0.057955688259109316
+              }
+            ],
+            "calledShare": 0.42125812618135383,
+            "weakerCalls": 0.007414487788497561,
+            "edge": 6.237841889921306,
+            "standardError": 0,
+            "equityError": 1.205032310243538,
+            "line": "turn-barrel",
+            "breakEven": 0.42424242424242425,
+            "rejected": null,
+            "utility": 5.583284507010283
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 19,
+            "value": 14.918860484415564,
+            "ev": {
+              "total": 14.918860484415564,
+              "uncertainty": 1.2836911717360748,
+              "foldBranch": 11.951722506422017,
+              "callBranch": 1.0322974560786606,
+              "raiseBranch": 1.934840521914886
+            },
+            "confidence": "high",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 19,
+            "jam": false,
+            "fraction": 1,
+            "response": {
+              "fold": 0.6290380266537904,
+              "call": 0.31667793664896193,
+              "raise": 0.05428403669724771
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6290380266537904,
+                "call": 0.31667793664896193,
+                "raise": 0.05428403669724771
+              }
+            ],
+            "calledShare": 0.41061505622616457,
+            "weakerCalls": 0.005721536906843624,
+            "edge": 6.804696771335395,
+            "standardError": 0,
+            "equityError": 1.2836911717360748,
+            "line": "turn-barrel",
+            "breakEven": 0.5,
+            "rejected": null,
+            "utility": 5.995320920941387
+          },
+          {
+            "type": "raise",
+            "strategyClass": "semi-bluff",
+            "street": "turn",
+            "source": "heuristic",
+            "risk": 71,
+            "value": 11.575857117960009,
+            "ev": {
+              "total": 11.575857117960009,
+              "uncertainty": 3.004138716619118,
+              "foldBranch": 13.09440647701863,
+              "callBranch": -1.5185493590586203,
+              "raiseBranch": 0
+            },
+            "confidence": "low",
+            "reasonCodes": [
+              "semi-bluff",
+              "turn-barrel"
+            ],
+            "raiseTo": 71,
+            "jam": true,
+            "fraction": 3.736842105263158,
+            "response": {
+              "fold": 0.6891792882641384,
+              "call": 0.31082071173586157,
+              "raise": 0
+            },
+            "responses": [
+              {
+                "seat": 2,
+                "fold": 0.6891792882641384,
+                "call": 0.31082071173586157,
+                "raise": 0
+              }
+            ],
+            "calledShare": 0.4106483734710659,
+            "weakerCalls": 0.005721536906843624,
+            "edge": 3.4616934048798402,
+            "standardError": 0,
+            "equityError": 3.004138716619118,
+            "line": "turn-barrel",
+            "breakEven": 0.7888888888888889,
+            "rejected": "jam-risk"
+          }
+        ]
+      }
+    }
+  },
+  "incrementalMs": {
+    "p50": 0.488999999999578,
+    "p95": 2.698599999999715,
+    "p99": 3.6009999999998854,
+    "p100": 7.816700000000083
+  },
+  "baselineCache": {
+    "hits": 7688,
+    "misses": 1201,
+    "size": 128
+  },
+  "stats": {
+    "equitySamples": 563328,
+    "classes": {
+      "control": 7776,
+      "fold": 7776,
+      "semi-bluff": 23009,
+      "value": 12201
+    },
+    "evaluate": 35210,
+    "streets": {
+      "flop": 15803,
+      "turn": 15468,
+      "river": 3939
+    },
+    "cacheHits": 568290,
+    "responseSamples": 363616,
+    "solverMisses": 2592,
+    "heuristicFallbacks": 2592,
+    "enumeratedCombos": 97188
+  }
+}

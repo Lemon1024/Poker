@@ -1,0 +1,18 @@
+{
+  "physicalDevice": null,
+  "authorizedTarget": null,
+  "initialInventory": [],
+  "finalInventory": [
+    {
+      "type": "emulator",
+      "id": "emulator-5654",
+      "model": "Android SDK built for x86_64",
+      "used": false
+    }
+  ],
+  "androidVersion": null,
+  "webView": null,
+  "cpu": null,
+  "temperature": null,
+  "reason": "No designated physical device. Emulator excluded."
+}

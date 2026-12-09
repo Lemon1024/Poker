@@ -7,6 +7,7 @@ param(
     [switch]$ShowWindow,
     [switch]$ResumeScenarioBoot,
     [switch]$ResumeV11Boot,
+    [switch]$ResumeProductV23Boot,
     [switch]$PlayStoreUserImage,
     [ValidatePattern('^RiverNotes_[A-Za-z0-9_]+$')][string]$AvdName,
     [string]$EmulatorDirectory,
@@ -158,11 +159,12 @@ function Get-GuestBootId {
     $id=& $adb -s $serial shell cat /proc/sys/kernel/random/boot_id 2>$null
     if ($LASTEXITCODE -eq 0 -and $id -match '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { return $id }
 }
-$resumeBoot = $ResumeScenarioBoot -or $ResumeV11Boot
+$resumeBoot = $ResumeScenarioBoot -or $ResumeV11Boot -or $ResumeProductV23Boot
 if ($resumeBoot) {
+    if ($ResumeProductV23Boot -and ($name -ne "RiverNotes_ProductV23_1209" -or $Port -ne 5664 -or $ShowWindow)) { throw "Unexpected V2.3 device" }
     if ($ResumeV11Boot -and ($name -ne "RiverNotes_V11_1207" -or $Port -ne 5632 -or $ShowWindow)) { throw "Unexpected v11 device" }
     if ($ResumeScenarioBoot -and ($name -ne "RiverNotes_Scenario_V10" -or $Port -ne 5612 -or $ShowWindow)) { throw "Unexpected scenario device" }
-    $guest = & $adb -s $serial shell getprop ro.boot.qemu.avd_name
+    $guest = if ($ResumeProductV23Boot) { @(& $adb -s $serial emu avd name)[0].Trim() } else { & $adb -s $serial shell getprop ro.boot.qemu.avd_name }
     if ($guest -ne $name) { throw "Not the scenario AVD" }
 } elseif ($devices -match "^$serial\s") {
     if (!$ShowWindow) { throw "$serial is already occupied." }

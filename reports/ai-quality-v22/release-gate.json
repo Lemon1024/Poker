@@ -1,0 +1,170 @@
+{
+  "verdict": "FAIL",
+  "signature": "334c93dd9e875d337cc775fe9f451b7716baa2bbb2a87fa4e9e0d711fa14e242",
+  "default": "V2.1",
+  "eligibleForDiscussion": false,
+  "checks": {
+    "nonnegative": true,
+    "lowerBound": true,
+    "targets": true,
+    "noRegression": true,
+    "noJamInflation": true,
+    "defaultV21": true,
+    "frozen": true,
+    "complete": true,
+    "integrity": true,
+    "supplement": true,
+    "precision": false,
+    "tests": true,
+    "unifiedEV": true,
+    "worker": true,
+    "assets": true
+  },
+  "failed": [
+    "precision"
+  ],
+  "precision": {
+    "replicates": 10000,
+    "primaryNegative": [
+      "target/riverValue"
+    ],
+    "pooledNegative": [
+      "target/riverValue"
+    ],
+    "pooled": {
+      "pairs": 960000,
+      "blocks": 19200,
+      "baselineBB100": -3.2994270833333332,
+      "candidateBB100": 5.87390625,
+      "deltaBB100": 9.173333333333334,
+      "sdDeltaBB": 7.361073098933624,
+      "ci95": [
+        7.710677083333334,
+        10.676458333333333
+      ]
+    },
+    "targets": {
+      "target/turnValue": {
+        "primary": {
+          "pairs": 70593,
+          "blocks": 15468,
+          "baselineBB100": 427.1839984134404,
+          "candidateBB100": 459.69359568229146,
+          "deltaBB100": 32.50959726885102,
+          "sdDeltaBB": 16.111078216083936,
+          "ci95": [
+            20.94784509681449,
+            44.06858202038925
+          ]
+        },
+        "pooled": {
+          "pairs": 84951,
+          "blocks": 18561,
+          "baselineBB100": 425.305175924945,
+          "candidateBB100": 458.22474132146766,
+          "deltaBB100": 32.9195653965227,
+          "sdDeltaBB": 16.00050309278914,
+          "ci95": [
+            22.43163166929245,
+            43.89091122592767
+          ]
+        }
+      },
+      "target/turnBarrel": {
+        "primary": {
+          "pairs": 24794,
+          "blocks": 11982,
+          "baselineBB100": 693.4177623618617,
+          "candidateBB100": 734.3308865047995,
+          "deltaBB100": 40.91312414293781,
+          "sdDeltaBB": 19.15997435116694,
+          "ci95": [
+            16.392752635587446,
+            65.07102158735253
+          ]
+        },
+        "pooled": {
+          "pairs": 29759,
+          "blocks": 14378,
+          "baselineBB100": 702.1690917033502,
+          "candidateBB100": 738.2237306361101,
+          "deltaBB100": 36.054638932759836,
+          "sdDeltaBB": 18.934730949819954,
+          "ci95": [
+            14.556304267658989,
+            57.535001837805325
+          ]
+        }
+      },
+      "target/riverValue": {
+        "primary": {
+          "pairs": 56266,
+          "blocks": 15032,
+          "baselineBB100": 474.08648206732306,
+          "candidateBB100": 460.2139835780045,
+          "deltaBB100": -13.872498489318593,
+          "sdDeltaBB": 16.26716071619352,
+          "ci95": [
+            -27.743119920148295,
+            -0.07208410984915081
+          ]
+        },
+        "pooled": {
+          "pairs": 67790,
+          "blocks": 18016,
+          "baselineBB100": 476.1321728868565,
+          "candidateBB100": 462.5106947927423,
+          "deltaBB100": -13.621478094114176,
+          "sdDeltaBB": 16.259130697931678,
+          "ci95": [
+            -26.221986160905296,
+            -1.2613844028110004
+          ]
+        }
+      },
+      "target/riverCatch": {
+        "primary": {
+          "pairs": 6111,
+          "blocks": 4932,
+          "baselineBB100": -1198.5354279168712,
+          "candidateBB100": -716.0693830796923,
+          "deltaBB100": 482.46604483717886,
+          "sdDeltaBB": 15.006669950067218,
+          "ci95": [
+            443.9344794031787,
+            521.9754098360655
+          ]
+        },
+        "pooled": {
+          "pairs": 7303,
+          "blocks": 5899,
+          "baselineBB100": -1189.004518690949,
+          "candidateBB100": -710.0985896207038,
+          "deltaBB100": 478.9059290702451,
+          "sdDeltaBB": 14.925599727666878,
+          "ci95": [
+            444.4588508257131,
+            514.3780957622455
+          ]
+        }
+      }
+    }
+  },
+  "deltaBB100": 9.38375,
+  "ci95": [
+    7.751375,
+    10.97725
+  ],
+  "negative": [
+    "risk/11"
+  ],
+  "protectedNegative": [],
+  "targets": {
+    "target/turnValue": "positive",
+    "target/turnBarrel": "positive",
+    "target/riverValue": "uncertain",
+    "target/riverCatch": "positive"
+  },
+  "jamDeltaPP": -0.5308750000000001,
+  "allinDeltaPP": -0.7195
+}

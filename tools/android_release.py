@@ -28,7 +28,8 @@ ASSETS += (catalog,) + tuple("data/training/" + f for f in chunks)
 ASSETS += tuple("battle/" + name for name in (
     "index.html", "style.css", "chips.css", "config.js", "engine.js", "bots.js", "session.js", "store.js", "review.js", "river.js",
     "preflop-policy.js", "showdown-policy.js", "response-model.js", "stable-bots.js", "value-bots.js", "value-release.js", "river-policy.js", "opponent-model.js", "bluff-policy.js", "board-texture.js",
-    "table-layout.js", "table-view.js", "action-panel.js", "motion.js", "chips.js", "appearance.js", "ui.js"))
+    "postflop-policy.js", "strategy-evaluator.js",
+    "table-layout.js", "table-view.js", "action-panel.js", "motion.js", "audio.js", "chips.js", "appearance.js", "ui.js"))
 ASSETS += tuple(f"battle/assets/avatars/avatar-{i:02}.webp" for i in range(1, 13))
 ASSETS += ("battle/assets/avatars/hero.webp",)
 ASSETS += tuple(f"assets/profile/avatars/{name}.webp" for name in

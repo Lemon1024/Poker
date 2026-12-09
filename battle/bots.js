@@ -653,7 +653,7 @@ function createBattleBots() {
     } catch { /* An unavailable digest or invalid record is a model miss. */ }
     return decide(v,profile,seed,options);
   }
-  return {roster,decide,decideWorker,cacheStats,context,layers,terminal};
+  return {roster,decide,decideWorker,cacheStats,context,layers,terminal,distribution};
 }
 const BattleBots = createBattleBots();
 if (typeof module!=="undefined" && module.exports) module.exports=BattleBots;

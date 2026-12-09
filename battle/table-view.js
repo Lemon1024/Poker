@@ -136,7 +136,7 @@ const BattleTableView = (() => {
     let info;
     details.addEventListener("click",() => { if (info) onDetails(info); });
 
-    function update({profile,portrait,stack,streetBet,folded,allIn,acting,positions,shown,cardsDealt}) {
+    function update({profile,portrait,stack,streetBet,folded,allIn,acting,positions,shown,cardsDealt,settled}) {
       const displayName = id === 0 ? ((typeof PokerProfile !== "undefined" && PokerProfile.read().name) || "你") : profile?.name || "玩家 " + (id + 1);
       const stateText = acting ? (id === 0 ? "轮到你" : "思考中") : folded ? "已弃牌" : allIn ? "ALL-IN" : "";
       const src = id===0 && typeof PokerProfile!=="undefined" ?
@@ -150,7 +150,7 @@ const BattleTableView = (() => {
       label(fallback,Array.from(displayName)[0]);
       label(name,displayName);
       foldedLabel.hidden=!folded;
-      name.hidden=folded;
+      name.hidden=folded && !settled;
       name.title = displayName;
       details.title = displayName + " · " + "剩余 " + amountText.format(stack);
       bet.title = displayName + " · 本街下注 " + amountText.format(streetBet);
@@ -267,8 +267,10 @@ const BattleTableView = (() => {
       }
 
       const live = Boolean(view && !view.finished);
-      const settlement = record?.id === view?.id && view?.finished ? record : null;
-      const shown = new Map((frame?.shown ?? settlement?.shown ?? []).map(player => [player.seat,player.hole]));
+      const settlement = record && (view ? view.finished && record.id===view.id :
+        record.sessionId===session.id && record.number===session.number) ? record : null;
+      const paid=!frame && session.mode==="training" && settlement?.reveal?.handId===settlement?.id && settlement?.reveal;
+      const shown = new Map((frame?.shown ?? paid?.players ?? settlement?.shown ?? []).map(player => [player.seat,player.hole]));
 
 
       const streetBets = frame?.streetBets ?? seats.map((_,i) => view?.players[i]?.streetBet ?? 0);
@@ -281,7 +283,7 @@ const BattleTableView = (() => {
       const displayPot = settled ? settledAmount : total;
       const displayLabel = settled ? "本手分池" : "总底池";
       potInfo = {kind:"pot",pot:displayPot,collected,streetBets:streetBets.slice(),record:settlement};
-      paintCards(board,frame?.board ?? view?.board ?? [],5);
+      paintCards(board,frame?.board ?? view?.board ?? settlement?.board ?? [],5);
       label(potLabel,displayLabel);
       label(potAmount,visibleAmount(displayPot));
       pot.setAttribute("aria-label",displayLabel + " " + amountText.format(displayPot));
@@ -292,14 +294,15 @@ const BattleTableView = (() => {
       seats.forEach((anchor,seatId) => {
         const player = view?.players[seatId];
         const stack = frame?.stacks?.[seatId] ?? player?.stack ?? session.stacks[seatId];
-        const folded = frame?.folded?.[seatId] ?? Boolean(player?.folded);
+        const folded = frame?.folded?.[seatId] ?? player?.folded ??
+          Boolean(settlement?.history.some(a=>a.seat===seatId && a.type==="fold"));
         const positions = [];
         if (seatId === (view?.button ?? session.button)) positions.push("D");
 
         anchor.update({profile:session.roster?.[seatId],portrait:portraits[seatId],stack,streetBet:streetBets[seatId],folded,
           allIn:Boolean((live || frame) && !folded && stack === 0),acting:acting === seatId,positions,
-          shown:folded ? [] : seatId === 0 ? (frame?.dealing ? [] : view?.hole) : shown.get(seatId),
-          cardsDealt:dealt});
+          shown:paid ? shown.get(seatId) : folded ? [] : seatId === 0 ? (frame?.dealing ? [] : view?.hole ?? settlement?.hole) : shown.get(seatId),
+          cardsDealt:dealt,settled});
       });
     }
 

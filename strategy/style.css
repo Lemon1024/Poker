@@ -79,6 +79,13 @@
 #gto-picker-slots {display:flex;gap:4px;margin:8px 0}
 #gto-picker-slots .card {width:38px;min-height:44px}
 #gto-picker-slots [aria-pressed=true] {outline:2px solid #558a65}
+#gto-edit-pocket {align-self:flex-end;min-height:44px}
+#gto-pocket .card {width:38px;min-height:44px}
+#gto-picker {max-height:calc(100dvh - 24px);overflow:auto}
+#gto-picker [hidden] {display:none}
+#gto-picker .dialog-actions {flex-wrap:wrap}
+#gto-picker .deck {min-width:0}
+#gto-picker .deck button {min-width:0}
 @media(max-width:720px) {
   .model-layout,.policy-layout {grid-template-columns:1fr}
   .strategy-results .section-head {display:block}

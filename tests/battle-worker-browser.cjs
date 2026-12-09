@@ -6,6 +6,27 @@ const origin="https://appassets.androidplatform.net";
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.POKER_BROWSER,headless:true});
   try{
+    const quality=process.env.POKER_AI_QUALITY||"";
+    if(!quality||quality==="v22"){
+      const home=await browser.newPage(),errors=[];
+      home.on("pageerror",e=>errors.push(e.message));
+      await home.route("**/*",route=>{
+        const u=new URL(route.request().url()),f=path.join(root,u.pathname);
+        if(u.origin!==origin||!f.startsWith(root+path.sep)||!fs.existsSync(f))return route.abort();
+        return route.fulfill({path:f});
+      });
+      const query=quality?"?aiQuality=v22":"";
+      await home.goto(origin+"/index.html"+query);
+      await home.waitForFunction(()=>!document.querySelector("#home-setup").hidden);
+      const links=await home.locator('a[href^="battle/index.html"]').evaluateAll(nodes=>nodes.map(n=>n.search));
+      assert.ok(links.length>=3&&links.every(x=>x===query));
+      await home.locator("#play summary").click();
+      await home.locator("#home-start").click();
+      await home.waitForURL(origin+"/battle/index.html"+query+"#table");
+      assert.equal(await home.evaluate(()=>BattleV22Enabled),quality==="v22");
+      assert.deepEqual(errors,[]);
+      await home.close();
+    }
     const page=await browser.newPage();
     await page.route("**/*",route=>{
       const url=new URL(route.request().url());
@@ -36,7 +57,8 @@ const origin="https://appassets.androidplatform.net";
           tests.push(item);
           const receive=({data:r})=>{
             if(r.id!==data.id)return;
-            item.matches=JSON.stringify(r.choice.action)===JSON.stringify(expected.action)&&r.choice.rngState===expected.rngState;
+            item.matches=JSON.stringify(r.choice.action)===JSON.stringify(expected.action)&&r.choice.rngState===expected.rngState&&
+              JSON.stringify(r.choice.basis)===JSON.stringify(expected.basis);
             this.removeEventListener("message",receive);
           };
           this.addEventListener("message",receive);
@@ -58,7 +80,8 @@ const origin="https://appassets.androidplatform.net";
           const actual=await db.decide(v,profile,1972);
           const expected=decide(v,profile,1972);
           multi.push({n,match:JSON.stringify(actual.action)===JSON.stringify(expected.action)&&
-            actual.rngState===expected.rngState,fallback:actual.basis.strategyClass==="fallback"});
+            actual.rngState===expected.rngState&&JSON.stringify(actual.basis)===JSON.stringify(expected.basis),
+            fallback:actual.basis.strategyClass==="fallback"});
         }
         let switched=0;
         if(BattleValueEnabled){
@@ -94,7 +117,7 @@ const origin="https://appassets.androidplatform.net";
       };
       try{
         const d=await db.decide(v,profile,713);late();
-        return {safe:v.legal[d.action.type],fallback:d.basis.budgetFallback,stopped,
+        return {safe:v.legal[d.action.type]&&d.rngState===BattleBots.decide(v,profile,713).rngState,fallback:d.basis.budgetFallback,stopped,
           unchanged:(await db.read()).version===prior.version};
       }finally{window.setTimeout=timer;db.close();}
     });

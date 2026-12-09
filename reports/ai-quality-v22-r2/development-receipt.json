@@ -1,0 +1,10 @@
+{
+  "stage": "development",
+  "signature": "e377df8fbd8c8823d561fde6e23d3f40ef1657e772e323c15994763964f2e102",
+  "seed": 315420312,
+  "pairs": 80000,
+  "seconds": 230.089,
+  "deltaBB100": 0.009375,
+  "blocksHash": "53daf820f90499612417b074291b7ae1e871dc931135dfb272582ab6aab4b7ce",
+  "filesHash": "e29b1971c38933e5d04adaba46c684f3e0d72597856aba546a352132ac9b24ae"
+}

@@ -1,0 +1,25 @@
+{
+  "battle": {
+    "exit": 0,
+    "tests": 176,
+    "pass": 176,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "sha256": "bfa001e0b68f14d650d007a5a227a5482efd9eb5945388015bb32aa91dd91dca"
+  },
+  "all": {
+    "exit": 0,
+    "tests": 296,
+    "pass": 296,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "sha256": "c8230ebb64e68b26f522c5f3c23cafd1ef738c8f8529cb33b2611cf88645645c"
+  },
+  "sessions": 0,
+  "worker": 0,
+  "browser": 0
+}

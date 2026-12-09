@@ -1,0 +1,44 @@
+{
+  "signature": "54b099263fd9bac426800459f697f2fd0cbbe5b5bc2b8695db4f8835405be586",
+  "blocksHash": "09d76df2ba7d955aa0fe41cc51f9673366925795d2463a0a0034e82f7a4b15ee",
+  "blocks": 16000,
+  "pairs": 800000,
+  "cells": {
+    "0": 100000,
+    "1": 100000,
+    "2": 100000,
+    "3": 100000,
+    "4": 100000,
+    "5": 100000,
+    "6": 100000,
+    "7": 100000
+  },
+  "opportunities": 55948,
+  "missing": 13543,
+  "base": -16496,
+  "candidate": 135395,
+  "conditional": 33719,
+  "shadow": 29165,
+  "route": 4554,
+  "calls": 97,
+  "old": 639,
+  "counts": {
+    "baseline": {
+      "-": 41974,
+      "fold": 9399,
+      "weaker": 2755,
+      "stronger": 693,
+      "raised": 796,
+      "split": 331
+    },
+    "shadow": {
+      "-": 42824,
+      "fold": 8576,
+      "raised": 796,
+      "weaker": 2982,
+      "stronger": 529,
+      "split": 241
+    }
+  },
+  "verdict": "PASS"
+}

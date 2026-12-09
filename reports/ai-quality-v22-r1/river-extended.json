@@ -1,0 +1,7435 @@
+{
+  "stage": "extended",
+  "signature": "54b099263fd9bac426800459f697f2fd0cbbe5b5bc2b8695db4f8835405be586",
+  "seed": 970294247,
+  "pairs": 800000,
+  "deltaBB100": 9.4931875,
+  "seconds": 2570.45,
+  "blocksHash": "09d76df2ba7d955aa0fe41cc51f9673366925795d2463a0a0034e82f7a4b15ee",
+  "unit": "BB per hand or hypothetical flat call",
+  "seedBootstrap": 1989322665,
+  "payments": {
+    "baseline": {
+      "-": 41974,
+      "fold": 9399,
+      "weaker": 2755,
+      "stronger": 693,
+      "raised": 796,
+      "split": 331
+    },
+    "shadow": {
+      "-": 42824,
+      "fold": 8576,
+      "raised": 796,
+      "weaker": 2982,
+      "stronger": 529,
+      "split": 241
+    }
+  },
+  "firstChanges": {
+    "same": 33531,
+    "flop/call-raise": 356,
+    "turn/raise-raise": 2673,
+    "turn/check-raise": 7354,
+    "flop/raise-check": 2050,
+    "flop/check-raise": 4998,
+    "flop/raise-raise": 1884,
+    "flop/call-fold": 1641,
+    "turn/call-fold": 421,
+    "turn/raise-check": 493,
+    "opponent": 226,
+    "turn/call-raise": 70,
+    "flop/raise-call": 170,
+    "turn/raise-call": 73,
+    "flop/raise-fold": 6,
+    "preflop/raise-fold": 1,
+    "preflop/raise-call": 1
+  },
+  "groups": {
+    "all": {
+      "n": 800000,
+      "blocks": 16000,
+      "meanBB": 0.094931875,
+      "sdBB": 6.878660472546334,
+      "modelBB": null,
+      "ci95BB": [
+        0.07941,
+        0.10908312499999999
+      ],
+      "replicates": 1000,
+      "contributionBB100": 9.4931875
+    },
+    "candidateReached": {
+      "n": 48531,
+      "blocks": 14627,
+      "meanBB": 0.38094207825925697,
+      "sdBB": 13.796988224169247,
+      "modelBB": null,
+      "ci95BB": [
+        0.25868857894845915,
+        0.50462769949137
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.3109375
+    },
+    "candidateOnly": {
+      "n": 6126,
+      "blocks": 5015,
+      "meanBB": -0.5328109696376102,
+      "sdBB": 25.70236677736866,
+      "modelBB": null,
+      "ci95BB": [
+        -1.208185053380783,
+        0.050926685255043465
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.408
+    },
+    "early/turn/check-raise": {
+      "n": 8813,
+      "blocks": 6599,
+      "meanBB": 2.2366390559400884,
+      "sdBB": 13.593090131557739,
+      "modelBB": null,
+      "ci95BB": [
+        1.9585093025910285,
+        2.525687246507436
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.4639375
+    },
+    "early/turn/check-raise/control": {
+      "n": 8813,
+      "blocks": 6599,
+      "meanBB": 2.2366390559400884,
+      "sdBB": 13.593090131557739,
+      "modelBB": null,
+      "ci95BB": [
+        1.9585093025910285,
+        2.525687246507436
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.4639375
+    },
+    "opportunity": {
+      "n": 55948,
+      "blocks": 15004,
+      "meanBB": 0.3013423178665904,
+      "sdBB": 15.149118636758017,
+      "modelBB": null,
+      "ci95BB": [
+        0.17432926174015834,
+        0.42728576550735026
+      ],
+      "replicates": 10000,
+      "contributionBB100": 30.13423178665904
+    },
+    "shadow": {
+      "n": 55948,
+      "blocks": 15004,
+      "meanBB": 0.26064381211124615,
+      "sdBB": 7.554945167409347,
+      "modelBB": null,
+      "ci95BB": [
+        0.19757585430299163,
+        0.32313917296576256
+      ],
+      "replicates": 10000,
+      "contributionBB100": 26.064381211124616
+    },
+    "route": {
+      "n": 55948,
+      "blocks": 15004,
+      "meanBB": 0.04069850575534425,
+      "sdBB": 13.559307316571186,
+      "modelBB": null,
+      "ci95BB": [
+        -0.06977260220474676,
+        0.15527361225439318
+      ],
+      "replicates": 10000,
+      "contributionBB100": 4.069850575534425
+    },
+    "reached/true": {
+      "n": 42405,
+      "blocks": 14193,
+      "meanBB": 0.5129465864874425,
+      "sdBB": 11.058837284915482,
+      "modelBB": null,
+      "ci95BB": [
+        0.40569205666043934,
+        0.6086326357466063
+      ],
+      "replicates": 1000,
+      "contributionBB100": 38.87806534639308
+    },
+    "first/same": {
+      "n": 33531,
+      "blocks": 13241,
+      "meanBB": 0.18958575646416748,
+      "sdBB": 6.593194584787467,
+      "modelBB": null,
+      "ci95BB": [
+        0.11823454561595596,
+        0.25699794746705534
+      ],
+      "replicates": 1000,
+      "contributionBB100": 11.362336455279904
+    },
+    "shadow/check-check": {
+      "n": 40307,
+      "blocks": 13969,
+      "meanBB": 0.22027191306720917,
+      "sdBB": 3.989900556548316,
+      "modelBB": null,
+      "ci95BB": [
+        0.18172271503051568,
+        0.25665583207205417
+      ],
+      "replicates": 1000,
+      "contributionBB100": 15.869199971402017
+    },
+    "strength/mid/check-check": {
+      "n": 18566,
+      "blocks": 10550,
+      "meanBB": 0.3464935904341269,
+      "sdBB": 4.7417668266633815,
+      "modelBB": null,
+      "ci95BB": [
+        0.2792267154226715,
+        0.41301410582067777
+      ],
+      "replicates": 1000,
+      "contributionBB100": 11.498176878530064
+    },
+    "players/4/check-check": {
+      "n": 7637,
+      "blocks": 5763,
+      "meanBB": 0.09768233599580987,
+      "sdBB": 2.2110705607910024,
+      "modelBB": null,
+      "ci95BB": [
+        0.051440599921063014,
+        0.15060558188520273
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.333380996639737
+    },
+    "price/check/check-check": {
+      "n": 40307,
+      "blocks": 13969,
+      "meanBB": 0.22027191306720917,
+      "sdBB": 3.989900556548316,
+      "modelBB": null,
+      "ci95BB": [
+        0.18172271503051568,
+        0.25665583207205417
+      ],
+      "replicates": 1000,
+      "contributionBB100": 15.869199971402017
+    },
+    "early/flop/raise-raise": {
+      "n": 9412,
+      "blocks": 6338,
+      "meanBB": 0.33956651083722905,
+      "sdBB": 25.75625520786207,
+      "modelBB": null,
+      "ci95BB": [
+        -0.1816030293467971,
+        0.8450859178541492
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.3995
+    },
+    "early/flop/raise-raise/value": {
+      "n": 8859,
+      "blocks": 6032,
+      "meanBB": 0.3090642284682244,
+      "sdBB": 25.580363986687203,
+      "modelBB": null,
+      "ci95BB": [
+        -0.24634643706808657,
+        0.7982960956894607
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.34225
+    },
+    "players/6/check-check": {
+      "n": 1353,
+      "blocks": 1218,
+      "meanBB": 0.04138950480413895,
+      "sdBB": 1.858767444045547,
+      "modelBB": null,
+      "ci95BB": [
+        -0.056327724945135334,
+        0.14962962962962964
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.10009294344748695
+    },
+    "early/flop/raise-check": {
+      "n": 6312,
+      "blocks": 5044,
+      "meanBB": -1.0871356147021547,
+      "sdBB": 19.43361209202804,
+      "modelBB": null,
+      "ci95BB": [
+        -1.554254803810754,
+        -0.6069510268562401
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.85775
+    },
+    "early/flop/raise-check/pure-bluff": {
+      "n": 590,
+      "blocks": 577,
+      "meanBB": -2.41864406779661,
+      "sdBB": 8.803465797223073,
+      "modelBB": null,
+      "ci95BB": [
+        -3.083617747440273,
+        -1.6390784982935154
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.178375
+    },
+    "early/turn/raise-raise": {
+      "n": 7839,
+      "blocks": 5970,
+      "meanBB": -0.20685036356678146,
+      "sdBB": 17.799910125519887,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6185350318471338,
+        0.17167218121659455
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2026875
+    },
+    "early/turn/raise-raise/value": {
+      "n": 7032,
+      "blocks": 5485,
+      "meanBB": -0.37869738339021614,
+      "sdBB": 18.065262891781355,
+      "modelBB": null,
+      "ci95BB": [
+        -0.7922804532577904,
+        0.04004267425320057
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.332875
+    },
+    "early/flop/fold-call": {
+      "n": 1721,
+      "blocks": 1518,
+      "meanBB": -2.5040674026728644,
+      "sdBB": 22.556666001894776,
+      "modelBB": null,
+      "ci95BB": [
+        -3.5471204188481678,
+        -1.4341575618171363
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.5386875
+    },
+    "early/flop/fold-call/fold": {
+      "n": 1721,
+      "blocks": 1518,
+      "meanBB": -2.5040674026728644,
+      "sdBB": 22.556666001894776,
+      "modelBB": null,
+      "ci95BB": [
+        -3.5471204188481678,
+        -1.4341575618171363
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.5386875
+    },
+    "early/flop/fold-call/made/multi": {
+      "n": 929,
+      "blocks": 871,
+      "meanBB": -2.683530678148547,
+      "sdBB": 23.6777817162765,
+      "modelBB": null,
+      "ci95BB": [
+        -4.251895991332611,
+        -1.2481203007518797
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.311625
+    },
+    "early/flop/fold-call/made/multi/mid": {
+      "n": 766,
+      "blocks": 722,
+      "meanBB": -2.2989556135770237,
+      "sdBB": 22.59553542472613,
+      "modelBB": null,
+      "ci95BB": [
+        -4.036089238845144,
+        -0.6402597402597402
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.220125
+    },
+    "strength/low/check-check": {
+      "n": 18430,
+      "blocks": 10160,
+      "meanBB": 0.0665491047205643,
+      "sdBB": 1.594298872155932,
+      "modelBB": null,
+      "ci95BB": [
+        0.0442411194833154,
+        0.09020352781546812
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.1922141988989776
+    },
+    "players/2/check-check": {
+      "n": 16313,
+      "blocks": 9770,
+      "meanBB": 0.3550849016122111,
+      "sdBB": 4.958384445183884,
+      "modelBB": null,
+      "ci95BB": [
+        0.27545148454239365,
+        0.4326846338019522
+      ],
+      "replicates": 1000,
+      "contributionBB100": 10.353363837849432
+    },
+    "reached/false": {
+      "n": 13543,
+      "blocks": 8730,
+      "meanBB": -0.3612198183563465,
+      "sdBB": 23.76135149542488,
+      "modelBB": null,
+      "ci95BB": [
+        -0.7491561491047842,
+        0.07600590623846439
+      ],
+      "replicates": 1000,
+      "contributionBB100": -8.743833559734039
+    },
+    "first/flop/call-raise": {
+      "n": 356,
+      "blocks": 349,
+      "meanBB": -1.824438202247191,
+      "sdBB": 35.01137752247864,
+      "modelBB": null,
+      "ci95BB": [
+        -5.64245810055866,
+        1.6036414565826331
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.1608994065918352
+    },
+    "missed/flop/call-raise": {
+      "n": 334,
+      "blocks": 329,
+      "meanBB": -3.0479041916167664,
+      "sdBB": 34.82794404332658,
+      "modelBB": null,
+      "ci95BB": [
+        -6.696107784431137,
+        0.7477477477477477
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.8195467219561021
+    },
+    "early/flop/call-raise": {
+      "n": 1014,
+      "blocks": 992,
+      "meanBB": -1.888560157790927,
+      "sdBB": 34.51174610545823,
+      "modelBB": null,
+      "ci95BB": [
+        -4.148873653281097,
+        0.41208251473477403
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.239375
+    },
+    "earlyOpportunity/flop/call-raise": {
+      "n": 367,
+      "blocks": 360,
+      "meanBB": -2.196185286103542,
+      "sdBB": 35.18199655481567,
+      "modelBB": null,
+      "ci95BB": [
+        -5.946428571428571,
+        1.6097560975609755
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.4406234360477586
+    },
+    "early/flop/call-raise/defend": {
+      "n": 1014,
+      "blocks": 992,
+      "meanBB": -1.888560157790927,
+      "sdBB": 34.51174610545823,
+      "modelBB": null,
+      "ci95BB": [
+        -4.148873653281097,
+        0.41208251473477403
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.239375
+    },
+    "earlyOpportunity/flop/call-raise/defend": {
+      "n": 367,
+      "blocks": 360,
+      "meanBB": -2.196185286103542,
+      "sdBB": 35.18199655481567,
+      "modelBB": null,
+      "ci95BB": [
+        -5.946428571428571,
+        1.6097560975609755
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.4406234360477586
+    },
+    "players/5/check-check": {
+      "n": 4086,
+      "blocks": 3344,
+      "meanBB": 0.11625061184532551,
+      "sdBB": 2.3197455311089605,
+      "modelBB": null,
+      "ci95BB": [
+        0.05149903288201161,
+        0.19693310794494084
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.8490026453135054
+    },
+    "first/turn/raise-raise": {
+      "n": 2673,
+      "blocks": 2376,
+      "meanBB": -1.3849607182940515,
+      "sdBB": 24.079434999663555,
+      "modelBB": null,
+      "ci95BB": [
+        -2.331657355679702,
+        -0.38600074266617157
+      ],
+      "replicates": 1000,
+      "contributionBB100": -6.616858511474941
+    },
+    "shadow/larger": {
+      "n": 1438,
+      "blocks": 1328,
+      "meanBB": -0.3949930458970793,
+      "sdBB": 10.223482049292176,
+      "modelBB": null,
+      "ci95BB": [
+        -0.9285714285714286,
+        0.11333794056668971
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.015228426395939
+    },
+    "strength/top/larger": {
+      "n": 1302,
+      "blocks": 1211,
+      "meanBB": -0.5142089093701997,
+      "sdBB": 10.13206366788154,
+      "modelBB": null,
+      "ci95BB": [
+        -1.0851880276285495,
+        0.041053446940356314
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.1966468863945092
+    },
+    "players/2/larger": {
+      "n": 865,
+      "blocks": 810,
+      "meanBB": -0.7300578034682081,
+      "sdBB": 11.04636789315448,
+      "modelBB": null,
+      "ci95BB": [
+        -1.4748571428571429,
+        0.0132641291810842
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.1287266747694287
+    },
+    "price/small/larger": {
+      "n": 405,
+      "blocks": 355,
+      "meanBB": -0.02345679012345679,
+      "sdBB": 8.645311091141167,
+      "modelBB": null,
+      "ci95BB": [
+        -0.821078431372549,
+        0.8417874396135265
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.016980052906270107
+    },
+    "earlyOpportunity/turn/raise-raise": {
+      "n": 2681,
+      "blocks": 2384,
+      "meanBB": -1.392390898918314,
+      "sdBB": 24.327067910554963,
+      "modelBB": null,
+      "ci95BB": [
+        -2.3114018691588787,
+        -0.44872754491017963
+      ],
+      "replicates": 1000,
+      "contributionBB100": -6.672267105169086
+    },
+    "earlyOpportunity/turn/raise-raise/value": {
+      "n": 2383,
+      "blocks": 2143,
+      "meanBB": -1.8667645824590853,
+      "sdBB": 24.624266731656384,
+      "modelBB": null,
+      "ci95BB": [
+        -2.866865163760102,
+        -0.8798824023519529
+      ],
+      "replicates": 1000,
+      "contributionBB100": -7.951133195109745
+    },
+    "first/turn/check-raise": {
+      "n": 7354,
+      "blocks": 5744,
+      "meanBB": 2.4677726407397333,
+      "sdBB": 11.562732015989255,
+      "modelBB": null,
+      "ci95BB": [
+        2.2136693603615942,
+        2.746866154468257
+      ],
+      "replicates": 1000,
+      "contributionBB100": 32.43726317294631
+    },
+    "missed/turn/check-raise": {
+      "n": 4085,
+      "blocks": 3528,
+      "meanBB": 3.2960832313341495,
+      "sdBB": 9.979412418393245,
+      "modelBB": null,
+      "ci95BB": [
+        2.989067055393586,
+        3.6052952659834068
+      ],
+      "replicates": 1000,
+      "contributionBB100": 24.066097090155143
+    },
+    "earlyOpportunity/turn/check-raise": {
+      "n": 7359,
+      "blocks": 5746,
+      "meanBB": 2.465416496806631,
+      "sdBB": 11.559617431569025,
+      "modelBB": null,
+      "ci95BB": [
+        2.20393572109492,
+        2.717531594514654
+      ],
+      "replicates": 1000,
+      "contributionBB100": 32.428326302995636
+    },
+    "earlyOpportunity/turn/check-raise/control": {
+      "n": 7359,
+      "blocks": 5746,
+      "meanBB": 2.465416496806631,
+      "sdBB": 11.559617431569025,
+      "modelBB": null,
+      "ci95BB": [
+        2.20393572109492,
+        2.717531594514654
+      ],
+      "replicates": 1000,
+      "contributionBB100": 32.428326302995636
+    },
+    "shadow/raise-check": {
+      "n": 2517,
+      "blocks": 2290,
+      "meanBB": -0.8937226857369884,
+      "sdBB": 18.842475407933613,
+      "modelBB": null,
+      "ci95BB": [
+        -1.5938375350140055,
+        -0.151671974522293
+      ],
+      "replicates": 1000,
+      "contributionBB100": -4.020697790805748
+    },
+    "strength/high/raise-check": {
+      "n": 1095,
+      "blocks": 1061,
+      "meanBB": -1.1684931506849314,
+      "sdBB": 14.334240179081956,
+      "modelBB": null,
+      "ci95BB": [
+        -2.026965265082267,
+        -0.3234217749313815
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.2869450203760633
+    },
+    "players/6/raise-check": {
+      "n": 131,
+      "blocks": 131,
+      "meanBB": -0.19083969465648856,
+      "sdBB": 14.928349130129146,
+      "modelBB": null,
+      "ci95BB": [
+        -2.465648854961832,
+        2.8206106870229006
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.04468434975334239
+    },
+    "price/small/raise-check": {
+      "n": 880,
+      "blocks": 815,
+      "meanBB": -2.519318181818182,
+      "sdBB": 17.518417793623172,
+      "modelBB": null,
+      "ci95BB": [
+        -3.6649659863945576,
+        -1.3570621468926556
+      ],
+      "replicates": 1000,
+      "contributionBB100": -3.962608136126403
+    },
+    "early/flop/call-fold": {
+      "n": 8559,
+      "blocks": 5137,
+      "meanBB": 3.9454959691552753,
+      "sdBB": 32.49394720250177,
+      "modelBB": null,
+      "ci95BB": [
+        3.244792279628104,
+        4.663286713286713
+      ],
+      "replicates": 1000,
+      "contributionBB100": 4.2211875
+    },
+    "early/flop/call-fold/defend": {
+      "n": 8559,
+      "blocks": 5137,
+      "meanBB": 3.9454959691552753,
+      "sdBB": 32.49394720250177,
+      "modelBB": null,
+      "ci95BB": [
+        3.244792279628104,
+        4.663286713286713
+      ],
+      "replicates": 1000,
+      "contributionBB100": 4.2211875
+    },
+    "early/flop/call-fold/made/multi": {
+      "n": 3047,
+      "blocks": 2427,
+      "meanBB": 4.373974401050213,
+      "sdBB": 29.95403354251621,
+      "modelBB": null,
+      "ci95BB": [
+        3.284046692607004,
+        5.404518469656993
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.6659375
+    },
+    "early/flop/call-fold/made/multi/large": {
+      "n": 506,
+      "blocks": 479,
+      "meanBB": 9.403162055335969,
+      "sdBB": 39.72287055874929,
+      "modelBB": null,
+      "ci95BB": [
+        5.933852140077821,
+        12.726915520628683
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.59475
+    },
+    "early/flop/raise-call": {
+      "n": 1882,
+      "blocks": 1729,
+      "meanBB": 1.4091392136025505,
+      "sdBB": 43.94894253112597,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6417112299465241,
+        3.2920660276890312
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.3315
+    },
+    "early/flop/raise-call/value": {
+      "n": 1131,
+      "blocks": 1072,
+      "meanBB": 2.414235190097259,
+      "sdBB": 48.61287094956228,
+      "modelBB": null,
+      "ci95BB": [
+        -0.2794759825327511,
+        5.182342502218279
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.3413125
+    },
+    "early/flop/raise-check/protection": {
+      "n": 1873,
+      "blocks": 1753,
+      "meanBB": -0.6198611852642819,
+      "sdBB": 21.761734740418653,
+      "modelBB": null,
+      "ci95BB": [
+        -1.6019807280513918,
+        0.296514745308311
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.145125
+    },
+    "catch/any": {
+      "n": 6580,
+      "blocks": 5247,
+      "meanBB": -11.570592705167174,
+      "sdBB": 25.75413247752537,
+      "modelBB": -15.292769804101892,
+      "ci95BB": [
+        -12.162691781862373,
+        -10.887322870638426
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold": {
+      "n": 6483,
+      "blocks": 5193,
+      "meanBB": -11.915162733302484,
+      "sdBB": 25.34590943100694,
+      "modelBB": -15.59563898089409,
+      "ci95BB": [
+        -12.543750967941769,
+        -11.279798761609907
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "catch/fold/category1": {
+      "n": 3440,
+      "blocks": 3050,
+      "meanBB": -13.200290697674419,
+      "sdBB": 19.910317972469578,
+      "modelBB": -14.774474269508616,
+      "ci95BB": [
+        -13.82020997375328,
+        -12.517957020900795
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/price/large": {
+      "n": 937,
+      "blocks": 894,
+      "meanBB": -18.365528281750265,
+      "sdBB": 27.324294091715846,
+      "modelBB": -21.165643642066424,
+      "ci95BB": [
+        -19.9989417989418,
+        -16.54593453009504
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/rank/mid": {
+      "n": 2721,
+      "blocks": 2480,
+      "meanBB": -14.417861080485116,
+      "sdBB": 20.086617508265082,
+      "modelBB": -15.863805926791214,
+      "ci95BB": [
+        -15.151175606171932,
+        -13.667031763417306
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/turn/false": {
+      "n": 3501,
+      "blocks": 3114,
+      "meanBB": -9.631962296486718,
+      "sdBB": 18.411382608275034,
+      "modelBB": -11.128923856095712,
+      "ci95BB": [
+        -10.232538330494037,
+        -8.992343253394973
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/raises/1": {
+      "n": 6281,
+      "blocks": 5069,
+      "meanBB": -11.613516955898742,
+      "sdBB": 24.818450869636123,
+      "modelBB": -15.280823235170631,
+      "ci95BB": [
+        -12.270044543429844,
+        -10.984175191815858
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair1/mid": {
+      "n": 3827,
+      "blocks": 2564,
+      "meanBB": -13.602299451267312,
+      "sdBB": 18.75325864532091,
+      "modelBB": -14.934865808349505,
+      "ci95BB": [
+        -14.303437580770225,
+        -12.887369791666668
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair1/large": {
+      "n": 543,
+      "blocks": 527,
+      "meanBB": -18.771639042357275,
+      "sdBB": 22.072974544500408,
+      "modelBB": -19.470747610612555,
+      "ci95BB": [
+        -20.80350553505535,
+        -16.95886654478976
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/flatPolicy": {
+      "n": 6579,
+      "blocks": 5246,
+      "meanBB": 0.29578963368293054,
+      "sdBB": 8.931318740819547,
+      "modelBB": null,
+      "ci95BB": [
+        0.07766843300529902,
+        0.5043299908842297
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/all/original": {
+      "n": 6580,
+      "blocks": 5247,
+      "meanBB": -11.570592705167174,
+      "sdBB": 25.75413247752537,
+      "modelBB": -10.60590871768508,
+      "ci95BB": [
+        -12.162691781862373,
+        -10.887322870638426
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/all/revised": {
+      "n": 6580,
+      "blocks": 5247,
+      "meanBB": -11.570592705167174,
+      "sdBB": 25.75413247752537,
+      "modelBB": -15.292769804101892,
+      "ci95BB": [
+        -12.162691781862373,
+        -10.887322870638426
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/all/originalBias": {
+      "n": 6580,
+      "blocks": 5247,
+      "meanBB": 0.964683987482104,
+      "sdBB": 22.026141211282937,
+      "modelBB": null,
+      "ci95BB": [
+        0.4142876290494544,
+        1.5128800493526895
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/all/revisedBias": {
+      "n": 6580,
+      "blocks": 5247,
+      "meanBB": -3.7221770989347425,
+      "sdBB": 20.97968833418081,
+      "modelBB": null,
+      "ci95BB": [
+        -4.2621631477316235,
+        -3.216129050170419
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/all/absoluteErrorChange": {
+      "n": 6580,
+      "blocks": 5247,
+      "meanBB": -3.4916563170418353,
+      "sdBB": 9.97378877177513,
+      "modelBB": null,
+      "ci95BB": [
+        -3.7668615359357194,
+        -3.2564728101219687
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-fold/original": {
+      "n": 5940,
+      "blocks": 4827,
+      "meanBB": -12.67516835016835,
+      "sdBB": 24.656075085352143,
+      "modelBB": -12.788163197377393,
+      "ci95BB": [
+        -13.27720207253886,
+        -12.001690045631232
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-fold/revised": {
+      "n": 5940,
+      "blocks": 4827,
+      "meanBB": -12.67516835016835,
+      "sdBB": 24.656075085352143,
+      "modelBB": -16.214594077282836,
+      "ci95BB": [
+        -13.27720207253886,
+        -12.001690045631232
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-fold/originalBias": {
+      "n": 5940,
+      "blocks": 4827,
+      "meanBB": -0.11299484720905226,
+      "sdBB": 19.853525514334912,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6285290130617116,
+        0.34923204256861873
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-fold/revisedBias": {
+      "n": 5940,
+      "blocks": 4827,
+      "meanBB": -3.539425727114507,
+      "sdBB": 19.667065116105952,
+      "modelBB": null,
+      "ci95BB": [
+        -4.0258045397153195,
+        -3.04971150275084
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-fold/absoluteErrorChange": {
+      "n": 5940,
+      "blocks": 4827,
+      "meanBB": -2.716615549732791,
+      "sdBB": 6.427863178817779,
+      "modelBB": null,
+      "ci95BB": [
+        -2.875244144095058,
+        -2.555353200638146
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/original": {
+      "n": 6483,
+      "blocks": 5193,
+      "meanBB": -11.915162733302484,
+      "sdBB": 25.34590943100694,
+      "modelBB": -11.0820149609342,
+      "ci95BB": [
+        -12.517605633802816,
+        -11.254384615384616
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/revised": {
+      "n": 6483,
+      "blocks": 5193,
+      "meanBB": -11.915162733302484,
+      "sdBB": 25.34590943100694,
+      "modelBB": -15.59563898089409,
+      "ci95BB": [
+        -12.517605633802816,
+        -11.254384615384616
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/originalBias": {
+      "n": 6483,
+      "blocks": 5193,
+      "meanBB": 0.8331477723682922,
+      "sdBB": 21.748835320301904,
+      "modelBB": null,
+      "ci95BB": [
+        0.2842673815937601,
+        1.3597001101178319
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/revisedBias": {
+      "n": 6483,
+      "blocks": 5193,
+      "meanBB": -3.6804762475916295,
+      "sdBB": 20.733689452084445,
+      "modelBB": null,
+      "ci95BB": [
+        -4.217581810408379,
+        -3.1756292016749335
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/absoluteErrorChange": {
+      "n": 6483,
+      "blocks": 5193,
+      "meanBB": -3.433857511759809,
+      "sdBB": 9.609652269912234,
+      "modelBB": null,
+      "ci95BB": [
+        -3.6775801158335857,
+        -3.191265074076515
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-fold/original": {
+      "n": 5939,
+      "blocks": 4826,
+      "meanBB": -12.686226637481058,
+      "sdBB": 24.643415294339928,
+      "modelBB": -12.79013943379578,
+      "ci95BB": [
+        -13.326281942799119,
+        -12.066694772344013
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-fold/revised": {
+      "n": 5939,
+      "blocks": 4826,
+      "meanBB": -12.686226637481058,
+      "sdBB": 24.643415294339928,
+      "modelBB": -16.21786703976672,
+      "ci95BB": [
+        -13.326281942799119,
+        -12.066694772344013
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-fold/originalBias": {
+      "n": 5939,
+      "blocks": 4826,
+      "meanBB": -0.10391279631473048,
+      "sdBB": 19.842853112248775,
+      "modelBB": null,
+      "ci95BB": [
+        -0.640557124165549,
+        0.38852555985889353
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-fold/revisedBias": {
+      "n": 5939,
+      "blocks": 4826,
+      "meanBB": -3.531640402285685,
+      "sdBB": 19.659565033462954,
+      "modelBB": null,
+      "ci95BB": [
+        -4.041387333061928,
+        -3.0665653228209426
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-fold/absoluteErrorChange": {
+      "n": 5939,
+      "blocks": 4826,
+      "meanBB": -2.7163531807020855,
+      "sdBB": 6.428372595004998,
+      "modelBB": null,
+      "ci95BB": [
+        -2.8748737290904454,
+        -2.5468443776953036
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-false/original": {
+      "n": 3962,
+      "blocks": 3447,
+      "meanBB": -11.619510348308935,
+      "sdBB": 26.331579869467284,
+      "modelBB": -10.715623188624784,
+      "ci95BB": [
+        -12.4853683148335,
+        -10.79728701825558
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-false/revised": {
+      "n": 3962,
+      "blocks": 3447,
+      "meanBB": -11.619510348308935,
+      "sdBB": 26.331579869467284,
+      "modelBB": -15.283089699589317,
+      "ci95BB": [
+        -12.4853683148335,
+        -10.79728701825558
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-false/originalBias": {
+      "n": 3962,
+      "blocks": 3447,
+      "meanBB": 0.9038871596841378,
+      "sdBB": 23.476839845202434,
+      "modelBB": null,
+      "ci95BB": [
+        0.17748708292310852,
+        1.6500926973129262
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-false/revisedBias": {
+      "n": 3962,
+      "blocks": 3447,
+      "meanBB": -3.66357935128039,
+      "sdBB": 22.69178593287445,
+      "modelBB": null,
+      "ci95BB": [
+        -4.41510936988681,
+        -2.9622220844788028
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-false/absoluteErrorChange": {
+      "n": 3962,
+      "blocks": 3447,
+      "meanBB": -3.456226125061455,
+      "sdBB": 10.338791633193813,
+      "modelBB": null,
+      "ci95BB": [
+        -3.7824806745495736,
+        -3.1488074104299364
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "first/flop/raise-check": {
+      "n": 2050,
+      "blocks": 1888,
+      "meanBB": -0.5658536585365853,
+      "sdBB": 23.212622045631388,
+      "modelBB": null,
+      "ci95BB": [
+        -1.5708680725846003,
+        0.37941176470588234
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.0733538285550868
+    },
+    "earlyOpportunity/flop/raise-check": {
+      "n": 2050,
+      "blocks": 1888,
+      "meanBB": -0.5658536585365853,
+      "sdBB": 23.212622045631388,
+      "modelBB": null,
+      "ci95BB": [
+        -1.5708680725846003,
+        0.37941176470588234
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.0733538285550868
+    },
+    "earlyOpportunity/flop/raise-check/protection": {
+      "n": 708,
+      "blocks": 689,
+      "meanBB": -0.22245762711864406,
+      "sdBB": 24.636873760480587,
+      "modelBB": null,
+      "ci95BB": [
+        -2.0312066574202494,
+        1.5754583921015515
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2815114034460571
+    },
+    "early/flop/check-raise": {
+      "n": 11775,
+      "blocks": 7842,
+      "meanBB": 2.274140127388535,
+      "sdBB": 13.609957347106016,
+      "modelBB": null,
+      "ci95BB": [
+        2.0340667742757628,
+        2.5266249683036093
+      ],
+      "replicates": 1000,
+      "contributionBB100": 3.34725
+    },
+    "early/flop/check-raise/control": {
+      "n": 11775,
+      "blocks": 7842,
+      "meanBB": 2.274140127388535,
+      "sdBB": 13.609957347106016,
+      "modelBB": null,
+      "ci95BB": [
+        2.0340667742757628,
+        2.5266249683036093
+      ],
+      "replicates": 1000,
+      "contributionBB100": 3.34725
+    },
+    "shadow/smaller": {
+      "n": 4369,
+      "blocks": 3724,
+      "meanBB": 0.7703135728999772,
+      "sdBB": 14.166439825298758,
+      "modelBB": null,
+      "ci95BB": [
+        0.31053604436229204,
+        1.1726068083161985
+      ],
+      "replicates": 1000,
+      "contributionBB100": 6.015407163794952
+    },
+    "strength/high/smaller": {
+      "n": 2124,
+      "blocks": 1966,
+      "meanBB": 1.0209510357815443,
+      "sdBB": 14.08598214270455,
+      "modelBB": null,
+      "ci95BB": [
+        0.39732142857142855,
+        1.6377860812704343
+      ],
+      "replicates": 1000,
+      "contributionBB100": 3.875920497604919
+    },
+    "players/4/smaller": {
+      "n": 584,
+      "blocks": 570,
+      "meanBB": 0.23715753424657535,
+      "sdBB": 10.724077499659733,
+      "modelBB": null,
+      "ci95BB": [
+        -0.5377358490566038,
+        1.1168941979522184
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.24755129763351683
+    },
+    "price/large/smaller": {
+      "n": 468,
+      "blocks": 440,
+      "meanBB": 1.6955128205128205,
+      "sdBB": 14.592124872744288,
+      "modelBB": null,
+      "ci95BB": [
+        0.5063694267515924,
+        3.0073839662447255
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.4182812611710875
+    },
+    "first/flop/check-raise": {
+      "n": 4998,
+      "blocks": 4187,
+      "meanBB": 2.870548219287715,
+      "sdBB": 14.029595385027195,
+      "modelBB": null,
+      "ci95BB": [
+        2.4707883153261303,
+        3.254849030193961
+      ],
+      "replicates": 1000,
+      "contributionBB100": 25.64345463644813
+    },
+    "missed/flop/check-raise": {
+      "n": 3503,
+      "blocks": 3085,
+      "meanBB": 2.920068512703397,
+      "sdBB": 13.437830061116417,
+      "modelBB": null,
+      "ci95BB": [
+        2.4889799378355466,
+        3.379919563343867
+      ],
+      "replicates": 1000,
+      "contributionBB100": 18.283048545077573
+    },
+    "players/3/check-check": {
+      "n": 10570,
+      "blocks": 7407,
+      "meanBB": 0.16447492904446548,
+      "sdBB": 4.035955937429541,
+      "modelBB": null,
+      "ci95BB": [
+        0.08893983344250023,
+        0.23702552510125272
+      ],
+      "replicates": 1000,
+      "contributionBB100": 3.1073496818474298
+    },
+    "earlyOpportunity/flop/check-raise": {
+      "n": 4998,
+      "blocks": 4187,
+      "meanBB": 2.870548219287715,
+      "sdBB": 14.029595385027195,
+      "modelBB": null,
+      "ci95BB": [
+        2.4707883153261303,
+        3.254849030193961
+      ],
+      "replicates": 1000,
+      "contributionBB100": 25.64345463644813
+    },
+    "earlyOpportunity/flop/check-raise/control": {
+      "n": 4998,
+      "blocks": 4187,
+      "meanBB": 2.870548219287715,
+      "sdBB": 14.029595385027195,
+      "modelBB": null,
+      "ci95BB": [
+        2.4707883153261303,
+        3.254849030193961
+      ],
+      "replicates": 1000,
+      "contributionBB100": 25.64345463644813
+    },
+    "catch/fold/category2": {
+      "n": 3043,
+      "blocks": 2730,
+      "meanBB": -10.46237265856063,
+      "sdBB": 30.277806111987328,
+      "modelBB": -16.523935598431475,
+      "ci95BB": [
+        -11.527106466361854,
+        -9.386761842959118
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/price/mid": {
+      "n": 4573,
+      "blocks": 3851,
+      "meanBB": -11.921933085501859,
+      "sdBB": 24.66682463466267,
+      "modelBB": -15.801553912863614,
+      "ci95BB": [
+        -12.606431852986217,
+        -11.213571117877338
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair2/mid": {
+      "n": 3467,
+      "blocks": 2289,
+      "meanBB": -12.02595904239977,
+      "sdBB": 27.070091661746478,
+      "modelBB": -16.807092737747556,
+      "ci95BB": [
+        -13.07513700605711,
+        -10.953926398145466
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-true/original": {
+      "n": 2521,
+      "blocks": 2306,
+      "meanBB": -12.37980959936533,
+      "sdBB": 23.71186648130478,
+      "modelBB": -11.657835747086436,
+      "ci95BB": [
+        -13.328756375049037,
+        -11.498796147672552
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-true/revised": {
+      "n": 2521,
+      "blocks": 2306,
+      "meanBB": -12.37980959936533,
+      "sdBB": 23.71186648130478,
+      "modelBB": -16.08684098507085,
+      "ci95BB": [
+        -13.328756375049037,
+        -11.498796147672552
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-true/originalBias": {
+      "n": 2521,
+      "blocks": 2306,
+      "meanBB": 0.7219738522788884,
+      "sdBB": 18.717395246130035,
+      "modelBB": null,
+      "ci95BB": [
+        -0.03754591093898071,
+        1.4490771555260256
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-true/revisedBias": {
+      "n": 2521,
+      "blocks": 2306,
+      "meanBB": -3.707031385705507,
+      "sdBB": 17.216300504374853,
+      "modelBB": null,
+      "ci95BB": [
+        -4.360140053684992,
+        -3.0457337016899277
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-fold/paired-true/absoluteErrorChange": {
+      "n": 2521,
+      "blocks": 2306,
+      "meanBB": -3.3987030310374045,
+      "sdBB": 8.337717360124294,
+      "modelBB": null,
+      "ci95BB": [
+        -3.737275328243355,
+        -3.0737018391576147
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/flop/check-fold": {
+      "n": 50,
+      "blocks": 50,
+      "meanBB": -1.54,
+      "sdBB": 4.913372008081204,
+      "modelBB": null,
+      "ci95BB": [
+        -2.88,
+        -0.34
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.009625
+    },
+    "early/flop/check-fold/control": {
+      "n": 50,
+      "blocks": 50,
+      "meanBB": -1.54,
+      "sdBB": 4.913372008081204,
+      "modelBB": null,
+      "ci95BB": [
+        -2.88,
+        -0.34
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.009625
+    },
+    "early/flop/check-fold/other/multi": {
+      "n": 33,
+      "blocks": 33,
+      "meanBB": 0.10606060606060606,
+      "sdBB": 2.1351140768614965,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6212121212121212,
+        0.8484848484848484
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0004375
+    },
+    "early/flop/check-fold/other/multi/large": {
+      "n": 33,
+      "blocks": 33,
+      "meanBB": 0.10606060606060606,
+      "sdBB": 2.1351140768614965,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6212121212121212,
+        0.8484848484848484
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0004375
+    },
+    "strength/mid/raise-check": {
+      "n": 1175,
+      "blocks": 1122,
+      "meanBB": 0.2680851063829787,
+      "sdBB": 20.67372587101039,
+      "modelBB": null,
+      "ci95BB": [
+        -0.8820794590025359,
+        1.453271028037383
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.5630228068921141
+    },
+    "price/large/raise-check": {
+      "n": 214,
+      "blocks": 211,
+      "meanBB": 1.5794392523364487,
+      "sdBB": 24.900190388312833,
+      "modelBB": null,
+      "ci95BB": [
+        -1.4837209302325582,
+        5.134883720930232
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.6041324086651891
+    },
+    "early/flop/raise-check/thin-value": {
+      "n": 2516,
+      "blocks": 2261,
+      "meanBB": -0.7474165341812401,
+      "sdBB": 19.10852893382689,
+      "modelBB": null,
+      "ci95BB": [
+        -1.5001999200319873,
+        0.04733492442322992
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2350625
+    },
+    "strength/top/smaller": {
+      "n": 1302,
+      "blocks": 1234,
+      "meanBB": -0.1716589861751152,
+      "sdBB": 12.667475593293217,
+      "modelBB": null,
+      "ci95BB": [
+        -0.8246354566385264,
+        0.49071925754060325
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.39947808679488095
+    },
+    "players/2/smaller": {
+      "n": 2006,
+      "blocks": 1854,
+      "meanBB": 1.2006480558325026,
+      "sdBB": 15.202252247455819,
+      "modelBB": null,
+      "ci95BB": [
+        0.5659532105525137,
+        1.8366683341670835
+      ],
+      "replicates": 1000,
+      "contributionBB100": 4.304890255237006
+    },
+    "price/small/smaller": {
+      "n": 677,
+      "blocks": 648,
+      "meanBB": 0.09896602658788774,
+      "sdBB": 7.983652794746835,
+      "modelBB": null,
+      "ci95BB": [
+        -0.4423929098966027,
+        0.7704309063893017
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.11975405733895761
+    },
+    "price/mid/smaller": {
+      "n": 3224,
+      "blocks": 2838,
+      "meanBB": 0.776985111662531,
+      "sdBB": 15.084554859639086,
+      "modelBB": null,
+      "ci95BB": [
+        0.2589368977308051,
+        1.2744853399875233
+      ],
+      "replicates": 1000,
+      "contributionBB100": 4.477371845284908
+    },
+    "catch/fold/rank/low": {
+      "n": 1799,
+      "blocks": 1677,
+      "meanBB": -10.978321289605336,
+      "sdBB": 12.82267949006552,
+      "modelBB": -11.442013521799197,
+      "ci95BB": [
+        -11.598104793756967,
+        -10.385969815539408
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair1/low": {
+      "n": 1298,
+      "blocks": 1238,
+      "meanBB": -11.048151001540832,
+      "sdBB": 12.29428224482829,
+      "modelBB": -11.36979185369823,
+      "ci95BB": [
+        -11.71,
+        -10.38858905165767
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "strength/high/check-check": {
+      "n": 3104,
+      "blocks": 2787,
+      "meanBB": 0.4110824742268041,
+      "sdBB": 7.358635703773253,
+      "modelBB": null,
+      "ci95BB": [
+        0.1181462140992167,
+        0.6449111470113086
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.2806892114105954
+    },
+    "early/flop/call-fold/made/multi/mid": {
+      "n": 2311,
+      "blocks": 1944,
+      "meanBB": 2.825400259627867,
+      "sdBB": 26.782697773041097,
+      "modelBB": null,
+      "ci95BB": [
+        1.709086993970715,
+        3.9274825783972123
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.8161875
+    },
+    "early/flop/fold-call/other/multi": {
+      "n": 369,
+      "blocks": 357,
+      "meanBB": -3.597560975609756,
+      "sdBB": 21.87973475497448,
+      "modelBB": null,
+      "ci95BB": [
+        -5.912328767123288,
+        -1.414835164835165
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.1659375
+    },
+    "early/flop/fold-call/other/multi/mid": {
+      "n": 304,
+      "blocks": 297,
+      "meanBB": -3.0641447368421053,
+      "sdBB": 19.20597912759485,
+      "modelBB": null,
+      "ci95BB": [
+        -5.380398671096345,
+        -0.84375
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.1164375
+    },
+    "early/flop/call-fold/other/multi": {
+      "n": 3605,
+      "blocks": 2755,
+      "meanBB": 3.9754507628294036,
+      "sdBB": 30.28122248949869,
+      "modelBB": null,
+      "ci95BB": [
+        3.0347457627118644,
+        5.013161540592962
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.7914375
+    },
+    "early/flop/call-fold/other/multi/mid": {
+      "n": 2784,
+      "blocks": 2256,
+      "meanBB": 2.8780531609195403,
+      "sdBB": 28.072715938836133,
+      "modelBB": null,
+      "ci95BB": [
+        1.8238427626745042,
+        3.8764430014430014
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.0015625
+    },
+    "players/3/smaller": {
+      "n": 1411,
+      "blocks": 1338,
+      "meanBB": 0.6537916371367825,
+      "sdBB": 13.250655736878207,
+      "modelBB": null,
+      "ci95BB": [
+        -0.028248587570621472,
+        1.378541076487252
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.648852505898334
+    },
+    "early/turn/raise-check": {
+      "n": 2536,
+      "blocks": 2313,
+      "meanBB": -3.274250788643533,
+      "sdBB": 16.810546710347893,
+      "modelBB": null,
+      "ci95BB": [
+        -3.906981356604522,
+        -2.5655897236278706
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.0379375
+    },
+    "early/turn/raise-check/semi-bluff": {
+      "n": 852,
+      "blocks": 817,
+      "meanBB": -2.660211267605634,
+      "sdBB": 11.524249259252905,
+      "modelBB": null,
+      "ci95BB": [
+        -3.452576112412178,
+        -1.8983548766157463
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2833125
+    },
+    "strength/top/raise-check": {
+      "n": 104,
+      "blocks": 104,
+      "meanBB": -7.8798076923076925,
+      "sdBB": 32.05482978560357,
+      "modelBB": null,
+      "ci95BB": [
+        -15.081730769230768,
+        -3.2740384615384612
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.4647529849145635
+    },
+    "players/4/raise-check": {
+      "n": 635,
+      "blocks": 619,
+      "meanBB": 0.6519685039370079,
+      "sdBB": 16.45705073789173,
+      "modelBB": null,
+      "ci95BB": [
+        -0.48897637795275595,
+        2.0845070422535215
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.73997283191535
+    },
+    "early/turn/fold-call": {
+      "n": 430,
+      "blocks": 417,
+      "meanBB": -7.140697674418605,
+      "sdBB": 23.71797867299464,
+      "modelBB": null,
+      "ci95BB": [
+        -9.344547563805104,
+        -4.9025522041763345
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3838125
+    },
+    "early/turn/fold-call/fold": {
+      "n": 430,
+      "blocks": 417,
+      "meanBB": -7.140697674418605,
+      "sdBB": 23.71797867299464,
+      "modelBB": null,
+      "ci95BB": [
+        -9.344547563805104,
+        -4.9025522041763345
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3838125
+    },
+    "early/turn/fold-call/made/hu": {
+      "n": 81,
+      "blocks": 81,
+      "meanBB": -4.9753086419753085,
+      "sdBB": 20.905277628293994,
+      "modelBB": null,
+      "ci95BB": [
+        -9.549382716049383,
+        -0.6419753086419753
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.050375
+    },
+    "early/turn/fold-call/made/hu/large": {
+      "n": 13,
+      "blocks": 13,
+      "meanBB": -10.384615384615385,
+      "sdBB": 19.868477804210624,
+      "modelBB": null,
+      "ci95BB": [
+        -19.923076923076923,
+        1
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.016875
+    },
+    "catch/fold/turn/true": {
+      "n": 2982,
+      "blocks": 2655,
+      "meanBB": -14.595741113346747,
+      "sdBB": 31.39403627373472,
+      "modelBB": -20.8397602592037,
+      "ci95BB": [
+        -15.70416102841678,
+        -13.461976549413734
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/price/cheap": {
+      "n": 973,
+      "blocks": 936,
+      "meanBB": -5.671634121274409,
+      "sdBB": 24.98028723022772,
+      "modelBB": -9.263939750251525,
+      "ci95BB": [
+        -7.153167185877467,
+        -3.9820143884892087
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/rank/high": {
+      "n": 1740,
+      "blocks": 1647,
+      "meanBB": -12.117241379310345,
+      "sdBB": 31.87612220179399,
+      "modelBB": -19.066720252434894,
+      "ci95BB": [
+        -13.630472350230413,
+        -10.606303724928367
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair2/high": {
+      "n": 980,
+      "blocks": 944,
+      "meanBB": -10.437755102040816,
+      "sdBB": 33.25408578982871,
+      "modelBB": -18.754008332791283,
+      "ci95BB": [
+        -12.518954918032787,
+        -8.293298969072165
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair2/cheap": {
+      "n": 523,
+      "blocks": 513,
+      "meanBB": -4.1080305927342256,
+      "sdBB": 27.690498192977813,
+      "modelBB": -8.90874445896009,
+      "ci95BB": [
+        -6.157389635316698,
+        -1.5680076628352488
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "first/flop/raise-raise": {
+      "n": 1884,
+      "blocks": 1701,
+      "meanBB": 1.7147027600849256,
+      "sdBB": 32.38858842208671,
+      "modelBB": null,
+      "ci95BB": [
+        0.13141195134849284,
+        3.15309360126917
+      ],
+      "replicates": 1000,
+      "contributionBB100": 5.774111675126903
+    },
+    "missed/flop/raise-raise": {
+      "n": 1071,
+      "blocks": 1006,
+      "meanBB": -3.07703081232493,
+      "sdBB": 33.22946832829699,
+      "modelBB": null,
+      "ci95BB": [
+        -5.044559099437148,
+        -1.087037037037037
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.890290984485594
+    },
+    "shadow/same-size": {
+      "n": 5650,
+      "blocks": 4550,
+      "meanBB": 0.27017699115044247,
+      "sdBB": 8.202358861170076,
+      "modelBB": null,
+      "ci95BB": [
+        0.051522662889518414,
+        0.5068349106203995
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.728426395939086
+    },
+    "strength/high/same-size": {
+      "n": 2326,
+      "blocks": 2111,
+      "meanBB": 0.3845657781599312,
+      "sdBB": 8.207019180730338,
+      "modelBB": null,
+      "ci95BB": [
+        0.04477611940298507,
+        0.7374892148403797
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.5988060341745907
+    },
+    "players/2/same-size": {
+      "n": 4244,
+      "blocks": 3573,
+      "meanBB": 0.2576578699340245,
+      "sdBB": 8.638905376219592,
+      "modelBB": null,
+      "ci95BB": [
+        -0.025768321513002363,
+        0.5134172405604369
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.9544934582111961
+    },
+    "price/small/same-size": {
+      "n": 2368,
+      "blocks": 1971,
+      "meanBB": 0.2721706081081081,
+      "sdBB": 5.161904917335489,
+      "modelBB": null,
+      "ci95BB": [
+        0.05868443680137576,
+        0.48926315789473684
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.1519625366411668
+    },
+    "earlyOpportunity/flop/raise-raise": {
+      "n": 1886,
+      "blocks": 1703,
+      "meanBB": 1.7036055143160127,
+      "sdBB": 32.37417852655465,
+      "modelBB": null,
+      "ci95BB": [
+        0.26214361140443504,
+        3.07989417989418
+      ],
+      "replicates": 1000,
+      "contributionBB100": 5.742832630299564
+    },
+    "earlyOpportunity/flop/raise-raise/value": {
+      "n": 1737,
+      "blocks": 1581,
+      "meanBB": 1.674726540011514,
+      "sdBB": 32.199082983614,
+      "modelBB": null,
+      "ci95BB": [
+        0.14709236031927023,
+        3.2261564820102797
+      ],
+      "replicates": 1000,
+      "contributionBB100": 5.19947093729892
+    },
+    "first/flop/call-fold": {
+      "n": 1641,
+      "blocks": 1448,
+      "meanBB": -7.318098720292505,
+      "sdBB": 35.69394763606774,
+      "modelBB": null,
+      "ci95BB": [
+        -8.980885922330097,
+        -5.621428571428571
+      ],
+      "replicates": 1000,
+      "contributionBB100": -21.46457424751555
+    },
+    "missed/flop/call-fold": {
+      "n": 1641,
+      "blocks": 1448,
+      "meanBB": -7.318098720292505,
+      "sdBB": 35.69394763606774,
+      "modelBB": null,
+      "ci95BB": [
+        -8.980885922330097,
+        -5.621428571428571
+      ],
+      "replicates": 1000,
+      "contributionBB100": -21.46457424751555
+    },
+    "strength/top/same-size": {
+      "n": 2593,
+      "blocks": 2356,
+      "meanBB": -0.08098727342846124,
+      "sdBB": 7.52910998545401,
+      "modelBB": null,
+      "ci95BB": [
+        -0.37572254335260113,
+        0.17614503816793892
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3753485379280761
+    },
+    "players/3/same-size": {
+      "n": 877,
+      "blocks": 844,
+      "meanBB": 0.22576966932725198,
+      "sdBB": 7.600979088990496,
+      "modelBB": null,
+      "ci95BB": [
+        -0.2580091533180778,
+        0.7534562211981567
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.35390005004647174
+    },
+    "earlyOpportunity/flop/call-fold": {
+      "n": 1651,
+      "blocks": 1455,
+      "meanBB": -7.374318594791036,
+      "sdBB": 35.66018636492047,
+      "modelBB": null,
+      "ci95BB": [
+        -9.058374083129586,
+        -5.677222898903776
+      ],
+      "replicates": 1000,
+      "contributionBB100": -21.761278329877744
+    },
+    "earlyOpportunity/flop/call-fold/defend": {
+      "n": 1651,
+      "blocks": 1455,
+      "meanBB": -7.374318594791036,
+      "sdBB": 35.66018636492047,
+      "modelBB": null,
+      "ci95BB": [
+        -9.058374083129586,
+        -5.677222898903776
+      ],
+      "replicates": 1000,
+      "contributionBB100": -21.761278329877744
+    },
+    "early/flop/call-fold/draw/multi": {
+      "n": 1018,
+      "blocks": 964,
+      "meanBB": 4.317288801571709,
+      "sdBB": 51.7979397672044,
+      "modelBB": null,
+      "ci95BB": [
+        1.120416253716551,
+        7.471456692913385
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.549375
+    },
+    "earlyOpportunity/flop/call-fold/draw/multi": {
+      "n": 147,
+      "blocks": 145,
+      "meanBB": -13.438775510204081,
+      "sdBB": 51.643698244348926,
+      "modelBB": null,
+      "ci95BB": [
+        -22.173333333333336,
+        -4.489864864864865
+      ],
+      "replicates": 1000,
+      "contributionBB100": -3.530957317509116
+    },
+    "early/flop/call-fold/draw/multi/mid": {
+      "n": 506,
+      "blocks": 492,
+      "meanBB": 1.598814229249012,
+      "sdBB": 38.61394503371044,
+      "modelBB": null,
+      "ci95BB": [
+        -1.8112648221343874,
+        5.08051689860835
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.101125
+    },
+    "earlyOpportunity/flop/call-fold/draw/multi/mid": {
+      "n": 87,
+      "blocks": 87,
+      "meanBB": -8.545977011494253,
+      "sdBB": 50.70082290189872,
+      "modelBB": null,
+      "ci95BB": [
+        -18.2816091954023,
+        1.9022988505747125
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.3289125616644026
+    },
+    "strength/top/check-check": {
+      "n": 207,
+      "blocks": 207,
+      "meanBB": -0.2753623188405797,
+      "sdBB": 6.407597261013674,
+      "modelBB": null,
+      "ci95BB": [
+        -1.1014492753623188,
+        0.6280193236714976
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.10188031743762065
+    },
+    "first/turn/call-fold": {
+      "n": 421,
+      "blocks": 409,
+      "meanBB": -6.895486935866983,
+      "sdBB": 46.34339736773468,
+      "modelBB": null,
+      "ci95BB": [
+        -11.483091787439614,
+        -2.794536817102138
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.1887466933581186
+    },
+    "missed/turn/call-fold": {
+      "n": 421,
+      "blocks": 409,
+      "meanBB": -6.895486935866983,
+      "sdBB": 46.34339736773468,
+      "modelBB": null,
+      "ci95BB": [
+        -11.483091787439614,
+        -2.794536817102138
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.1887466933581186
+    },
+    "early/turn/call-fold": {
+      "n": 1486,
+      "blocks": 1319,
+      "meanBB": 3.17092866756393,
+      "sdBB": 39.11041164536185,
+      "modelBB": null,
+      "ci95BB": [
+        1.103169251517195,
+        5.055965147453083
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.589
+    },
+    "earlyOpportunity/turn/call-fold": {
+      "n": 428,
+      "blocks": 416,
+      "meanBB": -6.738317757009346,
+      "sdBB": 46.1589299996122,
+      "modelBB": null,
+      "ci95BB": [
+        -11.380896226415093,
+        -2.4696261682242993
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.154786587545578
+    },
+    "early/turn/call-fold/defend": {
+      "n": 1486,
+      "blocks": 1319,
+      "meanBB": 3.17092866756393,
+      "sdBB": 39.11041164536185,
+      "modelBB": null,
+      "ci95BB": [
+        1.103169251517195,
+        5.055965147453083
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.589
+    },
+    "earlyOpportunity/turn/call-fold/defend": {
+      "n": 428,
+      "blocks": 416,
+      "meanBB": -6.738317757009346,
+      "sdBB": 46.1589299996122,
+      "modelBB": null,
+      "ci95BB": [
+        -11.380896226415093,
+        -2.4696261682242993
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.154786587545578
+    },
+    "early/turn/call-fold/made/hu": {
+      "n": 231,
+      "blocks": 224,
+      "meanBB": 4.04978354978355,
+      "sdBB": 32.432248945950015,
+      "modelBB": null,
+      "ci95BB": [
+        -0.19868995633187772,
+        8.028384279475983
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1169375
+    },
+    "earlyOpportunity/turn/call-fold/made/hu": {
+      "n": 122,
+      "blocks": 119,
+      "meanBB": 0.6270491803278688,
+      "sdBB": 28.61482317384276,
+      "modelBB": null,
+      "ci95BB": [
+        -4.5661157024793395,
+        5.094262295081967
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.13673411024522772
+    },
+    "early/turn/call-fold/made/hu/mid": {
+      "n": 189,
+      "blocks": 183,
+      "meanBB": 2.1825396825396823,
+      "sdBB": 32.40156553061677,
+      "modelBB": null,
+      "ci95BB": [
+        -2.735449735449736,
+        6.586021505376344
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0515625
+    },
+    "earlyOpportunity/turn/call-fold/made/hu/mid": {
+      "n": 104,
+      "blocks": 101,
+      "meanBB": 0.5961538461538461,
+      "sdBB": 28.854092012055748,
+      "modelBB": null,
+      "ci95BB": [
+        -5.302884615384616,
+        6.042857142857144
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.11081718738828912
+    },
+    "missed/turn/raise-raise": {
+      "n": 1268,
+      "blocks": 1198,
+      "meanBB": -5.8525236593059935,
+      "sdBB": 23.8012757566371,
+      "modelBB": null,
+      "ci95BB": [
+        -7.2013449367088604,
+        -4.63251582278481
+      ],
+      "replicates": 1000,
+      "contributionBB100": -13.264102380782155
+    },
+    "shadow/check-raise": {
+      "n": 1667,
+      "blocks": 1582,
+      "meanBB": 2.177264547090582,
+      "sdBB": 12.007959753212647,
+      "modelBB": null,
+      "ci95BB": [
+        1.6221692491060786,
+        2.7640887290167866
+      ],
+      "replicates": 1000,
+      "contributionBB100": 6.487273897190248
+    },
+    "strength/high/check-raise": {
+      "n": 610,
+      "blocks": 600,
+      "meanBB": 2.069672131147541,
+      "sdBB": 14.15117702024009,
+      "modelBB": null,
+      "ci95BB": [
+        1.0648604269293924,
+        3.2340425531914896
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.2565596625437907
+    },
+    "players/3/check-raise": {
+      "n": 278,
+      "blocks": 273,
+      "meanBB": 1.1169064748201438,
+      "sdBB": 5.427384281847565,
+      "modelBB": null,
+      "ci95BB": [
+        0.5089285714285715,
+        1.760948905109489
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.5549796239365125
+    },
+    "price/check/check-raise": {
+      "n": 1667,
+      "blocks": 1582,
+      "meanBB": 2.177264547090582,
+      "sdBB": 12.007959753212647,
+      "modelBB": null,
+      "ci95BB": [
+        1.6221692491060786,
+        2.7640887290167866
+      ],
+      "replicates": 1000,
+      "contributionBB100": 6.487273897190248
+    },
+    "strength/mid/smaller": {
+      "n": 922,
+      "blocks": 898,
+      "meanBB": 1.6231019522776573,
+      "sdBB": 16.13966855659156,
+      "modelBB": null,
+      "ci95BB": [
+        0.5804721030042919,
+        2.6381365113759476
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.6748051762350755
+    },
+    "early/turn/raise-check/thin-value": {
+      "n": 790,
+      "blocks": 773,
+      "meanBB": -2.438607594936709,
+      "sdBB": 20.015956007400273,
+      "modelBB": null,
+      "ci95BB": [
+        -3.891823899371069,
+        -1.144388398486759
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2408125
+    },
+    "catch/fold/pair2/large": {
+      "n": 394,
+      "blocks": 383,
+      "meanBB": -17.805837563451778,
+      "sdBB": 33.252423301220816,
+      "modelBB": -23.50150289353712,
+      "ci95BB": [
+        -21.138324873096447,
+        -14.534005037783375
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "strength/mid/same-size": {
+      "n": 723,
+      "blocks": 687,
+      "meanBB": 1.073997233748271,
+      "sdBB": 9.947910814229257,
+      "modelBB": null,
+      "ci95BB": [
+        0.3886583679114799,
+        1.869918699186992
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.3878959033388145
+    },
+    "price/mid/same-size": {
+      "n": 3184,
+      "blocks": 2768,
+      "meanBB": 0.2762248743718593,
+      "sdBB": 9.979177350442125,
+      "modelBB": null,
+      "ci95BB": [
+        -0.08692913385826773,
+        0.6118836915297092
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.5719954243225853
+    },
+    "early/flop/raise-call/thin-value": {
+      "n": 746,
+      "blocks": 721,
+      "meanBB": -0.11997319034852547,
+      "sdBB": 35.884378317697,
+      "modelBB": null,
+      "ci95BB": [
+        -2.654920212765957,
+        2.548064085447263
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0111875
+    },
+    "catch/fold/rank/top": {
+      "n": 223,
+      "blocks": 221,
+      "meanBB": 12.641255605381167,
+      "sdBB": 61.91100123638794,
+      "modelBB": -18.748143593651548,
+      "ci95BB": [
+        4.677130044843049,
+        21.23981900452489
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/raises/2": {
+      "n": 198,
+      "blocks": 196,
+      "meanBB": -21.737373737373737,
+      "sdBB": 37.319912312285346,
+      "modelBB": -25.563238646869088,
+      "ci95BB": [
+        -26.69191919191919,
+        -16.372448979591837
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/fold/pair2/top": {
+      "n": 221,
+      "blocks": 219,
+      "meanBB": 12.771493212669684,
+      "sdBB": 62.17485279462195,
+      "modelBB": -18.871019784803064,
+      "ci95BB": [
+        4.882882882882883,
+        20.96590909090909
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-call/original": {
+      "n": 639,
+      "blocks": 625,
+      "meanBB": -1.305946791862285,
+      "sdBB": 32.614902679694474,
+      "modelBB": 9.634698316435884,
+      "ci95BB": [
+        -3.729199372056515,
+        1.3052550231839257
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/original-call/revised": {
+      "n": 639,
+      "blocks": 625,
+      "meanBB": -1.305946791862285,
+      "sdBB": 32.614902679694474,
+      "modelBB": -6.743727898071216,
+      "ci95BB": [
+        -3.729199372056515,
+        1.3052550231839257
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/original-call/originalBias": {
+      "n": 639,
+      "blocks": 625,
+      "meanBB": 10.94064510829817,
+      "sdBB": 34.9578382209897,
+      "modelBB": null,
+      "ci95BB": [
+        8.23246978580243,
+        13.599191064214663
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/original-call/revisedBias": {
+      "n": 639,
+      "blocks": 625,
+      "meanBB": -5.437781106208934,
+      "sdBB": 30.573635272208872,
+      "modelBB": null,
+      "ci95BB": [
+        -7.915493338701504,
+        -3.197305997345246
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/original-call/absoluteErrorChange": {
+      "n": 639,
+      "blocks": 625,
+      "meanBB": -10.669280171843585,
+      "sdBB": 24.1561648771261,
+      "modelBB": null,
+      "ci95BB": [
+        -12.579395863611767,
+        -8.807759334808127
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-fold/original": {
+      "n": 543,
+      "blocks": 535,
+      "meanBB": -3.4861878453038675,
+      "sdBB": 30.85151160449018,
+      "modelBB": 7.546403866897463,
+      "ci95BB": [
+        -5.928181818181819,
+        -0.8189338235294117
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-fold/revised": {
+      "n": 543,
+      "blocks": 535,
+      "meanBB": -3.4861878453038675,
+      "sdBB": 30.85151160449018,
+      "modelBB": -8.814218782502632,
+      "ci95BB": [
+        -5.928181818181819,
+        -0.8189338235294117
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-fold/originalBias": {
+      "n": 543,
+      "blocks": 535,
+      "meanBB": 11.032591712201322,
+      "sdBB": 35.04386466708051,
+      "modelBB": null,
+      "ci95BB": [
+        7.9991950834197105,
+        13.940542455050103
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-fold/revisedBias": {
+      "n": 543,
+      "blocks": 535,
+      "meanBB": -5.328030937198763,
+      "sdBB": 30.060593566298476,
+      "modelBB": null,
+      "ci95BB": [
+        -7.948544638050082,
+        -3.0405028811439565
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-fold/absoluteErrorChange": {
+      "n": 543,
+      "blocks": 535,
+      "meanBB": -11.24962161627018,
+      "sdBB": 24.17169290935662,
+      "modelBB": null,
+      "ci95BB": [
+        -13.340543613248123,
+        -9.213890721177233
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/flop/raise-raise/protection": {
+      "n": 176,
+      "blocks": 175,
+      "meanBB": -0.6392045454545454,
+      "sdBB": 23.669430494523205,
+      "modelBB": null,
+      "ci95BB": [
+        -4.170454545454546,
+        2.6
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0140625
+    },
+    "earlyOpportunity/flop/raise-raise/protection": {
+      "n": 55,
+      "blocks": 55,
+      "meanBB": -2.090909090909091,
+      "sdBB": 41.686783022774485,
+      "modelBB": null,
+      "ci95BB": [
+        -12.336363636363638,
+        9.827272727272728
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.205548008865375
+    },
+    "players/8/check-check": {
+      "n": 64,
+      "blocks": 61,
+      "meanBB": 0.421875,
+      "sdBB": 3.375,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        1.2857142857142858
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.04825909773360978
+    },
+    "early/flop/fold-call/made/hu": {
+      "n": 103,
+      "blocks": 100,
+      "meanBB": -3.29126213592233,
+      "sdBB": 21.11575523109772,
+      "modelBB": null,
+      "ci95BB": [
+        -7.524509803921569,
+        0.2761904761904762
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.042375
+    },
+    "early/flop/fold-call/made/hu/mid": {
+      "n": 85,
+      "blocks": 82,
+      "meanBB": -3.2588235294117647,
+      "sdBB": 21.08833628266745,
+      "modelBB": null,
+      "ci95BB": [
+        -8.391566265060241,
+        0.3869047619047619
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.034625
+    },
+    "price/mid/raise-check": {
+      "n": 1423,
+      "blocks": 1343,
+      "meanBB": -0.26036542515811667,
+      "sdBB": 18.510797863943093,
+      "modelBB": null,
+      "ci95BB": [
+        -1.1859562455892732,
+        0.716187806587246
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.6622220633445343
+    },
+    "catch/fold/pair1/high": {
+      "n": 760,
+      "blocks": 747,
+      "meanBB": -14.282894736842104,
+      "sdBB": 29.888576074342367,
+      "modelBB": -19.469954043554203,
+      "ci95BB": [
+        -16.38110964332893,
+        -12.041284403669724
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/flop/raise-check/value": {
+      "n": 1086,
+      "blocks": 1021,
+      "meanBB": -1.8494475138121547,
+      "sdBB": 21.44057557064335,
+      "modelBB": null,
+      "ci95BB": [
+        -3.153419593345656,
+        -0.5660550458715596
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2510625
+    },
+    "early/flop/call-fold/other/multi/large": {
+      "n": 504,
+      "blocks": 482,
+      "meanBB": 10.881944444444445,
+      "sdBB": 38.939258547786714,
+      "modelBB": null,
+      "ci95BB": [
+        7.366598778004073,
+        14.444015444015445
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.6855625
+    },
+    "early/turn/call-fold/draw/multi": {
+      "n": 599,
+      "blocks": 569,
+      "meanBB": 0.09682804674457429,
+      "sdBB": 44.58743212648899,
+      "modelBB": null,
+      "ci95BB": [
+        -3.3464106844741237,
+        3.4753694581280787
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.00725
+    },
+    "early/turn/call-fold/draw/multi/large": {
+      "n": 143,
+      "blocks": 142,
+      "meanBB": 3.839160839160839,
+      "sdBB": 50.50312364480438,
+      "modelBB": null,
+      "ci95BB": [
+        -4.863636363636363,
+        11.527777777777779
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.068625
+    },
+    "catch/fold/pair2/low": {
+      "n": 501,
+      "blocks": 482,
+      "meanBB": -10.797405189620758,
+      "sdBB": 14.111391612930776,
+      "modelBB": -11.629126745741365,
+      "ci95BB": [
+        -12.029761904761903,
+        -9.525896414342629
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "players/5/smaller": {
+      "n": 265,
+      "blocks": 262,
+      "meanBB": 0.013207547169811321,
+      "sdBB": 16.802913231989297,
+      "modelBB": null,
+      "ci95BB": [
+        -1.9600760456273765,
+        2.171102661596958
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.006255808965467935
+    },
+    "early/flop/call-fold/other/hu": {
+      "n": 556,
+      "blocks": 521,
+      "meanBB": 1.848021582733813,
+      "sdBB": 13.436665436811122,
+      "modelBB": null,
+      "ci95BB": [
+        0.6326714801444043,
+        3.01520572450805
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1284375
+    },
+    "early/flop/call-fold/other/hu/mid": {
+      "n": 509,
+      "blocks": 477,
+      "meanBB": 2.019646365422397,
+      "sdBB": 11.133610844010917,
+      "modelBB": null,
+      "ci95BB": [
+        1.0294117647058822,
+        3.0700197238658777
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1285
+    },
+    "early/flop/call-fold/draw/multi/large": {
+      "n": 484,
+      "blocks": 470,
+      "meanBB": 6.982438016528926,
+      "sdBB": 63.64571974020514,
+      "modelBB": null,
+      "ci95BB": [
+        1.287190082644628,
+        12.502061855670103
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.4224375
+    },
+    "early/turn/call-fold/draw/hu": {
+      "n": 156,
+      "blocks": 151,
+      "meanBB": -1.5256410256410255,
+      "sdBB": 32.98087397225143,
+      "modelBB": null,
+      "ci95BB": [
+        -7.0993589743589745,
+        3.4322580645161294
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.02975
+    },
+    "early/turn/call-fold/draw/hu/mid": {
+      "n": 133,
+      "blocks": 129,
+      "meanBB": 0.3383458646616541,
+      "sdBB": 29.20782046012654,
+      "modelBB": null,
+      "ci95BB": [
+        -5.150735294117648,
+        5.345864661654136
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.005625
+    },
+    "early/turn/raise-check/value": {
+      "n": 574,
+      "blocks": 551,
+      "meanBB": -5.581010452961673,
+      "sdBB": 21.955928529238804,
+      "modelBB": null,
+      "ci95BB": [
+        -7.283737024221454,
+        -3.931304347826087
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.4004375
+    },
+    "missed/flop/raise-check": {
+      "n": 846,
+      "blocks": 823,
+      "meanBB": 0.5348699763593381,
+      "sdBB": 25.968636552983366,
+      "modelBB": null,
+      "ci95BB": [
+        -1.3851113716295427,
+        2.373803827751196
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.8087867305354972
+    },
+    "earlyOpportunity/flop/raise-check/thin-value": {
+      "n": 968,
+      "blocks": 933,
+      "meanBB": -0.9106404958677686,
+      "sdBB": 22.557499100520932,
+      "modelBB": null,
+      "ci95BB": [
+        -2.2394438722966017,
+        0.5388198757763975
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.5755701723028526
+    },
+    "early/turn/call-fold/draw/hu/large": {
+      "n": 23,
+      "blocks": 23,
+      "meanBB": -12.304347826086957,
+      "sdBB": 49.01593876449198,
+      "modelBB": null,
+      "ci95BB": [
+        -33.108695652173914,
+        3.282608695652174
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.035375
+    },
+    "first/turn/raise-check": {
+      "n": 493,
+      "blocks": 485,
+      "meanBB": -3.3022312373225153,
+      "sdBB": 27.31480388491969,
+      "modelBB": null,
+      "ci95BB": [
+        -5.651821862348178,
+        -0.9707661290322581
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.9098448559376564
+    },
+    "missed/turn/raise-check": {
+      "n": 79,
+      "blocks": 78,
+      "meanBB": -0.2721518987341772,
+      "sdBB": 33.0929922735563,
+      "modelBB": null,
+      "ci95BB": [
+        -7.588607594936709,
+        6.916666666666666
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.03842854078787446
+    },
+    "players/2/raise-check": {
+      "n": 723,
+      "blocks": 700,
+      "meanBB": -2.1825726141078836,
+      "sdBB": 24.199723001978555,
+      "modelBB": null,
+      "ci95BB": [
+        -4.170344827586207,
+        -0.41481994459833793
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.8204761564309715
+    },
+    "earlyOpportunity/turn/raise-check": {
+      "n": 493,
+      "blocks": 485,
+      "meanBB": -3.3022312373225153,
+      "sdBB": 27.31480388491969,
+      "modelBB": null,
+      "ci95BB": [
+        -5.651821862348178,
+        -0.9707661290322581
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.9098448559376564
+    },
+    "earlyOpportunity/turn/raise-check/thin-value": {
+      "n": 273,
+      "blocks": 271,
+      "meanBB": -2.793040293040293,
+      "sdBB": 28.91894458302662,
+      "modelBB": null,
+      "ci95BB": [
+        -6.1213235294117645,
+        0.5606617647058824
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.362872667476943
+    },
+    "early/turn/raise-check/pure-bluff": {
+      "n": 320,
+      "blocks": 317,
+      "meanBB": -2.834375,
+      "sdBB": 4.69850302145622,
+      "modelBB": null,
+      "ci95BB": [
+        -3.327692307692308,
+        -2.3
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.113375
+    },
+    "early/turn/raise-raise/thin-value": {
+      "n": 780,
+      "blocks": 756,
+      "meanBB": 1.3051282051282052,
+      "sdBB": 15.390003903104963,
+      "modelBB": null,
+      "ci95BB": [
+        0.24774193548387097,
+        2.4445859872611466
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.12725
+    },
+    "catch/fold/pair1/cheap": {
+      "n": 450,
+      "blocks": 442,
+      "meanBB": -7.488888888888889,
+      "sdBB": 21.290594368458507,
+      "modelBB": -9.676755611019122,
+      "ci95BB": [
+        -9.378923766816143,
+        -5.312362030905077
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "first/opponent": {
+      "n": 226,
+      "blocks": 226,
+      "meanBB": -1.9557522123893805,
+      "sdBB": 23.13300264145231,
+      "modelBB": null,
+      "ci95BB": [
+        -5.099557522123893,
+        0.9092920353982301
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.7900193036390935
+    },
+    "players/5/raise-check": {
+      "n": 438,
+      "blocks": 433,
+      "meanBB": -0.5068493150684932,
+      "sdBB": 9.892034963824473,
+      "modelBB": null,
+      "ci95BB": [
+        -1.344671201814059,
+        0.48627002288329524
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3967970258096804
+    },
+    "earlyOpportunity/flop/call-fold/made/multi": {
+      "n": 865,
+      "blocks": 810,
+      "meanBB": -3.7485549132947975,
+      "sdBB": 29.95662490673517,
+      "modelBB": null,
+      "ci95BB": [
+        -5.6002331002331,
+        -1.8670091324200913
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.795560163008508
+    },
+    "earlyOpportunity/flop/call-fold/made/multi/mid": {
+      "n": 704,
+      "blocks": 664,
+      "meanBB": -3.9978693181818183,
+      "sdBB": 27.602125044564694,
+      "modelBB": null,
+      "ci95BB": [
+        -6.01010101010101,
+        -1.9701704545454546
+      ],
+      "replicates": 1000,
+      "contributionBB100": -5.030564095231286
+    },
+    "early/flop/raise-check/semi-bluff": {
+      "n": 247,
+      "blocks": 245,
+      "meanBB": -1.5587044534412955,
+      "sdBB": 11.360303654733192,
+      "modelBB": null,
+      "ci95BB": [
+        -2.7183673469387752,
+        -0.05487804878048781
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.048125
+    },
+    "strength/low/check-raise": {
+      "n": 21,
+      "blocks": 21,
+      "meanBB": -0.8333333333333334,
+      "sdBB": 5.02825350726605,
+      "modelBB": null,
+      "ci95BB": [
+        -2.9047619047619047,
+        1.1666666666666667
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.031279044827339675
+    },
+    "players/2/check-raise": {
+      "n": 1252,
+      "blocks": 1211,
+      "meanBB": 2.337859424920128,
+      "sdBB": 13.292220351510448,
+      "modelBB": null,
+      "ci95BB": [
+        1.6175536139793487,
+        3.067438148443735
+      ],
+      "replicates": 1000,
+      "contributionBB100": 5.231643669121327
+    },
+    "early/flop/raise-raise/thin-value": {
+      "n": 268,
+      "blocks": 267,
+      "meanBB": 2.0578358208955225,
+      "sdBB": 35.73127720330867,
+      "modelBB": null,
+      "ci95BB": [
+        -1.898876404494382,
+        6.7
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0689375
+    },
+    "early/turn/call-fold/draw/multi/mid": {
+      "n": 435,
+      "blocks": 421,
+      "meanBB": -0.8137931034482758,
+      "sdBB": 42.21483122328634,
+      "modelBB": null,
+      "ci95BB": [
+        -4.672453703703704,
+        2.9838709677419355
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.04425
+    },
+    "early/flop/call-fold/other/multi/cheap": {
+      "n": 317,
+      "blocks": 297,
+      "meanBB": 2.632492113564669,
+      "sdBB": 31.863555792740048,
+      "modelBB": null,
+      "ci95BB": [
+        -0.8873015873015874,
+        5.933130699088146
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1043125
+    },
+    "earlyOpportunity/flop/raise-check/value": {
+      "n": 330,
+      "blocks": 322,
+      "meanBB": 0.0015151515151515152,
+      "sdBB": 22.84048352524401,
+      "modelBB": null,
+      "ci95BB": [
+        -2.397553516819572,
+        2.6945288753799392
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0008936869950668478
+    },
+    "players/8/raise-check": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -2.9166666666666665,
+      "sdBB": 5.426017569697565,
+      "modelBB": null,
+      "ci95BB": [
+        -7.416666666666666,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.031279044827339675
+    },
+    "early/flop/fold-call/made/multi/cheap": {
+      "n": 66,
+      "blocks": 66,
+      "meanBB": -2.037878787878788,
+      "sdBB": 25.33397090045462,
+      "modelBB": null,
+      "ci95BB": [
+        -7.553030303030303,
+        4.5227272727272725
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0168125
+    },
+    "players/5/same-size": {
+      "n": 136,
+      "blocks": 133,
+      "meanBB": 0.04779411764705882,
+      "sdBB": 1.2290898114889255,
+      "modelBB": null,
+      "ci95BB": [
+        -0.13533834586466165,
+        0.2737226277372263
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.011617930935869021
+    },
+    "early/flop/fold-call/other/multi/cheap": {
+      "n": 54,
+      "blocks": 54,
+      "meanBB": -5.4907407407407405,
+      "sdBB": 34.46990630898762,
+      "modelBB": null,
+      "ci95BB": [
+        -15.157407407407407,
+        3.3981481481481484
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0370625
+    },
+    "players/6/smaller": {
+      "n": 85,
+      "blocks": 84,
+      "meanBB": -1.3235294117647058,
+      "sdBB": 16.238311892227088,
+      "modelBB": null,
+      "ci95BB": [
+        -5.105882352941176,
+        1.3588235294117645
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.20107957389004075
+    },
+    "strength/mid/check-raise": {
+      "n": 838,
+      "blocks": 813,
+      "meanBB": 1.4916467780429594,
+      "sdBB": 8.920861507990061,
+      "modelBB": null,
+      "ci95BB": [
+        0.8967587034813925,
+        2.0651135005973718
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.2342174876671193
+    },
+    "players/7/check-check": {
+      "n": 280,
+      "blocks": 250,
+      "meanBB": 0.15535714285714286,
+      "sdBB": 3.3908965014375387,
+      "modelBB": null,
+      "ci95BB": [
+        -0.23118279569892472,
+        0.5483870967741935
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.07775076857081575
+    },
+    "early/turn/fold-call/draw/multi": {
+      "n": 39,
+      "blocks": 39,
+      "meanBB": -4.564102564102564,
+      "sdBB": 19.414515556793923,
+      "modelBB": null,
+      "ci95BB": [
+        -9.935897435897436,
+        2.0769230769230766
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.02225
+    },
+    "early/turn/fold-call/draw/multi/mid": {
+      "n": 28,
+      "blocks": 28,
+      "meanBB": -3.732142857142857,
+      "sdBB": 21.265727140016885,
+      "modelBB": null,
+      "ci95BB": [
+        -10.696428571428571,
+        5.071428571428572
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0130625
+    },
+    "early/turn/raise-call": {
+      "n": 368,
+      "blocks": 365,
+      "meanBB": 4.8790760869565215,
+      "sdBB": 51.97635882854063,
+      "modelBB": null,
+      "ci95BB": [
+        -0.1902173913043478,
+        9.98913043478261
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.2244375
+    },
+    "early/turn/raise-call/value": {
+      "n": 249,
+      "blocks": 247,
+      "meanBB": 3.178714859437751,
+      "sdBB": 45.144114984088375,
+      "modelBB": null,
+      "ci95BB": [
+        -2.5340000000000003,
+        8.497983870967742
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0989375
+    },
+    "strength/top/check-raise": {
+      "n": 198,
+      "blocks": 197,
+      "meanBB": 5.72979797979798,
+      "sdBB": 15.619328484093227,
+      "modelBB": null,
+      "ci95BB": [
+        3.6439393939393936,
+        8.01269035532995
+      ],
+      "replicates": 1000,
+      "contributionBB100": 2.0277757918066777
+    },
+    "players/3/raise-check": {
+      "n": 558,
+      "blocks": 544,
+      "meanBB": -1.4614695340501793,
+      "sdBB": 19.924652575197833,
+      "modelBB": null,
+      "ci95BB": [
+        -3.0932971014492754,
+        0.14118705035971224
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.4576034889540288
+    },
+    "strength/high/larger": {
+      "n": 129,
+      "blocks": 128,
+      "meanBB": 0.4496124031007752,
+      "sdBB": 10.929612327518527,
+      "modelBB": null,
+      "ci95BB": [
+        -1.2674418604651163,
+        2.4269230769230767
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.10366769142775434
+    },
+    "players/5/larger": {
+      "n": 112,
+      "blocks": 112,
+      "meanBB": 0.48214285714285715,
+      "sdBB": 5.658020127499704,
+      "modelBB": null,
+      "ci95BB": [
+        -0.5446428571428572,
+        1.3973214285714286
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.09651819546721956
+    },
+    "price/mid/larger": {
+      "n": 1007,
+      "blocks": 957,
+      "meanBB": -0.4473684210526316,
+      "sdBB": 10.442886919003634,
+      "modelBB": null,
+      "ci95BB": [
+        -1.1776900296150048,
+        0.15711462450592883
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.8052119825552299
+    },
+    "earlyOpportunity/flop/call-fold/other/multi": {
+      "n": 433,
+      "blocks": 418,
+      "meanBB": -13.739030023094688,
+      "sdBB": 44.05693944143029,
+      "modelBB": null,
+      "ci95BB": [
+        -18.005854800936767,
+        -9.55281690140845
+      ],
+      "replicates": 1000,
+      "contributionBB100": -10.633087867305354
+    },
+    "earlyOpportunity/flop/call-fold/other/multi/mid": {
+      "n": 345,
+      "blocks": 336,
+      "meanBB": -13.76086956521739,
+      "sdBB": 45.119786361802305,
+      "modelBB": null,
+      "ci95BB": [
+        -18.837209302325583,
+        -9.078260869565218
+      ],
+      "replicates": 1000,
+      "contributionBB100": -8.48555801815972
+    },
+    "earlyOpportunity/turn/raise-raise/thin-value": {
+      "n": 291,
+      "blocks": 289,
+      "meanBB": 2.357388316151203,
+      "sdBB": 21.689249809376033,
+      "modelBB": null,
+      "ci95BB": [
+        0.12068965517241378,
+        4.993174061433447
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.2261385572317152
+    },
+    "early/turn/call-fold/other/hu": {
+      "n": 40,
+      "blocks": 40,
+      "meanBB": 4.05,
+      "sdBB": 9.086338011627042,
+      "modelBB": null,
+      "ci95BB": [
+        1.4125,
+        6.8625
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.02025
+    },
+    "early/turn/call-fold/other/hu/cheap": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 2.25,
+      "sdBB": 1.0606601717798212,
+      "modelBB": null,
+      "ci95BB": [
+        1.5,
+        3
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0005625
+    },
+    "players/4/same-size": {
+      "n": 348,
+      "blocks": 343,
+      "meanBB": 0.5229885057471264,
+      "sdBB": 5.477966368897531,
+      "modelBB": null,
+      "ci95BB": [
+        0.09798270893371758,
+        1.2152974504249292
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.3253020662043326
+    },
+    "early/flop/fold-call/other/hu": {
+      "n": 160,
+      "blocks": 157,
+      "meanBB": -2.290625,
+      "sdBB": 15.259131906014748,
+      "modelBB": null,
+      "ci95BB": [
+        -4.996875,
+        -0.14873417721518986
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0458125
+    },
+    "early/flop/fold-call/other/hu/mid": {
+      "n": 146,
+      "blocks": 144,
+      "meanBB": -2.1815068493150687,
+      "sdBB": 15.678546745746988,
+      "modelBB": null,
+      "ci95BB": [
+        -5.231543624161073,
+        -0.0273972602739726
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0398125
+    },
+    "catch/call": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": 11.458762886597938,
+      "sdBB": 39.176395296831586,
+      "modelBB": 4.949507238617802,
+      "ci95BB": [
+        4.459595959595959,
+        19.814432989690722
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "catch/call/category2": {
+      "n": 68,
+      "blocks": 68,
+      "meanBB": 17.485294117647058,
+      "sdBB": 45.52102766429704,
+      "modelBB": 5.680489440693468,
+      "ci95BB": [
+        8.102941176470587,
+        28.705882352941174
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/price/cheap": {
+      "n": 91,
+      "blocks": 90,
+      "meanBB": 7.3791208791208796,
+      "sdBB": 29.54857964807377,
+      "modelBB": 3.9697691344990327,
+      "ci95BB": [
+        1.9722222222222223,
+        13.81111111111111
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/rank/top": {
+      "n": 23,
+      "blocks": 23,
+      "meanBB": 43.26086956521739,
+      "sdBB": 67.27130780470186,
+      "modelBB": 10.102773012092443,
+      "ci95BB": [
+        19.130434782608695,
+        73.95652173913044
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/turn/true": {
+      "n": 37,
+      "blocks": 37,
+      "meanBB": 11.594594594594595,
+      "sdBB": 27.398002217780874,
+      "modelBB": 2.02524332690756,
+      "ci95BB": [
+        3.635135135135135,
+        19.2027027027027
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/raises/1": {
+      "n": 93,
+      "blocks": 92,
+      "meanBB": 10.983870967741936,
+      "sdBB": 39.41773571884312,
+      "modelBB": 4.937543486589979,
+      "ci95BB": [
+        3.815217391304348,
+        19.647368421052633
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/pair2/top": {
+      "n": 22,
+      "blocks": 22,
+      "meanBB": 45.31818181818182,
+      "sdBB": 68.10977579203707,
+      "modelBB": 10.447109249921274,
+      "ci95BB": [
+        19.09090909090909,
+        75.36363636363636
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/pair2/cheap": {
+      "n": 62,
+      "blocks": 62,
+      "meanBB": 12.080645161290322,
+      "sdBB": 34.83829078033215,
+      "modelBB": 4.313226952590985,
+      "ci95BB": [
+        4.741935483870968,
+        22.16935483870968
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/original": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": 11.458762886597938,
+      "sdBB": 39.176395296831586,
+      "modelBB": 21.214676591429168,
+      "ci95BB": [
+        4.459595959595959,
+        19.814432989690722
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/revised": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": 11.458762886597938,
+      "sdBB": 39.176395296831586,
+      "modelBB": 4.949507238617802,
+      "ci95BB": [
+        4.459595959595959,
+        19.814432989690722
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/originalBias": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": 9.75591370483123,
+      "sdBB": 35.079691169151616,
+      "modelBB": null,
+      "ci95BB": [
+        2.7406202581196326,
+        16.607199560075745
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/revisedBias": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": -6.509255647980137,
+      "sdBB": 33.60992867355845,
+      "modelBB": null,
+      "ci95BB": [
+        -13.567769491214614,
+        -0.2872335599630509
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/absoluteErrorChange": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": -7.35464244738598,
+      "sdBB": 23.80552702297662,
+      "modelBB": null,
+      "ci95BB": [
+        -12.104591904277413,
+        -2.7775681349973955
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-call/original": {
+      "n": 96,
+      "blocks": 95,
+      "meanBB": 11.026041666666666,
+      "sdBB": 39.14832588957209,
+      "modelBB": 21.44661379663766,
+      "ci95BB": [
+        4.2894736842105265,
+        19.31958762886598
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-call/revised": {
+      "n": 96,
+      "blocks": 95,
+      "meanBB": 11.026041666666666,
+      "sdBB": 39.14832588957209,
+      "modelBB": 4.967486166993948,
+      "ci95BB": [
+        4.2894736842105265,
+        19.31958762886598
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-call/originalBias": {
+      "n": 96,
+      "blocks": 95,
+      "meanBB": 10.420572129970992,
+      "sdBB": 34.644413907847074,
+      "modelBB": null,
+      "ci95BB": [
+        3.1668129351472643,
+        16.757938548751305
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-call/revisedBias": {
+      "n": 96,
+      "blocks": 95,
+      "meanBB": -6.058555499672718,
+      "sdBB": 33.49040223150404,
+      "modelBB": null,
+      "ci95BB": [
+        -13.479981650184165,
+        -0.04618300256808063
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-call-call/absoluteErrorChange": {
+      "n": 96,
+      "blocks": 95,
+      "meanBB": -7.38672387680569,
+      "sdBB": 23.928383308647092,
+      "modelBB": null,
+      "ci95BB": [
+        -11.821152062506501,
+        -2.405316623928219
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-false/original": {
+      "n": 70,
+      "blocks": 69,
+      "meanBB": 14.257142857142858,
+      "sdBB": 44.30050077064616,
+      "modelBB": 24.43520260990768,
+      "ci95BB": [
+        5.133802816901408,
+        25.142857142857142
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-false/revised": {
+      "n": 70,
+      "blocks": 69,
+      "meanBB": 14.257142857142858,
+      "sdBB": 44.30050077064616,
+      "modelBB": 6.061758209736731,
+      "ci95BB": [
+        5.133802816901408,
+        25.142857142857142
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-false/originalBias": {
+      "n": 70,
+      "blocks": 69,
+      "meanBB": 10.178059752764817,
+      "sdBB": 40.05373319103127,
+      "modelBB": null,
+      "ci95BB": [
+        1.0717192117118681,
+        19.471923937008498
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-false/revisedBias": {
+      "n": 70,
+      "blocks": 69,
+      "meanBB": -8.195384647406124,
+      "sdBB": 37.71175020089913,
+      "modelBB": null,
+      "ci95BB": [
+        -17.303694163869284,
+        -0.28931680291559336
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-false/absoluteErrorChange": {
+      "n": 70,
+      "blocks": 69,
+      "meanBB": -7.955168210063999,
+      "sdBB": 26.76634937815927,
+      "modelBB": null,
+      "ci95BB": [
+        -14.400523137283814,
+        -1.9793661696855165
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "first/turn/call-raise": {
+      "n": 70,
+      "blocks": 70,
+      "meanBB": 5.5285714285714285,
+      "sdBB": 20.198630624104865,
+      "modelBB": null,
+      "ci95BB": [
+        0.9785714285714286,
+        10.135714285714286
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.6917137341817402
+    },
+    "early/turn/call-raise": {
+      "n": 206,
+      "blocks": 206,
+      "meanBB": 1.1966019417475728,
+      "sdBB": 26.99952913964849,
+      "modelBB": null,
+      "ci95BB": [
+        -2.3567961165048543,
+        4.5291262135922326
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0308125
+    },
+    "earlyOpportunity/turn/call-raise": {
+      "n": 71,
+      "blocks": 71,
+      "meanBB": 5.133802816901408,
+      "sdBB": 20.327841173143877,
+      "modelBB": null,
+      "ci95BB": [
+        0.8169014084507041,
+        9.887323943661972
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.6514978194037321
+    },
+    "early/turn/call-raise/defend": {
+      "n": 206,
+      "blocks": 206,
+      "meanBB": 1.1966019417475728,
+      "sdBB": 26.99952913964849,
+      "modelBB": null,
+      "ci95BB": [
+        -2.3567961165048543,
+        4.5291262135922326
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0308125
+    },
+    "earlyOpportunity/turn/call-raise/defend": {
+      "n": 71,
+      "blocks": 71,
+      "meanBB": 5.133802816901408,
+      "sdBB": 20.327841173143877,
+      "modelBB": null,
+      "ci95BB": [
+        0.8169014084507041,
+        9.887323943661972
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.6514978194037321
+    },
+    "earlyOpportunity/flop/call-fold/other/multi/large": {
+      "n": 50,
+      "blocks": 50,
+      "meanBB": -13.5,
+      "sdBB": 36.09016486523718,
+      "modelBB": null,
+      "ci95BB": [
+        -22.54,
+        -2.55
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.2064774433402445
+    },
+    "players/4/check-raise": {
+      "n": 92,
+      "blocks": 91,
+      "meanBB": 2.619565217391304,
+      "sdBB": 8.18044088027656,
+      "modelBB": null,
+      "ci95BB": [
+        1.1813186813186813,
+        4.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.4307571316222206
+    },
+    "early/turn/call-fold/made/multi": {
+      "n": 382,
+      "blocks": 369,
+      "meanBB": 8.467277486910994,
+      "sdBB": 40.710370033494,
+      "modelBB": null,
+      "ci95BB": [
+        4.264627659574469,
+        12.442708333333332
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.4043125
+    },
+    "early/turn/call-fold/made/multi/mid": {
+      "n": 247,
+      "blocks": 239,
+      "meanBB": 7.9757085020242915,
+      "sdBB": 27.58647558436409,
+      "modelBB": null,
+      "ci95BB": [
+        4.71604938271605,
+        11.420408163265305
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.24625
+    },
+    "earlyOpportunity/flop/raise-raise/thin-value": {
+      "n": 87,
+      "blocks": 86,
+      "meanBB": 3.925287356321839,
+      "sdBB": 30.073024373591124,
+      "modelBB": null,
+      "ci95BB": [
+        -2.255813953488372,
+        10.329545454545455
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.6103882176306571
+    },
+    "early/flop/call-fold/made/hu": {
+      "n": 219,
+      "blocks": 212,
+      "meanBB": 3.3698630136986303,
+      "sdBB": 22.59480953385217,
+      "modelBB": null,
+      "ci95BB": [
+        0.6318181818181818,
+        6.2853881278538815
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.09225
+    },
+    "earlyOpportunity/flop/call-fold/made/hu": {
+      "n": 73,
+      "blocks": 72,
+      "meanBB": -1.856164383561644,
+      "sdBB": 15.145011887869677,
+      "modelBB": null,
+      "ci95BB": [
+        -5.417808219178082,
+        1.1944444444444444
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.24218917566311576
+    },
+    "early/flop/call-fold/made/hu/large": {
+      "n": 37,
+      "blocks": 37,
+      "meanBB": 10.41891891891892,
+      "sdBB": 28.217536291362403,
+      "modelBB": null,
+      "ci95BB": [
+        3.027027027027027,
+        21
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0481875
+    },
+    "earlyOpportunity/flop/call-fold/made/hu/large": {
+      "n": 7,
+      "blocks": 7,
+      "meanBB": 11.214285714285714,
+      "sdBB": 12.665100153759617,
+      "modelBB": null,
+      "ci95BB": [
+        3.7857142857142856,
+        20.714285714285715
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1403088582254951
+    },
+    "first/flop/raise-call": {
+      "n": 170,
+      "blocks": 166,
+      "meanBB": -11.98235294117647,
+      "sdBB": 44.58115046383874,
+      "modelBB": null,
+      "ci95BB": [
+        -18.849397590361445,
+        -5.729166666666666
+      ],
+      "replicates": 1000,
+      "contributionBB100": -3.640880817902338
+    },
+    "earlyOpportunity/flop/raise-call": {
+      "n": 172,
+      "blocks": 168,
+      "meanBB": -11.706395348837209,
+      "sdBB": 44.41125081132495,
+      "modelBB": null,
+      "ci95BB": [
+        -18.68235294117647,
+        -5.066860465116279
+      ],
+      "replicates": 1000,
+      "contributionBB100": -3.598877529134196
+    },
+    "earlyOpportunity/flop/raise-call/value": {
+      "n": 72,
+      "blocks": 71,
+      "meanBB": -13.180555555555555,
+      "sdBB": 56.74562125910137,
+      "modelBB": null,
+      "ci95BB": [
+        -26.791666666666664,
+        -1.2361111111111112
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.6962179166368772
+    },
+    "missed/opponent": {
+      "n": 128,
+      "blocks": 128,
+      "meanBB": -6.1171875,
+      "sdBB": 23.098341997883335,
+      "modelBB": null,
+      "ci95BB": [
+        -10.36328125,
+        -2.4765625
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.3995138342746836
+    },
+    "early/flop/call-check": {
+      "n": 26,
+      "blocks": 26,
+      "meanBB": 5.826923076923077,
+      "sdBB": 14.843141384284062,
+      "modelBB": null,
+      "ci95BB": [
+        0.038461538461538464,
+        11.346153846153845
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0189375
+    },
+    "earlyOpportunity/flop/call-check": {
+      "n": 9,
+      "blocks": 9,
+      "meanBB": -0.7777777777777778,
+      "sdBB": 13.654466098842695,
+      "modelBB": null,
+      "ci95BB": [
+        -9.38888888888889,
+        8.11111111111111
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.01251161793093587
+    },
+    "early/flop/call-check/defend": {
+      "n": 26,
+      "blocks": 26,
+      "meanBB": 5.826923076923077,
+      "sdBB": 14.843141384284062,
+      "modelBB": null,
+      "ci95BB": [
+        0.038461538461538464,
+        11.346153846153845
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0189375
+    },
+    "earlyOpportunity/flop/call-check/defend": {
+      "n": 9,
+      "blocks": 9,
+      "meanBB": -0.7777777777777778,
+      "sdBB": 13.654466098842695,
+      "modelBB": null,
+      "ci95BB": [
+        -9.38888888888889,
+        8.11111111111111
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.01251161793093587
+    },
+    "earlyOpportunity/flop/check-fold": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": -6.125,
+      "sdBB": 9.668616387940048,
+      "modelBB": null,
+      "ci95BB": [
+        -12.75,
+        -1
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.08758132551655108
+    },
+    "earlyOpportunity/flop/check-fold/control": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": -6.125,
+      "sdBB": 9.668616387940048,
+      "modelBB": null,
+      "ci95BB": [
+        -12.75,
+        -1
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.08758132551655108
+    },
+    "early/flop/check-fold/made/multi": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -1.6,
+      "sdBB": 3.5777087639996634,
+      "modelBB": null,
+      "ci95BB": [
+        -4.8,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.001
+    },
+    "earlyOpportunity/flop/check-fold/made/multi": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -2.6666666666666665,
+      "sdBB": 4.618802153517007,
+      "modelBB": null,
+      "ci95BB": [
+        -8,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.014298991921069565
+    },
+    "early/flop/check-fold/made/multi/large": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -1.6,
+      "sdBB": 3.5777087639996634,
+      "modelBB": null,
+      "ci95BB": [
+        -4.8,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.001
+    },
+    "earlyOpportunity/flop/check-fold/made/multi/large": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -2.6666666666666665,
+      "sdBB": 4.618802153517007,
+      "modelBB": null,
+      "ci95BB": [
+        -8,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.014298991921069565
+    },
+    "early/turn/call-fold/other/multi": {
+      "n": 78,
+      "blocks": 77,
+      "meanBB": 7.17948717948718,
+      "sdBB": 14.493835312685945,
+      "modelBB": null,
+      "ci95BB": [
+        4.1558441558441555,
+        10.214285714285715
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.07
+    },
+    "earlyOpportunity/turn/call-fold/other/multi": {
+      "n": 7,
+      "blocks": 7,
+      "meanBB": -10.928571428571429,
+      "sdBB": 28.29079439710111,
+      "modelBB": null,
+      "ci95BB": [
+        -31.857142857142858,
+        6.714285714285714
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.13673411024522772
+    },
+    "early/turn/call-fold/other/multi/mid": {
+      "n": 61,
+      "blocks": 60,
+      "meanBB": 5.081967213114754,
+      "sdBB": 14.844241399688986,
+      "modelBB": null,
+      "ci95BB": [
+        1.0806451612903225,
+        8.716666666666667
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.03875
+    },
+    "earlyOpportunity/turn/call-fold/other/multi/mid": {
+      "n": 7,
+      "blocks": 7,
+      "meanBB": -10.928571428571429,
+      "sdBB": 28.29079439710111,
+      "modelBB": null,
+      "ci95BB": [
+        -31.857142857142858,
+        6.714285714285714
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.13673411024522772
+    },
+    "players/3/larger": {
+      "n": 219,
+      "blocks": 216,
+      "meanBB": -0.4474885844748858,
+      "sdBB": 11.058569286893952,
+      "modelBB": null,
+      "ci95BB": [
+        -2.1788990825688073,
+        0.8257918552036199
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.17516265103310216
+    },
+    "catch/call/category1": {
+      "n": 29,
+      "blocks": 29,
+      "meanBB": -2.6724137931034484,
+      "sdBB": 2.9528311537675327,
+      "modelBB": 3.235480006164514,
+      "ci95BB": [
+        -3.879310344827586,
+        -1.7413793103448276
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/rank/high": {
+      "n": 50,
+      "blocks": 50,
+      "meanBB": 1.34,
+      "sdBB": 16.2990046021347,
+      "modelBB": 3.1022657913085485,
+      "ci95BB": [
+        -2.41,
+        6.07
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/pair1/high": {
+      "n": 22,
+      "blocks": 22,
+      "meanBB": -2.9545454545454546,
+      "sdBB": 3.319886296493454,
+      "modelBB": 3.1069180382332657,
+      "ci95BB": [
+        -4.409090909090909,
+        -1.8181818181818181
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/pair1/cheap": {
+      "n": 29,
+      "blocks": 29,
+      "meanBB": -2.6724137931034484,
+      "sdBB": 2.9528311537675327,
+      "modelBB": 3.235480006164514,
+      "ci95BB": [
+        -3.879310344827586,
+        -1.7413793103448276
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "earlyOpportunity/flop/call-fold/made/multi/large": {
+      "n": 93,
+      "blocks": 92,
+      "meanBB": -7.263440860215054,
+      "sdBB": 41.27542637955905,
+      "modelBB": null,
+      "ci95BB": [
+        -15.242105263157894,
+        0.44623655913978494
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.2073711303353114
+    },
+    "players/5/check-raise": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": 1.462962962962963,
+      "sdBB": 9.054244569777467,
+      "modelBB": null,
+      "ci95BB": [
+        -2.314814814814815,
+        4.166666666666667
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.07060127261028097
+    },
+    "early/flop/fold-call/draw/hu": {
+      "n": 85,
+      "blocks": 85,
+      "meanBB": 4.1117647058823525,
+      "sdBB": 25.935746667140176,
+      "modelBB": null,
+      "ci95BB": [
+        -0.8941176470588235,
+        10.33529411764706
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0436875
+    },
+    "early/flop/fold-call/draw/hu/mid": {
+      "n": 69,
+      "blocks": 69,
+      "meanBB": 4.007246376811594,
+      "sdBB": 22.53877259850743,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6956521739130435,
+        10.391304347826088
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0345625
+    },
+    "first/turn/raise-call": {
+      "n": 73,
+      "blocks": 73,
+      "meanBB": -11.054794520547945,
+      "sdBB": 57.168462170772806,
+      "modelBB": null,
+      "ci95BB": [
+        -24.77397260273973,
+        1.5821917808219177
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.4424108100378923
+    },
+    "missed/turn/raise-call": {
+      "n": 36,
+      "blocks": 36,
+      "meanBB": -22.26388888888889,
+      "sdBB": 67.48613467235973,
+      "modelBB": null,
+      "ci95BB": [
+        -45.111111111111114,
+        -2.2083333333333335
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.432580253092157
+    },
+    "earlyOpportunity/turn/raise-call": {
+      "n": 73,
+      "blocks": 73,
+      "meanBB": -11.054794520547945,
+      "sdBB": 57.168462170772806,
+      "modelBB": null,
+      "ci95BB": [
+        -24.77397260273973,
+        1.5821917808219177
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.4424108100378923
+    },
+    "earlyOpportunity/turn/raise-call/value": {
+      "n": 36,
+      "blocks": 36,
+      "meanBB": -14.527777777777779,
+      "sdBB": 55.4508720071128,
+      "modelBB": null,
+      "ci95BB": [
+        -34.361111111111114,
+        3.5138888888888893
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.9347965968399228
+    },
+    "early/flop/raise-raise/pure-bluff": {
+      "n": 72,
+      "blocks": 71,
+      "meanBB": 0.3611111111111111,
+      "sdBB": 5.328122454381927,
+      "modelBB": null,
+      "ci95BB": [
+        -0.8873239436619719,
+        1.589041095890411
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.00325
+    },
+    "strength/low/raise-check": {
+      "n": 143,
+      "blocks": 143,
+      "meanBB": -3.2552447552447554,
+      "sdBB": 19.38244333469781,
+      "modelBB": null,
+      "ci95BB": [
+        -6.615384615384616,
+        -0.3706293706293706
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.8320225924072353
+    },
+    "price/large/same-size": {
+      "n": 98,
+      "blocks": 95,
+      "meanBB": 0.025510204081632654,
+      "sdBB": 0.2525381361380527,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0.078125
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.004468434975334239
+    },
+    "earlyOpportunity/turn/raise-check/value": {
+      "n": 124,
+      "blocks": 124,
+      "meanBB": -4.439516129032258,
+      "sdBB": 31.46727508682602,
+      "modelBB": null,
+      "ci95BB": [
+        -10.07258064516129,
+        0.3709677419354838
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.9839493815685995
+    },
+    "earlyOpportunity/turn/raise-check/semi-bluff": {
+      "n": 86,
+      "blocks": 84,
+      "meanBB": -3.4302325581395348,
+      "sdBB": 14.237721808569711,
+      "modelBB": null,
+      "ci95BB": [
+        -6.541666666666666,
+        -0.6588235294117646
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.5272753270894402
+    },
+    "early/turn/call-fold/made/multi/large": {
+      "n": 99,
+      "blocks": 99,
+      "meanBB": 10.414141414141413,
+      "sdBB": 65.83827744991233,
+      "modelBB": null,
+      "ci95BB": [
+        -2.702020202020202,
+        22.838383838383837
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.128875
+    },
+    "players/6/larger": {
+      "n": 29,
+      "blocks": 29,
+      "meanBB": 0.9482758620689655,
+      "sdBB": 18.99170158421934,
+      "modelBB": null,
+      "ci95BB": [
+        -5.413793103448276,
+        8.568965517241379
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.04915278472867663
+    },
+    "early/flop/fold-call/draw/hu/large": {
+      "n": 15,
+      "blocks": 15,
+      "meanBB": 5,
+      "sdBB": 39.56008088970496,
+      "modelBB": null,
+      "ci95BB": [
+        -10.8,
+        26.6
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.009375
+    },
+    "strength/low/smaller": {
+      "n": 21,
+      "blocks": 21,
+      "meanBB": -3.619047619047619,
+      "sdBB": 14.71640645835861,
+      "modelBB": null,
+      "ci95BB": [
+        -10.785714285714286,
+        1.0476190476190477
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.13584042325016085
+    },
+    "earlyOpportunity/turn/call-fold/made/multi": {
+      "n": 153,
+      "blocks": 152,
+      "meanBB": 4.366013071895424,
+      "sdBB": 38.847119657837624,
+      "modelBB": null,
+      "ci95BB": [
+        -1.7745098039215685,
+        10.288961038961038
+      ],
+      "replicates": 1000,
+      "contributionBB100": 1.1939658254093086
+    },
+    "earlyOpportunity/turn/call-fold/made/multi/mid": {
+      "n": 104,
+      "blocks": 103,
+      "meanBB": 3.7788461538461537,
+      "sdBB": 30.34500862036912,
+      "modelBB": null,
+      "ci95BB": [
+        -1.4855769230769231,
+        9.543269230769232
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.7024379781225424
+    },
+    "early/turn/fold-call/draw/hu": {
+      "n": 51,
+      "blocks": 51,
+      "meanBB": -1.0098039215686274,
+      "sdBB": 36.53101287893321,
+      "modelBB": null,
+      "ci95BB": [
+        -9.431372549019608,
+        9.872549019607844
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0064375
+    },
+    "early/turn/fold-call/draw/hu/mid": {
+      "n": 45,
+      "blocks": 45,
+      "meanBB": 1.1888888888888889,
+      "sdBB": 37.71006148727071,
+      "modelBB": null,
+      "ci95BB": [
+        -8.477777777777778,
+        12.81111111111111
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0066875
+    },
+    "earlyOpportunity/flop/call-fold/draw/multi/large": {
+      "n": 55,
+      "blocks": 55,
+      "meanBB": -22.572727272727274,
+      "sdBB": 54.07277487946207,
+      "modelBB": null,
+      "ci95BB": [
+        -37.18181818181818,
+        -8.090909090909092
+      ],
+      "replicates": 1000,
+      "contributionBB100": -2.219024808750983
+    },
+    "players/4/larger": {
+      "n": 209,
+      "blocks": 208,
+      "meanBB": 0.3492822966507177,
+      "sdBB": 4.4115246755735935,
+      "modelBB": null,
+      "ci95BB": [
+        -0.19047619047619047,
+        0.9357142857142857
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1304783012797598
+    },
+    "early/turn/call-fold/made/hu/large": {
+      "n": 37,
+      "blocks": 37,
+      "meanBB": 13.702702702702704,
+      "sdBB": 33.3702835742495,
+      "modelBB": null,
+      "ci95BB": [
+        3.9864864864864864,
+        24.405405405405403
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.063375
+    },
+    "earlyOpportunity/turn/call-fold/made/hu/large": {
+      "n": 13,
+      "blocks": 13,
+      "meanBB": -0.11538461538461539,
+      "sdBB": 32.82412339915686,
+      "modelBB": null,
+      "ci95BB": [
+        -17.5,
+        16.961538461538463
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0026810609852005434
+    },
+    "early/flop/fold-call/made/multi/large": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": -6.15979381443299,
+      "sdBB": 30.04575905942542,
+      "modelBB": null,
+      "ci95BB": [
+        -12.175257731958764,
+        -0.2708333333333333
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0746875
+    },
+    "catch/fold/raises/3": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 0.625,
+      "sdBB": 20.45065198634671,
+      "modelBB": -16.538880237392284,
+      "ci95BB": [
+        -16.75,
+        18
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/flop/call-fold/made/hu/mid": {
+      "n": 182,
+      "blocks": 175,
+      "meanBB": 1.9368131868131868,
+      "sdBB": 21.07838873244509,
+      "modelBB": null,
+      "ci95BB": [
+        -1.281767955801105,
+        4.936813186813186
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0440625
+    },
+    "earlyOpportunity/flop/call-fold/made/hu/mid": {
+      "n": 66,
+      "blocks": 65,
+      "meanBB": -3.242424242424242,
+      "sdBB": 14.795852439695707,
+      "modelBB": null,
+      "ci95BB": [
+        -7.092307692307693,
+        0.06060606060606061
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.38249803388861087
+    },
+    "earlyOpportunity/flop/raise-call/thin-value": {
+      "n": 100,
+      "blocks": 100,
+      "meanBB": -10.645,
+      "sdBB": 33.08691454550294,
+      "modelBB": null,
+      "ci95BB": [
+        -17.015,
+        -4.365
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.902659612497319
+    },
+    "missed/flop/raise-call": {
+      "n": 66,
+      "blocks": 64,
+      "meanBB": -10.818181818181818,
+      "sdBB": 42.02010840644643,
+      "modelBB": null,
+      "ci95BB": [
+        -21.28787878787879,
+        -0.5441176470588236
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.2761850289554586
+    },
+    "early/turn/raise-raise/semi-bluff": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": 0.8703703703703703,
+      "sdBB": 9.289771662955852,
+      "modelBB": null,
+      "ci95BB": [
+        -2.666666666666667,
+        4.148148148148149
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0029375
+    },
+    "early/flop/raise-raise/semi-bluff": {
+      "n": 37,
+      "blocks": 37,
+      "meanBB": -0.1891891891891892,
+      "sdBB": 11.684124647091402,
+      "modelBB": null,
+      "ci95BB": [
+        -3.878378378378378,
+        3.972972972972973
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.000875
+    },
+    "earlyOpportunity/flop/raise-raise/semi-bluff": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 9.2,
+      "sdBB": 23.509572518444482,
+      "modelBB": null,
+      "ci95BB": [
+        -7.1,
+        29.9
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.08221920354614999
+    },
+    "earlyOpportunity/turn/call-fold/made/multi/large": {
+      "n": 38,
+      "blocks": 38,
+      "meanBB": 4.9605263157894735,
+      "sdBB": 59.463750208885195,
+      "modelBB": null,
+      "ci95BB": [
+        -13.802631578947368,
+        21.407894736842103
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.3369199971402016
+    },
+    "missed/turn/call-raise": {
+      "n": 58,
+      "blocks": 58,
+      "meanBB": 3.1206896551724137,
+      "sdBB": 17.755975111145275,
+      "modelBB": null,
+      "ci95BB": [
+        -1.6982758620689653,
+        7.560344827586207
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.3235146922141989
+    },
+    "early/turn/raise-call/thin-value": {
+      "n": 116,
+      "blocks": 116,
+      "meanBB": 8.456896551724139,
+      "sdBB": 64.85406926207541,
+      "modelBB": null,
+      "ci95BB": [
+        -2.625,
+        19.89655172413793
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.122625
+    },
+    "earlyOpportunity/turn/call-fold/draw/hu": {
+      "n": 32,
+      "blocks": 31,
+      "meanBB": -24.25,
+      "sdBB": 44.07746114109978,
+      "modelBB": null,
+      "ci95BB": [
+        -40.564516129032256,
+        -10.328125
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.3870022163437479
+    },
+    "earlyOpportunity/turn/call-fold/draw/hu/mid": {
+      "n": 26,
+      "blocks": 25,
+      "meanBB": -22.615384615384617,
+      "sdBB": 43.46914024737726,
+      "modelBB": null,
+      "ci95BB": [
+        -40.67857142857142,
+        -7.46
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.050975906198613
+    },
+    "early/turn/call-fold/made/multi/cheap": {
+      "n": 36,
+      "blocks": 36,
+      "meanBB": 6.486111111111111,
+      "sdBB": 23.213446260768503,
+      "modelBB": null,
+      "ci95BB": [
+        -1.125,
+        13.51388888888889
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0291875
+    },
+    "early/turn/fold-call/made/multi": {
+      "n": 222,
+      "blocks": 220,
+      "meanBB": -9.855855855855856,
+      "sdBB": 23.230245087401844,
+      "modelBB": null,
+      "ci95BB": [
+        -12.66891891891892,
+        -6.726244343891402
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.2735
+    },
+    "early/turn/fold-call/made/multi/mid": {
+      "n": 150,
+      "blocks": 149,
+      "meanBB": -8.37,
+      "sdBB": 22.428441764866324,
+      "modelBB": null,
+      "ci95BB": [
+        -11.724832214765101,
+        -4.580536912751678
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.1569375
+    },
+    "earlyOpportunity/turn/call-fold/draw/multi": {
+      "n": 106,
+      "blocks": 105,
+      "meanBB": -25.858490566037737,
+      "sdBB": 64.7776326298552,
+      "modelBB": null,
+      "ci95BB": [
+        -38.695238095238096,
+        -14.13809523809524
+      ],
+      "replicates": 1000,
+      "contributionBB100": -4.89919210695646
+    },
+    "earlyOpportunity/turn/call-fold/draw/multi/mid": {
+      "n": 81,
+      "blocks": 81,
+      "meanBB": -27.450617283950617,
+      "sdBB": 63.76488085822946,
+      "modelBB": null,
+      "ci95BB": [
+        -41.395061728395056,
+        -13.88888888888889
+      ],
+      "replicates": 1000,
+      "contributionBB100": -3.974226067062272
+    },
+    "early/flop/call-fold/draw/multi/cheap": {
+      "n": 28,
+      "blocks": 28,
+      "meanBB": 7.375,
+      "sdBB": 20.81649319383284,
+      "modelBB": null,
+      "ci95BB": [
+        -0.6428571428571429,
+        14.035714285714286
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0258125
+    },
+    "earlyOpportunity/flop/call-fold/other/multi/cheap": {
+      "n": 38,
+      "blocks": 38,
+      "meanBB": -13.855263157894736,
+      "sdBB": 44.83557164868105,
+      "modelBB": null,
+      "ci95BB": [
+        -27.934210526315788,
+        0.8552631578947368
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.9410524058053907
+    },
+    "catch/call/rank/mid": {
+      "n": 22,
+      "blocks": 22,
+      "meanBB": 2.3181818181818183,
+      "sdBB": 14.21898919331658,
+      "modelBB": 4.192961610205217,
+      "ci95BB": [
+        -2.227272727272727,
+        8.818181818181818
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/pair2/mid": {
+      "n": 22,
+      "blocks": 21,
+      "meanBB": 22.795454545454547,
+      "sdBB": 57.507278854177414,
+      "modelBB": 8.552228126056754,
+      "ci95BB": [
+        3.8863636363636362,
+        49.20454545454545
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/price/mid": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": 73.33333333333333,
+      "sdBB": 94.09976974821281,
+      "modelBB": 19.80886848441912,
+      "ci95BB": [
+        19.25,
+        153.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-call/original": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 53,
+      "sdBB": null,
+      "modelBB": -1.0512951085860784,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-call/revised": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 53,
+      "sdBB": null,
+      "modelBB": 3.223530114507682,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-call/originalBias": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -54.051295108586075,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-call/revisedBias": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -49.77646988549232,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-fold-call/absoluteErrorChange": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -4.274825223093757,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/flop/call-fold/other/hu/large": {
+      "n": 42,
+      "blocks": 42,
+      "meanBB": 0.2976190476190476,
+      "sdBB": 29.971746761723725,
+      "modelBB": null,
+      "ci95BB": [
+        -10.023809523809524,
+        6.642857142857143
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0015625
+    },
+    "early/flop/call-fold/made/multi/cheap": {
+      "n": 230,
+      "blocks": 222,
+      "meanBB": 8.869565217391305,
+      "sdBB": 33.44692640995613,
+      "modelBB": null,
+      "ci95BB": [
+        4.48068669527897,
+        13.173160173160172
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.255
+    },
+    "early/flop/check-fold/made/hu": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -8.5,
+      "sdBB": 14.722431864335457,
+      "modelBB": null,
+      "ci95BB": [
+        -25.5,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0031875
+    },
+    "earlyOpportunity/flop/check-fold/made/hu": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -12.75,
+      "sdBB": 18.031222920256962,
+      "modelBB": null,
+      "ci95BB": [
+        -25.5,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.04557803674840924
+    },
+    "early/flop/check-fold/made/hu/large": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -8.5,
+      "sdBB": 14.722431864335457,
+      "modelBB": null,
+      "ci95BB": [
+        -25.5,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0031875
+    },
+    "earlyOpportunity/flop/check-fold/made/hu/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -12.75,
+      "sdBB": 18.031222920256962,
+      "modelBB": null,
+      "ci95BB": [
+        -25.5,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.04557803674840924
+    },
+    "earlyOpportunity/flop/call-fold/made/multi/cheap": {
+      "n": 68,
+      "blocks": 68,
+      "meanBB": 3.639705882352941,
+      "sdBB": 34.144539738324994,
+      "modelBB": null,
+      "ci95BB": [
+        -4.8014705882352935,
+        10.764705882352942
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.44237506255808967
+    },
+    "players/6/same-size": {
+      "n": 38,
+      "blocks": 38,
+      "meanBB": 1.2236842105263157,
+      "sdBB": 7.543296082580458,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        3.6710526315789473
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.08311289054121684
+    },
+    "early/flop/fold-check": {
+      "n": 67,
+      "blocks": 67,
+      "meanBB": 1.7537313432835822,
+      "sdBB": 5.2702518011895885,
+      "modelBB": null,
+      "ci95BB": [
+        0.6716417910447761,
+        3.32089552238806
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0146875
+    },
+    "early/flop/fold-check/fold": {
+      "n": 67,
+      "blocks": 67,
+      "meanBB": 1.7537313432835822,
+      "sdBB": 5.2702518011895885,
+      "modelBB": null,
+      "ci95BB": [
+        0.6716417910447761,
+        3.32089552238806
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0146875
+    },
+    "early/flop/fold-check/other/multi": {
+      "n": 38,
+      "blocks": 38,
+      "meanBB": 1.7763157894736843,
+      "sdBB": 6.267351447609434,
+      "modelBB": null,
+      "ci95BB": [
+        0.15789473684210525,
+        4.144736842105263
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0084375
+    },
+    "early/flop/fold-check/other/multi/mid": {
+      "n": 33,
+      "blocks": 33,
+      "meanBB": 2.0454545454545454,
+      "sdBB": 6.696971839434732,
+      "modelBB": null,
+      "ci95BB": [
+        0.18181818181818182,
+        4.484848484848485
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0084375
+    },
+    "early/flop/fold-check/made/multi": {
+      "n": 12,
+      "blocks": 12,
+      "meanBB": 1.7083333333333333,
+      "sdBB": 4.047773424608855,
+      "modelBB": null,
+      "ci95BB": [
+        -0.20833333333333331,
+        4.333333333333333
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0025625
+    },
+    "early/flop/fold-check/made/multi/mid": {
+      "n": 11,
+      "blocks": 11,
+      "meanBB": 1.8636363636363635,
+      "sdBB": 4.207676966515545,
+      "modelBB": null,
+      "ci95BB": [
+        -0.13636363636363635,
+        4.363636363636363
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0025625
+    },
+    "earlyOpportunity/turn/raise-call/thin-value": {
+      "n": 36,
+      "blocks": 36,
+      "meanBB": -8.319444444444445,
+      "sdBB": 60.06807480776383,
+      "modelBB": null,
+      "ci95BB": [
+        -29.666666666666664,
+        9.694444444444445
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.5353185100450418
+    },
+    "early/turn/fold-call/made/hu/mid": {
+      "n": 68,
+      "blocks": 68,
+      "meanBB": -3.9411764705882355,
+      "sdBB": 21.07989942550222,
+      "modelBB": null,
+      "ci95BB": [
+        -8.272058823529413,
+        1.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0335
+    },
+    "early/flop/fold-call/made/hu/large": {
+      "n": 18,
+      "blocks": 18,
+      "meanBB": -3.4444444444444446,
+      "sdBB": 21.858427429099347,
+      "modelBB": null,
+      "ci95BB": [
+        -12.722222222222221,
+        6.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.00775
+    },
+    "early/flop/fold-call/draw/multi": {
+      "n": 75,
+      "blocks": 75,
+      "meanBB": -1.7733333333333334,
+      "sdBB": 21.869590965745314,
+      "modelBB": null,
+      "ci95BB": [
+        -6.506666666666666,
+        3.32
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.016625
+    },
+    "early/flop/fold-call/draw/multi/mid": {
+      "n": 51,
+      "blocks": 51,
+      "meanBB": -1.1176470588235294,
+      "sdBB": 23.45113818885858,
+      "modelBB": null,
+      "ci95BB": [
+        -6.813725490196078,
+        5.5588235294117645
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.007125
+    },
+    "early/turn/fold-check": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 0.75,
+      "sdBB": 1.5,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        2.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.000375
+    },
+    "early/turn/fold-check/fold": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 0.75,
+      "sdBB": 1.5,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        2.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.000375
+    },
+    "early/turn/fold-check/other/hu": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 1,
+      "sdBB": 1.7320508075688772,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        3
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.000375
+    },
+    "early/turn/fold-check/other/hu/mid": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 1,
+      "sdBB": 1.7320508075688772,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        3
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.000375
+    },
+    "earlyOpportunity/flop/call-fold/draw/multi/cheap": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 1.9,
+      "sdBB": 25.429805347269177,
+      "modelBB": null,
+      "ci95BB": [
+        -17,
+        22.7
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.016980052906270107
+    },
+    "early/flop/fold-raise": {
+      "n": 11,
+      "blocks": 11,
+      "meanBB": -37.68181818181818,
+      "sdBB": 70.14566013919634,
+      "modelBB": null,
+      "ci95BB": [
+        -78.68181818181819,
+        -1.4090909090909092
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0518125
+    },
+    "early/flop/fold-raise/fold": {
+      "n": 11,
+      "blocks": 11,
+      "meanBB": -37.68181818181818,
+      "sdBB": 70.14566013919634,
+      "modelBB": null,
+      "ci95BB": [
+        -78.68181818181819,
+        -1.4090909090909092
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0518125
+    },
+    "early/flop/fold-raise/other/hu": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 4.75,
+      "sdBB": 12.374368670764582,
+      "modelBB": null,
+      "ci95BB": [
+        -4,
+        13.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0011875
+    },
+    "early/flop/fold-raise/other/hu/mid": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 4.75,
+      "sdBB": 12.374368670764582,
+      "modelBB": null,
+      "ci95BB": [
+        -4,
+        13.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0011875
+    },
+    "catch/call/pair2/high": {
+      "n": 28,
+      "blocks": 28,
+      "meanBB": 4.714285714285714,
+      "sdBB": 21.13555393671148,
+      "modelBB": 3.0986104544391284,
+      "ci95BB": [
+        -1.5535714285714286,
+        13.428571428571429
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-true/original": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": 4.203703703703703,
+      "sdBB": 19.568056416231837,
+      "modelBB": 12.865164691670087,
+      "ci95BB": [
+        -1.537037037037037,
+        12.462962962962964
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-true/revised": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": 4.203703703703703,
+      "sdBB": 19.568056416231837,
+      "modelBB": 2.065893609790942,
+      "ci95BB": [
+        -1.537037037037037,
+        12.462962962962964
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-true/originalBias": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": 8.661460987966382,
+      "sdBB": 16.864290966450614,
+      "modelBB": null,
+      "ci95BB": [
+        2.271753656120517,
+        14.721489841615849
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-true/revisedBias": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": -2.137810093912762,
+      "sdBB": 19.214478267209497,
+      "modelBB": null,
+      "ci95BB": [
+        -10.115062399972608,
+        3.4852519374868622
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "matched/revised-call/paired-true/absoluteErrorChange": {
+      "n": 27,
+      "blocks": 27,
+      "meanBB": -5.797723803405936,
+      "sdBB": 13.698150460686628,
+      "modelBB": null,
+      "ci95BB": [
+        -10.441938903307777,
+        -0.3856895381260934
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "catch/call/turn/false": {
+      "n": 60,
+      "blocks": 59,
+      "meanBB": 11.375,
+      "sdBB": 45.15797365632965,
+      "modelBB": 6.752803317505783,
+      "ci95BB": [
+        1.5932203389830508,
+        23.883333333333336
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "earlyOpportunity/flop/call-fold/other/hu": {
+      "n": 103,
+      "blocks": 102,
+      "meanBB": -5.878640776699029,
+      "sdBB": 15.079440948220528,
+      "modelBB": null,
+      "ci95BB": [
+        -8.883495145631068,
+        -2.9754901960784315
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.0822549510259527
+    },
+    "earlyOpportunity/flop/call-fold/other/hu/mid": {
+      "n": 98,
+      "blocks": 97,
+      "meanBB": -5.744897959183674,
+      "sdBB": 15.368538772768831,
+      "modelBB": null,
+      "ci95BB": [
+        -8.809278350515463,
+        -2.6958762886597936
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.0062915564452706
+    },
+    "early/flop/call-fold/draw/hu": {
+      "n": 114,
+      "blocks": 112,
+      "meanBB": -0.43859649122807015,
+      "sdBB": 21.610197153695303,
+      "modelBB": null,
+      "ci95BB": [
+        -4.783185840707965,
+        3.236842105263158
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.00625
+    },
+    "early/flop/call-fold/draw/hu/mid": {
+      "n": 85,
+      "blocks": 84,
+      "meanBB": -2.5176470588235293,
+      "sdBB": 21.6798193218101,
+      "modelBB": null,
+      "ci95BB": [
+        -7.363095238095238,
+        1.9411764705882353
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.02675
+    },
+    "earlyOpportunity/turn/call-fold/draw/hu/large": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -31.333333333333332,
+      "sdBB": 50.23511388129489,
+      "modelBB": null,
+      "ci95BB": [
+        -69.25,
+        2.0833333333333335
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3360263101451348
+    },
+    "early/flop/fold-check/other/hu": {
+      "n": 16,
+      "blocks": 16,
+      "meanBB": 1.84375,
+      "sdBB": 3.618096875430507,
+      "modelBB": null,
+      "ci95BB": [
+        0.21875,
+        3.59375
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0036875
+    },
+    "early/flop/fold-check/other/hu/mid": {
+      "n": 14,
+      "blocks": 14,
+      "meanBB": 1.5714285714285714,
+      "sdBB": 3.5074489022932043,
+      "modelBB": null,
+      "ci95BB": [
+        -0.10714285714285714,
+        3.4642857142857144
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.00275
+    },
+    "early/turn/fold-call/made/multi/large": {
+      "n": 37,
+      "blocks": 37,
+      "meanBB": -17.094594594594593,
+      "sdBB": 22.427920916496845,
+      "modelBB": null,
+      "ci95BB": [
+        -24.85135135135135,
+        -10.91891891891892
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0790625
+    },
+    "early/turn/call-fold/draw/multi/cheap": {
+      "n": 21,
+      "blocks": 21,
+      "meanBB": -6.523809523809524,
+      "sdBB": 49.97761403630534,
+      "modelBB": null,
+      "ci95BB": [
+        -28.023809523809522,
+        11.857142857142858
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.017125
+    },
+    "earlyOpportunity/flop/call-fold/draw/hu": {
+      "n": 30,
+      "blocks": 30,
+      "meanBB": -8.9,
+      "sdBB": 25.19386898598067,
+      "modelBB": null,
+      "ci95BB": [
+        -18.35,
+        0.36666666666666664
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.4772288553656967
+    },
+    "earlyOpportunity/flop/call-fold/draw/hu/mid": {
+      "n": 25,
+      "blocks": 25,
+      "meanBB": -8.88,
+      "sdBB": 26.00932525076343,
+      "modelBB": null,
+      "ci95BB": [
+        -18.9,
+        0.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3967970258096804
+    },
+    "early/turn/call-fold/other/hu/mid": {
+      "n": 35,
+      "blocks": 35,
+      "meanBB": 3.9857142857142858,
+      "sdBB": 9.692694121230232,
+      "modelBB": null,
+      "ci95BB": [
+        0.6857142857142857,
+        7.3
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0174375
+    },
+    "early/flop/fold-call/other/multi/large": {
+      "n": 11,
+      "blocks": 11,
+      "meanBB": -9.045454545454545,
+      "sdBB": 9.070431482169262,
+      "modelBB": null,
+      "ci95BB": [
+        -14.40909090909091,
+        -4.136363636363637
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0124375
+    },
+    "players/7/same-size": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 0,
+      "sdBB": 0,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/turn/call-fold/made/hu/cheap": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 3.2,
+      "sdBB": 9.391485505499118,
+      "modelBB": null,
+      "ci95BB": [
+        -5.4,
+        9.6
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.002
+    },
+    "earlyOpportunity/turn/call-fold/made/hu/cheap": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 3.2,
+      "sdBB": 9.391485505499118,
+      "modelBB": null,
+      "ci95BB": [
+        -5.4,
+        9.6
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.02859798384213913
+    },
+    "early/turn/fold-call/draw/multi/cheap": {
+      "n": 10,
+      "blocks": 10,
+      "meanBB": -6.3,
+      "sdBB": 15.011477090694454,
+      "modelBB": null,
+      "ci95BB": [
+        -13.4,
+        3.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.007875
+    },
+    "players/7/raise-check": {
+      "n": 26,
+      "blocks": 26,
+      "meanBB": -0.21153846153846154,
+      "sdBB": 10.348113912132082,
+      "modelBB": null,
+      "ci95BB": [
+        -4.115384615384616,
+        3.6153846153846154
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.009830556945735326
+    },
+    "early/turn/call-fold/other/multi/large": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": 16.5625,
+      "sdBB": 14.168469773207187,
+      "modelBB": null,
+      "ci95BB": [
+        8,
+        26
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0165625
+    },
+    "early/turn/call-fold/other/hu/large": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 6,
+      "sdBB": 1.8027756377319946,
+      "modelBB": null,
+      "ci95BB": [
+        4,
+        7.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.00225
+    },
+    "early/turn/fold-call/made/multi/cheap": {
+      "n": 35,
+      "blocks": 35,
+      "meanBB": -8.571428571428571,
+      "sdBB": 26.498097283840316,
+      "modelBB": null,
+      "ci95BB": [
+        -16.757142857142856,
+        -0.2571428571428572
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0375
+    },
+    "early/flop/fold-call/draw/multi/large": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": 3.9166666666666665,
+      "sdBB": 23.232340963980935,
+      "modelBB": null,
+      "ci95BB": [
+        -12,
+        22
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0029375
+    },
+    "earlyOpportunity/turn/call-fold/draw/multi/large": {
+      "n": 21,
+      "blocks": 21,
+      "meanBB": -28.333333333333332,
+      "sdBB": 73.0065636318635,
+      "modelBB": null,
+      "ci95BB": [
+        -60.73809523809524,
+        -3.2857142857142856
+      ],
+      "replicates": 1000,
+      "contributionBB100": -1.063487524129549
+    },
+    "early/turn/fold-call/other/hu": {
+      "n": 17,
+      "blocks": 17,
+      "meanBB": -4.382352941176471,
+      "sdBB": 6.676754010568837,
+      "modelBB": null,
+      "ci95BB": [
+        -7.352941176470588,
+        -0.9705882352941176
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0093125
+    },
+    "early/turn/fold-call/other/hu/mid": {
+      "n": 16,
+      "blocks": 16,
+      "meanBB": -3.71875,
+      "sdBB": 6.290121222997216,
+      "modelBB": null,
+      "ci95BB": [
+        -6.6875,
+        -0.84375
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0074375
+    },
+    "earlyOpportunity/turn/raise-check/pure-bluff": {
+      "n": 10,
+      "blocks": 10,
+      "meanBB": -2,
+      "sdBB": 6.073622386096199,
+      "modelBB": null,
+      "ci95BB": [
+        -5.85,
+        1.15
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.03574747980267391
+    },
+    "earlyOpportunity/flop/raise-check/semi-bluff": {
+      "n": 18,
+      "blocks": 18,
+      "meanBB": -2.8055555555555554,
+      "sdBB": 6.435514717037218,
+      "modelBB": null,
+      "ci95BB": [
+        -5.666666666666666,
+        0.027777777777777776
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.09026238650175163
+    },
+    "early/turn/call-check": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -3.875,
+      "sdBB": 3.5677957714346076,
+      "modelBB": null,
+      "ci95BB": [
+        -6.75,
+        -0.875
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0019375
+    },
+    "earlyOpportunity/turn/call-check": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -5.333333333333333,
+      "sdBB": 2.5166114784235836,
+      "modelBB": null,
+      "ci95BB": [
+        -8,
+        -3
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.02859798384213913
+    },
+    "early/turn/call-check/defend": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -3.875,
+      "sdBB": 3.5677957714346076,
+      "modelBB": null,
+      "ci95BB": [
+        -6.75,
+        -0.875
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0019375
+    },
+    "earlyOpportunity/turn/call-check/defend": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -5.333333333333333,
+      "sdBB": 2.5166114784235836,
+      "modelBB": null,
+      "ci95BB": [
+        -8,
+        -3
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.02859798384213913
+    },
+    "early/turn/check-call": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -0.5,
+      "sdBB": 13.573871960498227,
+      "modelBB": null,
+      "ci95BB": [
+        -9.9,
+        11.8
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0003125
+    },
+    "early/turn/check-call/control": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -0.5,
+      "sdBB": 13.573871960498227,
+      "modelBB": null,
+      "ci95BB": [
+        -9.9,
+        11.8
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0003125
+    },
+    "early/turn/fold-call/draw/hu/cheap": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -8.75,
+      "sdBB": 4.596194077712559,
+      "modelBB": null,
+      "ci95BB": [
+        -12,
+        -5.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0021875
+    },
+    "earlyOpportunity/flop/call-fold/other/hu/large": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -8,
+      "sdBB": 8.981462390204987,
+      "modelBB": null,
+      "ci95BB": [
+        -16.25,
+        0.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.05719596768427826
+    },
+    "players/7/check-raise": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 13.2,
+      "sdBB": 15.405356211396086,
+      "modelBB": null,
+      "ci95BB": [
+        -1.1,
+        24.2
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1179666833488239
+    },
+    "early/flop/fold-call/other/hu/large": {
+      "n": 13,
+      "blocks": 13,
+      "meanBB": -3.423076923076923,
+      "sdBB": 10.639639236220516,
+      "modelBB": null,
+      "ci95BB": [
+        -8.653846153846153,
+        1.9615384615384617
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0055625
+    },
+    "early/flop/call-fold/draw/hu/large": {
+      "n": 29,
+      "blocks": 29,
+      "meanBB": 5.655172413793103,
+      "sdBB": 20.568311032245983,
+      "modelBB": null,
+      "ci95BB": [
+        -2.0517241379310347,
+        12.689655172413794
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0205
+    },
+    "early/flop/check-call": {
+      "n": 20,
+      "blocks": 20,
+      "meanBB": 1.025,
+      "sdBB": 16.657916562719553,
+      "modelBB": null,
+      "ci95BB": [
+        -4.575,
+        9.4
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0025625
+    },
+    "early/flop/check-call/control": {
+      "n": 20,
+      "blocks": 20,
+      "meanBB": 1.025,
+      "sdBB": 16.657916562719553,
+      "modelBB": null,
+      "ci95BB": [
+        -4.575,
+        9.4
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0025625
+    },
+    "early/turn/check-fold": {
+      "n": 10,
+      "blocks": 10,
+      "meanBB": -17.55,
+      "sdBB": 33.857913895178676,
+      "modelBB": null,
+      "ci95BB": [
+        -39.3,
+        -2.85
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0219375
+    },
+    "early/turn/check-fold/control": {
+      "n": 10,
+      "blocks": 10,
+      "meanBB": -17.55,
+      "sdBB": 33.857913895178676,
+      "modelBB": null,
+      "ci95BB": [
+        -39.3,
+        -2.85
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0219375
+    },
+    "early/turn/check-fold/other/hu": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -1.25,
+      "sdBB": 1.7677669529663689,
+      "modelBB": null,
+      "ci95BB": [
+        -2.5,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0003125
+    },
+    "early/turn/check-fold/other/hu/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -1.25,
+      "sdBB": 1.7677669529663689,
+      "modelBB": null,
+      "ci95BB": [
+        -2.5,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0003125
+    },
+    "early/turn/fold-call/other/hu/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -15,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.001875
+    },
+    "earlyOpportunity/flop/raise-check/pure-bluff": {
+      "n": 26,
+      "blocks": 26,
+      "meanBB": -2.730769230769231,
+      "sdBB": 20.017108067466072,
+      "modelBB": null,
+      "ci95BB": [
+        -9.711538461538462,
+        4.096153846153847
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.12690355329949238
+    },
+    "players/7/smaller": {
+      "n": 15,
+      "blocks": 15,
+      "meanBB": -0.06666666666666667,
+      "sdBB": 7.454305243727726,
+      "modelBB": null,
+      "ci95BB": [
+        -3.666666666666667,
+        3.3666666666666667
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0017873739901336956
+    },
+    "early/turn/raise-fold": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 62.666666666666664,
+      "sdBB": 67.20181049148403,
+      "modelBB": null,
+      "ci95BB": [
+        10.5,
+        138.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0235
+    },
+    "early/turn/raise-fold/semi-bluff": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 10.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.0013125
+    },
+    "early/turn/raise-fold/other/hu": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 10.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.0013125
+    },
+    "early/turn/raise-fold/other/hu/mid": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 10.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.0013125
+    },
+    "first/flop/raise-fold": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -42.416666666666664,
+      "sdBB": 59.80503044616454,
+      "modelBB": null,
+      "ci95BB": [
+        -83.83333333333334,
+        -1.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.45488668048902553
+    },
+    "missed/flop/raise-fold": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -42.416666666666664,
+      "sdBB": 59.80503044616454,
+      "modelBB": null,
+      "ci95BB": [
+        -83.83333333333334,
+        -1.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.45488668048902553
+    },
+    "early/flop/raise-fold": {
+      "n": 33,
+      "blocks": 33,
+      "meanBB": -2.515151515151515,
+      "sdBB": 43.856385803638396,
+      "modelBB": null,
+      "ci95BB": [
+        -17.318181818181817,
+        11.545454545454545
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.010375
+    },
+    "earlyOpportunity/flop/raise-fold": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -42.416666666666664,
+      "sdBB": 59.80503044616454,
+      "modelBB": null,
+      "ci95BB": [
+        -83.83333333333334,
+        -1.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.45488668048902553
+    },
+    "early/flop/raise-fold/thin-value": {
+      "n": 28,
+      "blocks": 28,
+      "meanBB": -1.6428571428571428,
+      "sdBB": 46.10391988292783,
+      "modelBB": null,
+      "ci95BB": [
+        -17.625,
+        14.339285714285714
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.00575
+    },
+    "earlyOpportunity/flop/raise-fold/thin-value": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -38.5,
+      "sdBB": 65.99810603343099,
+      "modelBB": null,
+      "ci95BB": [
+        -90,
+        13
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3440694931007364
+    },
+    "early/flop/raise-fold/made/multi": {
+      "n": 31,
+      "blocks": 31,
+      "meanBB": -2.5806451612903225,
+      "sdBB": 45.27547105850907,
+      "modelBB": null,
+      "ci95BB": [
+        -18.483870967741936,
+        12.306451612903226
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.01
+    },
+    "earlyOpportunity/flop/raise-fold/made/multi": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -42.416666666666664,
+      "sdBB": 59.80503044616454,
+      "modelBB": null,
+      "ci95BB": [
+        -83.83333333333334,
+        -1.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.45488668048902553
+    },
+    "early/flop/raise-fold/made/multi/cheap": {
+      "n": 13,
+      "blocks": 13,
+      "meanBB": -15.384615384615385,
+      "sdBB": 54.47214649332027,
+      "modelBB": null,
+      "ci95BB": [
+        -45.34615384615385,
+        10.076923076923077
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.025
+    },
+    "earlyOpportunity/flop/raise-fold/made/multi/cheap": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -101.5,
+      "sdBB": 17.67766952966369,
+      "modelBB": null,
+      "ci95BB": [
+        -114,
+        -89
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.3628369199971402
+    },
+    "price/large/larger": {
+      "n": 26,
+      "blocks": 26,
+      "meanBB": -4.153846153846154,
+      "sdBB": 19.864425101557423,
+      "modelBB": null,
+      "ci95BB": [
+        -12.615384615384615,
+        1.4423076923076923
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.1930363909344391
+    },
+    "early/flop/check-fold/draw/multi": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -7.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0009375
+    },
+    "early/flop/check-fold/draw/multi/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -7.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0009375
+    },
+    "early/flop/raise-call/semi-bluff": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 2.2,
+      "sdBB": 11.43241006962224,
+      "modelBB": null,
+      "ci95BB": [
+        -7.4,
+        10.7
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.001375
+    },
+    "early/flop/raise-fold/made/multi/mid": {
+      "n": 15,
+      "blocks": 15,
+      "meanBB": 1.6333333333333333,
+      "sdBB": 30.93626320279133,
+      "modelBB": null,
+      "ci95BB": [
+        -13.766666666666667,
+        15.666666666666668
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0030625
+    },
+    "earlyOpportunity/flop/raise-fold/made/multi/mid": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -12.875,
+      "sdBB": 48.642188478726986,
+      "modelBB": null,
+      "ci95BB": [
+        -53,
+        27.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.09204976049188532
+    },
+    "early/turn/call-fold/other/multi/cheap": {
+      "n": 9,
+      "blocks": 9,
+      "meanBB": 13.055555555555555,
+      "sdBB": 5.763269712392243,
+      "modelBB": null,
+      "ci95BB": [
+        9.555555555555555,
+        16.555555555555557
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0146875
+    },
+    "catch/call/raises/2": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 22.5,
+      "sdBB": 35.9884240647832,
+      "modelBB": 5.2276644732646735,
+      "ci95BB": [
+        -7.75,
+        52.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "players/6/check-raise": {
+      "n": 13,
+      "blocks": 13,
+      "meanBB": 3.5,
+      "sdBB": 8.440971508067067,
+      "modelBB": null,
+      "ci95BB": [
+        -1,
+        8
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.08132551655108315
+    },
+    "catch/call/pair1/mid": {
+      "n": 6,
+      "blocks": 6,
+      "meanBB": -1.75,
+      "sdBB": 1.036822067666386,
+      "modelBB": 3.824891259630151,
+      "ci95BB": [
+        -2.4166666666666665,
+        -1
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/flop/raise-fold/semi-bluff": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 3.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.0004375
+    },
+    "early/flop/raise-fold/other/hu": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 3.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.0004375
+    },
+    "early/flop/raise-fold/other/hu/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 3.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.0004375
+    },
+    "early/flop/fold-check/other/multi/large": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 0,
+      "sdBB": 0,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/flop/fold-call/draw/multi/cheap": {
+      "n": 18,
+      "blocks": 18,
+      "meanBB": -5.527777777777778,
+      "sdBB": 16.67374849543104,
+      "modelBB": null,
+      "ci95BB": [
+        -12.61111111111111,
+        2.2222222222222223
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0124375
+    },
+    "early/flop/raise-fold/value": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -11.333333333333334,
+      "sdBB": 43.88146913371672,
+      "modelBB": null,
+      "ci95BB": [
+        -62,
+        14.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.00425
+    },
+    "strength/mid/larger": {
+      "n": 7,
+      "blocks": 7,
+      "meanBB": 6.214285714285714,
+      "sdBB": 12.442725930093799,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        15.642857142857142
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.07775076857081575
+    },
+    "earlyOpportunity/flop/raise-raise/pure-bluff": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 15.75,
+      "sdBB": 8.131727983645296,
+      "modelBB": null,
+      "ci95BB": [
+        10,
+        21.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.05630228068921141
+    },
+    "players/8/smaller": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 2,
+      "sdBB": 5.291502622129181,
+      "modelBB": null,
+      "ci95BB": [
+        -2,
+        8
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.010724243940802174
+    },
+    "early/turn/fold-call/other/multi": {
+      "n": 20,
+      "blocks": 20,
+      "meanBB": -8.775,
+      "sdBB": 7.14414556049033,
+      "modelBB": null,
+      "ci95BB": [
+        -12.275,
+        -6.175
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0219375
+    },
+    "early/turn/fold-call/other/multi/mid": {
+      "n": 15,
+      "blocks": 15,
+      "meanBB": -6.933333333333334,
+      "sdBB": 5.154286242213044,
+      "modelBB": null,
+      "ci95BB": [
+        -9.533333333333333,
+        -4.4
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.013
+    },
+    "early/flop/check-fold/other/hu": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": -4.9375,
+      "sdBB": 5.2060232972422025,
+      "modelBB": null,
+      "ci95BB": [
+        -8.4375,
+        -2.1875
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0049375
+    },
+    "early/flop/check-fold/other/hu/large": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": -4.9375,
+      "sdBB": 5.2060232972422025,
+      "modelBB": null,
+      "ci95BB": [
+        -8.4375,
+        -2.1875
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0049375
+    },
+    "earlyOpportunity/turn/call-fold/made/multi/cheap": {
+      "n": 11,
+      "blocks": 11,
+      "meanBB": 7.863636363636363,
+      "sdBB": 18.775104405955922,
+      "modelBB": null,
+      "ci95BB": [
+        -2.8181818181818183,
+        17.40909090909091
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.15460785014656467
+    },
+    "players/7/larger": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 1.75,
+      "sdBB": 3.5,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        5.25
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.01251161793093587
+    },
+    "earlyOpportunity/turn/call-fold/other/hu": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": -4.375,
+      "sdBB": 14.571866239925678,
+      "modelBB": null,
+      "ci95BB": [
+        -14.125,
+        4.1875
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.06255808965467935
+    },
+    "earlyOpportunity/turn/call-fold/other/hu/mid": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": -4.375,
+      "sdBB": 14.571866239925678,
+      "modelBB": null,
+      "ci95BB": [
+        -14.125,
+        4.1875
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.06255808965467935
+    },
+    "players/9/check-check": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 0,
+      "sdBB": 0,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/turn/raise-fold/thin-value": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 88.75,
+      "sdBB": 70.35712472806148,
+      "modelBB": null,
+      "ci95BB": [
+        39,
+        138.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0221875
+    },
+    "early/turn/raise-fold/made/multi": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 88.75,
+      "sdBB": 70.35712472806148,
+      "modelBB": null,
+      "ci95BB": [
+        39,
+        138.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0221875
+    },
+    "early/turn/raise-fold/made/multi/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 88.75,
+      "sdBB": 70.35712472806148,
+      "modelBB": null,
+      "ci95BB": [
+        39,
+        138.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0221875
+    },
+    "earlyOpportunity/flop/check-call": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": 10.3125,
+      "sdBB": 22.98747718090998,
+      "modelBB": null,
+      "ci95BB": [
+        -1.3125,
+        27.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.14745835418602987
+    },
+    "earlyOpportunity/flop/check-call/control": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": 10.3125,
+      "sdBB": 22.98747718090998,
+      "modelBB": null,
+      "ci95BB": [
+        -1.3125,
+        27.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.14745835418602987
+    },
+    "early/flop/call-fold/other/hu/cheap": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -2.6,
+      "sdBB": 6.822756041366275,
+      "modelBB": null,
+      "ci95BB": [
+        -7.5,
+        2.7
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.001625
+    },
+    "catch/call/rank/low": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -0.75,
+      "sdBB": 0.3535533905932738,
+      "modelBB": 0.18998893892912289,
+      "ci95BB": [
+        -1,
+        -0.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "catch/call/pair2/low": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -0.75,
+      "sdBB": 0.3535533905932738,
+      "modelBB": 0.18998893892912289,
+      "ci95BB": [
+        -1,
+        -0.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/turn/fold-call/draw/hu/large": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -21.875,
+      "sdBB": 26.176882294625283,
+      "modelBB": null,
+      "ci95BB": [
+        -47.125,
+        -5.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0109375
+    },
+    "earlyOpportunity/turn/raise-raise/semi-bluff": {
+      "n": 7,
+      "blocks": 7,
+      "meanBB": 4.214285714285714,
+      "sdBB": 8.499299691038976,
+      "modelBB": null,
+      "ci95BB": [
+        -0.7142857142857143,
+        10.285714285714286
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.05272753270894402
+    },
+    "strength/low/same-size": {
+      "n": 8,
+      "blocks": 8,
+      "meanBB": 8.1875,
+      "sdBB": 23.15774708385943,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        24.5625
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.11707299635375706
+    },
+    "early/flop/fold-raise/made/multi": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 4.8,
+      "sdBB": 11.83532847030449,
+      "modelBB": null,
+      "ci95BB": [
+        -3.6,
+        14.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.003
+    },
+    "early/flop/fold-raise/made/multi/mid": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": 4.8,
+      "sdBB": 11.83532847030449,
+      "modelBB": null,
+      "ci95BB": [
+        -3.6,
+        14.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.003
+    },
+    "early/flop/fold-check/other/multi/cheap": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "earlyOpportunity/flop/call-fold/draw/hu/large": {
+      "n": 5,
+      "blocks": 5,
+      "meanBB": -9,
+      "sdBB": 23.299678109364514,
+      "modelBB": null,
+      "ci95BB": [
+        -27.6,
+        6.3
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0804318295560163
+    },
+    "earlyOpportunity/flop/check-fold/other/multi": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 0,
+      "sdBB": 0,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "earlyOpportunity/flop/check-fold/other/multi/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 0,
+      "sdBB": 0,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "players/8/same-size": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 0,
+      "sdBB": 0,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "earlyOpportunity/flop/raise-fold/value": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -62,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.11081718738828912
+    },
+    "early/turn/fold-call/other/multi/cheap": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -9,
+      "sdBB": 2.5,
+      "modelBB": null,
+      "ci95BB": [
+        -11.5,
+        -6.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.003375
+    },
+    "early/flop/fold-check/other/hu/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": 3.75,
+      "sdBB": 5.303300858899107,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        7.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0009375
+    },
+    "early/flop/raise-fold/made/multi/large": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 31.833333333333332,
+      "sdBB": 57.1846424604835,
+      "modelBB": null,
+      "ci95BB": [
+        -7,
+        97.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.0119375
+    },
+    "earlyOpportunity/turn/check-fold": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -15.75,
+      "sdBB": 9.97914491994847,
+      "modelBB": null,
+      "ci95BB": [
+        -25,
+        -7.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.11260456137842283
+    },
+    "earlyOpportunity/turn/check-fold/control": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -15.75,
+      "sdBB": 9.97914491994847,
+      "modelBB": null,
+      "ci95BB": [
+        -25,
+        -7.75
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.11260456137842283
+    },
+    "early/turn/check-fold/made/hu": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -9,
+      "sdBB": 5.656854249492381,
+      "modelBB": null,
+      "ci95BB": [
+        -13,
+        -5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.00225
+    },
+    "earlyOpportunity/turn/check-fold/made/hu": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -9,
+      "sdBB": 5.656854249492381,
+      "modelBB": null,
+      "ci95BB": [
+        -13,
+        -5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.03217273182240652
+    },
+    "early/turn/check-fold/made/hu/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -9,
+      "sdBB": 5.656854249492381,
+      "modelBB": null,
+      "ci95BB": [
+        -13,
+        -5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.00225
+    },
+    "earlyOpportunity/turn/check-fold/made/hu/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -9,
+      "sdBB": 5.656854249492381,
+      "modelBB": null,
+      "ci95BB": [
+        -13,
+        -5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.03217273182240652
+    },
+    "early/flop/fold-raise/made/hu": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": -112,
+      "sdBB": 67.75814834148485,
+      "modelBB": null,
+      "ci95BB": [
+        -148.375,
+        -44.125
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.056
+    },
+    "early/flop/fold-raise/made/hu/large": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": -99.16666666666667,
+      "sdBB": 76.80223521052844,
+      "modelBB": null,
+      "ci95BB": [
+        -145,
+        -10.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0371875
+    },
+    "earlyOpportunity/flop/call-fold/other/hu/cheap": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -10.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.018767426896403802
+    },
+    "early/turn/fold-call/other/multi/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -22.25,
+      "sdBB": 13.08147545195113,
+      "modelBB": null,
+      "ci95BB": [
+        -31.5,
+        -13
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.0055625
+    },
+    "earlyOpportunity/turn/call-fold/draw/multi/cheap": {
+      "n": 4,
+      "blocks": 4,
+      "meanBB": 19.375,
+      "sdBB": 8.178987304876646,
+      "modelBB": null,
+      "ci95BB": [
+        14.5,
+        27.375
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.1385214842353614
+    },
+    "early/turn/raise-call/semi-bluff": {
+      "n": 3,
+      "blocks": 3,
+      "meanBB": 7.666666666666667,
+      "sdBB": 7.75134396948899,
+      "modelBB": null,
+      "ci95BB": [
+        0,
+        15.5
+      ],
+      "replicates": 1000,
+      "contributionBB100": 0.002875
+    },
+    "catch/fold/pair1/top": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -1.75,
+      "sdBB": 6.7175144212722016,
+      "modelBB": -5.170324471409202,
+      "ci95BB": [
+        -6.5,
+        3
+      ],
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-raise/original": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -9.5,
+      "sdBB": null,
+      "modelBB": 18.237805851499658,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-raise/revised": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -9.5,
+      "sdBB": null,
+      "modelBB": -2.4943650628623084,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-raise/originalBias": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 27.737805851499658,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-raise/revisedBias": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 7.005634937137692,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/original-raise/absoluteErrorChange": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -20.732170914361966,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-raise-fold/original": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -9.5,
+      "sdBB": null,
+      "modelBB": 18.237805851499658,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-raise-fold/revised": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -9.5,
+      "sdBB": null,
+      "modelBB": -2.4943650628623084,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-raise-fold/originalBias": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 27.737805851499658,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-raise-fold/revisedBias": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 7.005634937137692,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "matched/switch-raise-fold/absoluteErrorChange": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -20.732170914361966,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/turn/fold-check/other/multi": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/turn/fold-check/other/multi/mid": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/flop/raise-fold/protection": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -6.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0008125
+    },
+    "early/flop/raise-fold/made/hu": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -6.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0008125
+    },
+    "early/flop/raise-fold/made/hu/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -6.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0008125
+    },
+    "early/turn/check-fold/draw/hu": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -14.5,
+      "sdBB": 20.506096654409877,
+      "modelBB": null,
+      "ci95BB": [
+        -29,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.003625
+    },
+    "early/turn/check-fold/draw/hu/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -14.5,
+      "sdBB": 20.506096654409877,
+      "modelBB": null,
+      "ci95BB": [
+        -29,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.003625
+    },
+    "early/turn/fold-call/draw/multi/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -10.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0013125
+    },
+    "catch/call/pair1/top": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -2,
+      "sdBB": null,
+      "modelBB": 2.527375779858171,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": null
+    },
+    "early/turn/check-fold/draw/multi": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -110,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.01375
+    },
+    "early/turn/check-fold/draw/multi/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -110,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.01375
+    },
+    "early/flop/fold-call/other/hu/cheap": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -3.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0004375
+    },
+    "first/preflop/raise-fold": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 2,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.003574747980267391
+    },
+    "missed/preflop/raise-fold": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 2,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.003574747980267391
+    },
+    "earlyOpportunity/turn/check-call": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 21,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.037534853792807604
+    },
+    "earlyOpportunity/turn/check-call/control": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 21,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.037534853792807604
+    },
+    "earlyOpportunity/turn/raise-call/semi-bluff": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 15.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0.02770429684707228
+    },
+    "early/flop/fold-call/draw/hu/cheap": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -2,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.00025
+    },
+    "early/flop/fold-check/made/multi/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/turn/check-fold/other/multi": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -8,
+      "sdBB": 11.313708498984761,
+      "modelBB": null,
+      "ci95BB": [
+        -16,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.002
+    },
+    "early/turn/check-fold/other/multi/large": {
+      "n": 2,
+      "blocks": 2,
+      "meanBB": -8,
+      "sdBB": 11.313708498984761,
+      "modelBB": null,
+      "ci95BB": [
+        -16,
+        0
+      ],
+      "replicates": 1000,
+      "contributionBB100": -0.002
+    },
+    "earlyOpportunity/turn/check-fold/draw/hu": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -29,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.05183384571387717
+    },
+    "earlyOpportunity/turn/check-fold/draw/hu/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -29,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.05183384571387717
+    },
+    "early/flop/fold-check/made/hu": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/flop/fold-check/made/hu/mid": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "first/preflop/raise-call": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -20,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.03574747980267391
+    },
+    "earlyOpportunity/flop/check-fold/other/hu": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -15.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.02770429684707228
+    },
+    "earlyOpportunity/flop/check-fold/other/hu/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -15.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.02770429684707228
+    },
+    "early/turn/check-fold/made/multi": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "early/turn/check-fold/made/multi/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": 0,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": 0
+    },
+    "earlyOpportunity/turn/check-fold/other/multi": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -16,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.02859798384213913
+    },
+    "earlyOpportunity/turn/check-fold/other/multi/large": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -16,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.02859798384213913
+    },
+    "early/flop/fold-raise/made/hu/mid": {
+      "n": 1,
+      "blocks": 1,
+      "meanBB": -150.5,
+      "sdBB": null,
+      "modelBB": null,
+      "ci95BB": null,
+      "replicates": 1000,
+      "contributionBB100": -0.0188125
+    }
+  }
+}

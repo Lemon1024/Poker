@@ -859,3 +859,68 @@ summary {cursor:pointer;padding:.4rem 0;color:#cce3d0}
 
 .battle-feedback-caption {font:600 14px/1.4 var(--pkr-font-family);color:var(--pkr-color-accent);overflow-wrap:anywhere;pointer-events:none}
 .battle-context-bar [hidden] {display:none}
+.battle-audio-controls label {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.battle-audio-controls input[type=checkbox] {width:22px;height:22px;accent-color:var(--pkr-color-accent)}
+.battle-audio-controls input[type=range],.battle-audio-controls select {width:55%}
+.battle-audio-caption {
+  position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  z-index:24;max-width:68vw;border-radius:14px;background:#12382f;color:#f0fff7;
+  padding:7px 12px;pointer-events:none;font-size:14px;overflow-wrap:anywhere
+}
+
+.battle-at-table .battle-table-shell.is-settled {
+  padding-bottom:calc(var(--settlement-height,116px) + 16px);
+}
+.battle-settlement-dock {
+  position:fixed;z-index:32;inset:auto 0 0;margin-inline:auto;width:min(100%,632px);
+  box-sizing:border-box;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--pkr-color-border-strong);background:var(--pkr-color-surface);
+  box-shadow:0 -6px 20px #001b2226;
+}
+.battle-settlement-dock[hidden],.battle-keyboard-open .battle-settlement-dock,
+.battle-settlement-extras:empty {display:none}
+.battle-at-table .battle-settlement-dock .battle-settlement-actions {grid-template-columns:2fr 1fr;padding:0}
+.battle-settlement-extras {display:flex;gap:8px;margin-top:6px}
+.battle-settlement-extras>* {flex:1;min-width:0}
+.battle-settlement-dock button {min-height:44px;font-size:15px;padding:6px;border-radius:12px}
+.battle-settlement-extras button {font-size:14px}
+.battle-reveal-complete {display:grid;place-items:center;min-height:44px;font-size:14px;color:var(--pkr-color-text-secondary)}
+.is-settled .battle-seat.is-folded .battle-seat-button {position:relative;opacity:.92}
+.is-settled .battle-folded-label {
+  position:absolute;right:-2px;top:-16px;padding:1px 3px;background:#213331;color:#d9e1de;white-space:nowrap;
+  border-radius:4px;font-size:10px;line-height:13px;text-decoration:none
+}
+.is-settled .battle-hero-seat .battle-folded-label {right:-4px}
+.battle-settlement-extras .battle-reveal-buy {display:grid;place-content:center;line-height:1.2;padding:4px}
+.battle-reveal-buy small {font-size:12px;font-weight:400}
+.battle-paid-cards {padding:12px;text-align:left}
+.battle-paid-seat {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-top:1px solid var(--pkr-color-border-subtle)}
+.battle-paid-seat .card-row {display:flex;gap:4px}
+.battle-paid-seat .playing-card {font-size:16px;min-width:36px}
+.battle-at-table .is-settled .battle-seat-cards:not([data-seat="0"]) .battle-card {
+  height:max(100%,26px);width:17px;font-size:12px;
+}
+.battle-at-table .is-settled .battle-seat-cards:not([data-seat="0"]) .battle-card-corner {line-height:.96}
+@media (max-height:680px) {
+  .battle-at-table .is-settled .battle-table-stage[data-size="9"] {height:454px}
+}
+@media (max-height:500px) and (min-width:560px) {
+  .battle-settlement-dock {display:flex;gap:8px}
+  .battle-settlement-extras:not(:empty) {flex:1 0 51%;margin:0}
+  .battle-at-table .is-settled .battle-table-stage[data-size] {
+    height:clamp(196px,calc(var(--battle-viewport,100dvh) - var(--settlement-height,65px) - 60px),360px);
+    --seat-h:44px;--hero-h:44px;--board-y:40%;--pot-y:59%;--board-h:36px;--pot-h:26px;
+    --hand-w:56px;--hand-h:36px;--opponent-h:26px;
+  }
+  .is-settled .battle-seat:not(.battle-hero-seat) .battle-seat-avatar {display:none}
+  .is-settled .battle-seat:not(.battle-hero-seat) .battle-folded-label {top:-11px;right:-12px}
+  .is-settled .battle-seat[data-seat="0"] {left:43%!important;top:87%!important}
+  .is-settled .battle-seat-cards[data-seat="0"] {left:58%!important;top:87%!important}
+  .is-settled [data-size="9"] .battle-seat-cards[data-seat="2"] {left:23%!important;top:51%!important}
+  .is-settled [data-size="9"] .battle-seat-cards[data-seat="7"] {left:77%!important;top:51%!important}
+  .is-settled [data-size="9"] .battle-seat-cards[data-seat="4"] {left:46%!important;top:10%!important}
+  .is-settled [data-size="9"] .battle-seat-cards[data-seat="5"] {left:74%!important;top:10%!important}
+  .is-settled [data-size="6"] .battle-seat-cards[data-seat="3"] {left:61%!important;top:10%!important}
+  .is-settled .battle-table-markers {translate:0 3px}
+  .is-settled .battle-table-stage .battle-card {font-size:15px}
+}

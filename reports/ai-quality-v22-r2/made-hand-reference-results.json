@@ -1,0 +1,19 @@
+{
+  "reference": 1130795962,
+  "fixtures": 26,
+  "random": 20000,
+  "subsets": 420000,
+  "categories": [
+    3495,
+    8842,
+    4629,
+    987,
+    894,
+    598,
+    508,
+    41,
+    6
+  ],
+  "permutations": 20026,
+  "mismatches": 0
+}

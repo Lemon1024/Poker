@@ -1,0 +1,878 @@
+{
+  "signature": "71763b845788aee77fab97cc78be9b625b09c268140a23994871185087b39722",
+  "pairs": 800000,
+  "unchanged": 799986,
+  "changes": {
+    "fold-call": {
+      "n": 8,
+      "deltaBB": -61.5
+    },
+    "river": {
+      "n": 12,
+      "deltaBB": -38.5
+    },
+    "hero": {
+      "n": 12,
+      "deltaBB": -38.5
+    },
+    "smaller": {
+      "n": 1,
+      "deltaBB": 2
+    },
+    "flop": {
+      "n": 1,
+      "deltaBB": 2
+    },
+    "opponent": {
+      "n": 2,
+      "deltaBB": 5.5
+    },
+    "raise-call": {
+      "n": 1,
+      "deltaBB": 3.5
+    },
+    "preflop": {
+      "n": 1,
+      "deltaBB": 3.5
+    },
+    "call-fold": {
+      "n": 4,
+      "deltaBB": 23
+    },
+    "sideOrAllin": {
+      "n": 1,
+      "deltaBB": 1
+    }
+  },
+  "diff": [
+    {
+      "seed": 467454627,
+      "handId": "467454627-0-160-24",
+      "deal": 3071536604,
+      "baseline": {
+        "seat": 4,
+        "street": "river",
+        "index": 14,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 57,
+        "effectiveBB": 7.5,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.12676965542205976
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 4,
+        "street": "river",
+        "index": 14,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 57,
+        "effectiveBB": 7.5,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 4.629720960298457,
+        "response": {
+          "bluff": 0.14464631484140475,
+          "value": 0.8405157910982602,
+          "tie": 0.014837894060334984,
+          "weak": 0.1104296664006619
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-0-160-24/14",
+      "sideOrAllin": false,
+      "netChips": [
+        -21,
+        -35
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-190-0",
+      "deal": 3655780175,
+      "baseline": {
+        "seat": 4,
+        "street": "river",
+        "index": 14,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 99,
+        "effectiveBB": 145.5,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.2752742928260597
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 4,
+        "street": "river",
+        "index": 14,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 99,
+        "effectiveBB": 145.5,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 7.99710619735766,
+        "response": {
+          "bluff": 0.23305845311557083,
+          "value": 0.7467551347418376,
+          "tie": 0.02018641214259159,
+          "weak": 0.10222387608960065
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-3-190-0/14",
+      "sideOrAllin": false,
+      "netChips": [
+        -29,
+        -69
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-190-18",
+      "deal": 656060092,
+      "baseline": {
+        "seat": 5,
+        "street": "flop",
+        "index": 8,
+        "type": "raise",
+        "raiseTo": 8,
+        "pot": 12,
+        "effectiveBB": 157.5,
+        "opponents": 1,
+        "strategyClass": "semi-bluff",
+        "ev": 3.103480397471786,
+        "response": {
+          "fold": 0.3783628128234639,
+          "call": 0.5511734211110302,
+          "raise": 0.0704637660655058
+        },
+        "reasons": [
+          "semi-bluff",
+          "lead"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 5,
+        "street": "flop",
+        "index": 8,
+        "type": "raise",
+        "raiseTo": 4,
+        "pot": 12,
+        "effectiveBB": 157.5,
+        "opponents": 1,
+        "strategyClass": "semi-bluff",
+        "ev": 3.552667250327169,
+        "response": {
+          "fold": 0.2996483552761376,
+          "call": 0.6242352655907641,
+          "raise": 0.07611637913309834
+        },
+        "reasons": [
+          "semi-bluff",
+          "lead"
+        ],
+        "allin": false
+      },
+      "change": "smaller",
+      "opponent": true,
+      "earlier": true,
+      "lostRiver": false,
+      "opportunity": "467454627-3-190-18/8",
+      "sideOrAllin": false,
+      "netChips": [
+        -13,
+        -9
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-190-21",
+      "deal": 2876131380,
+      "baseline": {
+        "seat": 2,
+        "street": "preflop",
+        "index": 6,
+        "type": "raise",
+        "raiseTo": 9,
+        "pot": 7,
+        "effectiveBB": 159.5,
+        "opponents": 3,
+        "strategyClass": "thin-value",
+        "ev": 1.5555438175370244,
+        "response": {
+          "showdownShare": 0.4479166666666667
+        },
+        "reasons": [
+          "thin-value"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 2,
+        "street": "preflop",
+        "index": 6,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 7,
+        "effectiveBB": 159.5,
+        "opponents": 3,
+        "strategyClass": "defend",
+        "ev": 1.9535260736196323,
+        "response": {
+          "showdownShare": 0.4479166666666667
+        },
+        "reasons": [
+          "defend"
+        ],
+        "allin": false
+      },
+      "change": "raise-call",
+      "opponent": true,
+      "earlier": true,
+      "lostRiver": false,
+      "opportunity": "467454627-3-190-21/6",
+      "sideOrAllin": false,
+      "netChips": [
+        -9,
+        -2
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-415-32",
+      "deal": 3426547375,
+      "baseline": {
+        "seat": 1,
+        "street": "river",
+        "index": 16,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 173,
+        "effectiveBB": 137,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.2652222761911687
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 1,
+        "street": "river",
+        "index": 16,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 173,
+        "effectiveBB": 137,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 20.055514580126925,
+        "response": {
+          "bluff": 0.15763931299897116,
+          "value": 0.7647233803197147,
+          "tie": 0.07763730668131416,
+          "weak": 0.15837044392816746
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-3-415-32/16",
+      "sideOrAllin": false,
+      "netChips": [
+        -46,
+        -110
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-0-534-19",
+      "deal": 145905490,
+      "baseline": {
+        "seat": 3,
+        "street": "river",
+        "index": 21,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 88,
+        "effectiveBB": 1,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 0.13523140186218852,
+        "response": {
+          "showdownShare": 0.023724793354024318
+        },
+        "reasons": [
+          "bluff-catch",
+          "check-raise"
+        ],
+        "allin": true
+      },
+      "candidate": {
+        "seat": 3,
+        "street": "river",
+        "index": 21,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 88,
+        "effectiveBB": 1,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "bluff": 0.017175185719107883,
+          "value": 0.9814492826912956,
+          "tie": 0.0013755315895964495,
+          "weak": 0
+        },
+        "reasons": [
+          "fold",
+          "check-raise",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "call-fold",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-0-534-19/21",
+      "sideOrAllin": true,
+      "netChips": [
+        -36,
+        -34
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-711-9",
+      "deal": 1917900596,
+      "baseline": {
+        "seat": 3,
+        "street": "river",
+        "index": 22,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 12,
+        "effectiveBB": 159,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 0.14704318602685884,
+        "response": {
+          "showdownShare": 0.2591901991266787
+        },
+        "reasons": [
+          "bluff-catch",
+          "check-raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 3,
+        "street": "river",
+        "index": 22,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 12,
+        "effectiveBB": 159,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "bluff": 0.24756337056581468,
+          "value": 0.7453322605303132,
+          "tie": 0.007104368903872147,
+          "weak": 0
+        },
+        "reasons": [
+          "fold",
+          "check-raise",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "call-fold",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-3-711-9/22",
+      "sideOrAllin": false,
+      "netChips": [
+        -6,
+        -2
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-840-45",
+      "deal": 1992204277,
+      "baseline": {
+        "seat": 3,
+        "street": "river",
+        "index": 16,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 211,
+        "effectiveBB": 127.5,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.18681937268241033
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 3,
+        "street": "river",
+        "index": 16,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 211,
+        "effectiveBB": 127.5,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 7.947804751339746,
+        "response": {
+          "bluff": 0.1379453199078486,
+          "value": 0.824736610554988,
+          "tie": 0.03731806953716338,
+          "weak": 0.13596172123335484
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-3-840-45/16",
+      "sideOrAllin": false,
+      "netChips": [
+        -65,
+        -141
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-3-991-30",
+      "deal": 3018766130,
+      "baseline": {
+        "seat": 1,
+        "street": "river",
+        "index": 17,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 153,
+        "effectiveBB": 137.5,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.1679736429946985
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 1,
+        "street": "river",
+        "index": 17,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 153,
+        "effectiveBB": 137.5,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 4.895529041206721,
+        "response": {
+          "bluff": 0.23102714586019468,
+          "value": 0.7416500466046427,
+          "tie": 0.02732280753516262,
+          "weak": 0.050052064854160805
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-3-991-30/17",
+      "sideOrAllin": false,
+      "netChips": [
+        -45,
+        3
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-1-1819-36",
+      "deal": 2192246992,
+      "baseline": {
+        "seat": 5,
+        "street": "river",
+        "index": 17,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 71,
+        "effectiveBB": 30.5,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.18259331323157368
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 5,
+        "street": "river",
+        "index": 17,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 71,
+        "effectiveBB": 30.5,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 6.460283176028643,
+        "response": {
+          "bluff": 0.16820059368169882,
+          "value": 0.7092650760163174,
+          "tie": 0.1225343303019838,
+          "weak": 0.09181171844288438
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-1-1819-36/17",
+      "sideOrAllin": false,
+      "netChips": [
+        -19,
+        52
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-4-1845-25",
+      "deal": 3323812708,
+      "baseline": {
+        "seat": 4,
+        "street": "river",
+        "index": 16,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 13,
+        "effectiveBB": 16,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 1.3302043227986236,
+        "response": {
+          "showdownShare": 0.31354143075286023
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 4,
+        "street": "river",
+        "index": 16,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 13,
+        "effectiveBB": 16,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "bluff": 0.17702419920443166,
+          "value": 0.8181278646781173,
+          "tie": 0.004847936117451021,
+          "weak": 0
+        },
+        "reasons": [
+          "fold",
+          "raise",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "call-fold",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-4-1845-25/16",
+      "sideOrAllin": false,
+      "netChips": [
+        9,
+        -4
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-7-1849-27",
+      "deal": 862804951,
+      "baseline": {
+        "seat": 2,
+        "street": "river",
+        "index": 25,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 170,
+        "effectiveBB": 136,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 7.1102364681994175,
+        "response": {
+          "showdownShare": 0.26955262990223955
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 2,
+        "street": "river",
+        "index": 25,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 170,
+        "effectiveBB": 136,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "bluff": 0.2319960013329833,
+          "value": 0.7680039986670167,
+          "tie": 0,
+          "weak": 0
+        },
+        "reasons": [
+          "fold",
+          "raise",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "call-fold",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-7-1849-27/25",
+      "sideOrAllin": false,
+      "netChips": [
+        -101,
+        -48
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-4-1907-42",
+      "deal": 434993120,
+      "baseline": {
+        "seat": 3,
+        "street": "river",
+        "index": 23,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 44,
+        "effectiveBB": 13,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.19226663379511053
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 3,
+        "street": "river",
+        "index": 23,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 44,
+        "effectiveBB": 13,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 3.673966784704728,
+        "response": {
+          "bluff": 0.2375480884954339,
+          "value": 0.7476341232972801,
+          "tie": 0.014817788207285966,
+          "weak": 0.10462312683164454
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-4-1907-42/23",
+      "sideOrAllin": false,
+      "netChips": [
+        -10,
+        -28
+      ]
+    },
+    {
+      "seed": 467454627,
+      "handId": "467454627-5-1960-27",
+      "deal": 255759495,
+      "baseline": {
+        "seat": 3,
+        "street": "river",
+        "index": 17,
+        "type": "fold",
+        "raiseTo": null,
+        "pot": 119,
+        "effectiveBB": 19,
+        "opponents": 1,
+        "strategyClass": "fold",
+        "ev": 0,
+        "response": {
+          "showdownShare": 0.11656835544429135
+        },
+        "reasons": [
+          "fold",
+          "raise"
+        ],
+        "allin": false
+      },
+      "candidate": {
+        "seat": 3,
+        "street": "river",
+        "index": 17,
+        "type": "call",
+        "raiseTo": null,
+        "pot": 119,
+        "effectiveBB": 19,
+        "opponents": 1,
+        "strategyClass": "bluff-catch",
+        "ev": 8.294159451526184,
+        "response": {
+          "bluff": 0.14259062843595874,
+          "value": 0.8311829132056565,
+          "tie": 0.02622645835838482,
+          "weak": 0.10139193218824066
+        },
+        "reasons": [
+          "bluff-catch",
+          "raise",
+          "private-two",
+          "calibrated-range"
+        ],
+        "allin": false
+      },
+      "change": "fold-call",
+      "opponent": false,
+      "earlier": false,
+      "lostRiver": false,
+      "opportunity": "467454627-5-1960-27/17",
+      "sideOrAllin": false,
+      "netChips": [
+        -42,
+        -72
+      ]
+    }
+  ],
+  "mapping": "For all pairs, hand id = seed-cell-block-offset. Row.diff=null means no divergence. Null arm a reuses identical verified b."
+}

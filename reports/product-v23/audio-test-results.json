@@ -1,0 +1,255 @@
+{
+  "status": "PASS",
+  "counting": "Node test cases, browser files counted as suites. Overlapping coverage is not summed.",
+  "runs": [
+    {
+      "name": "audio-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T14:07:25.864Z",
+      "ended": "2026-12-09T14:07:26.117Z",
+      "exit": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "aae8adbe4faa047daa77f55be1ac89bd776fafecbd88141ea998cecfa13fba93",
+      "folder": "runs/1796825245832-audio-unit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "battle-audio",
+      "command": [
+        "node",
+        "tests/battle-audio-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:05.877Z",
+      "ended": "2026-12-09T14:08:17.463Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+      "folder": "runs/1796825285857-battle-audio",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "battle-feedback",
+      "command": [
+        "node",
+        "tests/battle-feedback-browser.cjs"
+      ],
+      "started": "2026-12-09T14:11:09.369Z",
+      "ended": "2026-12-09T14:12:20.622Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "2b1ed5156c955fa0d41f1b7b41b9aadea3a88339ad813dfd1999695e54ed937d",
+      "folder": "runs/1796825469347-battle-feedback",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          940
+        ],
+        [
+          320,
+          940
+        ],
+        [
+          768,
+          940
+        ],
+        [
+          1366,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "battle-worker",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:01.223Z",
+      "ended": "2026-12-09T14:14:09.802Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796825641198-battle-worker",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-worker-r1",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:09.889Z",
+      "ended": "2026-12-09T14:14:18.364Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796825649867-battle-worker-r1",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_AI_QUALITY": "v22"
+      }
+    },
+    {
+      "name": "asset-audit",
+      "command": [
+        "C:\\Users\\41815\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/audit-product-v23.py",
+        "dist/poker-strategy-android-v14-debug-4.apk"
+      ],
+      "started": "2026-12-09T14:08:14.705Z",
+      "ended": "2026-12-09T14:08:16.215Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "74c046e81d7f51142384e4cf6e427ef539530d4a6af347f4c0495d0d7c807d7d",
+      "folder": "runs/1796825294661-asset-audit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "android-runtime",
+      "command": [
+        "node",
+        "tests/android-emulator.cjs",
+        "--product-v23",
+        "--serial",
+        "emulator-5664",
+        "--avd",
+        "RiverNotes_ProductV23_1209",
+        "--apk",
+        "dist/poker-strategy-android-v14-debug-4.apk",
+        "--adb",
+        ".work/toolchain/android-sdk/platform-tools/adb.exe"
+      ],
+      "started": "2026-12-09T14:08:59.329Z",
+      "ended": "2026-12-09T14:09:32.137Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "f5dca2e79f414ea96d0e02d43076d56048c74db7e75c3240d01436857f7f4efa",
+      "folder": "runs/1796825339306-android-runtime",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewports": [
+        {
+          "width": 480,
+          "height": 728,
+          "audio": "function",
+          "voice": "undefined"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "identify named offline emulator",
+          "status": "passed",
+          "elapsedMs": 626
+        },
+        {
+          "name": "V2.3 Debug, isolated offline WebView",
+          "status": "passed",
+          "elapsedMs": 15287
+        },
+        {
+          "name": "9 seats, real decisions, settled dock, purchase and reload",
+          "status": "passed",
+          "elapsedMs": 7908
+        },
+        {
+          "name": "river Worker, card editor and invalidation",
+          "status": "passed",
+          "elapsedMs": 8595
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "browser": "158.0.4370.61",
+    "errors": [],
+    "external": [],
+    "checks": [
+      {
+        "route": "battle/index.html",
+        "width": 390,
+        "height": 844,
+        "assets": false,
+        "audio": {
+          "created": 1,
+          "started": 4,
+          "resumed": 0,
+          "remote": 0
+        }
+      },
+      {
+        "route": "battle/index.html",
+        "width": 390,
+        "height": 844,
+        "assets": true,
+        "audio": {
+          "created": 1,
+          "started": 4,
+          "resumed": 0,
+          "remote": 0
+        }
+      }
+    ],
+    "passed": true
+  }
+}

@@ -1,6 +1,9 @@
 (() => {
   "use strict";
   const el = id => document.getElementById(id);
+  const battleEntry = BattleV22Enabled ? "battle/index.html?aiQuality=v22" : "battle/index.html";
+  if (BattleV22Enabled) for (const link of document.querySelectorAll('a[href^="battle/index.html#"]'))
+    link.href = battleEntry + link.hash;
   const money = new Intl.NumberFormat("zh-CN").format;
   const form = el("home-setup");
   const status = el("home-status");
@@ -103,7 +106,7 @@
       state = await db.execute(command);
       channel?.postMessage(state.version);
       if (type === "enter") {
-        location.assign("battle/index.html#table");
+        location.assign(battleEntry+"#table");
         return;
       }
     } catch (error) {

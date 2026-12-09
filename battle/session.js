@@ -22,10 +22,47 @@ const BattleSession = (() => {
     }
     return total;
   }
+  // Product prices are separate from the frozen AI simulation configuration.
+  const prices = [2,2.25,2.5,3,3.5,4];
+  const rooms=Object.freeze(config.rooms.map(room=>Object.freeze({...room,revealAllCostBB:prices[room.id-1]})));
   function roomFor(id) {
-    const room = config.rooms.find(candidate => candidate.id === id);
+    const room = rooms.find(candidate => candidate.id === id);
     insist(room, "无法识别场次。");
     return room;
+  }
+  function revealPrice(id) {
+    const {bb,revealAllCostBB:feeBB}=roomFor(id),feeChips=feeBB*bb;
+    insist(feeBB>=2 && feeBB<=4 && chips(feeChips),"查看手牌费用配置无效。");
+    return {feeBB,feeChips};
+  }
+  for (const room of rooms) revealPrice(room.id);
+  function hasHidden(record) {
+    return record.startStacks.some((stack,i)=>i>0 && stack>0 && !record.shown.some(p=>p.seat===i));
+  }
+  function settledRecord(r,e) {
+    return Boolean(r && r.mode==="training" && r.id===r.sessionId+":h:"+r.number &&
+      e?.id==="settled:"+r.id && e.type==="settled" && e.handId===r.id && e.sessionId===r.sessionId &&
+      e.version===r.version && e.stack===r.stack && e.net===r.net &&
+      r.startStacks.length===r.size && r.bb===roomFor(r.roomId).bb);
+  }
+  function revealPlayers(s,r) {
+    // Transfers detach the settled hand. Reconstruct it using the private last seed,
+    // without advancing either stream or asking a bot to make another decision.
+    let h=s.hand;
+    if (!h) {
+      const {sb,bb}=roomFor(s.roomId);
+      h=rules().startHand({stacks:[...r.startStacks],button:s.button,sb,bb,seed:s.dealRng,handId:r.id});
+      for (const a of r.history.slice(2)) h=rules().act(h,a);
+    }
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    insist(h.finished && h.button===r.button && same(h.history,r.history) && same(h.board,r.board) &&
+      same(h.players[0].hole,r.hole) && same(h.result.shown,r.shown) &&
+      h.players.every((p,i)=>p.startStack===r.startStacks[i]),"本手记录与发牌不符。");
+    const spent=r.startStacks.map(()=>0);
+    for (const a of h.history) spent[a.seat]+=a.amount;
+    return h.players.filter(p=>p.startStack>0 && p.hole.length===2).map(p=>({
+      seat:p.seat,hole:[...p.hole],folded:p.folded,allIn:spent[p.seat]===p.startStack
+    }));
   }
   function buyIn(id, wallet) {
     const room = roomFor(id);
@@ -57,7 +94,10 @@ const BattleSession = (() => {
       insist(!groups.has(key),"场次统计重复。");
       groups.add(key);
       countedHands += row.hands;
-      countedNet += BigInt(row.net);
+      const spend=row.revealSpend===undefined?0:row.revealSpend;
+      const fee=revealPrice(row.roomId).feeChips;
+      insist(chips(spend) && !(spend%fee) && spend/fee<=row.hands && (!spend || row.mode==="training"),"查看手牌支出无效。");
+      countedNet += BigInt(row.net)-BigInt(spend);
     }
     insist(countedHands === a.hands && countedNet === BigInt(a.net),"手数或累计盈亏与统计不符。");
     const s = a.session;
@@ -84,7 +124,7 @@ const BattleSession = (() => {
     }
     insist(sum([a.wallet,s ? s.stacks[0] : 0]) === a.grants + a.net, "个人账户筹码校验失败。");
     const broke = !a.wallet && (!s || !s.stacks[0]);
-    insist(broke ? a.lastHandId && a.bankruptcy === "bankrupt:" + a.lastHandId && (!s || s.hand?.finished) :
+    insist(broke ? a.lastHandId && a.bankruptcy === "bankrupt:" + a.lastHandId && (!s || currentId(a)) :
       a.bankruptcy === null,
       "破产记录与剩余资产不符。");
   }
@@ -119,7 +159,7 @@ const BattleSession = (() => {
   function recordStats(a, s, net, bb) {
     let row = a.stats.find(g => g.roomId === s.roomId && g.size === s.size && g.mode === s.mode);
     if (!row) {
-      row = {roomId:s.roomId,size:s.size,mode:s.mode,hands:0,net:0,bbNet:0};
+      row = {roomId:s.roomId,size:s.size,mode:s.mode,hands:0,net:0,bbNet:0,revealSpend:0};
       a.stats.push(row);
     }
     row.hands++;
@@ -213,6 +253,7 @@ const BattleSession = (() => {
         s.stacks = s.stacks.map((stack,i) => i && !stack ? room.buyIn : stack);
         s.button = s.number ? (s.button + 1) % s.size : s.button;
         s.number++;
+        delete s.revealedHandId;
         s.decisions = [];
         s.botBases = [];
         s.hand = engine.startHand({stacks:[...s.stacks],button:s.button,sb:room.sb,bb:room.bb,
@@ -243,6 +284,29 @@ const BattleSession = (() => {
         if (s.hand.finished) settle();
         break;
       }
+      case "revealAll": {
+        between(s);
+        const {record:r,settled,paid}=runtime;
+        insist(s.mode==="training" && currentRecord(a,r) && payload.handId===r.id &&
+          settledRecord(r,settled) && r.version<=a.version && !s.leavePending,"仅限当前已结算的训练手牌。");
+        insist(!paid && s.revealedHandId!==r.id && hasHidden(r),"本手所有底牌已公开。");
+        const {feeBB,feeChips}=revealPrice(s.roomId),before=s.stacks[0];
+        insist(before>=feeChips,"桌上筹码不足。");
+        const row=a.stats.find(g=>g.roomId===s.roomId && g.size===s.size && g.mode===s.mode);
+        insist(row && Number.isSafeInteger(a.net-feeChips),"查看手牌账本无效。");
+        const players=revealPlayers(s,r);
+        row.revealSpend=sum([row.revealSpend??0,feeChips]);
+        s.stacks[0]-=feeChips;
+        a.net-=feeChips;
+        s.hand=null;
+        s.revealedHandId=r.id;
+        event("revealAll","revealAll:"+r.id,{handId:r.id,roomId:s.roomId,feeBB,feeChips,before,after:s.stacks[0],players});
+        if (!a.wallet && !s.stacks[0]) {
+          a.bankruptcy="bankrupt:"+r.id;
+          event("bankruptcy",a.bankruptcy,{handId:r.id});
+        }
+        break;
+      }
       case "leave":
         insist(s && !s.leavePending, "没有可退出的牌桌，或退桌已排队。");
         if (h && !h.finished) {
@@ -266,7 +330,7 @@ const BattleSession = (() => {
         break;
       }
       case "claim":
-        insist(a.bankruptcy && !a.wallet && (!s || (h?.finished && !s.stacks[0] && !s.leavePending)),
+        insist(a.bankruptcy && !a.wallet && (!s || (currentId(a) && !s.stacks[0] && !s.leavePending)),
           "须在手牌结算、全部资产归零后领取。");
         a.wallet = config.reliefGrant;
         a.grants = sum([a.grants,config.reliefGrant]);
@@ -282,12 +346,23 @@ const BattleSession = (() => {
     check(a);
     return {events,record};
   }
-  function canReviewCurrentHand(account,record,locked) {
+  function currentId(account) {
     const s=account?.session, h=s?.hand;
-    return Boolean(locked===false && s?.mode==="training" && s.id && h?.finished===true &&
-      h.id && account.lastHandId===h.id && record?.id===h.id && record.sessionId===s.id &&
-      record.mode===s.mode && Number.isInteger(s.number) && s.number>0 && record.number===s.number);
+    if (!s?.id || !Number.isSafeInteger(s.number) || s.number<1) return null;
+    const id=s.id+":h:"+s.number;
+    if (account.lastHandId!==id) return null;
+    if (h ? h.finished!==true || h.id!==id : h!==null || !s.roomId || !s.size) return null;
+    return id;
   }
-  return {botView,canReviewCurrentHand,initial,check,project,command,buyIn,apply,eligibility};
+  function currentRecord(account,record) {
+    const s=account?.session;
+    return Boolean(record?.id && record.id===currentId(account) && record.sessionId===s.id &&
+      record.mode===s.mode && record.number===s.number && record.roomId===s.roomId && record.size===s.size);
+  }
+  function canReviewCurrentHand(account,record,locked) {
+    return locked===false && account?.session?.mode==="training" && currentRecord(account,record);
+  }
+  return {botView,currentId,currentRecord,canReviewCurrentHand,initial,check,project,command,buyIn,apply,eligibility,
+    rooms,revealPrice,hasHidden,settledRecord};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = BattleSession;

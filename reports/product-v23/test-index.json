@@ -1,0 +1,3757 @@
+{
+  "browserSuites": 15,
+  "browser": [
+    "battle-access",
+    "battle-action",
+    "battle",
+    "battle-cashflow",
+    "battle-feedback",
+    "battle-layout",
+    "battle-reveal-all",
+    "battle-river",
+    "battle-river-hand-editor",
+    "battle-settlement",
+    "battle-settlement-dock",
+    "battle-worker",
+    "battle-worker-r1",
+    "battle-audio",
+    "local-river"
+  ],
+  "latest": {
+    "dock": {
+      "name": "dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T13:47:44.560Z",
+      "ended": "2026-12-09T13:48:03.709Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "208e2dc75487f7080234118e477fdb8857f47e6d9ef5293de4d3151b90cf0f8f",
+      "folder": "runs/1796824064538-dock",
+      "resourcesSHA256": "c62594ee04b027fbd35650d4b32cb069fa1bdeff737298464657016482baa0a0",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    "reveal-red": {
+      "name": "reveal-red",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-reveal-all.test.cjs"
+      ],
+      "started": "2026-12-09T13:48:45.520Z",
+      "ended": "2026-12-09T13:48:45.772Z",
+      "exit": 1,
+      "tests": 6,
+      "passed": 1,
+      "failed": 5,
+      "skipped": 0,
+      "logHash": "81db084138602356dbf1a561b1ac8b3c27932aff474f5cfd340540854ca90071",
+      "folder": "runs/1796824125484-reveal-red",
+      "resourcesSHA256": "c62594ee04b027fbd35650d4b32cb069fa1bdeff737298464657016482baa0a0",
+      "currentAssets": false
+    },
+    "reveal-unit": {
+      "name": "reveal-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-reveal-all.test.cjs"
+      ],
+      "started": "2026-12-09T14:07:26.229Z",
+      "ended": "2026-12-09T14:07:26.489Z",
+      "exit": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "21e271bf105a7d73b3b7d9c2e60bb56c72f8aaafc52ff451087c2ba7fbc02290",
+      "folder": "runs/1796825246194-reveal-unit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    "reveal-browser": {
+      "name": "reveal-browser",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T13:51:05.630Z",
+      "ended": "2026-12-09T13:51:11.370Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "folder": "runs/1796824265608-reveal-browser",
+      "resourcesSHA256": "b8cee3b7d86cc224a531f5a15d7104927d8bca24a6c02518aa348096c9dac082",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 5
+    },
+    "river-red": {
+      "name": "river-red",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-river-hand-editor.test.cjs"
+      ],
+      "started": "2026-12-09T13:52:01.702Z",
+      "ended": "2026-12-09T13:52:01.905Z",
+      "exit": 1,
+      "tests": 2,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "logHash": "b643d2a556797181959cb66342615af2aedb42309a86f1a6c48a7c3200255568",
+      "folder": "runs/1796824321651-river-red",
+      "resourcesSHA256": "e8bd4f1b332cbae2b808bb27a6007d951d57e62daebe5ca2e63100d4c0168e5c",
+      "currentAssets": false
+    },
+    "river-unit": {
+      "name": "river-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-river-hand-editor.test.cjs",
+        "tests/battle-river.test.cjs"
+      ],
+      "started": "2026-12-09T13:52:50.553Z",
+      "ended": "2026-12-09T13:52:50.755Z",
+      "exit": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e95a88b1a68b4396b8ffa0d9aeebf354475d5327356abec8abb3cc2bba6f7687",
+      "folder": "runs/1796824370504-river-unit",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false
+    },
+    "river-browser": {
+      "name": "river-browser",
+      "command": [
+        "node",
+        "tests/battle-river-hand-editor-browser.cjs"
+      ],
+      "started": "2026-12-09T13:53:29.113Z",
+      "ended": "2026-12-09T13:53:34.063Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "folder": "runs/1796824409083-river-browser",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          1100,
+          850
+        ]
+      ],
+      "checks": 2
+    },
+    "audio-red": {
+      "name": "audio-red",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T13:54:33.454Z",
+      "ended": "2026-12-09T13:54:33.606Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "47cd3ac11764779af1c25a7f8eb290a550325b68278d4269532a27c1db1c0977",
+      "folder": "runs/1796824473413-audio-red",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false
+    },
+    "audio-unit": {
+      "name": "audio-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T14:07:25.864Z",
+      "ended": "2026-12-09T14:07:26.117Z",
+      "exit": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "aae8adbe4faa047daa77f55be1ac89bd776fafecbd88141ea998cecfa13fba93",
+      "folder": "runs/1796825245832-audio-unit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    "audio-browser": {
+      "name": "audio-browser",
+      "command": [
+        "node",
+        "tests/battle-audio-browser.cjs"
+      ],
+      "started": "2026-12-09T13:56:46.820Z",
+      "ended": "2026-12-09T13:56:58.275Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+      "folder": "runs/1796824606791-audio-browser",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 2
+    },
+    "emulator-start": {
+      "name": "emulator-start",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "./tests/android-start-emulator.ps1",
+        "-AvdName",
+        "RiverNotes_ProductV23_1209",
+        "-Port",
+        "5664",
+        "-BootTimeoutMinutes",
+        "5"
+      ],
+      "started": "2026-12-09T13:57:34.799Z",
+      "ended": "2026-12-09T14:02:41.350Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "5763383f3e6ff14433c3a1f570853e0761ed543b2b0c36235aaf1265f4329230",
+      "folder": "runs/1796824654779-emulator-start",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    "battle-access": {
+      "name": "battle-access",
+      "command": [
+        "node",
+        "tests/battle-access-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:20.709Z",
+      "ended": "2026-12-09T14:12:30.002Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e38de36c62bd3ec4ec59f7337244525ec48f7679752116f4c9c53f149c28c28c",
+      "folder": "runs/1796825540689-battle-access",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    "build-debug": {
+      "name": "build-debug",
+      "command": [
+        "C:\\Users\\41815\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/build_android.py",
+        "--jdk",
+        ".work/toolchain/jdk17.0.21_1",
+        "--sdk",
+        ".work/toolchain/android-sdk",
+        "--edition",
+        "strategy",
+        "--mode",
+        "debug"
+      ],
+      "started": "2026-12-09T14:05:50.232Z",
+      "ended": "2026-12-09T14:06:05.405Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "b86c74353f539d43113bd556deae9049e36bc4e3b3c8a0c568b6e1fb1f1b0204",
+      "folder": "runs/1796825150162-build-debug",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    "battle-node": {
+      "name": "battle-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle*.test.cjs"
+      ],
+      "started": "2026-12-09T14:09:00.043Z",
+      "ended": "2026-12-09T14:09:22.611Z",
+      "exit": 0,
+      "tests": 189,
+      "passed": 189,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "3589f75fcb50574cf653ee3fe3fe739ef2893fe84938f181ffb5c0575047082f",
+      "folder": "runs/1796825339980-battle-node",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    "battle-action": {
+      "name": "battle-action",
+      "command": [
+        "node",
+        "tests/battle-action-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:30.105Z",
+      "ended": "2026-12-09T14:12:42.844Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "4c0e510a1b00a21db18d151fdf8cca21aa41bae099cd07e34ab4406bdad7192e",
+      "folder": "runs/1796825550085-battle-action",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    "full-node": {
+      "name": "full-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/*.test.cjs"
+      ],
+      "started": "2026-12-09T14:09:22.736Z",
+      "ended": "2026-12-09T14:09:45.775Z",
+      "exit": 0,
+      "tests": 309,
+      "passed": 309,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "54c21e8cd40fcd10a2ef846b1cf5ad8106fa8f8513262c5a80d8e88ba2bec3ec",
+      "folder": "runs/1796825362693-full-node",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    "battle": {
+      "name": "battle",
+      "command": [
+        "node",
+        "tests/battle-browser.cjs"
+      ],
+      "started": "2026-12-09T14:10:09.288Z",
+      "ended": "2026-12-09T14:11:09.268Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "24bc4118e6e6b4c7308086538d8520571d29224f50cd46aa6dd6ba0b8f28c6cb",
+      "folder": "runs/1796825409268-battle",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1200,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    "idb": {
+      "name": "idb",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-session.test.cjs"
+      ],
+      "started": "2026-12-09T14:00:59.461Z",
+      "ended": "2026-12-09T14:01:15.454Z",
+      "exit": 0,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "9a95685b46c728c827f5886cb00b8416fd32f58c12ecd0e2b565846f660de930",
+      "folder": "runs/1796824859431-idb",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_BATTLE_DB_BROWSER": "1"
+      }
+    },
+    "battle-cashflow": {
+      "name": "battle-cashflow",
+      "command": [
+        "node",
+        "tests/battle-cashflow-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:42.955Z",
+      "ended": "2026-12-09T14:13:38.361Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "cc2f1386bdb61e6c0a5ab2de92a8d673cb2d19b9433080a2e1a2336567f23625",
+      "folder": "runs/1796825562926-battle-cashflow",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    "battle-feedback": {
+      "name": "battle-feedback",
+      "command": [
+        "node",
+        "tests/battle-feedback-browser.cjs"
+      ],
+      "started": "2026-12-09T14:11:09.369Z",
+      "ended": "2026-12-09T14:12:20.622Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "2b1ed5156c955fa0d41f1b7b41b9aadea3a88339ad813dfd1999695e54ed937d",
+      "folder": "runs/1796825469347-battle-feedback",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          940
+        ],
+        [
+          320,
+          940
+        ],
+        [
+          768,
+          940
+        ],
+        [
+          1366,
+          900
+        ]
+      ]
+    },
+    "battle-layout": {
+      "name": "battle-layout",
+      "command": [
+        "node",
+        "tests/battle-layout-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:39.538Z",
+      "ended": "2026-12-09T14:09:04.985Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "7e113831620a9a1548d1e7e2d8548591a840e8acd5fbd9c4ccb773fa7f44c660",
+      "folder": "runs/1796825319505-battle-layout",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    "battle-reveal-all": {
+      "name": "battle-reveal-all",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T14:07:59.541Z",
+      "ended": "2026-12-09T14:08:05.790Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "folder": "runs/1796825279514-battle-reveal-all",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 5
+    },
+    "battle-river": {
+      "name": "battle-river",
+      "command": [
+        "node",
+        "tests/battle-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:13:38.469Z",
+      "ended": "2026-12-09T14:14:01.122Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "beef045115fb6565ed8234f57d0dc5f66f9f135d8571d40eb38fe9284053984a",
+      "folder": "runs/1796825618437-battle-river",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    "battle-river-hand-editor": {
+      "name": "battle-river-hand-editor",
+      "command": [
+        "node",
+        "tests/battle-river-hand-editor-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:17.556Z",
+      "ended": "2026-12-09T14:08:22.845Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "folder": "runs/1796825297534-battle-river-hand-editor",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          1100,
+          850
+        ]
+      ],
+      "checks": 2
+    },
+    "battle-settlement": {
+      "name": "battle-settlement",
+      "command": [
+        "node",
+        "tests/battle-settlement-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:22.935Z",
+      "ended": "2026-12-09T14:08:39.417Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "0eb685292b985ef6365934db473971b74668f79db403e44a76df04848adb4812",
+      "folder": "runs/1796825302914-battle-settlement",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          1366,
+          768
+        ]
+      ]
+    },
+    "battle-settlement-dock": {
+      "name": "battle-settlement-dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T14:07:34.714Z",
+      "ended": "2026-12-09T14:07:59.441Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645",
+      "folder": "runs/1796825254693-battle-settlement-dock",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    "emulator-resume": {
+      "name": "emulator-resume",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "./tests/android-start-emulator.ps1",
+        "-AvdName",
+        "RiverNotes_ProductV23_1209",
+        "-Port",
+        "5664",
+        "-ResumeProductV23Boot",
+        "-BootTimeoutMinutes",
+        "30"
+      ],
+      "started": "2026-12-09T14:02:58.517Z",
+      "ended": "2026-12-09T14:06:40.784Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "eb3ea768c98b1956106a8156bccc43cd6ef18e25c1ce6e460430d187ce0043e3",
+      "folder": "runs/1796824978492-emulator-resume",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    "battle-worker": {
+      "name": "battle-worker",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:01.223Z",
+      "ended": "2026-12-09T14:14:09.802Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796825641198-battle-worker",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    "battle-worker-r1": {
+      "name": "battle-worker-r1",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:09.889Z",
+      "ended": "2026-12-09T14:14:18.364Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796825649867-battle-worker-r1",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_AI_QUALITY": "v22"
+      }
+    },
+    "battle-audio": {
+      "name": "battle-audio",
+      "command": [
+        "node",
+        "tests/battle-audio-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:05.877Z",
+      "ended": "2026-12-09T14:08:17.463Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+      "folder": "runs/1796825285857-battle-audio",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 2
+    },
+    "local-river": {
+      "name": "local-river",
+      "command": [
+        "node",
+        "tests/local-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:18.511Z",
+      "ended": "2026-12-09T14:14:33.571Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+      "folder": "runs/1796825658433-local-river",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          768,
+          840
+        ]
+      ]
+    },
+    "android-runtime": {
+      "name": "android-runtime",
+      "command": [
+        "node",
+        "tests/android-emulator.cjs",
+        "--product-v23",
+        "--serial",
+        "emulator-5664",
+        "--avd",
+        "RiverNotes_ProductV23_1209",
+        "--apk",
+        "dist/poker-strategy-android-v14-debug-4.apk",
+        "--adb",
+        ".work/toolchain/android-sdk/platform-tools/adb.exe"
+      ],
+      "started": "2026-12-09T14:08:59.329Z",
+      "ended": "2026-12-09T14:09:32.137Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "f5dca2e79f414ea96d0e02d43076d56048c74db7e75c3240d01436857f7f4efa",
+      "folder": "runs/1796825339306-android-runtime",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewports": [
+        {
+          "width": 480,
+          "height": 728,
+          "audio": "function",
+          "voice": "undefined"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "identify named offline emulator",
+          "status": "passed",
+          "elapsedMs": 626
+        },
+        {
+          "name": "V2.3 Debug, isolated offline WebView",
+          "status": "passed",
+          "elapsedMs": 15287
+        },
+        {
+          "name": "9 seats, real decisions, settled dock, purchase and reload",
+          "status": "passed",
+          "elapsedMs": 7908
+        },
+        {
+          "name": "river Worker, card editor and invalidation",
+          "status": "passed",
+          "elapsedMs": 8595
+        }
+      ]
+    },
+    "asset-audit": {
+      "name": "asset-audit",
+      "command": [
+        "C:\\Users\\41815\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/audit-product-v23.py",
+        "dist/poker-strategy-android-v14-debug-4.apk"
+      ],
+      "started": "2026-12-09T14:08:14.705Z",
+      "ended": "2026-12-09T14:08:16.215Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "74c046e81d7f51142384e4cf6e427ef539530d4a6af347f4c0495d0d7c807d7d",
+      "folder": "runs/1796825294661-asset-audit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    }
+  },
+  "all": [
+    {
+      "name": "dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T13:47:33.278Z",
+      "ended": "2026-12-09T13:47:34.937Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "5c98ece06d75bb40820b9933552ecea783570e45a4b0c82938fc9e897af90688",
+      "folder": "runs/1796824053255-dock",
+      "resourcesSHA256": "c62594ee04b027fbd35650d4b32cb069fa1bdeff737298464657016482baa0a0",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ]
+      ],
+      "checks": 1
+    },
+    {
+      "name": "dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T13:47:44.560Z",
+      "ended": "2026-12-09T13:48:03.709Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "208e2dc75487f7080234118e477fdb8857f47e6d9ef5293de4d3151b90cf0f8f",
+      "folder": "runs/1796824064538-dock",
+      "resourcesSHA256": "c62594ee04b027fbd35650d4b32cb069fa1bdeff737298464657016482baa0a0",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    {
+      "name": "reveal-red",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-reveal-all.test.cjs"
+      ],
+      "started": "2026-12-09T13:48:45.520Z",
+      "ended": "2026-12-09T13:48:45.772Z",
+      "exit": 1,
+      "tests": 6,
+      "passed": 1,
+      "failed": 5,
+      "skipped": 0,
+      "logHash": "81db084138602356dbf1a561b1ac8b3c27932aff474f5cfd340540854ca90071",
+      "folder": "runs/1796824125484-reveal-red",
+      "resourcesSHA256": "c62594ee04b027fbd35650d4b32cb069fa1bdeff737298464657016482baa0a0",
+      "currentAssets": false
+    },
+    {
+      "name": "reveal-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-reveal-all.test.cjs",
+        "tests/battle-session.test.cjs",
+        "tests/battle-current.test.cjs"
+      ],
+      "started": "2026-12-09T13:49:31.170Z",
+      "ended": "2026-12-09T13:49:31.596Z",
+      "exit": 0,
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "34ec96cd0c2d41f75488bd4777ded8e9a2010b5d441b6fa31ef22547c93c68b2",
+      "folder": "runs/1796824171116-reveal-unit",
+      "resourcesSHA256": "cc6fd1bd339637b77066fb8811516854c8ef35a8e30a17b9b17b6035da4ff91c",
+      "currentAssets": false
+    },
+    {
+      "name": "reveal-browser",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T13:50:41.073Z",
+      "ended": "2026-12-09T13:50:49.663Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "bf3e90cb091bb71d832b67af84ab98488c8dfc6a77d58bd44a76c8364ca7ea79",
+      "folder": "runs/1796824241050-reveal-browser",
+      "resourcesSHA256": "b2b689b1c66f67f6d6e284b0187d4c2176c30c06f7f592bd056a301ce6b69e2a",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 1
+    },
+    {
+      "name": "reveal-browser",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T13:51:05.630Z",
+      "ended": "2026-12-09T13:51:11.370Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "folder": "runs/1796824265608-reveal-browser",
+      "resourcesSHA256": "b8cee3b7d86cc224a531f5a15d7104927d8bca24a6c02518aa348096c9dac082",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 5
+    },
+    {
+      "name": "river-red",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-river-hand-editor.test.cjs"
+      ],
+      "started": "2026-12-09T13:52:01.702Z",
+      "ended": "2026-12-09T13:52:01.905Z",
+      "exit": 1,
+      "tests": 2,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "logHash": "b643d2a556797181959cb66342615af2aedb42309a86f1a6c48a7c3200255568",
+      "folder": "runs/1796824321651-river-red",
+      "resourcesSHA256": "e8bd4f1b332cbae2b808bb27a6007d951d57e62daebe5ca2e63100d4c0168e5c",
+      "currentAssets": false
+    },
+    {
+      "name": "river-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-river-hand-editor.test.cjs",
+        "tests/battle-river.test.cjs"
+      ],
+      "started": "2026-12-09T13:52:50.553Z",
+      "ended": "2026-12-09T13:52:50.755Z",
+      "exit": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e95a88b1a68b4396b8ffa0d9aeebf354475d5327356abec8abb3cc2bba6f7687",
+      "folder": "runs/1796824370504-river-unit",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false
+    },
+    {
+      "name": "river-browser",
+      "command": [
+        "node",
+        "tests/battle-river-hand-editor-browser.cjs"
+      ],
+      "started": "2026-12-09T13:53:29.113Z",
+      "ended": "2026-12-09T13:53:34.063Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "folder": "runs/1796824409083-river-browser",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          1100,
+          850
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "audio-red",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T13:54:33.454Z",
+      "ended": "2026-12-09T13:54:33.606Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "47cd3ac11764779af1c25a7f8eb290a550325b68278d4269532a27c1db1c0977",
+      "folder": "runs/1796824473413-audio-red",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false
+    },
+    {
+      "name": "audio-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T13:55:26.799Z",
+      "ended": "2026-12-09T13:55:26.987Z",
+      "exit": 1,
+      "tests": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "8741331f0c73d43c19c565ead90e7dc36dd709a9c914dfbcabc9790a70d2c06d",
+      "folder": "runs/1796824526755-audio-unit",
+      "resourcesSHA256": "8ed1ee2e56528daad68ca9a15634e5d35663f61c2b31e54eac1c286df98ca6d0",
+      "currentAssets": false
+    },
+    {
+      "name": "audio-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T13:56:04.033Z",
+      "ended": "2026-12-09T13:56:04.229Z",
+      "exit": 0,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "531e53f92cabe5d8fddadf71cf6f129d08eeb35f0a3e2ddc0e49a5b7b18e6d70",
+      "folder": "runs/1796824563986-audio-unit",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    {
+      "name": "audio-browser",
+      "command": [
+        "node",
+        "tests/battle-audio-browser.cjs"
+      ],
+      "started": "2026-12-09T13:56:46.820Z",
+      "ended": "2026-12-09T13:56:58.275Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+      "folder": "runs/1796824606791-audio-browser",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "emulator-start",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "./tests/android-start-emulator.ps1",
+        "-AvdName",
+        "RiverNotes_ProductV23_1209",
+        "-Port",
+        "5664",
+        "-BootTimeoutMinutes",
+        "5"
+      ],
+      "started": "2026-12-09T13:57:34.799Z",
+      "ended": "2026-12-09T14:02:41.350Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "5763383f3e6ff14433c3a1f570853e0761ed543b2b0c36235aaf1265f4329230",
+      "folder": "runs/1796824654779-emulator-start",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    {
+      "name": "battle-access",
+      "command": [
+        "node",
+        "tests/battle-access-browser.cjs"
+      ],
+      "started": "2026-12-09T13:58:01.254Z",
+      "ended": "2026-12-09T13:58:16.575Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e38de36c62bd3ec4ec59f7337244525ec48f7679752116f4c9c53f149c28c28c",
+      "folder": "runs/1796824676401-battle-access",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "build-debug",
+      "command": [
+        "C:\\Users\\41815\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/build_android.py",
+        "--jdk",
+        ".work/toolchain/jdk17.0.21_1",
+        "--sdk",
+        ".work/toolchain/android-sdk",
+        "--edition",
+        "strategy",
+        "--mode",
+        "debug"
+      ],
+      "started": "2026-12-09T13:58:01.254Z",
+      "ended": "2026-12-09T13:59:50.152Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "0321be6204c62232fda51204cfa4e31b525363eb50b0834d1f7e55f4868e443e",
+      "folder": "runs/1796824676437-build-debug",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    {
+      "name": "battle-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle*.test.cjs"
+      ],
+      "started": "2026-12-09T13:58:03.628Z",
+      "ended": "2026-12-09T13:58:26.263Z",
+      "exit": 0,
+      "tests": 187,
+      "passed": 187,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "f9409797155c638b2c4ca1d565770ec4373727f5d66350335a63ed8f874bcf0e",
+      "folder": "runs/1796824683559-battle-node",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    {
+      "name": "battle-action",
+      "command": [
+        "node",
+        "tests/battle-action-browser.cjs"
+      ],
+      "started": "2026-12-09T13:58:16.673Z",
+      "ended": "2026-12-09T13:58:35.319Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "4c0e510a1b00a21db18d151fdf8cca21aa41bae099cd07e34ab4406bdad7192e",
+      "folder": "runs/1796824696651-battle-action",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "full-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/*.test.cjs"
+      ],
+      "started": "2026-12-09T13:58:26.383Z",
+      "ended": "2026-12-09T13:58:51.330Z",
+      "exit": 0,
+      "tests": 307,
+      "passed": 307,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e6494dcdf77e04f8d6790b144876035bcf72f3682321f98392cdfdf6fd9e6929",
+      "folder": "runs/1796824706342-full-node",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    {
+      "name": "battle",
+      "command": [
+        "node",
+        "tests/battle-browser.cjs"
+      ],
+      "started": "2026-12-09T13:58:35.663Z",
+      "ended": "2026-12-09T14:00:01.014Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "eccd40e55259e3fb53796350e03086c56d548bc552083246655850ee2356a7aa",
+      "folder": "runs/1796824715608-battle",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1200,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "idb",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-session.test.cjs"
+      ],
+      "started": "2026-12-09T13:59:29.018Z",
+      "ended": "2026-12-09T13:59:44.991Z",
+      "exit": 1,
+      "tests": 10,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "e566c711976213fb144fe46653a9945c766dd562c4ab8e0a2102ece7e312597a",
+      "folder": "runs/1796824768980-idb",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_BATTLE_DB_BROWSER": "1"
+      }
+    },
+    {
+      "name": "battle-cashflow",
+      "command": [
+        "node",
+        "tests/battle-cashflow-browser.cjs"
+      ],
+      "started": "2026-12-09T14:00:01.122Z",
+      "ended": "2026-12-09T14:00:56.032Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "cc2f1386bdb61e6c0a5ab2de92a8d673cb2d19b9433080a2e1a2336567f23625",
+      "folder": "runs/1796824801094-battle-cashflow",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "battle-feedback",
+      "command": [
+        "node",
+        "tests/battle-feedback-browser.cjs"
+      ],
+      "started": "2026-12-09T14:00:56.127Z",
+      "ended": "2026-12-09T14:01:17.775Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "301d07803f8b7e955094c9037153636da6814932599719929f8be206a5fa8576",
+      "folder": "runs/1796824856105-battle-feedback",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          940
+        ],
+        [
+          320,
+          940
+        ],
+        [
+          768,
+          940
+        ],
+        [
+          1366,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "idb",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-session.test.cjs"
+      ],
+      "started": "2026-12-09T14:00:59.461Z",
+      "ended": "2026-12-09T14:01:15.454Z",
+      "exit": 0,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "9a95685b46c728c827f5886cb00b8416fd32f58c12ecd0e2b565846f660de930",
+      "folder": "runs/1796824859431-idb",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_BATTLE_DB_BROWSER": "1"
+      }
+    },
+    {
+      "name": "battle-layout",
+      "command": [
+        "node",
+        "tests/battle-layout-browser.cjs"
+      ],
+      "started": "2026-12-09T14:01:17.878Z",
+      "ended": "2026-12-09T14:01:44.659Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "3aa184d118231b79a081636df30a8d8fd509ef286462010cb63d9b652bc773dd",
+      "folder": "runs/1796824877850-battle-layout",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "name": "battle-reveal-all",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T14:01:44.777Z",
+      "ended": "2026-12-09T14:01:51.549Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "folder": "runs/1796824904745-battle-reveal-all",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 5
+    },
+    {
+      "name": "battle-river",
+      "command": [
+        "node",
+        "tests/battle-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:01:51.639Z",
+      "ended": "2026-12-09T14:02:15.864Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "490c4b080e4fc02928778746eb14f231b7b834154dab84c184e124332f98acfa",
+      "folder": "runs/1796824911615-battle-river",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-river-hand-editor",
+      "command": [
+        "node",
+        "tests/battle-river-hand-editor-browser.cjs"
+      ],
+      "started": "2026-12-09T14:02:15.973Z",
+      "ended": "2026-12-09T14:02:21.551Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "folder": "runs/1796824935947-battle-river-hand-editor",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          1100,
+          850
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "battle-settlement",
+      "command": [
+        "node",
+        "tests/battle-settlement-browser.cjs"
+      ],
+      "started": "2026-12-09T14:02:21.651Z",
+      "ended": "2026-12-09T14:02:39.229Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "77dc0a8ab099dbb992be5a59097e84743d96f12659cf8faec87d4e33faeea62f",
+      "folder": "runs/1796824941624-battle-settlement",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          1366,
+          768
+        ]
+      ]
+    },
+    {
+      "name": "battle-settlement-dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T14:02:39.335Z",
+      "ended": "2026-12-09T14:03:01.294Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "37db2667db0ca4925261697980d6d5a75730b77926537d40a929e1dde65eba13",
+      "folder": "runs/1796824959307-battle-settlement-dock",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    {
+      "name": "emulator-resume",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "./tests/android-start-emulator.ps1",
+        "-AvdName",
+        "RiverNotes_ProductV23_1209",
+        "-Port",
+        "5664",
+        "-ResumeProductV23Boot",
+        "-BootTimeoutMinutes",
+        "30"
+      ],
+      "started": "2026-12-09T14:02:58.517Z",
+      "ended": "2026-12-09T14:06:40.784Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "eb3ea768c98b1956106a8156bccc43cd6ef18e25c1ce6e460430d187ce0043e3",
+      "folder": "runs/1796824978492-emulator-resume",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false
+    },
+    {
+      "name": "battle-worker",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:03:01.389Z",
+      "ended": "2026-12-09T14:03:10.270Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796824981369-battle-worker",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-worker-r1",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:03:10.378Z",
+      "ended": "2026-12-09T14:03:19.391Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796824990357-battle-worker-r1",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_AI_QUALITY": "v22"
+      }
+    },
+    {
+      "name": "battle-audio",
+      "command": [
+        "node",
+        "tests/battle-audio-browser.cjs"
+      ],
+      "started": "2026-12-09T14:03:19.477Z",
+      "ended": "2026-12-09T14:03:31.921Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c1c615882aca95b11ecd37fe10575600b8a3df3bdeb29e49562f83d43143235e",
+      "folder": "runs/1796824999453-battle-audio",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "local-river",
+      "command": [
+        "node",
+        "tests/local-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:03:32.016Z",
+      "ended": "2026-12-09T14:03:48.411Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+      "folder": "runs/1796825011992-local-river",
+      "resourcesSHA256": "7deaf294a636601873dc1c0469a2842978205f18f1aa370a9ba564c3197efdd5",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          768,
+          840
+        ]
+      ]
+    },
+    {
+      "name": "battle-settlement-dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T14:04:30.208Z",
+      "ended": "2026-12-09T14:04:55.505Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645",
+      "folder": "runs/1796825070184-battle-settlement-dock",
+      "resourcesSHA256": "7c761e3a0675fc49eb75f8e3546efececdc2a0c0cf0754d0750de285eb8739ef",
+      "currentAssets": false,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    {
+      "name": "battle",
+      "command": [
+        "node",
+        "tests/battle-browser.cjs"
+      ],
+      "started": "2026-12-09T14:04:55.601Z",
+      "ended": "2026-12-09T14:05:47.390Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "0ba3b8fa8ce992521d92374b99e8a2e088a44f75ad4c6c762ccc7694798bc428",
+      "folder": "runs/1796825095579-battle",
+      "resourcesSHA256": "7c761e3a0675fc49eb75f8e3546efececdc2a0c0cf0754d0750de285eb8739ef",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1200,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-feedback",
+      "command": [
+        "node",
+        "tests/battle-feedback-browser.cjs"
+      ],
+      "started": "2026-12-09T14:05:47.496Z",
+      "ended": "2026-12-09T14:06:54.002Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "2b1ed5156c955fa0d41f1b7b41b9aadea3a88339ad813dfd1999695e54ed937d",
+      "folder": "runs/1796825147469-battle-feedback",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          940
+        ],
+        [
+          320,
+          940
+        ],
+        [
+          768,
+          940
+        ],
+        [
+          1366,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "build-debug",
+      "command": [
+        "C:\\Users\\41815\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/build_android.py",
+        "--jdk",
+        ".work/toolchain/jdk17.0.21_1",
+        "--sdk",
+        ".work/toolchain/android-sdk",
+        "--edition",
+        "strategy",
+        "--mode",
+        "debug"
+      ],
+      "started": "2026-12-09T14:05:50.232Z",
+      "ended": "2026-12-09T14:06:05.405Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "b86c74353f539d43113bd556deae9049e36bc4e3b3c8a0c568b6e1fb1f1b0204",
+      "folder": "runs/1796825150162-build-debug",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "android-runtime",
+      "command": [
+        "node",
+        "tests/android-emulator.cjs",
+        "--product-v23",
+        "--serial",
+        "emulator-5664",
+        "--avd",
+        "RiverNotes_ProductV23_1209",
+        "--apk",
+        "dist/poker-strategy-android-v14-debug-4.apk",
+        "--adb",
+        ".work/toolchain/android-sdk/platform-tools/adb.exe"
+      ],
+      "started": "2026-12-09T14:06:30.488Z",
+      "ended": "2026-12-09T14:08:25.344Z",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "logHash": "1a8f0ac9814c1e4490e0d8f2e5468ebf1f9b90fa270027599e2e15baa24cdd7d",
+      "folder": "runs/1796825190455-android-runtime",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewports": [
+        {
+          "width": 480,
+          "height": 728,
+          "audio": "function",
+          "voice": "undefined"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "identify named offline emulator",
+          "status": "passed",
+          "elapsedMs": 2365
+        },
+        {
+          "name": "V2.3 Debug, isolated offline WebView",
+          "status": "passed",
+          "elapsedMs": 21430
+        },
+        {
+          "name": "9 seats, real decisions, settled dock, purchase and reload",
+          "status": "failed",
+          "reason": "Timed out: dock",
+          "elapsedMs": 90833
+        }
+      ]
+    },
+    {
+      "name": "audio-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-audio.test.cjs"
+      ],
+      "started": "2026-12-09T14:07:25.864Z",
+      "ended": "2026-12-09T14:07:26.117Z",
+      "exit": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "aae8adbe4faa047daa77f55be1ac89bd776fafecbd88141ea998cecfa13fba93",
+      "folder": "runs/1796825245832-audio-unit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "reveal-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-reveal-all.test.cjs"
+      ],
+      "started": "2026-12-09T14:07:26.229Z",
+      "ended": "2026-12-09T14:07:26.489Z",
+      "exit": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "21e271bf105a7d73b3b7d9c2e60bb56c72f8aaafc52ff451087c2ba7fbc02290",
+      "folder": "runs/1796825246194-reveal-unit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "battle-settlement-dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T14:07:34.714Z",
+      "ended": "2026-12-09T14:07:59.441Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645",
+      "folder": "runs/1796825254693-battle-settlement-dock",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    {
+      "name": "battle-reveal-all",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T14:07:59.541Z",
+      "ended": "2026-12-09T14:08:05.790Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "folder": "runs/1796825279514-battle-reveal-all",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 5
+    },
+    {
+      "name": "battle-audio",
+      "command": [
+        "node",
+        "tests/battle-audio-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:05.877Z",
+      "ended": "2026-12-09T14:08:17.463Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+      "folder": "runs/1796825285857-battle-audio",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "asset-audit",
+      "command": [
+        "C:\\Users\\41815\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/audit-product-v23.py",
+        "dist/poker-strategy-android-v14-debug-4.apk"
+      ],
+      "started": "2026-12-09T14:08:14.705Z",
+      "ended": "2026-12-09T14:08:16.215Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "74c046e81d7f51142384e4cf6e427ef539530d4a6af347f4c0495d0d7c807d7d",
+      "folder": "runs/1796825294661-asset-audit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "battle-river-hand-editor",
+      "command": [
+        "node",
+        "tests/battle-river-hand-editor-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:17.556Z",
+      "ended": "2026-12-09T14:08:22.845Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "folder": "runs/1796825297534-battle-river-hand-editor",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          1100,
+          850
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "battle-settlement",
+      "command": [
+        "node",
+        "tests/battle-settlement-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:22.935Z",
+      "ended": "2026-12-09T14:08:39.417Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "0eb685292b985ef6365934db473971b74668f79db403e44a76df04848adb4812",
+      "folder": "runs/1796825302914-battle-settlement",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          1366,
+          768
+        ]
+      ]
+    },
+    {
+      "name": "battle-layout",
+      "command": [
+        "node",
+        "tests/battle-layout-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:39.538Z",
+      "ended": "2026-12-09T14:09:04.985Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "7e113831620a9a1548d1e7e2d8548591a840e8acd5fbd9c4ccb773fa7f44c660",
+      "folder": "runs/1796825319505-battle-layout",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          320,
+          740
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          470,
+          2047
+        ],
+        [
+          480,
+          728
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          780
+        ],
+        [
+          430,
+          932
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "name": "android-runtime",
+      "command": [
+        "node",
+        "tests/android-emulator.cjs",
+        "--product-v23",
+        "--serial",
+        "emulator-5664",
+        "--avd",
+        "RiverNotes_ProductV23_1209",
+        "--apk",
+        "dist/poker-strategy-android-v14-debug-4.apk",
+        "--adb",
+        ".work/toolchain/android-sdk/platform-tools/adb.exe"
+      ],
+      "started": "2026-12-09T14:08:59.329Z",
+      "ended": "2026-12-09T14:09:32.137Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "f5dca2e79f414ea96d0e02d43076d56048c74db7e75c3240d01436857f7f4efa",
+      "folder": "runs/1796825339306-android-runtime",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewports": [
+        {
+          "width": 480,
+          "height": 728,
+          "audio": "function",
+          "voice": "undefined"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "identify named offline emulator",
+          "status": "passed",
+          "elapsedMs": 626
+        },
+        {
+          "name": "V2.3 Debug, isolated offline WebView",
+          "status": "passed",
+          "elapsedMs": 15287
+        },
+        {
+          "name": "9 seats, real decisions, settled dock, purchase and reload",
+          "status": "passed",
+          "elapsedMs": 7908
+        },
+        {
+          "name": "river Worker, card editor and invalidation",
+          "status": "passed",
+          "elapsedMs": 8595
+        }
+      ]
+    },
+    {
+      "name": "battle-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle*.test.cjs"
+      ],
+      "started": "2026-12-09T14:09:00.043Z",
+      "ended": "2026-12-09T14:09:22.611Z",
+      "exit": 0,
+      "tests": 189,
+      "passed": 189,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "3589f75fcb50574cf653ee3fe3fe739ef2893fe84938f181ffb5c0575047082f",
+      "folder": "runs/1796825339980-battle-node",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "full-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/*.test.cjs"
+      ],
+      "started": "2026-12-09T14:09:22.736Z",
+      "ended": "2026-12-09T14:09:45.775Z",
+      "exit": 0,
+      "tests": 309,
+      "passed": 309,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "54c21e8cd40fcd10a2ef846b1cf5ad8106fa8f8513262c5a80d8e88ba2bec3ec",
+      "folder": "runs/1796825362693-full-node",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "battle",
+      "command": [
+        "node",
+        "tests/battle-browser.cjs"
+      ],
+      "started": "2026-12-09T14:10:09.288Z",
+      "ended": "2026-12-09T14:11:09.268Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "24bc4118e6e6b4c7308086538d8520571d29224f50cd46aa6dd6ba0b8f28c6cb",
+      "folder": "runs/1796825409268-battle",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1200,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-feedback",
+      "command": [
+        "node",
+        "tests/battle-feedback-browser.cjs"
+      ],
+      "started": "2026-12-09T14:11:09.369Z",
+      "ended": "2026-12-09T14:12:20.622Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "2b1ed5156c955fa0d41f1b7b41b9aadea3a88339ad813dfd1999695e54ed937d",
+      "folder": "runs/1796825469347-battle-feedback",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          940
+        ],
+        [
+          320,
+          940
+        ],
+        [
+          768,
+          940
+        ],
+        [
+          1366,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "battle-access",
+      "command": [
+        "node",
+        "tests/battle-access-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:20.709Z",
+      "ended": "2026-12-09T14:12:30.002Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e38de36c62bd3ec4ec59f7337244525ec48f7679752116f4c9c53f149c28c28c",
+      "folder": "runs/1796825540689-battle-access",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "battle-action",
+      "command": [
+        "node",
+        "tests/battle-action-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:30.105Z",
+      "ended": "2026-12-09T14:12:42.844Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "4c0e510a1b00a21db18d151fdf8cca21aa41bae099cd07e34ab4406bdad7192e",
+      "folder": "runs/1796825550085-battle-action",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "battle-cashflow",
+      "command": [
+        "node",
+        "tests/battle-cashflow-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:42.955Z",
+      "ended": "2026-12-09T14:13:38.361Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "cc2f1386bdb61e6c0a5ab2de92a8d673cb2d19b9433080a2e1a2336567f23625",
+      "folder": "runs/1796825562926-battle-cashflow",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "battle-river",
+      "command": [
+        "node",
+        "tests/battle-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:13:38.469Z",
+      "ended": "2026-12-09T14:14:01.122Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "beef045115fb6565ed8234f57d0dc5f66f9f135d8571d40eb38fe9284053984a",
+      "folder": "runs/1796825618437-battle-river",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-worker",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:01.223Z",
+      "ended": "2026-12-09T14:14:09.802Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796825641198-battle-worker",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "battle-worker-r1",
+      "command": [
+        "node",
+        "tests/battle-worker-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:09.889Z",
+      "ended": "2026-12-09T14:14:18.364Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "da321e4b09842d93a8ba800950359952e2e7dfc5f3574f74e9972ccf74ddcef5",
+      "folder": "runs/1796825649867-battle-worker-r1",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_AI_QUALITY": "v22"
+      }
+    },
+    {
+      "name": "local-river",
+      "command": [
+        "node",
+        "tests/local-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:18.511Z",
+      "ended": "2026-12-09T14:14:33.571Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+      "folder": "runs/1796825658433-local-river",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          768,
+          840
+        ]
+      ]
+    }
+  ]
+}

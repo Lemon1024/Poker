@@ -1,0 +1,55 @@
+{
+  "signature": "54b099263fd9bac426800459f697f2fd0cbbe5b5bc2b8695db4f8835405be586",
+  "simulation": {
+    "solverHits": 0,
+    "budget": 0,
+    "fallback": 0,
+    "equitySamples": 109039204,
+    "classes": {
+      "control": 950322,
+      "fold": 1420604,
+      "value": 776132,
+      "defend": 458064,
+      "protection": 1526754,
+      "pure-bluff": 137368,
+      "semi-bluff": 891969,
+      "thin-value": 797135,
+      "block-bet": 4340,
+      "bluff-catch": 12218
+    },
+    "evaluate": 4133698,
+    "streets": {
+      "flop": 2315988,
+      "turn": 1220493,
+      "river": 597217
+    },
+    "cacheHits": 57835875,
+    "responseSamples": 52134912,
+    "solverMisses": 233574,
+    "heuristicFallbacks": 233574,
+    "enumeratedCombos": 9314288
+  },
+  "fixed": {
+    "solverHits": 0,
+    "budget": 0,
+    "fallback": 0,
+    "equitySamples": 563328,
+    "classes": {
+      "control": 7776,
+      "fold": 7776,
+      "semi-bluff": 23009,
+      "value": 12201
+    },
+    "evaluate": 35210,
+    "streets": {
+      "flop": 15803,
+      "turn": 15468,
+      "river": 3939
+    },
+    "responseSamples": 363616,
+    "cacheHits": 602836,
+    "solverMisses": 2592,
+    "heuristicFallbacks": 2592,
+    "enumeratedCombos": 97188
+  }
+}

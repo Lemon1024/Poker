@@ -1,0 +1,103 @@
+{
+  "signature": "334c93dd9e875d337cc775fe9f451b7716baa2bbb2a87fa4e9e0d711fa14e242",
+  "blocksHash": "29286a75452662c6eb9b297d3cefec25811fbc170ab64605efb60916cfbeaa49",
+  "bootstrap": {
+    "seed": 1860965609,
+    "replicates": 1000,
+    "unit": "paired 50-hand block"
+  },
+  "exploratory": true,
+  "group": "target/riverValue",
+  "pairs": 56266,
+  "deltaBB100": -13.872498489318593,
+  "rows": {
+    "check-to-check": {
+      "pairs": 26399,
+      "blocks": 12229,
+      "deltaBB100": 13.383082692526232,
+      "contributionBB100": 6.2791028329719545,
+      "sdDeltaBB": 2.5981613295625356,
+      "ci95": [
+        10.311261810423652,
+        16.584308955450812
+      ]
+    },
+    "bet/smaller": {
+      "pairs": 1581,
+      "blocks": 1471,
+      "deltaBB100": 73.05502846299811,
+      "contributionBB100": 2.0527494401592437,
+      "sdDeltaBB": 11.232432540324671,
+      "ci95": [
+        18.1360201511335,
+        129.0771175726928
+      ]
+    },
+    "earlier-divergence": {
+      "pairs": 8283,
+      "blocks": 6255,
+      "deltaBB100": 117.97657853434745,
+      "contributionBB100": 17.367504354316996,
+      "sdDeltaBB": 20.798437960155145,
+      "ci95": [
+        71.16398945097099,
+        160.8261763638563
+      ]
+    },
+    "raise-to-check": {
+      "pairs": 2061,
+      "blocks": 1895,
+      "deltaBB100": -49.514798641436194,
+      "contributionBB100": -1.8137063235346391,
+      "sdDeltaBB": 16.27065455805349,
+      "ci95": [
+        -113.94441735738664,
+        23.625304136253042
+      ]
+    },
+    "no-corresponding-opportunity": {
+      "pairs": 13272,
+      "blocks": 8539,
+      "deltaBB100": -168.24141048824592,
+      "contributionBB100": -39.68471190416948,
+      "sdDeltaBB": 27.504769557071697,
+      "ci95": [
+        -216.01726726726727,
+        -121.03497663199155
+      ]
+    },
+    "bet/same": {
+      "pairs": 2198,
+      "blocks": 2064,
+      "deltaBB100": 22.088262056414923,
+      "contributionBB100": 0.8628656737639071,
+      "sdDeltaBB": 4.308458907258789,
+      "ci95": [
+        4.061371841155235,
+        40.74660633484163
+      ]
+    },
+    "check-to-raise": {
+      "pairs": 527,
+      "blocks": 516,
+      "deltaBB100": 130.6451612903226,
+      "contributionBB100": 1.2236519390040166,
+      "sdDeltaBB": 9.5947108037619,
+      "ci95": [
+        48.46153846153846,
+        213.7310606060606
+      ]
+    },
+    "bet/larger": {
+      "pairs": 1945,
+      "blocks": 1799,
+      "deltaBB100": -4.627249357326479,
+      "contributionBB100": -0.1599545018305904,
+      "sdDeltaBB": 10.235544747273869,
+      "ci95": [
+        -48.347737671581086,
+        44.26440329218107
+      ]
+    }
+  }
+}

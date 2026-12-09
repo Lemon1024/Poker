@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "counting": "Node test cases, browser files counted as suites. Overlapping coverage is not summed.",
+  "runs": [
+    {
+      "name": "river-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-river-hand-editor.test.cjs",
+        "tests/battle-river.test.cjs"
+      ],
+      "started": "2026-12-09T13:52:50.553Z",
+      "ended": "2026-12-09T13:52:50.755Z",
+      "exit": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e95a88b1a68b4396b8ffa0d9aeebf354475d5327356abec8abb3cc2bba6f7687",
+      "folder": "runs/1796824370504-river-unit",
+      "resourcesSHA256": "66c72e2d3330cd40e865cf7732cc3e90d64bfe2855b5bbac7a687e8c990a0e7e",
+      "currentAssets": false
+    },
+    {
+      "name": "battle-river-hand-editor",
+      "command": [
+        "node",
+        "tests/battle-river-hand-editor-browser.cjs"
+      ],
+      "started": "2026-12-09T14:08:17.556Z",
+      "ended": "2026-12-09T14:08:22.845Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "folder": "runs/1796825297534-battle-river-hand-editor",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          1100,
+          850
+        ]
+      ],
+      "checks": 2
+    },
+    {
+      "name": "battle-river",
+      "command": [
+        "node",
+        "tests/battle-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:13:38.469Z",
+      "ended": "2026-12-09T14:14:01.122Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "beef045115fb6565ed8234f57d0dc5f66f9f135d8571d40eb38fe9284053984a",
+      "folder": "runs/1796825618437-battle-river",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "name": "local-river",
+      "command": [
+        "node",
+        "tests/local-river-browser.cjs"
+      ],
+      "started": "2026-12-09T14:14:18.511Z",
+      "ended": "2026-12-09T14:14:33.571Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+      "folder": "runs/1796825658433-local-river",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          840
+        ],
+        [
+          320,
+          840
+        ],
+        [
+          768,
+          840
+        ]
+      ]
+    },
+    {
+      "name": "android-runtime",
+      "command": [
+        "node",
+        "tests/android-emulator.cjs",
+        "--product-v23",
+        "--serial",
+        "emulator-5664",
+        "--avd",
+        "RiverNotes_ProductV23_1209",
+        "--apk",
+        "dist/poker-strategy-android-v14-debug-4.apk",
+        "--adb",
+        ".work/toolchain/android-sdk/platform-tools/adb.exe"
+      ],
+      "started": "2026-12-09T14:08:59.329Z",
+      "ended": "2026-12-09T14:09:32.137Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "f5dca2e79f414ea96d0e02d43076d56048c74db7e75c3240d01436857f7f4efa",
+      "folder": "runs/1796825339306-android-runtime",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewports": [
+        {
+          "width": 480,
+          "height": 728,
+          "audio": "function",
+          "voice": "undefined"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "identify named offline emulator",
+          "status": "passed",
+          "elapsedMs": 626
+        },
+        {
+          "name": "V2.3 Debug, isolated offline WebView",
+          "status": "passed",
+          "elapsedMs": 15287
+        },
+        {
+          "name": "9 seats, real decisions, settled dock, purchase and reload",
+          "status": "passed",
+          "elapsedMs": 7908
+        },
+        {
+          "name": "river Worker, card editor and invalidation",
+          "status": "passed",
+          "elapsedMs": 8595
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "browser": "158.0.4370.61",
+    "errors": [],
+    "external": [],
+    "checks": [
+      {
+        "route": "strategy/index.html",
+        "width": 320,
+        "height": 640,
+        "assets": false
+      },
+      {
+        "route": "strategy/index.html",
+        "width": 1100,
+        "height": 850,
+        "assets": false
+      }
+    ],
+    "passed": true
+  }
+}

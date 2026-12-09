@@ -279,8 +279,10 @@ if (process.env.POKER_BATTLE_DB_BROWSER === "1") {
     const work = fs.mkdtempSync(path.join(root,".work","battle-db-"));
     process.env.TEMP = process.env.TMP = process.env.TMPDIR = work;
     const pageFile = path.join(work,"store.html");
-    const files = ["web/equity.js","preflop/ranges.js","preflop/nine-handed-teaching.js","preflop/library.js","battle/config.js","battle/engine.js",
-      "battle/preflop-policy.js","battle/review.js","battle/showdown-policy.js","battle/bots.js","battle/session.js","battle/store.js"];
+    const html=fs.readFileSync(path.join(root,"battle/index.html"),"utf8");
+    const scripts=[...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(scripts.includes("store.js"));
+    const files=scripts.slice(scripts.indexOf("../web/equity.js"),scripts.indexOf("store.js")+1).map(f=>path.join("battle",f));
     fs.writeFileSync(pageFile,'<!doctype html><meta charset="utf-8">\n' +
       files.map(f => '<script src="' + pathToFileURL(path.join(root,f)) + '"></script>').join("\n"));
     const browser = await chromium.launch({channel:process.env.POKER_BROWSER ? undefined : "chrome",

@@ -18,8 +18,9 @@ async function verifyCoalescedRefresh() {
     await page.setContent('<button id="lobby-nav"></button><button id="history-nav"></button><p id="notice"></p><div id="battle-app"></div>');
     // A same-version refresh must not fetch historical records in the lobby.
     await page.evaluate(() => {
-      const control = window.refreshFixture = {reads:0,next:{version:0,wallet:200,net:0,hands:0,session:null}};
+      const control = window.refreshFixture = {reads:0,next:{version:0,wallet:200,net:0,hands:0,session:null,stats:[]}};
       window.BattleConfig = {rooms:[]};
+      window.BattleOpponents = {};
       window.BattleStore = {open:async()=>({
         read:async()=>{control.reads++;return {...control.next};},
         hand:()=>new Promise(resolve=>{control.release=resolve;})
@@ -27,10 +28,12 @@ async function verifyCoalescedRefresh() {
     });
     await page.addScriptTag({path:fileURLToPath(new URL("web/player-profile.js",entry))});
     await page.addScriptTag({path:fileURLToPath(new URL("battle/review.js",entry))});
+    await page.addScriptTag({path:fileURLToPath(new URL("battle/session.js",entry))});
+    await page.addScriptTag({path:fileURLToPath(new URL("battle/audio.js",entry))});
     await page.addScriptTag({path:fileURLToPath(new URL("battle/ui.js",entry))});
     await page.locator(".battle-wallet").waitFor();
     await page.evaluate(()=>{
-      refreshFixture.next={version:1,wallet:147,net:-53,hands:1,session:null,lastHandId:"settled"};
+      refreshFixture.next={version:1,wallet:147,net:-53,hands:1,session:null,lastHandId:"settled",stats:[]};
       window.dispatchEvent(new Event("focus"));
     });
     await page.waitForFunction(()=>refreshFixture.reads===2);

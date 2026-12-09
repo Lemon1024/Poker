@@ -175,6 +175,7 @@ const BattleMotion = (() => {
       if (run !== sequence) return;
       const step = sequence.steps[index];
       if (!step) { cancel(); return; }
+      sequence.sound?.(index);
       onChange(true,step.frame);
       if (run===sequence) onFeedback(step.actions,true);
       if (run !== sequence) return;
@@ -208,6 +209,7 @@ const BattleMotion = (() => {
         cancel();
         if (document.hidden) return false;
         if (fast || preference.matches || typeof Element.prototype.animate !== "function") {
+          sequence.sound?.();
           onFeedback(sequence.steps.flatMap(s=>s.actions),false);
           return false;
         }

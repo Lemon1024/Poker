@@ -1,0 +1,206 @@
+{
+  "browser": "158.0.4370.61",
+  "routes": [
+    {
+      "key": "",
+      "home": {
+        "version": "v21",
+        "reason": null,
+        "links": [
+          null,
+          null,
+          null
+        ]
+      },
+      "n": 16,
+      "ms": {
+        "p50": 1.4000000059604645,
+        "p95": 2.7999999821186066,
+        "p99": 2.7999999821186066,
+        "p100": 2.7999999821186066
+      },
+      "fallback": 0,
+      "mismatches": 0,
+      "legacyFloatDiffs": 0,
+      "maxDiff": 0,
+      "unexpected": [],
+      "stats": {}
+    },
+    {
+      "key": "stable",
+      "home": {
+        "version": "stable",
+        "reason": null,
+        "links": [
+          "stable",
+          "stable",
+          "stable"
+        ]
+      },
+      "n": 16,
+      "ms": {
+        "p50": 1.4000000059604645,
+        "p95": 4.4000000059604645,
+        "p99": 4.4000000059604645,
+        "p100": 4.4000000059604645
+      },
+      "fallback": 0,
+      "mismatches": 0,
+      "legacyFloatDiffs": 0,
+      "maxDiff": 0,
+      "unexpected": [],
+      "stats": {}
+    },
+    {
+      "key": "v21",
+      "home": {
+        "version": "v21",
+        "reason": null,
+        "links": [
+          null,
+          null,
+          null
+        ]
+      },
+      "n": 16,
+      "ms": {
+        "p50": 1.699999988079071,
+        "p95": 3.0999999940395355,
+        "p99": 3.0999999940395355,
+        "p100": 3.0999999940395355
+      },
+      "fallback": 0,
+      "mismatches": 0,
+      "legacyFloatDiffs": 0,
+      "maxDiff": 0,
+      "unexpected": [],
+      "stats": {}
+    },
+    {
+      "key": "unknown",
+      "home": {
+        "version": "v21",
+        "reason": "unknown-quality",
+        "links": [
+          null,
+          null,
+          null
+        ]
+      },
+      "n": 16,
+      "ms": {
+        "p50": 1.600000023841858,
+        "p95": 2.800000011920929,
+        "p99": 2.800000011920929,
+        "p100": 2.800000011920929
+      },
+      "fallback": 0,
+      "mismatches": 0,
+      "legacyFloatDiffs": 0,
+      "maxDiff": 0,
+      "unexpected": [],
+      "stats": {}
+    },
+    {
+      "key": "v22",
+      "home": {
+        "version": "v22",
+        "reason": null,
+        "links": [
+          "v22",
+          "v22",
+          "v22"
+        ]
+      },
+      "n": 995,
+      "ms": {
+        "p50": 1.2000000178813934,
+        "p95": 3.4000000059604645,
+        "p99": 5,
+        "p100": 7.799999982118607
+      },
+      "fallback": 0,
+      "mismatches": 0,
+      "legacyFloatDiffs": 96,
+      "maxDiff": 2.4868995751603507e-14,
+      "unexpected": [],
+      "stats": {
+        "equitySamples": 51277,
+        "classes": {
+          "control": 707,
+          "fold": 759,
+          "semi-bluff": 2079,
+          "value": 1149,
+          "defend": 27,
+          "bluff-catch": 25,
+          "thin-value": 178
+        },
+        "evaluate": 3406,
+        "streets": {
+          "flop": 1436,
+          "turn": 1407,
+          "river": 563
+        },
+        "responseSamples": 32864,
+        "cacheHits": 55026,
+        "solverMisses": 288,
+        "heuristicFallbacks": 288,
+        "enumeratedCombos": 14144
+      }
+    },
+    {
+      "key": "v22r2",
+      "home": {
+        "version": "v22r2",
+        "reason": null,
+        "links": [
+          "v22r2",
+          "v22r2",
+          "v22r2"
+        ]
+      },
+      "n": 995,
+      "ms": {
+        "p50": 1.300000011920929,
+        "p95": 3.5999999940395355,
+        "p99": 5.199999988079071,
+        "p100": 8.699999988079071
+      },
+      "fallback": 0,
+      "mismatches": 0,
+      "legacyFloatDiffs": 0,
+      "maxDiff": 0,
+      "unexpected": [],
+      "stats": {
+        "equitySamples": 51277,
+        "classes": {
+          "control": 707,
+          "fold": 759,
+          "semi-bluff": 2079,
+          "value": 1149,
+          "defend": 27,
+          "bluff-catch": 25,
+          "thin-value": 178
+        },
+        "evaluate": 3406,
+        "streets": {
+          "flop": 1436,
+          "turn": 1407,
+          "river": 563
+        },
+        "responseSamples": 32864,
+        "cacheHits": 55026,
+        "enumeratedCombos": 14144,
+        "solverNotRequested": 288,
+        "solverAttempted": 0,
+        "solverHit": 0,
+        "solverRejected": 0,
+        "heuristicDefault": 288,
+        "heuristicFallback": 0
+      }
+    }
+  ],
+  "offline": true,
+  "includesTransport": false,
+  "budgetMs": 25
+}

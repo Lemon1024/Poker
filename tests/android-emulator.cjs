@@ -54,6 +54,7 @@ for (let i=2;i<process.argv.length;i++) {
   if (key==='--camp-timing') { options.campTiming=true; continue; }
   if (key==='--battle') { options.battle=true; continue; }
   if (key==='--product') { options.product=true; continue; }
+  if (key==='--product-v23') { options.product=true; options.productV23=true; continue; }
   if (key==='--ui-v2') { options.uiV2=true; options.scenario=true; continue; }
   if (['--prepare-ai21','--check-ai21','--play-ai21','--release-ai21'].includes(key)) {
     options.ai21=true; options.scenario=true; options.v11=key.slice(2); continue;
@@ -397,6 +398,9 @@ async function legacyRun() {
 }
 async function main() {
   if (!(await probe())) return;
+  if (options.productV23 && (options.avd!=='RiverNotes_ProductV23_1209' || options.serial!=='emulator-5664')) {
+    throw blocked('Use the dedicated offline V2.3 test AVD only.');
+  }
   if (options.uiV2 && (options.avd!=='RiverNotes_UIV2_1207' || options.serial!=='emulator-5626')) {
     throw blocked('Use the dedicated UI V2 emulator only.');
   }
@@ -418,7 +422,7 @@ async function main() {
     report.offlineAfterRun=await offline(); report.status='passed'; return;
   }
   if (options.product) {
-    await require('./android-product.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,productReportDir});
+    await require(options.productV23?'./android-product-v23.cjs':'./android-product.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,productReportDir});
     assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);
     report.offlineAfterRun=await offline(); report.status='passed'; return;
   }

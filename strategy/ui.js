@@ -139,7 +139,11 @@
     const comparison=RiverDecision.compare(view.actions,final && view.reachable);
     const ready=!!comparison.best;
     RiverDecision.cards($("cards"),result.model.board);
-    RiverDecision.cards($("pocket"),$("hand").value.split(" "));
+    $("pocket-side").textContent=view.actor.toUpperCase()+" 行动方手牌";
+    $("pocket").replaceChildren(...$("hand").value.split(" ").map((c,i)=>{
+      const b=cardButton(c,"更换第 "+(i+1)+" 张手牌 · "+prettyHand(c),()=>editPocket(i));
+      b.dataset.card=c;return b;
+    }));
     $("quality").textContent=final?"已达标":"仅供参考";
     $("readout").dataset.state=view.reachable?(final?"ready":"approximate"):"unreachable";
     $("actor").textContent=(view.actor==="oop"?"先行动方（OOP）":"后行动方（IP）")+"行动";
@@ -282,7 +286,7 @@
           display(msg.result,converged?"本次计算已达到误差目标。":"达到迭代上限，结果仅供参考。",converged?"已达标":"迭代未达标");
           if (converged) discardSavedIfMatched();
         } else if (msg.type==="error") {
-          const messages={EMPTY_JOINT_RANGE:"双方没有互不冲突的有效手牌配对。",EMPTY_EFFECTIVE_RANGE:"至少一方没有可用的正权重组合。"};
+          const messages={EMPTY_JOINT_RANGE:"双方没有互不冲突的有效组合。",EMPTY_EFFECTIVE_RANGE:"至少一方没有可用的正权重组合。"};
           $("settings").open=true;message("求解失败，请检查输入。","失败");note(messages[msg.message]||msg.message);
         } else message("已取消本次求解。","已取消");
         controls();
@@ -353,14 +357,20 @@
       b.dataset.card=c;b.disabled=e.cards.includes(c)||e.blocked.has(c);
       b.setAttribute("aria-pressed",String(c===e.cards[e.slot]));deck.append(b);
     }
-    $("deck").replaceChildren(deck);$("delete-row").hidden=e.group==="board"||e.row<0;
+    $("deck").replaceChildren(deck);$("delete-row").hidden=e.pocket||e.group==="board"||e.row<0;
   }
   function selectEditorRow() {
     const e=editing;e.row=Number($("edit-row").value);e.slot=0;
     e.cards=e.row<0?[]:e.rows[e.row].cards.slice();$("edit-weight").value=e.row<0?1:e.rows[e.row].weight;
     paintEditor();
   }
-  function edit(group,index=-1) {
+  function editPocket(slot=0) {
+    if (!result || !currentInsight) return;
+    const group=currentInsight.actor,cards=$("hand").value.split(" ");
+    const index=selection[group].findIndex(row=>cards.every(c=>row.cards.includes(c)));
+    edit(group,index,{slot,cards});
+  }
+  function edit(group,index=-1,pocket=null) {
     const board=group==="board";
     try {
       const cards=selection.board;
@@ -371,8 +381,15 @@
         $("edit-row").value=String(index);
         selectEditorRow();
       }
-      $("picker-title").textContent=board?"选择河牌公共牌":"编辑 "+group.toUpperCase()+" 范围";
-      $("picker-range").hidden=board;$("picker-error").textContent="";paintEditor();$("picker").showModal();
+      editing.pocket=!!pocket;
+      if (pocket) {
+        editing.slot=pocket.slot;
+        editing.cards=pocket.cards.slice();
+      }
+      $("picker-title").textContent=pocket?"更换 "+group.toUpperCase()+" 行动方手牌":board?"选择河牌公共牌":"编辑 "+group.toUpperCase()+" 范围";
+      $("picker-cancel").hidden=!pocket;
+      $("picker-apply").textContent=pocket && index<0?"新增为行动方范围组合（权重 1）":"应用选牌";
+      $("picker-range").hidden=board||!!pocket;$("picker-error").textContent="";paintEditor();$("picker").showModal();
     } catch(e) {note(e.message);}
   }
   function applyEdit(remove=false) {
@@ -383,7 +400,9 @@
         if (e.cards.length!==e.limit) throw Error("请补全选中的牌。");
         if (e.group==="board") selection.board=e.cards.slice();
         else {
-          const next={cards:e.cards.slice(),weight:weightOf($("edit-weight").value)};
+          if (new Set(e.cards).size!==2 || e.cards.some(c=>e.blocked.has(c))) throw Error("手牌不能重复或与公共牌冲突。");
+          const next={cards:e.cards.slice(),weight:e.pocket?(e.rows[e.row]?.weight??1):weightOf($("edit-weight").value)};
+          if (e.row<0 && e.rows.length>=64) throw Error("每方最多 64 个组合。");
           if (e.rows.some((row,i)=>i!==e.row && next.cards.every(c=>row.cards.includes(c)))) throw Error("范围中已有这个组合。");
           if (e.row<0) e.rows.push(next);
           else e.rows[e.row]=next;
@@ -391,6 +410,13 @@
       }
       if (e.group!=="board") selection[e.group]=e.rows;
       $("picker").close();paintSelection();edited();
+      if (e.pocket) {
+        $("settings").open=true;
+        const free=rows=>rows.filter(row=>row.weight>0 && !row.cards.some(c=>selection.board.includes(c)));
+        const opponents=free(selection.ip);
+        const overlap=!free(selection.oop).some(row=>opponents.some(o=>row.cards.every(c=>!o.cards.includes(c))));
+        note("行动方手牌已修改，请重新求解。"+(overlap?"双方没有互不冲突的有效组合。":""));
+      }
       const next=e.group==="board"?$("board").children[e.slot]:$(e.group).children[Math.min(e.row, e.rows.length-1)];
       (next||$(e.group+"-pick")).focus();
     } catch(error) {$("picker-error").textContent=error.message;}
@@ -413,6 +439,8 @@
   $("cancel").onclick=()=>{clearResult();message("已取消本次求解。","已取消");};
   $("resume").onclick=()=>start(true);$("load").onclick=loadCheckpoint;
   $("history").onchange=paintHistory;$("hand").onchange=paintActions;
+  $("edit-pocket").onclick=()=>editPocket();
+  $("picker-cancel").onclick=()=>$("picker").close();
   $("response-size").onchange=paintReplies;
   for (const group of ["oop","ip"]) $(group+"-pick").onclick=()=>edit(group);
   for (const w of [0,.25,.5,.75,1]) {
@@ -448,7 +476,8 @@
   if (battleStudy) {
     const s=battleStudy;
     setModel({board:s.board,root_pot:s.pot,remaining_stacks:{oop:s.stack,ip:s.stack},
-      oop_range:[],ip_range:[],betting_model:{open_bets:[]}});
+      oop_range:s.actor==="oop"?[{cards:s.hand,weight:1}]:[],
+      ip_range:s.actor==="ip"?[{cards:s.hand,weight:1}]:[],betting_model:{open_bets:[]}});
     showPreset("custom");$("preset").disabled=true;
     $("pot").readOnly=$("stack").readOnly=true;
     $("pause").textContent="暂停本页求解";
@@ -456,6 +485,7 @@
     $("battle-context").textContent="来自已结算牌局的河牌起点。"+s.oop+" 号位先行动，"+s.ip+
       " 号位后行动，大盲 "+s.bb+"。双方范围与允许的首注、加注由你设定。结果仅适用于这些范围和行动，暂停点仅在本页保留。";
     $("settings").open=true;
+    if (s.hand) $("battle-context").textContent+=" 已从本手牌带入行动方底牌（"+s.actor.toUpperCase()+"）。";
     clearResult("请填写双方研究范围与首注金额，再开始求解。");
     return;
   }

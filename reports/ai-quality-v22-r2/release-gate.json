@@ -1,0 +1,59 @@
+{
+  "signature": "71763b845788aee77fab97cc78be9b625b09c268140a23994871185087b39722",
+  "strategy": "FAIL",
+  "checks": {
+    "historicalInputsAndReports": true,
+    "matrix": true,
+    "integrity": true,
+    "fixedEvidence": true,
+    "tests": true,
+    "workerIntegration": true,
+    "route": true,
+    "workerBudget": true,
+    "solver": true,
+    "nonnegative": false,
+    "lowerBound": true,
+    "noNegativeMajorGroup": true,
+    "allIn": true,
+    "calls": true,
+    "onePairSample": true,
+    "twoPairSample": true,
+    "fixedOneBrier": true,
+    "naturalOneBrier": true,
+    "onePairPayoff": true,
+    "twoPairBrier": true,
+    "thinNodes": true,
+    "thinPayoff": true
+  },
+  "problems": [
+    "nonnegative"
+  ],
+  "short": [],
+  "mismatch": [],
+  "losses": [],
+  "total": {
+    "n": 800000,
+    "blocks": 16000,
+    "r1": 8.005,
+    "r2": 8.000875,
+    "delta": -0.004125,
+    "ci": [
+      -0.0233125,
+      0.0145
+    ],
+    "uncertain": false,
+    "reps": 5000
+  },
+  "worker": {
+    "p50": 1.300000011920929,
+    "p95": 3.5999999940395355,
+    "p99": 5.199999988079071,
+    "p100": 8.699999988079071
+  },
+  "android": "NOT VERIFIED",
+  "release": "FAIL",
+  "discussRelease": false,
+  "default": "v21",
+  "experiment": "v22",
+  "candidate": "v22r2"
+}

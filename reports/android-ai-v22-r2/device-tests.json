@@ -1,0 +1,34 @@
+{
+  "status": "NOT_RUN",
+  "physicalDevice": null,
+  "freshInstall": null,
+  "upgrade": null,
+  "saveRetention": null,
+  "tables": {
+    "6": null,
+    "9": null
+  },
+  "humanCheck": null,
+  "humanFold": null,
+  "aiActions": null,
+  "sidePots": null,
+  "refunds": null,
+  "showdown": null,
+  "newHand": null,
+  "continuousHands": null,
+  "backgroundRestore": null,
+  "processRestore": null,
+  "offlineLaunch": null,
+  "workerInit": null,
+  "workerTimeout": null,
+  "lowMemory": null,
+  "performance": {
+    "coldLaunchMs": null,
+    "firstTableMs": null,
+    "workerStartMs": null,
+    "decisionPercentiles": null,
+    "hundredHandsMs": null,
+    "peakMemory": null
+  },
+  "screenshots": []
+}

@@ -17,15 +17,17 @@ const imported=v=>river.parse(new URL(river.link(v),"file:///poker/battle/index.
 test("public two-player river root is reconstructed after a bet using actual positions, dead chips and effective stack",()=>{
   const h=headsUp();
   assert.equal(h.actor,1);
-  const root=imported(snapshot(h));
+  const {actor,hand,...root}=imported(snapshot(h));
+  const codes=v=>v.hole.map(id=>"23456789TJQKA"[id>>2]+"cdhs"[id%4]);
+  assert.equal(actor,"oop");assert.deepEqual(hand,codes(snapshot(h)));
   assert.deepEqual(root,{board:h.board.map(id=>"23456789TJQKA"[id>>2]+"cdhs"[id%4]),pot:14,stack:144,bb:2,oop:2,ip:1});
   const next=poker.act(h,{type:"raise",raiseTo:7});
-  assert.deepEqual(imported(snapshot(next)),root);
+  assert.deepEqual(imported(snapshot(next)),{...root,actor:"ip",hand:codes(snapshot(next))});
   const v=snapshot(next);
   const url=river.link(v);
-  v.hole=[49,50];v.id="do-not-publish";v.players[0].hole=[49,50];
+  v.id="do-not-publish";v.players[1].hole=[49,50];
   assert.equal(river.link(v),url);
-  assert.deepEqual([...new URLSearchParams(url.split("#")[1]).keys()],["study","board","pot","stack","bb","oop","ip"]);
+  assert.deepEqual([...new URLSearchParams(url.split("#")[1]).keys()],["study","board","pot","stack","bb","oop","ip","actor","hand"]);
 });
 
 test("unsupported river decisions do not open the restricted model",()=>{

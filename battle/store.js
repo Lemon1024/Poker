@@ -74,9 +74,13 @@ const BattleStore = (() => {
     // WebView only intercepts app assets for the page. Reuse the functions already
     // loaded there so the Worker performs no fetch, even on the first offline run.
     const factory=BattleUseCandidate?createBattleBots:createBattleStableBots;
+    const value="createBattleValueBots(createBattleStableBots())";
+    const select=BattleV22Enabled?"createBattleEvaluator("+value+",createBattleBots().distribution)":
+      BattleValueEnabled?value:factory.name+"()";
     const code = [createPokerLocalRiver,createPokerEngine,createBattleAnalysis,createPreflopRanges,
       createNineHandedTeaching,createPreflopLibrary,createBattleEngine,
       createBattlePreflopPolicy,createBattleShowdownPolicy,createBattleTexture,createBattleBluff,createBattleOpponents,createBattleRiverPolicy,createBattleResponse,factory,createBattleValueBots,
+      ...(BattleV22Enabled?[createBattleBots,createPostflopPolicy,createBattleEvaluator]:[]),
       "const PokerLocalRiver=createPokerLocalRiver(),PokerLocalRiverResults="+JSON.stringify(PokerLocalRiverResults)+";",
       "const PreflopRanges=createPreflopRanges(), NineHandedTeaching=createNineHandedTeaching(),",
       "PreflopLibrary=createPreflopLibrary(), BattleEngine=createBattleEngine(),",
@@ -86,7 +90,7 @@ const BattleStore = (() => {
       "BattleOpponents=createBattleOpponents(),",
       "BattleRiverPolicy=createBattleRiverPolicy(),",
       "BattleResponse=createBattleResponse(),",
-      "BattleBots="+(BattleValueEnabled?"createBattleValueBots(createBattleStableBots())":factory.name+"()")+";",
+      "BattleBots="+select+";",
       "("+run.toString()+")();"].join("\n");
     const url = URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
     let worker;
@@ -194,6 +198,42 @@ const BattleStore = (() => {
       }
       return commit(c,encoded);
     }
+    function receipt(tx,guard,id,callback) {
+      const events=tx.objectStore("events");
+      const hand=tx.objectStore("hands").get(id),settled=events.get("settled:"+id),paid=events.get("revealAll:"+id);
+      paid.onsuccess=guard(()=>callback({record:hand.result,settled:settled.result,paid:paid.result}));
+    }
+    function handReveal(id) {
+      return transaction(db,["hands","events","commands"],"readonly",(tx,done,guard)=>{
+        receipt(tx,guard,id,({record:r,settled,paid:p})=>{
+          if (!p || !session.settledRecord(r,settled) || !session.hasHidden(r)) return done(null);
+          const {feeBB,feeChips}=session.revealPrice(r.roomId);
+          if (p.type!=="revealAll" || p.handId!==id || p.sessionId!==r.sessionId || p.roomId!==r.roomId ||
+              p.feeBB!==feeBB || p.feeChips!==feeChips || !Number.isSafeInteger(p.before) ||
+              p.before-feeChips!==p.after || p.after<0 || p.version<=r.version || !p.commandId) return done(null);
+          const command=tx.objectStore("commands").get(p.commandId);
+          command.onsuccess=guard(()=>{
+            const c=command.result && JSON.parse(command.result.encoded);
+            if (c?.type!=="revealAll" || c.sessionId!==r.sessionId || c.payload.handId!==id ||
+                c.version+1!==p.version || command.result.version!==p.version) return done(null);
+            const seats=r.startStacks.flatMap((v,i)=>v>0?[i]:[]),seen=new Set(r.board);
+            if (!Array.isArray(p.players) || p.players.length!==seats.length) return done(null);
+            const players=[];
+            for (const [i,{seat,hole,folded,allIn}] of p.players.entries()) {
+              if (seat!==seats[i] || !Array.isArray(hole) || hole.length!==2 ||
+                  typeof folded!=="boolean" || typeof allIn!=="boolean") return done(null);
+              const known=seat===0?r.hole:r.shown.find(x=>x.seat===seat)?.hole;
+              for (const [j,card] of hole.entries()) {
+                if (!Number.isInteger(card) || card<0 || card>51 || seen.has(card) || (known && known[j]!==card)) return done(null);
+                seen.add(card);
+              }
+              players.push({seat,hole,folded,allIn});
+            }
+            done({handId:id,feeBB,feeChips,before:p.before,after:p.after,at:p.at,players});
+          });
+        });
+      });
+    }
     function commit(c,encoded,runtime) {
       return transaction(db,[...core,"learning"],"readwrite",(tx,done,guard) => {
         const commands = tx.objectStore("commands"), account = tx.objectStore("account");
@@ -202,8 +242,10 @@ const BattleStore = (() => {
           loadAccount(tx,guard,a => {
             if (prior.result) {
               if (prior.result.encoded !== encoded) throw Error("命令标识已用于其他操作。");
-            } else {
-              const {events,record} = session.apply(a,c,runtime);
+              return done(session.project(a));
+            }
+            function write(context) {
+              const {events,record} = session.apply(a,c,context);
               // add() rejects duplicated financial events or hands and rolls back all associated writes.
               for (const e of events) tx.objectStore("events").add(e);
               if (record) {
@@ -212,8 +254,10 @@ const BattleStore = (() => {
               }
               commands.add({commandId:c.commandId,encoded,version:a.version});
               account.put(a,"active");
+              done(session.project(a));
             }
-            done(session.project(a));
+            if (c.type==="revealAll" && a.lastHandId) receipt(tx,guard,a.lastHandId,write);
+            else write(runtime);
           });
         });
       });
@@ -251,7 +295,7 @@ const BattleStore = (() => {
       return transaction(db,["account","hands","events"],"readonly",(tx,done,guard) =>
         loadAccount(tx,guard,a => done(session.project(a))));
     }
-    return {read,decide,
+    return {read,decide,handReveal,
       execute,history,hand:id => fetchOne("hands",id),mark,mistakes,close:() => {background?.stop();db.close();}};
   }
   function open() {

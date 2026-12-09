@@ -53,6 +53,10 @@ public final class MainActivity extends Activity {
         return url == null ? null : Uri.parse(url).buildUpon().fragment(null).build().toString();
     }
 
+    private static boolean experiment(String url) {
+        return (HOME + "?aiQuality=v22").equals(url) || (BATTLE + "?aiQuality=v22").equals(url);
+    }
+
     private boolean equityPage() {
         return browser != null && EQUITY.equals(pageUrl(browser.getUrl()));
     }
@@ -176,7 +180,7 @@ public final class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             String url = request.getUrl().buildUpon().fragment(null).build().toString();
-            return !request.isForMainFrame() || !(HOME.equals(url) || EQUITY.equals(url)
+            return !request.isForMainFrame() || !(experiment(url) || HOME.equals(url) || EQUITY.equals(url)
                     || PREFLOP.equals(url) || TRAINING.equals(url) || SCENARIOS.equals(url) || BATTLE.equals(url) || PROFILE.equals(url)
                     || (hasStrategy && (STRATEGY.equals(url) || RIVER_LEARN.equals(url))));
         }
@@ -206,7 +210,8 @@ public final class MainActivity extends Activity {
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             if (!"GET".equals(request.getMethod()) || !"https".equals(uri.getScheme())
-                    || !HOST.equals(uri.getEncodedAuthority()) || uri.getQuery() != null) {
+                    || !HOST.equals(uri.getEncodedAuthority())
+                    || (uri.getQuery() != null && !experiment(pageUrl(uri.toString())))) {
                 return emptyResponse(403, "Forbidden");
             }
             String path = uri.getEncodedPath();
@@ -246,6 +251,8 @@ public final class MainActivity extends Activity {
                 case "/battle/stable-bots.js":
                 case "/battle/value-bots.js":
                 case "/battle/value-release.js":
+                case "/battle/postflop-policy.js":
+                case "/battle/strategy-evaluator.js":
                 case "/battle/preflop-policy.js":
                 case "/battle/showdown-policy.js":
                 case "/battle/session.js":
@@ -256,6 +263,7 @@ public final class MainActivity extends Activity {
                 case "/battle/table-view.js":
                 case "/battle/action-panel.js":
                 case "/battle/motion.js":
+                case "/battle/audio.js":
                 case "/battle/chips.js":
                 case "/battle/appearance.js":
                 case "/battle/ui.js":

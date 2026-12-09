@@ -26,8 +26,11 @@ const BattleRiver = (() => {
     if (bets.length>2 || bets.some(a=>!chip(a.raiseTo) || a.raiseTo>stack)) return null;
     const n=v.players.length;
     const [oop,ip]=pair.slice().sort((a,b)=>(a.seat-v.button-1+n)%n-(b.seat-v.button-1+n)%n);
+    if (!Array.isArray(v.hole) || v.hole.length!==2 || new Set([...v.board,...v.hole]).size!==7 ||
+        !v.hole.every(id=>Number.isInteger(id) && id>=0 && id<52)) return null;
     const query=new URLSearchParams({study:"battle-river-v1",board:v.board.map(card).join(","),
-      pot:String(pot),stack:String(stack),bb:String(v.bb),oop:String(oop.seat+1),ip:String(ip.seat+1)});
+      pot:String(pot),stack:String(stack),bb:String(v.bb),oop:String(oop.seat+1),ip:String(ip.seat+1),
+      actor:v.seat===oop.seat?"oop":"ip",hand:v.hole.map(card).join(",")});
     return "../strategy/index.html#"+query;
   }
 
@@ -45,7 +48,12 @@ const BattleRiver = (() => {
     if (board.length!==5 || !board.every(c=>/^[2-9TJQKA][cdhs]$/.test(c)) || new Set(board).size!==5 ||
         numbers.oop===numbers.ip || Math.max(numbers.oop,numbers.ip)>9 || numbers.pot%2 || !chip(numbers.pot+2*numbers.stack))
       throw Error("研究链接中的河牌局面无效。");
-    return {board,...numbers};
+    if (!query.has("actor") && !query.has("hand")) return {board,...numbers};
+    const actor=query.get("actor"),hand=(query.get("hand")||"").split(",");
+    if (query.getAll("actor").length!==1 || query.getAll("hand").length!==1 ||
+        !["oop","ip"].includes(actor) || hand.length!==2 || !hand.every(c=>/^[2-9TJQKA][cdhs]$/.test(c)) ||
+        new Set([...board,...hand]).size!==7) throw Error("研究链接中的行动方或底牌无效。");
+    return {board,...numbers,actor,hand};
   }
   return {link,parse};
 })();

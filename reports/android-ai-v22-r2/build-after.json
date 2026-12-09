@@ -1,0 +1,11 @@
+{
+  "hostCompile": "PASS",
+  "strategy": "FAIL",
+  "status": "NOT_BUILT",
+  "hostClasses": 5,
+  "actualDevice": "NOT_VERIFIED",
+  "newApk": false,
+  "installed": false,
+  "archivedSignatures": "unchanged APK hashes",
+  "originalApksVerified": 6
+}

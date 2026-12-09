@@ -1,0 +1,108 @@
+{
+  "verdict": "PASS",
+  "signature": "54b099263fd9bac426800459f697f2fd0cbbe5b5bc2b8695db4f8835405be586",
+  "default": "V2.1",
+  "eligibleForDiscussion": true,
+  "checks": {
+    "nonnegative": true,
+    "lowerBound": true,
+    "targets": true,
+    "noRegression": true,
+    "noJamInflation": true,
+    "defaultV21": true,
+    "frozen": true,
+    "complete": true,
+    "integrity": true,
+    "precision": true,
+    "matchedRiver": true,
+    "catchAudit": true,
+    "tests": true,
+    "unifiedEV": true,
+    "worker": true,
+    "assets": true
+  },
+  "failed": [],
+  "precision": {
+    "replicates": 10000,
+    "groups": [
+      "all",
+      "target/turnValue",
+      "target/turnBarrel",
+      "target/riverValue",
+      "target/riverCatch",
+      "target/flopValue",
+      "table/6",
+      "table/9",
+      "stack/18",
+      "stack/40",
+      "stack/100",
+      "stack/160",
+      "role/standard",
+      "role/tag",
+      "role/lag",
+      "role/careful",
+      "role/caller",
+      "role/maniac",
+      "level/1",
+      "level/2",
+      "level/3",
+      "level/4",
+      "level/5",
+      "level/6"
+    ],
+    "shadow": {
+      "n": 55948,
+      "blocks": 15004,
+      "meanBB": 0.26064381211124615,
+      "sdBB": 7.554945167409347,
+      "modelBB": null,
+      "ci95BB": [
+        0.19757585430299163,
+        0.32313917296576256
+      ],
+      "replicates": 10000,
+      "contributionBB100": 26.064381211124616
+    },
+    "catch": {
+      "n": 97,
+      "blocks": 96,
+      "meanBB": 11.458762886597938,
+      "sdBB": 39.176395296831586,
+      "modelBB": 4.949507238617802,
+      "ci95BB": [
+        4.459595959595959,
+        19.814432989690722
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    },
+    "originalCallsErrorChange": {
+      "n": 639,
+      "blocks": 625,
+      "meanBB": -10.669280171843585,
+      "sdBB": 24.1561648771261,
+      "modelBB": null,
+      "ci95BB": [
+        -12.579395863611767,
+        -8.807759334808127
+      ],
+      "replicates": 10000,
+      "contributionBB100": null
+    }
+  },
+  "deltaBB100": 9.4931875,
+  "ci95": [
+    7.9925625,
+    10.983875
+  ],
+  "negative": [],
+  "protectedNegative": [],
+  "targets": {
+    "target/turnValue": "positive",
+    "target/turnBarrel": "positive",
+    "target/riverValue": "positive",
+    "target/riverCatch": "positive"
+  },
+  "jamDeltaPP": -0.335125,
+  "allinDeltaPP": -0.515875
+}

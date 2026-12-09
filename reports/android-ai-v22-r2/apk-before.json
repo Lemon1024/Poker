@@ -1,0 +1,47 @@
+[
+  {
+    "name": "poker-strategy-android-v13-debug.apk",
+    "size": 995385,
+    "sha256": "39C35BA07FD9843799CCCC6EAF36399BEE3679B3070F808F1CF06A936121DE8C",
+    "meta": [
+      "package: name='org.rivernotes.poker' versionCode='13' versionName='11.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "application-debuggable"
+    ]
+  },
+  {
+    "name": "poker-strategy-android-v13-release.apk",
+    "size": 995385,
+    "sha256": "E9826832337F65074093D6BF93FA07B439E7ED2AE3D1C3EC7C72F1E568FE4F4D",
+    "meta": "package: name='org.rivernotes.poker' versionCode='13' versionName='11.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  {
+    "name": "poker-strategy-android-v14-debug-2.apk",
+    "size": 1036948,
+    "sha256": "68583685827641F6398E8C90767E56E9E45CF576A9975C8D08F7F5F852527C9C",
+    "meta": [
+      "package: name='org.rivernotes.poker' versionCode='14' versionName='11.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "application-debuggable"
+    ]
+  },
+  {
+    "name": "poker-strategy-android-v14-debug.apk",
+    "size": 1036948,
+    "sha256": "500EABA3E55C9F3411B4E8008F8403A355A01520074B714B93F3CC15F294DD75",
+    "meta": [
+      "package: name='org.rivernotes.poker' versionCode='14' versionName='11.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "application-debuggable"
+    ]
+  },
+  {
+    "name": "poker-strategy-android-v14-release-2.apk",
+    "size": 1036948,
+    "sha256": "20BB4281219B76895E295C87E6ECA6D281C44D5207C7AE51D9D0C79A62173B49",
+    "meta": "package: name='org.rivernotes.poker' versionCode='14' versionName='11.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  {
+    "name": "poker-strategy-android-v14-release.apk",
+    "size": 1036948,
+    "sha256": "F46B073CE625CBF0C5D7A5A9B794EA92A7FA35C21541A9495ED9E715E9F814EF",
+    "meta": "package: name='org.rivernotes.poker' versionCode='14' versionName='11.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  }
+]

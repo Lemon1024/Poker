@@ -56,10 +56,13 @@ async function main() {
     await page.getByRole("link",{name:"在河牌策略页设置双方范围"}).click();
     await page.locator("#gto-battle-context").waitFor();
     const study=await page.evaluate(()=>BattleRiver.parse(location.hash));
-    assert.deepEqual(study,{board:["Qd","3h","Qs","5d","6h"],pot,stack,bb:2,oop:3,ip:1});
+    const originalHash=new URL(page.url()).hash;
+    const hand=settled.session.hand.hole.map(id=>"23456789TJQKA"[id>>2]+"cdhs"[id%4]);
+    assert.deepEqual(study,{board:["Qd","3h","Qs","5d","6h"],pot,stack,bb:2,oop:3,ip:1,actor:"ip",hand});
     const g=id=>page.locator("#gto-"+id);
     assert.equal(await g("pot").inputValue(),String(pot));assert.equal(await g("stack").inputValue(),String(stack));
-    assert.equal(await g("oop").locator("button").count(),0);assert.equal(await g("ip").locator("button").count(),0);
+    assert.equal(await g("oop").locator("button").count(),0);assert.equal(await g("ip").locator("button").count(),1);
+    assert.equal(await g("ip").locator("button").getAttribute("data-hand"),hand.join(" "));
     assert.equal(await g("opens").inputValue(),"");
     async function range(side,text) {
       await g(side+"-matrix").click();
@@ -79,9 +82,17 @@ async function main() {
     assert.ok(parseFloat(measured.error)<=0.1);assert.equal(await page.evaluate(()=>localStorage.getItem(PokerCheckpoint.key)),checkpoint);
     await page.goto(pathToFileURL(path.join(build,"battle","index.html")).href);
     assert.deepEqual(await account(),settled);
+    await button("继续对局").click();
+    await page.locator(".battle-reveal-buy").click();
+    await button("确认查看").click();await button("全部手牌 · 已购买").waitFor();
+    assert.equal((await account()).net,settled.net-4);
+    await button("整手复盘").click();
+    await page.getByText(/^所有决策（\d+）$/).click();await choose.selectOption(river);
+    const paidLink=await page.getByRole("link",{name:"在河牌策略页设置双方范围"}).getAttribute("href");
+    assert.equal(new URL(paidLink,page.url()).hash,originalHash,"payment must not change either range or export any additional cards");
     assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
     const output={browser:browser.version(),protocol:"file:",study,...measured,existingCheckpointIntact:true,
-      officialHandUnchanged:true,pageErrors:errors,externalRequests:network};
+      officialHandUnchanged:true,paidLinkIdentical:true,pageErrors:errors,externalRequests:network};
     if (process.env.POKER_REPORT_DIR) {
       fs.mkdirSync(process.env.POKER_REPORT_DIR,{recursive:true});
       fs.writeFileSync(path.join(process.env.POKER_REPORT_DIR,"battle-river-browser.json"),JSON.stringify(output,null,2)+"\n");

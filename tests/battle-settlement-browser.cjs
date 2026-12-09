@@ -109,7 +109,11 @@ async function run() {
     assert.ok(await page.evaluate(()=>{
       const rect=s=>document.querySelector(s).getBoundingClientRect();
       return rect(".battle-table-stage").bottom<=rect(".battle-result").top &&
-        rect(".battle-result").bottom<=rect(".battle-table-footer").top && rect(".battle-settlement-actions").bottom<=rect(".battle-current-review").top;
+        rect(".battle-result").bottom<=rect(".battle-table-footer").top &&
+        getComputedStyle(document.querySelector(".battle-settlement-dock")).position==="fixed" &&
+        rect(".battle-settlement-actions").bottom<=innerHeight &&
+        rect(".battle-settlement-actions").top>=rect(".battle-hero-seat").bottom &&
+        rect(".battle-current-review").top>=rect(".battle-table-footer").top;
     }));
     assert.match(await visible.innerText(),/本手 (?:[+−][\d,]+ 筹码)|本手净额 0 筹码/);
     assert.deepEqual(await page.locator(".battle-settlement-actions").getByRole("button").allTextContents(),["下一手","退桌"]);

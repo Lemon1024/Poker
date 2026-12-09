@@ -1,0 +1,357 @@
+{
+  "status": "PASS",
+  "counting": "Node test cases, browser files counted as suites. Overlapping coverage is not summed.",
+  "runs": [
+    {
+      "name": "reveal-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-reveal-all.test.cjs"
+      ],
+      "started": "2026-12-09T14:07:26.229Z",
+      "ended": "2026-12-09T14:07:26.489Z",
+      "exit": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "21e271bf105a7d73b3b7d9c2e60bb56c72f8aaafc52ff451087c2ba7fbc02290",
+      "folder": "runs/1796825246194-reveal-unit",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true
+    },
+    {
+      "name": "battle-reveal-all",
+      "command": [
+        "node",
+        "tests/battle-reveal-all-browser.cjs"
+      ],
+      "started": "2026-12-09T14:07:59.541Z",
+      "ended": "2026-12-09T14:08:05.790Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "folder": "runs/1796825279514-battle-reveal-all",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": 5
+    },
+    {
+      "name": "battle-cashflow",
+      "command": [
+        "node",
+        "tests/battle-cashflow-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:42.955Z",
+      "ended": "2026-12-09T14:13:38.361Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "cc2f1386bdb61e6c0a5ab2de92a8d673cb2d19b9433080a2e1a2336567f23625",
+      "folder": "runs/1796825562926-battle-cashflow",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "battle-settlement-dock",
+      "command": [
+        "node",
+        "tests/battle-settlement-dock-browser.cjs"
+      ],
+      "started": "2026-12-09T14:07:34.714Z",
+      "ended": "2026-12-09T14:07:59.441Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645",
+      "folder": "runs/1796825254693-battle-settlement-dock",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "158.0.4370.61",
+      "viewports": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          740
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          614,
+          900
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          393,
+          851
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "checks": 18
+    },
+    {
+      "name": "battle-access",
+      "command": [
+        "node",
+        "tests/battle-access-browser.cjs"
+      ],
+      "started": "2026-12-09T14:12:20.709Z",
+      "ended": "2026-12-09T14:12:30.002Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "e38de36c62bd3ec4ec59f7337244525ec48f7679752116f4c9c53f149c28c28c",
+      "folder": "runs/1796825540689-battle-access",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          390,
+          844
+        ]
+      ]
+    },
+    {
+      "name": "idb",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-session.test.cjs"
+      ],
+      "started": "2026-12-09T14:00:59.461Z",
+      "ended": "2026-12-09T14:01:15.454Z",
+      "exit": 0,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "9a95685b46c728c827f5886cb00b8416fd32f58c12ecd0e2b565846f660de930",
+      "folder": "runs/1796824859431-idb",
+      "resourcesSHA256": "5bf199ea9b6d32f71dca6c301b7797f7ac9831569b270165b9197c4b1eb65be2",
+      "currentAssets": false,
+      "browser": "Edge 158.0.4370.61",
+      "viewports": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "environment": {
+        "POKER_BATTLE_DB_BROWSER": "1"
+      }
+    },
+    {
+      "name": "android-runtime",
+      "command": [
+        "node",
+        "tests/android-emulator.cjs",
+        "--product-v23",
+        "--serial",
+        "emulator-5664",
+        "--avd",
+        "RiverNotes_ProductV23_1209",
+        "--apk",
+        "dist/poker-strategy-android-v14-debug-4.apk",
+        "--adb",
+        ".work/toolchain/android-sdk/platform-tools/adb.exe"
+      ],
+      "started": "2026-12-09T14:08:59.329Z",
+      "ended": "2026-12-09T14:09:32.137Z",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "logHash": "f5dca2e79f414ea96d0e02d43076d56048c74db7e75c3240d01436857f7f4efa",
+      "folder": "runs/1796825339306-android-runtime",
+      "resourcesSHA256": "40982e56bfbbb35b06d3a690cdd1382653accbd4adc2c89aa4175439c965e8df",
+      "currentAssets": true,
+      "browser": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewports": [
+        {
+          "width": 480,
+          "height": 728,
+          "audio": "function",
+          "voice": "undefined"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "identify named offline emulator",
+          "status": "passed",
+          "elapsedMs": 626
+        },
+        {
+          "name": "V2.3 Debug, isolated offline WebView",
+          "status": "passed",
+          "elapsedMs": 15287
+        },
+        {
+          "name": "9 seats, real decisions, settled dock, purchase and reload",
+          "status": "passed",
+          "elapsedMs": 7908
+        },
+        {
+          "name": "river Worker, card editor and invalidation",
+          "status": "passed",
+          "elapsedMs": 8595
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "browser": "158.0.4370.61",
+    "errors": [],
+    "external": [],
+    "checks": [
+      {
+        "route": "battle/index.html",
+        "width": 390,
+        "height": 844,
+        "assets": false
+      },
+      {
+        "route": "battle/index.html",
+        "width": 320,
+        "height": 640,
+        "assets": false
+      },
+      {
+        "route": "battle/index.html",
+        "width": 390,
+        "height": 844,
+        "assets": false,
+        "competing": {
+          "success": 0,
+          "replay": false,
+          "second": false,
+          "cost": 0,
+          "paid": false
+        }
+      },
+      {
+        "route": "battle/index.html",
+        "width": 390,
+        "height": 844,
+        "assets": false,
+        "competing": {
+          "success": 1,
+          "replay": true,
+          "second": false,
+          "cost": 4,
+          "paid": true
+        }
+      },
+      {
+        "route": "battle/index.html",
+        "width": 390,
+        "height": 844,
+        "assets": false,
+        "competing": {
+          "success": 0,
+          "replay": false,
+          "second": false,
+          "cost": 0,
+          "paid": false
+        }
+      }
+    ],
+    "passed": true
+  }
+}
