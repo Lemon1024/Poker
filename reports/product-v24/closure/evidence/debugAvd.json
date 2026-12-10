@@ -1,0 +1,200 @@
+{
+  "check": "debugAvd",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "& ./tests/android-start-emulator.ps1 -AvdName RiverNotes_V24_1210 -Port 5672 -BootTimeoutMinutes 40",
+      "path": "reports/product-v24/closure/logs/d/boot-debug.log",
+      "sha256": "0bd6d4517b5cf93e52ce14844b5a9cfdc193b71a284fd7b97e91793cfd341f13",
+      "exit": 0,
+      "started": "2026-12-10T10:06:51.0802006+08:00",
+      "finished": "2026-12-10T10:16:09.1601320+08:00"
+    },
+    {
+      "command": "node tests/android-emulator.cjs --final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work\\toolchain\\android-sdk\\platform-tools\\adb.exe",
+      "path": "reports/product-v24/closure/logs/d/debug/final-v24.log",
+      "sha256": "94adb209822bd6129a0b6b20fc1c727be4794e1c3b21c62d163151d9463b8275",
+      "exit": 0,
+      "started": "2026-12-10T10:16:17+08:00",
+      "finished": "2026-12-10T10:17:33+08:00"
+    },
+    {
+      "command": "node tests/android-emulator.cjs --registry-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work\\toolchain\\android-sdk\\platform-tools\\adb.exe",
+      "path": "reports/product-v24/closure/logs/d/debug/registry-v24.log",
+      "sha256": "2cc906dcdebb4a0d50c8e08bcbfcf4ccbca9feef6ace29f5318afb0dfe859764",
+      "exit": 0,
+      "started": "2026-12-10T10:17:33+08:00",
+      "finished": "2026-12-10T10:18:04+08:00"
+    },
+    {
+      "command": "node .work\\closure-v24\\debug-probe-17126f2945.cjs 50405",
+      "path": "reports/product-v24/closure/logs/d/debug/probe-17126f2945.log",
+      "sha256": "524e73ef98214536d5036296e81fd77056804022b0ee9265d22c4c427d3cc4b4",
+      "exit": 0,
+      "started": "2026-12-10T10:18:12+08:00",
+      "finished": "2026-12-10T10:18:17+08:00"
+    },
+    {
+      "command": "node tests/android-emulator.cjs --final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work\\toolchain\\android-sdk\\platform-tools\\adb.exe",
+      "path": "reports/android-v24/backup-1796868977510/runtime.json",
+      "sha256": "6719f690a7f6467300bd45f9895f69ecf64a7a640e4ee7bb2ab88862bae84588",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --registry-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work\\toolchain\\android-sdk\\platform-tools\\adb.exe",
+      "path": "reports/android-v24/backup-1796869054105/runtime.json",
+      "sha256": "c9b1693c010c918a69afe01112c3a74eda2e501b3ae77f876e0b15e42b3c16ac",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/product-v24/phase8/debug-upgrade.log",
+      "sha256": "0a4fb5536ac2ceab01e6cf21d683e13ddf2f9add9d18be2633bc89eb293cb835",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/android-v24/backup-1796836072000/runtime.json",
+      "sha256": "9d363fd4d228e68a12faf52e915b54669dfe8943a270ebfa5016fc1acabba951",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --keyboard-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/product-v24/phase8/current-keyboard-v24.log",
+      "sha256": "0b42ff51ce3eddd48f72665f8f9c7d950f06a276205c90f103e0ae9a6f89394e",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --keyboard-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/android-v24/backup-1796836442225/runtime.json",
+      "sha256": "2ebb56136621d03bb54d84bce6b7f52cc7757a895b5f9dcd7116023f029c10b5",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --product-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/product-v24/phase8/product-v24.log",
+      "sha256": "db5ada58a8f6535281d7eba3be726875427f5154c9aca065d31e01dc672d5a20",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --product-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/android-v24/backup-1796836207046/runtime.json",
+      "sha256": "e31f14f50be79efb6934e9b2d637e896de59dc08f1e2832a7897cbfdd1b3f252",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --registry-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/product-v24/phase8/registry-v24.log",
+      "sha256": "420a35e97086f2cebdb55033d774253a126972482e3b5f22da3862c559ad9b7f",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --registry-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/android-v24/backup-1796836115350/runtime.json",
+      "sha256": "56ea45fdd7cebf0f77979954853003f3ab267356c111dee3c7f655bb0910e1b5",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --saf-final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/product-v24/phase8/saf-final-v24.log",
+      "sha256": "4f16c278b1dd5430782066df07ae9b2cbd914e0752c1ab013a8ca1a47084ca03",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --saf-final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/android-v24/backup-1796836130690/runtime.json",
+      "sha256": "fe210e17d437d890b35eb09ed7977b318b7c71d1596fa7aee03dc45b76289da1",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --restart-final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/product-v24/phase8/restart-final-v24.log",
+      "sha256": "da926395c106e11cdfab86725df1f9d372dc34d3819d1b1c4ecb444de726f070",
+      "exit": 0
+    },
+    {
+      "command": "node tests/android-emulator.cjs --restart-final-v24 --serial emulator-5672 --avd RiverNotes_V24_1210 --apk dist/poker-strategy-android-v15-debug-2.apk --adb .work/toolchain/android-sdk/platform-tools/adb.exe",
+      "path": "reports/android-v24/backup-1796836180444/runtime.json",
+      "sha256": "86a892a2dff6fcf7e8d58690c6c493c44ecda58304a5ffd6a67727e1e5743c4e",
+      "exit": 0
+    },
+    {
+      "command": "adb -s emulator-5672 (argv and exits in local trace)",
+      "path": "reports/product-v24/closure/device/2f28f0da67.jsonl",
+      "sha256": "c3528240578020a76f8526166dc48b76b957597270068d323152690b55f98e28",
+      "exit": 0
+    },
+    {
+      "command": "adb -s emulator-5672 (argv and exits in local trace)",
+      "path": "reports/product-v24/closure/device/17126f2945.jsonl",
+      "sha256": "b3206a45b9c24379f81d5e0d8e4a1e02f7236b8ccbf15be120e6f74f1ab0e0a9",
+      "exit": 0
+    },
+    {
+      "command": "adb -s emulator-5672 (argv and exits in local trace)",
+      "path": "reports/product-v24/closure/device/0b2c1b0a84.jsonl",
+      "sha256": "22b1ea42a4e576fb393ee81a99e55b462e67da162d6ace8014d396c24215d4c3",
+      "exit": 0
+    },
+    {
+      "command": "Verify six historical runtime and log pairs against phase A, APK, scripts and host",
+      "path": "reports/product-v24/closure/debug-previous.json",
+      "sha256": "2825f9afef3bcbda75e0f7ebef9af6e633bac983f8710e583596076c494e94df",
+      "exit": 0
+    }
+  ],
+  "details": {
+    "device": "RiverNotes_V24_1210",
+    "api": 35,
+    "offline": true,
+    "debugApkSha256": "9eff5b6cb021c493ef12c32fdcf2e204df64ed19f9732a9d242e8b43ba81cead",
+    "live": [
+      "six-section fingerprint across in-place update, background and foreground",
+      "registry and research parity",
+      "in-memory 6/9 seat settlement and ledger",
+      "caption fallback without audio APIs",
+      "WebView safe-area and touch targets"
+    ],
+    "fingerprints": {
+      "before": {
+        "hash": "547c0086b4caee95847af4a3199b820a1241be896e7018011ac3dba127884734",
+        "history": 4,
+        "sections": [
+          "battle",
+          "preferences",
+          "preflopTraining",
+          "profile",
+          "research",
+          "scenarioTraining"
+        ],
+        "pending": false
+      },
+      "after": {
+        "hash": "547c0086b4caee95847af4a3199b820a1241be896e7018011ac3dba127884734",
+        "history": 4,
+        "sections": [
+          "battle",
+          "preferences",
+          "preflopTraining",
+          "profile",
+          "research",
+          "scenarioTraining"
+        ],
+        "pending": false
+      },
+      "foreground": true
+    },
+    "recheckedPhase8": [
+      "debug-upgrade",
+      "current-keyboard-v24",
+      "product-v24",
+      "registry-v24",
+      "saf-final-v24",
+      "restart-final-v24"
+    ],
+    "scriptCount": 23,
+    "coverage": "Phase 8 SAF, rollback, interruption and keyboard evidence reused only after hash and environment checks. The earlier keyboard failure is retained separately."
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files."
+}

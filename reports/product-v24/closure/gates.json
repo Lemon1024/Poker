@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "apkSha256": "65e6cb3f760af5310d1f906c83ac751da650d6e690ea24bd5c5857c3585956a3",
+  "checks": {
+    "node": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/node.json",
+      "sha256": "e311098e53e31a36644cf5f9d5fa63ad13bf91c81f259fa4569f9ffde31910d3"
+    },
+    "python": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/python.json",
+      "sha256": "6b86b01266bd4ae0160ea9b9733bdd26bae0d4b57a02cb167e525a4d354205e0"
+    },
+    "catalog": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/catalog.json",
+      "sha256": "b088ed3846d2ba1a525acbc7f37a64da23cd651b6ef4cb4f8bf5e1d524cdede0"
+    },
+    "c1": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/c1.json",
+      "sha256": "c7787d571b7393fd78feda17271c5db11cdd57ff6b9c0a6d4e085dc2cda78b0a"
+    },
+    "browser": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/browser.json",
+      "sha256": "2342bb1388e217b6419a536add520163dccd43bc3d83c9a52d8c638945f00c96"
+    },
+    "debugAvd": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/debugAvd.json",
+      "sha256": "78d8b0f7da158c08c9ff6955a861fd655a30ebfeeff4dba569d0179851500cef"
+    },
+    "releaseAvd": {
+      "status": "passed",
+      "path": "reports/product-v24/closure/evidence/releaseAvd.json",
+      "sha256": "b96b7348b91fece323777c853b6bd3b47db9cc5ea908f07bc59ba227ecb58bdb"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "check": "node",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "node --test --test-reporter=tap tests/battle-ai-bluff-quality.test.cjs tests/battle-ai-decision.test.cjs tests/battle-ai-determinism.test.cjs tests/battle-ai-quality.test.cjs tests/battle-ai-release.test.cjs tests/battle-ai-simulation.test.cjs tests/battle-android-assets.test.cjs tests/battle-assets.test.cjs tests/battle-audio.test.cjs tests/battle-bluff-policy.test.cjs tests/battle-board-texture-reference.test.cjs tests/battle-board-texture.test.cjs tests/battle-bots.test.cjs tests/battle-calibration.test.cjs tests/battle-current.test.cjs tests/battle-engine.test.cjs tests/battle-made-hand-semantics.test.cjs tests/battle-mode-parity.test.cjs tests/battle-opponent-model.test.cjs tests/battle-preflop-policy.test.cjs tests/battle-presentation.test.cjs tests/battle-response-ev.test.cjs tests/battle-response-model.test.cjs tests/battle-response-v22.test.cjs tests/battle-reveal-all.test.cjs tests/battle-review.test.cjs tests/battle-river-catch-calibration.test.cjs tests/battle-river-hand-editor.test.cjs tests/battle-river-policy.test.cjs tests/battle-river-strategy-quality.test.cjs tests/battle-river-thin-value-v22-r2.test.cjs tests/battle-river.test.cjs tests/battle-session.test.cjs tests/battle-showdown-policy.test.cjs tests/battle-solver-telemetry.test.cjs tests/battle-strategy-evaluator.test.cjs tests/battle-tables.test.cjs tests/battle-turn-policy.test.cjs tests/battle-v22-gate.test.cjs tests/battle-v22-r2-determinism.test.cjs tests/battle-v22-r2-routing.test.cjs tests/battle-v22-runtime.test.cjs tests/battle-v22-simulation.test.cjs tests/battle-value-runtime.test.cjs tests/battle-value.test.cjs tests/calibration-v24.test.cjs tests/equity.test.cjs tests/full-backup.test.cjs tests/full-format.test.cjs tests/learning-backup.test.cjs tests/local-river.test.cjs tests/numeric-range.test.cjs tests/play-learn.test.cjs tests/player-profile.test.cjs tests/preflop-library.test.cjs tests/preflop.test.cjs tests/provenance-v24.test.cjs tests/r1.test.cjs tests/range-v24.test.cjs tests/river-decision.test.cjs tests/river-insights.test.cjs tests/scenario-audit.test.cjs tests/scenario-data.test.cjs tests/scenario-evaluate.test.cjs tests/scenario-lines.test.cjs tests/scenario-river.test.cjs tests/scenario-state.test.cjs tests/scenario-streets.test.cjs tests/strategy-data-v24.test.cjs tests/strategy.test.cjs tests/training.test.cjs",
+      "path": "reports/product-v24/closure/logs/d/node.log",
+      "sha256": "bd66c29165b30a892e5736e90444bd8c568e24933ffef05cc176e00e44891aa8",
+      "exit": 0,
+      "started": "2026-12-10T10:05:52+08:00",
+      "finished": "2026-12-10T10:06:21+08:00"
+    },
+    {
+      "command": "node -e \"const cp=require('node:child_process'),fs=require('node:fs');process.chdir(process.env.V24_A_ROOT);\nconst files=fs.readdirSync('tests').filter(x=>x.endsWith('.test.cjs')).map(x=>'tests/'+x);\nprocess.exit(cp.spawnSync(process.execPath,['--test','--test-reporter=tap',...files],{stdio:'inherit'}).status??1)\"",
+      "path": "reports/product-v24/closure/logs/d/checkout-node.log",
+      "sha256": "456887521881ad3f1bb9d69e84faed598929e388807534f503adf4442c107b53",
+      "exit": 0,
+      "started": "2026-12-10T10:08:06+08:00",
+      "finished": "2026-12-10T10:08:32+08:00"
+    }
+  ],
+  "details": {
+    "passed": 331,
+    "failed": 0,
+    "skipped": 0,
+    "node": "v24.16.0",
+    "cleanCheckoutPassed": 331
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files."
+}

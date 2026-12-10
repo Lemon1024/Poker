@@ -1,0 +1,20 @@
+{
+  "check": "python",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "python -B tests/release_v24_test.py -v",
+      "path": "reports/product-v24/closure/logs/d/python.log",
+      "sha256": "ac06f64c0982b241047ea13f0356681a15d9a967ce8c558c380ac9123e066019",
+      "exit": 0,
+      "started": "2026-12-10T10:05:49+08:00",
+      "finished": "2026-12-10T10:05:51+08:00"
+    }
+  ],
+  "details": {
+    "passed": 12,
+    "python": "3.12.14"
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files."
+}

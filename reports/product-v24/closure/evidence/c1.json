@@ -1,0 +1,23 @@
+{
+  "check": "c1",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "python -B tools/verify_c1.py",
+      "path": "reports/product-v24/closure/logs/d/c1.log",
+      "sha256": "4bbfc6772fabe611f5ef3a66a5d2365fbe230bd78038c8d519382db18ba8c056",
+      "exit": 0,
+      "started": "2026-12-10T10:05:46+08:00",
+      "finished": "2026-12-10T10:06:02+08:00"
+    }
+  ],
+  "details": {
+    "decision": "INSUFFICIENT",
+    "promote": false,
+    "default": "v21",
+    "originalCommit": "a0e3578982351f900c6bbaabd3dec15b3830a197",
+    "mechanism": "Detached local clone of frozen HEAD, 35 pinned inputs, original node research/v24/experiment.cjs check. No simulation or original data writes."
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files."
+}

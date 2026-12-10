@@ -8,13 +8,15 @@
 
 | 使用方式 | 当前版本 | 安装或打开 |
 | --- | --- | --- |
-| Android 9 及以上 | 候选构建 | Android 候选 [V2.4 Release](dist/poker-strategy-android-v15-release-2.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。 |
+| Android 9 及以上 | 候选构建 | Android 候选 [V2.4 Release](dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。 |
 | 桌面离线包 | [v11.2 · 构建 13](reports/v11.2/VALIDATION.md) | 完整解压 [桌面 ZIP](dist/poker-scenario-desktop-v13.zip)，打开其中的 `index.html`。 |
 | 源码 | 离线 Web | 打开[项目首页](index.html)，无需启动服务。 |
 
-[发布清单](reports/product-v24/release-manifest.json)记录候选包及签名。V2.3 已购训练手牌可在对战大厅回看，普通复盘限当前训练手。桌面 v11.2 保留原策略和界面。
+[发布清单](reports/product-v24/release-manifest.json)记录候选包及签名。[验收摘要](reports/product-v24/final-acceptance.md)列出自动化和模拟器结果。V2.3 已购训练手牌可在对战大厅回看，普通复盘限当前训练手。桌面 v11.2 保留原策略和界面。
 
 V2.4 新增[完整应用备份](docs/USER_GUIDE.md#完整应用备份)。换设备前请先完成本手并退桌。
+
+历史候选 [V2.4 阶段 8](dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
 
 历史候选 [V2.4 阶段 3](dist/poker-strategy-android-v15-release.apk) 未整合后续来源与复盘改动，仅供复核。
 

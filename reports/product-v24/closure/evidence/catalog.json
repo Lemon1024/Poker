@@ -1,0 +1,27 @@
+{
+  "check": "catalog",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "node tools/strategy-catalog.cjs",
+      "path": "reports/product-v24/closure/logs/d/catalog.log",
+      "sha256": "4e029b2d93a9aaa9d806edee1f4c2e1c9107ca76f8ce97b90c07349e4da3b6df",
+      "exit": 0,
+      "started": "2026-12-10T10:05:51+08:00",
+      "finished": "2026-12-10T10:05:52+08:00"
+    }
+  ],
+  "details": {
+    "six": 35,
+    "nine": 80,
+    "units": 66,
+    "models": 134,
+    "questions": 3403,
+    "ev": 2621,
+    "frequencyOnly": 782,
+    "standard6": 60,
+    "standard9": 6
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files."
+}

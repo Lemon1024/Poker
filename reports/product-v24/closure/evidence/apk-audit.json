@@ -1,0 +1,63 @@
+{
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "buildReport": "reports/android-build-strategy-v15-release-3.json",
+  "buildReportSha256": "747f4e620991d6ac16052e7c3c45877a2cce63f5aaeb27edfed050ba39a80e14",
+  "apk": "dist/poker-strategy-android-v15-release-3.apk",
+  "sha256": "65e6cb3f760af5310d1f906c83ac751da650d6e690ea24bd5c5857c3585956a3",
+  "signingCertificate": "9dfd897a34aa6e9247393a5e961d31b26179143edba8967c842a731bf29dbdf9",
+  "applicationId": "org.rivernotes.poker",
+  "versionName": "11.4",
+  "versionCode": 15,
+  "minSdk": 28,
+  "targetSdk": 35,
+  "debuggable": false,
+  "permissions": [],
+  "zipAligned": true,
+  "sourceBlobs": 11,
+  "assets": 149,
+  "assetManifestSha256": "5f497f1a2e1e57fc39ee2dc8cbc80937316be0c29c8e28812a0033e7f0b9c7a5",
+  "matchIndependentCheckout": true,
+  "historyPreserved": true,
+  "commands": [
+    {
+      "command": ".work\\toolchain\\android-sdk\\build-tools\\35.0.0\\aapt2.exe dump badging dist\\poker-strategy-android-v15-release-3.apk",
+      "started": "2026-12-10T10:12:14+08:00",
+      "finished": "2026-12-10T10:12:14+08:00",
+      "exit": 0,
+      "log": "logs/d/badging.log",
+      "sha256": "231bee25eaf5c1fb341d1184faee971a4df6d44849b49591dc6cca00d880893f"
+    },
+    {
+      "command": ".work\\toolchain\\android-sdk\\build-tools\\35.0.0\\aapt2.exe dump xmltree --file AndroidManifest.xml dist\\poker-strategy-android-v15-release-3.apk",
+      "started": "2026-12-10T10:12:14+08:00",
+      "finished": "2026-12-10T10:12:14+08:00",
+      "exit": 0,
+      "log": "logs/d/xml.log",
+      "sha256": "d20beb3cc6686677aae31cd6c0331e841efb809e188695fc2a84a35c303227ec"
+    },
+    {
+      "command": ".work\\toolchain\\jdk17.0.21_1\\bin\\java.exe -XX:-UsePerfData -jar .work\\toolchain\\android-sdk\\build-tools\\35.0.0\\lib\\apksigner.jar verify --verbose --print-certs dist\\poker-strategy-android-v15-release-3.apk",
+      "started": "2026-12-10T10:12:14+08:00",
+      "finished": "2026-12-10T10:12:15+08:00",
+      "exit": 0,
+      "log": "logs/d/signature.log",
+      "sha256": "344496d45a5e69d9ab571a207604e7bcbf663d4a6b470e1b11dc453a1a2b296e"
+    },
+    {
+      "command": ".work\\toolchain\\android-sdk\\build-tools\\35.0.0\\zipalign.exe -c 4 dist\\poker-strategy-android-v15-release-3.apk",
+      "started": "2026-12-10T10:12:15+08:00",
+      "finished": "2026-12-10T10:12:15+08:00",
+      "exit": 0,
+      "log": "logs/d/alignment.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "python -B tools/build_android.py --edition strategy --mode release --version-code 15 --jdk .work/toolchain/jdk17.0.21_1 --sdk .work/toolchain/android-sdk",
+      "started": "2026-12-10T10:11:09+08:00",
+      "finished": "2026-12-10T10:11:52+08:00",
+      "exit": 0,
+      "log": "logs/d/build.log",
+      "sha256": "0a1ab7d07e0a986645653f7a9f2891ad3498a6db77ea6b69655eea35e11c6cb4"
+    }
+  ]
+}

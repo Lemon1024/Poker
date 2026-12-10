@@ -1,0 +1,94 @@
+{
+  "check": "releaseAvd",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "& ./tests/android-start-emulator.ps1 -AvdName RiverNotes_V24_User_1210 -Port 5674 -PlayStoreUserImage -BootTimeoutMinutes 40",
+      "path": "reports/product-v24/closure/logs/d/boot-user.log",
+      "sha256": "cc6f94390fde44612d1cfe87f0326aaad1dbb415f5ed9df60c23196c4bd29950",
+      "exit": 0,
+      "started": "2026-12-10T10:05:37.0932616+08:00",
+      "finished": "2026-12-10T10:16:13.9535238+08:00"
+    },
+    {
+      "command": ".work\\toolchain\\jdk17.0.21_1\\bin\\java.exe -XX:-UsePerfData -jar .work\\toolchain\\android-sdk\\build-tools\\35.0.0\\lib\\apksigner.jar verify --verbose --print-certs dist\\poker-strategy-android-v15-release-3.apk",
+      "path": "reports/product-v24/closure/logs/d/signature.log",
+      "sha256": "344496d45a5e69d9ab571a207604e7bcbf663d4a6b470e1b11dc453a1a2b296e",
+      "exit": 0,
+      "started": "2026-12-10T10:12:14+08:00",
+      "finished": "2026-12-10T10:12:15+08:00"
+    },
+    {
+      "command": "node tests/release-storage-v24.cjs compare .work/closure-v24/before-poker-full-1796869127723.json .work/closure-v24/after-poker-full-1796869176947.json .work/closure-v24/restored-poker-full-1796869212106.json",
+      "path": "reports/product-v24/closure/logs/d/release-compare.log",
+      "sha256": "6aee80e1fcf8446254c544a8179747f4f78bb8912a8cb0429a6f1eee6d1ec3ac",
+      "exit": 0,
+      "started": "2026-12-10T10:22:41+08:00",
+      "finished": "2026-12-10T10:22:41+08:00"
+    },
+    {
+      "command": "adb -s emulator-5674 (full argv, exits, UI digests in local trace)",
+      "path": "reports/product-v24/closure/device/0ec69bee00.jsonl",
+      "sha256": "d77820e5bcfdf86dc56e7bc2da245ec39bd2d26ed0fe15c001d9520e9c990118",
+      "exit": 0
+    },
+    {
+      "command": "adb -s emulator-5674 (full argv, exits, UI digests in local trace)",
+      "path": "reports/product-v24/closure/device/06e2e9edb9.jsonl",
+      "sha256": "afb2568ed646c776ba8e7e92d8f2705c244992d4da8b47354daa048f861c9357",
+      "exit": 0
+    },
+    {
+      "command": "adb -s emulator-5674 (full argv, exits, UI digests in local trace)",
+      "path": "reports/product-v24/closure/device/0e87748f2e.jsonl",
+      "sha256": "99f23bcbfa9e8f230e2e384eceb572d2a9e983b4376727d75594ee1555cd260e",
+      "exit": 0
+    }
+  ],
+  "details": {
+    "device": "RiverNotes_V24_User_1210",
+    "api": 35,
+    "build": "user",
+    "offline": true,
+    "debuggable": false,
+    "webViewDebugSocket": false,
+    "upgrade": {
+      "time": "2026-12-10T10:21:22+08:00",
+      "event": "upgrade",
+      "old": "856f0f0575c0cb5fb81b7567d3672ad33665a0ca1869a43889549cefc98999b2",
+      "new": "65e6cb3f760af5310d1f906c83ac751da650d6e690ea24bd5c5857c3585956a3",
+      "method": "adb install -r",
+      "status": "passed"
+    },
+    "syntheticFixtureSha256": "ed8d28db4621b9d844867f6e4fead2fccbda713ad23859f39db9325cf8904c01",
+    "scope": "SAF merge on old release, install -r, offline cold start, export, merge original export and re-export. Only decoded data digests are compared. No physical device.",
+    "result": {
+      "status": "passed",
+      "files": 3,
+      "summary": {
+        "wallet": 200,
+        "hands": 1,
+        "history": 1,
+        "training": 1,
+        "sections": {
+          "battle": "f1a30712c2285708a51b913b51b2888be58a8533ae0f81dc7ac06a931ca92955",
+          "scenarioTraining": "54692b4f45994c18efaed3e649297a22bafb8f34d701b6822d5131f35c401e0b",
+          "preflopTraining": "bf5c2a07391ddf6a7417758db107e2ca9abb99545ae1347986281926c68a8143",
+          "profile": "fd4c9a694b7a4dfeda637cb1cc8768de454a7668d7b479f65f651bdf922dafa3",
+          "preferences": "b4f7f598d5c16ea60d1680f1eab8a8ccf66f9d5ab92bbcc2d01f42571986bd61",
+          "research": "eb668c9a41e1c73f4c202b62c21679df2640588f3209cec41b8544ba6b2fd0bd"
+        },
+        "hash": "2023b8ff6b1f725cc05ac1d84a732e1e15e3bb1177c2a72a941d1a75b097b2d8"
+      }
+    },
+    "rawExportHashes": [
+      "0225aefc2a6ad79b4f6693b1a6dd62cc287df0409e219a8cc3af17c653892e4f",
+      "d852f710b6a51f346cafdb52c6faf70ae1e567742fdc2d7577b930f1d8eb4383",
+      "48040d819b6a1b59aa713d86a95b3bde5625434e8a515bed086664d119f65d41"
+    ],
+    "initialAttempt": "Old package launch timeout with a System UI dialog. Retried after Wait with only the user AVD active. Initial failures retained locally."
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files.",
+  "apkSha256": "65e6cb3f760af5310d1f906c83ac751da650d6e690ea24bd5c5857c3585956a3"
+}

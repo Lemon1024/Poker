@@ -13,7 +13,11 @@
 | 了解对战策略和实测范围 | [AI V2.1 验收](../reports/ai-quality-v21/final-acceptance.md) · [动作反馈和公开信息画像](../reports/humanization-v1/README.md) |
 | 清理临时文件、还原仿真数据 | [手动清理和还原](DEVELOPMENT.md#项目清理与仿真归档) · [本次维护报告](../reports/MAINTENANCE_V11_3.md) |
 
-Android 构建以[发布清单](../reports/product-v24/release-manifest.json)为准。以下历史审计目录只在验收机保留（local-only）。V2.4 的[最终候选审计](../reports/product-v24/phase8/)、[首轮构建审计](../reports/product-v24/phase3/)和[备份测试](V2.4_BACKUP_TESTS.md)分别记录。旧 v11.3 验收仅适用于当时的 APK。桌面交付包仍为 v11.2。请按使用的平台选择安装文件和验收记录。
+Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+
+历史候选 [V2.4 阶段 8](../dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
+
+[本次验收摘要](../reports/product-v24/final-acceptance.md)列出固化结果。Android 构建以[发布清单](../reports/product-v24/release-manifest.json)为准。以下历史审计目录只在验收机保留（local-only）。V2.4 的[历史阶段 8 审计](../reports/product-v24/phase8/)、[首轮构建审计](../reports/product-v24/phase3/)和[备份测试](V2.4_BACKUP_TESTS.md)分别记录。旧 v11.3 验收仅适用于当时的 APK。桌面交付包仍为 v11.2。请按使用的平台选择安装文件和验收记录。
 
 Git 包含运行源码、测试、手册配图和关键验收摘要。历史报告还列出原验收环境中的安装包、批量截图、日志及仿真数据，这些附件仅保留在本机，单独检出仓库时不一定可用。
 

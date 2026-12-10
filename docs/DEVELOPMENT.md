@@ -1,6 +1,8 @@
 # 开发与构建指南
 
-Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-2.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+
+历史候选 [V2.4 阶段 8](../dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
 
 从项目根目录运行命令。用 `python -B tools/verify_release.py` 只读核对[发布清单](../reports/product-v24/release-manifest.json)、签名、资源和文档。源码变化后需重新验证。测试层级和发布门禁统一遵循[Poker 测试策略](POKER_TESTING_STRATEGY.md)；当前 V2.4 的最后交付步骤见[V2.4 发布闭环 Codex 规格](V2.4_RELEASE_CLOSURE_CODEX_SPEC.md)。桌面 v11.2 构建 13 保留 129 项历史资源。
 
@@ -8,7 +10,9 @@ Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-2.apk) 
 
 从项目根目录运行 `node tools/strategy-catalog.cjs` 检查题库与来源登记，在保留原始区块的本机运行 `python -B tools/verify_c1.py`。该命令核对 35 项冻结输入，在 `.work` 下从原提交建立隔离副本，执行 `node research/v24/experiment.cjs check`。区块、种子、测试截图和完整构建记录均为 local-only。研究代码不打入 APK。[候选的配对收益和护栏](../reports/ai-quality-v24/final-acceptance.md)未满足晋级条件。正式策略仍为 V2.1。
 
-[版本清单](../reports/product-v24/release-manifest.json)中的 sourceCommit 记录构建时 Git 基线。本次构建含工作区变更，重现需要同时核对构建报告中的 sources、assets 和测试摘要。不能仅从基线提交还原候选包。
+[版本清单](../reports/product-v24/release-manifest.json)中的 `sourceCommit` 指向源码提交 A（`a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e`）。从 A 检出后按仓库换行规则核对 [160 项构建输入](../reports/product-v24/closure/fresh-checkout.json)，使用 JDK 17、Android SDK 35 和既有签名材料构建。发布证据提交 B 只更新文档和验收元数据，保留 A 的构建输入和校验器。验证时要求 A 是 HEAD 的祖先，构建报告也指向 A。
+
+[门禁索引](../reports/product-v24/closure/gates.json)记录七类回执。APK、完整构建报告、原始日志和设备导出仅存验收机（local-only）。单独检出 Git 可核对输入和运行源码测试，离线复核原包还需要清单和回执列出的本机文件。
 
 ## 先定位模块
 

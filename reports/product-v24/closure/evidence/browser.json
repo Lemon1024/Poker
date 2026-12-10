@@ -1,0 +1,126 @@
+{
+  "check": "browser",
+  "sourceCommit": "a5dbe4cf4876781fd6a275b5a8fa9f94c1d52c8e",
+  "status": "passed",
+  "logs": [
+    {
+      "command": "node tests/audio-fallback-v24.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/audio-fallback-v24.log",
+      "sha256": "f7676d1c112a261ab3dde9e1f6a969d484cc733b370eb5ec039117c522947396",
+      "exit": 0,
+      "started": "2026-12-10T10:10:53+08:00",
+      "finished": "2026-12-10T10:11:08+08:00"
+    },
+    {
+      "command": "node tests/battle-audio-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/battle-audio-browser.log",
+      "sha256": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+      "exit": 0,
+      "started": "2026-12-10T10:10:07+08:00",
+      "finished": "2026-12-10T10:10:23+08:00"
+    },
+    {
+      "command": "node tests/battle-reveal-all-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/battle-reveal-all-browser.log",
+      "sha256": "bd9054465976ba64abf85cdce415adc6678d07c0fa5507c11484f4b61818edbd",
+      "exit": 0,
+      "started": "2026-12-10T10:08:55+08:00",
+      "finished": "2026-12-10T10:09:18+08:00"
+    },
+    {
+      "command": "node tests/battle-river-hand-editor-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/battle-river-hand-editor-browser.log",
+      "sha256": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+      "exit": 0,
+      "started": "2026-12-10T10:09:18+08:00",
+      "finished": "2026-12-10T10:09:37+08:00"
+    },
+    {
+      "command": "node tests/battle-settlement-dock-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/battle-settlement-dock-browser.log",
+      "sha256": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645",
+      "exit": 0,
+      "started": "2026-12-10T10:09:37+08:00",
+      "finished": "2026-12-10T10:10:07+08:00"
+    },
+    {
+      "command": "node tests/full-backup-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/full-backup-browser.log",
+      "sha256": "7677cd73514df690a91a096f4134cc6c1fb42ae7002000711d68384097464f5c",
+      "exit": 0,
+      "started": "2026-12-10T10:07:06+08:00",
+      "finished": "2026-12-10T10:07:29+08:00"
+    },
+    {
+      "command": "node tests/full-migration-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/full-migration-browser.log",
+      "sha256": "a748a319b508e6a013d70581a402b764b281e1e0794a67d0df542064c321d370",
+      "exit": 0,
+      "started": "2026-12-10T10:07:29+08:00",
+      "finished": "2026-12-10T10:07:44+08:00"
+    },
+    {
+      "command": "node tests/full-restart-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/full-restart-browser.log",
+      "sha256": "be06e303e1eb4cde005821bc0704ff610f989198ffc7a39505f116b529835355",
+      "exit": 0,
+      "started": "2026-12-10T10:07:44+08:00",
+      "finished": "2026-12-10T10:08:14+08:00"
+    },
+    {
+      "command": "node tests/learning-backup-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/learning-backup-browser.log",
+      "sha256": "bc9989fbde270236b682c1efc8f5a0019c3a43f0981c2cd520df71e74e6d8865",
+      "exit": 0,
+      "started": "2026-12-10T10:08:15+08:00",
+      "finished": "2026-12-10T10:08:37+08:00"
+    },
+    {
+      "command": "node tests/product-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/product-browser.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "started": "2026-12-10T10:06:24+08:00",
+      "finished": "2026-12-10T10:07:06+08:00"
+    },
+    {
+      "command": "node tests/provenance-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/provenance-browser.log",
+      "sha256": "09437c1b9a57ebc753cebec901c614051895459f4580cb359e9dfe6d3d518e6a",
+      "exit": 0,
+      "started": "2026-12-10T10:08:37+08:00",
+      "finished": "2026-12-10T10:08:55+08:00"
+    },
+    {
+      "command": "node tests/safe-area-v24.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/safe-area-v24.log",
+      "sha256": "63ba802e0bd42ab661ab26917652bc0ccd2a56f4a07f6f70d79f8c11ba36a729",
+      "exit": 0,
+      "started": "2026-12-10T10:10:40+08:00",
+      "finished": "2026-12-10T10:10:53+08:00"
+    },
+    {
+      "command": "node tests/scenario-cases-browser.cjs",
+      "path": "reports/product-v24/closure/logs/d/edge/scenario-cases-browser.log",
+      "sha256": "1e53e3da6556b62cb051f99d7f979cc1dcb66ab2401856f5b017611424b6b1df",
+      "exit": 0,
+      "started": "2026-12-10T10:10:23+08:00",
+      "finished": "2026-12-10T10:10:40+08:00"
+    }
+  ],
+  "details": {
+    "passed": 13,
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "headless": true,
+    "offline": true,
+    "profile": "isolated per script",
+    "safeAreaViewports": [
+      "320x640",
+      "360x740",
+      "390x844",
+      "412x915",
+      "740x360"
+    ]
+  },
+  "scope": "Full command logs and device dumps are local-only. Digests refer to the original files."
+}
