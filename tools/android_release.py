@@ -15,6 +15,9 @@ ASSETS = ("index.html", "equity.html", "web/style.css", "web/camp.css", "web/hom
           "web/product.css", "web/navigation.js", "web/player-profile.js", "assets/brand/favicon.svg",
           "profile/index.html", "profile/ui.js",
           "strategy/solver.js")
+ASSETS += ("data/strategy/catalog.js", "strategy-data/schema.js", "strategy-data/registry.js")
+ASSETS += ("full-backup.html", "web/full-backup.css", "web/full-backup.js", "web/full-ledger.js",
+           "web/full-storage.js", "web/full-ui.js", "strategy/local-model.js")
 ASSETS += tuple("preflop/" + name for name in ("index.html", "style.css", "ranges.js", "advice.js", "nine-handed-teaching.js", "library.js", "strategy-data.js", "public-examples.js", "ui.js"))
 ASSETS += tuple("training/" + name for name in ("index.html", "style.css", "session.js", "map.js", "ui.js"))
 ASSETS += tuple("training/" + name for name in ("scenario.html", "scenario.css", "scenario-ui.js",
@@ -36,7 +39,7 @@ ASSETS += tuple(f"assets/profile/avatars/{name}.webp" for name in
                 ("ace", "heart", "spade", "club", "diamond", "star", "crown", "moon"))
 STRATEGY_ASSETS = tuple("strategy/" + name for name in (
     "index.html", "style.css", "ui.js", "decision.js", "decision.css", "runner.js", "evaluate.js", "insights.js",
-    "learn.html", "learn.css", "learn.js", "local-model.js", "local-results.js", "local-store.js"))
+    "learn.html", "learn.css", "learn.js", "local-results.js", "local-store.js"))
 
 
 def version_info():

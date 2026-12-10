@@ -53,6 +53,12 @@ for (let i=2;i<process.argv.length;i++) {
   if (key==='--camp') { options.camp=true; continue; }
   if (key==='--camp-timing') { options.campTiming=true; continue; }
   if (key==='--battle') { options.battle=true; continue; }
+  if (['--final-v24','--product-v24','--keyboard-v24','--release-v24','--saf-final-v24','--restart-final-v24'].includes(key)) {
+    options.product=true;options.backupV24=true;options.finalMode=key;continue;
+  }
+  if (key==='--registry-v24') { options.product=true; options.backupV24=true; options.registryV24=true; continue; }
+  if (key==='--restart-v24') { options.product=true; options.backupV24=true; options.restartV24=true; continue; }
+  if (key==='--backup-v24') { options.product=true; options.backupV24=true; continue; }
   if (key==='--product') { options.product=true; continue; }
   if (key==='--product-v23') { options.product=true; options.productV23=true; continue; }
   if (key==='--ui-v2') { options.uiV2=true; options.scenario=true; continue; }
@@ -80,7 +86,8 @@ const serialFile = (options.serial || '').replace(':','-');
 const baselinePath=path.join(root,'.work',(iterationSuite?'iteration-v6-':riverSuite?'river-v5-':'camp-v4-')+serialFile+'.json');
 const battleReportDir = options.battle && process.env.POKER_ANDROID_REPORT_DIR;
 const productReportDir = process.env.POKER_ANDROID_REPORT_DIR || path.join(root,'reports','product-ui','android');
-const reportPath = options.ai21 ? path.join(root,'reports','android-ai-v21',options.avd==='RiverNotes_AI21_Final'?'final':options.avd==='RiverNotes_AI21_User'?'user':'',options.v11+'-'+Date.now(),'runtime.json') :
+const reportPath = options.backupV24 ? path.join(root,'reports','android-v24','backup-'+Date.now(),'runtime.json') :
+  options.ai21 ? path.join(root,'reports','android-ai-v21',options.avd==='RiverNotes_AI21_Final'?'final':options.avd==='RiverNotes_AI21_User'?'user':'',options.v11+'-'+Date.now(),'runtime.json') :
   options.v11 ? path.join(root,'reports',options.v11.endsWith('v112')?'v11.2':options.v11.endsWith('v111')?'v11.1':'v11','android',options.v11+'-'+Date.now(),'runtime.json') :
   options.uiV2 ? path.join(root,'reports','ui-v2','android','runtime.json') :
   options.scenario ? path.join(root,'reports','scenario-training','android','runtime.json') :
@@ -186,7 +193,7 @@ async function scenario(name,fn) {
 
 // Connect specifically to the WebView page of this process; WebView also supports
 // page-level CDP on versions that do not expose a browser-level websocket endpoint.
-async function attach(pid,camp=false) {
+async function attach(pid,camp=false,target=ENTRY) {
   forwardPort=await command(['forward','tcp:0','localabstract:webview_devtools_remote_'+pid]);
   assert.match(forwardPort,/^\d+$/);
   const base='http://127.0.0.1:'+forwardPort;
@@ -195,7 +202,7 @@ async function attach(pid,camp=false) {
   while (Date.now()<attachDeadline && !page) {
     try {
       const tabs=await (await fetch(base+'/json/list',{signal:AbortSignal.timeout(1000)})).json();
-      page=tabs.find(t=>t.type==='page' && t.url===ENTRY && (camp ? /(?:德扑|GTO)训练营/.test(t.title) : t.title.includes('权益复盘')));
+      page=tabs.find(t=>t.type==='page' && t.url===target && (camp ? /(?:德扑|GTO)训练营/.test(t.title) : t.title.includes('权益复盘')));
     } catch { /* WebView may not have opened its socket yet. */ }
     if (!page) await delay(200);
   }
@@ -261,7 +268,7 @@ async function until(check,label,timeout=30000) {
   } while(Date.now()<stop);
   throw Error('Timed out: '+label);
 }
-async function coldStart(alreadyStopped=false,camp=false) {
+async function coldStart(alreadyStopped=false,camp=false,recovery=false) {
   const offlineBeforeStart=await offline();
   if (!alreadyStopped) await shell('am','force-stop',PACKAGE);
   const launch=await shell('am','start','-W','-n',PACKAGE+'/.MainActivity');
@@ -273,14 +280,16 @@ async function coldStart(alreadyStopped=false,camp=false) {
   } else assert.match(launch,/Status:\s*ok/i);
   let pid;
   await until(async()=>{try{pid=await shell('pidof',PACKAGE);return /^\d+$/.test(pid);}catch{return false;}},'app PID');
-  const js=await attach(pid,camp);
-  if (options.scenario) await until(()=>js("!!document.querySelector('#entry-train')?.getClientRects().length"),'scenario dashboard navigation');
+  const target=recovery?new URL("full-backup.html",ENTRY).href:ENTRY;
+  const js=await attach(pid,camp,target);
+  if (recovery) await until(()=>js("!document.querySelector('#recovery')?.hidden && FullStorage.pending()"),'recovery prompt');
+  else if (options.scenario) await until(()=>js("!!document.querySelector('#entry-train')?.getClientRects().length"),'scenario dashboard navigation');
   else if (camp) await until(()=>js("!!document.querySelector('#open-strategy') && !document.querySelector('#open-strategy').hidden"),'camp dashboard navigation');
   else await until(()=>js("document.querySelector('#job-status')?.textContent==='计算完成'"),'cold start first Worker');
   const state=await js("({url:location.href,online:navigator.onLine,webview:navigator.userAgent,method:document.querySelector('#method')?.textContent})");
   // navigator.onLine is a WebView hint. The OS default-network check above
   // proves disconnection even when WebView lacks permission to observe changes.
-  assert.equal(state.url,ENTRY);
+  assert.equal(state.url,target);
   if (!camp) assert.match(state.method,/模拟/);
   (report.starts ||= []).push({pid,launch,offlineBeforeStart,...state});
   return js;
@@ -398,6 +407,11 @@ async function legacyRun() {
 }
 async function main() {
   if (!(await probe())) return;
+  if (options.finalMode==='--release-v24'){
+    if(options.avd!=='RiverNotes_V24_User_1210'||options.serial!=='emulator-5674')throw blocked('Use isolated V2.4 user image only.');
+  } else if (options.backupV24 && (options.avd!=='RiverNotes_V24_1210' || options.serial!=='emulator-5672')) {
+    throw blocked('Use the new isolated V2.4 AVD only.');
+  }
   if (options.productV23 && (options.avd!=='RiverNotes_ProductV23_1209' || options.serial!=='emulator-5664')) {
     throw blocked('Use the dedicated offline V2.3 test AVD only.');
   }
@@ -420,6 +434,35 @@ async function main() {
     await require(options.v11 ? './android-v11.cjs' : options.uiV2 ? './ui-v2-android.cjs' : './android-scenario.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,output:path.dirname(reportPath)});
     assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.exceptions,[]);
     report.offlineAfterRun=await offline(); report.status='passed'; return;
+  }
+  if (options.backupV24) {
+    if(options.finalMode){
+      const output=path.dirname(reportPath);
+      fs.mkdirSync(output,{recursive:true});
+      const args={options,scenario,report,install,release,coldStart,until,shell,adb,output,productReportDir:output,installedDigest,command};
+      if(options.finalMode==='--product-v24')await require('./android-product-v23.cjs')(args);
+      else if(options.finalMode==='--keyboard-v24')await require('./ui-v2-android.cjs')(args);
+      else await require('./android-final-v24.cjs')(args);
+      assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.exceptions,[]);
+      report.offlineAfterRun=await offline();report.status='passed';return;
+    }
+    await scenario('verified V2.4 development build on isolated emulator',()=>install(options.apk,options.registryV24?15:14));
+    const js=await coldStart(false,true);
+    if (options.registryV24) {
+      const runtime={
+      js,navigate:async page=>{
+        await js("location.href='/"+page+"'");
+        await until(()=>js("location.pathname==='/"+page+"' && typeof StrategyData!=='undefined' && document.readyState==='complete'"),page);
+      }};
+      report.registry=await scenario('strategy data parity',()=>require('./strategy-runtime.cjs')(runtime));
+      report.range=await scenario('research parity on synthetic views',()=>require('./range-runtime.cjs').run(runtime));
+    }
+    else if (options.restartV24) await scenario('Android restore after process death',()=>
+      require('./android-full-restart.cjs')({js,shell,until,release,coldStart,report}));
+    else await scenario('full backup, SAF and SQLite rollback',()=>require('./android-backup-saf.cjs')({
+      js,shell,until,command,report,full:true}));
+    assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.exceptions,[]);
+    report.offlineAfterRun=await offline();report.status='passed';return;
   }
   if (options.product) {
     await require(options.productV23?'./android-product-v23.cjs':'./android-product.cjs')({options,scenario,report,install,release,coldStart,until,shell,adb,productReportDir});

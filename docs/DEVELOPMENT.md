@@ -1,6 +1,14 @@
 # 开发与构建指南
 
-以下命令从项目根目录运行。查看界面可直接打开 [index.html](../index.html)。当前源码与 [Android v11.3 正式包](../reports/android-ai-v21/VALIDATION.md)共用 137 项资源。[桌面 v11.2 交付包](../reports/v11.2/VALIDATION.md)有 129 项资源，其中 13 项与当前源码内容不同。复测时先确认入口。
+Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-2.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+
+从项目根目录运行命令。用 `python -B tools/verify_release.py` 只读核对[发布清单](../reports/product-v24/release-manifest.json)、签名、资源和文档。源码变化后需重新验证。测试层级和发布门禁统一遵循[Poker 测试策略](POKER_TESTING_STRATEGY.md)；当前 V2.4 的最后交付步骤见[V2.4 发布闭环 Codex 规格](V2.4_RELEASE_CLOSURE_CODEX_SPEC.md)。桌面 v11.2 构建 13 保留 129 项历史资源。
+
+## V2.4 复核
+
+从项目根目录运行 `node tools/strategy-catalog.cjs` 检查题库与来源登记，在保留原始区块的本机运行 `python -B tools/verify_c1.py`。该命令核对 35 项冻结输入，在 `.work` 下从原提交建立隔离副本，执行 `node research/v24/experiment.cjs check`。区块、种子、测试截图和完整构建记录均为 local-only。研究代码不打入 APK。[候选的配对收益和护栏](../reports/ai-quality-v24/final-acceptance.md)未满足晋级条件。正式策略仍为 V2.1。
+
+[版本清单](../reports/product-v24/release-manifest.json)中的 sourceCommit 记录构建时 Git 基线。本次构建含工作区变更，重现需要同时核对构建报告中的 sources、assets 和测试摘要。不能仅从基线提交还原候选包。
 
 ## 先定位模块
 
@@ -36,7 +44,7 @@ foreach ($suite in 'scenario-browser','play-learn-browser','battle-browser','pre
 }
 ```
 
-其他专项检查包括  `tests/preflop-library-browser.cjs`、`tests/river-v11-browser.cjs`、`tests/v11-avatar-browser.cjs`。三者都接受 `POKER_ENTRY` 指向解压后的 index.html。用 `node tools/preflop-coverage.cjs` 重建教学审查表。新增资产须同步维护 `tools/android_release.py` 和 `MainActivity.java` 的本地资源白名单。备份测试写入 POKER_REPORT_DIR。部分额外脚本会直接更新验收记录，例如未指定输出目录时 `scenario-cases-browser.cjs` 写入 `reports/scenario-training/ui/`。复测前核对输出位置，避免覆盖发布时的证据。
+其他专项检查包括  `tests/preflop-library-browser.cjs`、`tests/river-v11-browser.cjs`、`tests/v11-avatar-browser.cjs`。三者都接受 `POKER_ENTRY` 指向解压后的 index.html。用 `node tools/preflop-coverage.cjs` 重建教学审查表。新增资产须同步维护 `tools/android_release.py` 和 `MainActivity.java` 的本地资源白名单。完整备份与旧格式回归的命令、隔离要求和故障矩阵见[备份验收说明](V2.4_BACKUP_TESTS.md)。备份测试写入 POKER_REPORT_DIR。部分额外脚本会直接更新验收记录，例如未指定输出目录时 `scenario-cases-browser.cjs` 写入 `reports/scenario-training/ui/`。复测前核对输出位置，避免覆盖发布时的证据。
 
 v11.2 的[验收记录](../reports/v11.2/VALIDATION.md)列出精简前后比对和复测结果。将 `POKER_ENTRY` 指向解压目录的 `index.html`，每个测试单独设置 `POKER_REPORT_DIR`。运行 `tests/v112-map.cjs` 遍历 66 个单元、`tests/v112-hub.cjs` 验证两个继续入口的先后顺序。用 `tests/v112-screens.cjs --before` 在 v11.1 生成 before 目录，再去掉参数在同级新目录记录当前包的截图与求解摘要。请用新的目录进行复测，保留原始证据。
 
@@ -60,7 +68,7 @@ $py = '.work/validation-env/Scripts/python.exe'
 
 ### 桌面版
 
-已交付的桌面 ZIP 版本为 v11.2（构建 13）。打包器读取当前 Android 清单，从本次源码运行将生成构建 14 的新桌面包。以下命令假设 `python` 可运行 Python 3.10 或更新版本。如果 Windows 把 `python` 指向应用商店别名，改用已安装解释器的完整路径。脚本会回读 ZIP 并核对全部资源。完整解压后断网打开根目录的 index.html，进入场景特训并开始一手，确认题块可读。
+已交付的桌面 ZIP 版本为 v11.2（构建 13）。打包器读取当前 Android 清单，从本次源码运行将按 Manifest 的版本码生成构建 15 的新桌面包。以下命令假设 `python` 可运行 Python 3.10 或更新版本。如果 Windows 把 `python` 指向应用商店别名，改用已安装解释器的完整路径。脚本会回读 ZIP 并核对全部资源。完整解压后断网打开根目录的 index.html，进入场景特训并开始一手，确认题块可读。
 
 ```powershell
 python tools/scenario_desktop.py
@@ -76,7 +84,7 @@ python tools/build_android.py --edition strategy --mode release --jdk .work/tool
 
 签名默认复用本机 `.work/android-build/development-signing/`。外部保管时使用 `POKER_KEYSTORE`、`POKER_PASSWORD_FILE` 和 `POKER_KEY_ALIAS` 指定已有材料。不要提交密钥或密码。证书不匹配时先核对签名，卸载会清除设备上的本地数据。
 
-release 构建会运行核心测试，并校验签名、调试标志和包内资产。两种打包器将新文件写入 `dist/`，同批次清单写入 `reports/`，重复构建会追加序号。交付前用 `Get-FileHash -Algorithm SHA256` 比对清单，另核对 APK 和 ZIP 的 assets。当前 Android 推荐包是 `poker-strategy-android-v14-release-2.apk`，无序号的首版缺少慢帧提示修复。
+release 构建会运行核心测试，并校验签名、调试标志和包内资产。两种打包器将新文件写入 `dist/`，同批次清单写入 `reports/`，重复构建会追加序号。交付前用 `Get-FileHash -Algorithm SHA256` 比对清单，另核对 APK 和 ZIP 的 assets。历史 Android 交付包为 `poker-strategy-android-v14-release-2.apk`，无序号的首版缺少慢帧提示修复。
 
 ### 设备与升级
 

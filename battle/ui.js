@@ -642,6 +642,7 @@
       moment.replaceChildren(el("h3","",streets[view.street]+" · 第 "+(selected+1)+" 次决策"),
         view.board.length?cards(view.board):el("p","muted","当时未发公共牌。"),
         el("p","","当时选择 "+decisionCaption(decision)),
+        el("p","muted",sourceCaption(decision)),
         el("p","muted",`此前已投入 ${money(view.players[view.seat].contribution ?? 0)} · 本次投入 ${money(actualInvested)} · 跟注价格 ${money(facedCallAmount)}`),
         el("p","",facts),el("p","muted",advice));
       const link=BattleRiver.link(view);
@@ -671,13 +672,19 @@
     });
     return {decisions,estimate};
   }
+  function sourceCaption(entry) {
+    if(!entry.strategyVersion)return "旧记录未保存当时的策略来源。";
+    const dataset=entry.datasetId?" · "+entry.datasetId+" / "+entry.datasetVersion:"";
+    return "项目启发式 · "+entry.strategyVersion+dataset+"。Solver 尚无适用数据。";
+  }
   function reviewPage() {
     const r=reviewRecord;
     const result=BattleReview.settlement(r,i=>publicName(state.session,i));
     const meta=roomFor(r.roomId).name+" · "+r.size+" 人桌 · "+modeName(r.mode)+" · 第 "+money(r.number)+" 手";
     const cardNotes=group("battle-review-cards",group("",el("small","muted","你的底牌"),cards(r.hole||[])),
       group("",el("small","muted","最终公共牌"),r.board?.length?cards(r.board):el("p","subtitle","未发公共牌")));
-    root.append(title("整手复盘",meta),group("battle-review-result",settlementHeadline(result),cardNotes));
+    root.append(title("整手复盘",meta),group("battle-review-result",settlementHeadline(result),cardNotes),
+      el("p","muted",sourceCaption(r)));
     const detailPanel=group("battle-review-sections");
     if (r.reveal) detailPanel.append(details("全部手牌",revealedCards(r)));
     if (r.decisions.length) {

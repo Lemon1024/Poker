@@ -40,6 +40,9 @@ const ScenarioGrading = (() => {
   function assess(q) {
     const unavailable = reason => ({eligible:false,reason,rows:[]});
     if (q.status!=="ready") return unavailable("该结果当前不可评分。");
+    if (q.datasetId!==undefined && (q.sourceType!=="solver" || q.qualityStatus!=="converged" ||
+        q.datasetId!=="camp-custom-hu" || q.datasetVersion!==q.resultVersion ||
+        q.sourceKind!=="local_equilibrium")) return unavailable("尚无适用的可评分数据，仅供参考。");
     if (q.sourceKind==="local_equilibrium" && (!nonnegative(q.quality?.exploitabilityBB) ||
         q.quality.exploitabilityBB>.02 || !Number.isSafeInteger(q.quality.iterations) || q.quality.iterations<=0)) {
       return unavailable("本地模型尚未通过求解质量门槛。");

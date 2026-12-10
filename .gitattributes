@@ -87,3 +87,22 @@ preflop/style.css -text whitespace=cr-at-eol
 .work/ai-quality-v2-baseline/battle/board-texture.js text eol=lf
 .work/ai-quality-v21-baseline/battle/stable-bots.js text eol=lf
 reports/product-v23/baseline/** -text whitespace=cr-at-eol
+
+# V2.4 native inputs are verified against raw Git blobs, including CRLF bytes.
+android/AndroidManifest.xml -text -eol whitespace=cr-at-eol
+android/src/org/rivernotes/poker/MainActivity.java -text -eol whitespace=cr-at-eol
+android/src/org/rivernotes/poker/HistoryStore.java -text -eol whitespace=cr-at-eol
+tools/android_release.py -text -eol whitespace=cr-at-eol
+full-backup.html text eol=lf
+strategy-data/*.js text eol=lf
+data/strategy/catalog.js text eol=lf
+research/v24/* text eol=lf
+tests/*v24*.cjs text eol=lf
+tests/c1-worker.cjs text eol=lf
+tests/range-runtime.cjs text eol=lf
+tests/android-backup-saf.cjs -text -eol whitespace=cr-at-eol
+tests/android-start-emulator.ps1 -text -eol whitespace=cr-at-eol
+reports/ai-quality-v24/*.md text eol=lf
+reports/ai-quality-v24/*.json text eol=lf
+reports/product-v24/*.json text eol=lf
+reports/product-v24/closure/**/*.json text eol=lf

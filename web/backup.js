@@ -250,6 +250,6 @@ const PokerBackup = (() => {
     }
     return {history:fresh.length,ranges:added.size,events:state.events.length-currentTraining.events.length};
   }
-  return {keys,collect,validate,restore,listPage,modifyLocal,handId};
+  return {keys,collect,validate,restore,listPage,modifyLocal,handId,mergeTraining};
 })();
 if (typeof module!=="undefined" && module.exports) module.exports=PokerBackup;

@@ -111,7 +111,13 @@ const TrainingSession = (() => {
       questions = deal(type,spot,random);
     }
     archive(state,ongoing(state.round)?"switched":"completed",now);
+    const registry=typeof module==="object"?require("../strategy-data/registry"):
+      typeof StrategyData!=="undefined"?StrategyData:null;
+    const meta=registry?.teachingSource({metadata:{version:chart.version}});
+    // A legacy mistake remains byte-for-byte identical during review.
+    if(meta&&["fixed","mixed"].includes(type))questions=questions.map(q=>({...q,...meta}));
     state.round = {id:id(),type,questions,answers:[],index:0,started:now,shown:now};
+    if(meta)state.round.strategySource=meta;
     if (type === "review" && spot) {
       state.round.reviewSpot = {mode:spot.mode,hero:spot.hero};
       if (spot.opponent) state.round.reviewSpot.opponent = spot.opponent;
@@ -127,7 +133,7 @@ const TrainingSession = (() => {
     if (!["high","low","avoid"].includes(tier)) return false;
     if (!r.id) r.id=id();
     state.events.push({id:r.id+"/"+r.index,roundId:r.id,time:now,rangeVersion:state.rangeVersion,
-      question:{...q},action:move,tier,source:r.type,elapsedMs:Number.isFinite(r.shown)?Math.max(0,now-r.shown):null});
+      question:{...q,...r.strategySource},action:move,tier,source:r.type,elapsedMs:Number.isFinite(r.shown)?Math.max(0,now-r.shown):null});
     state.rechecks=state.rechecks.filter(k=>k!==questionKey(q));
     r.answers.push(move);
     const i = state.mistakes.findIndex(item=>questionKey(item) === questionKey(q));

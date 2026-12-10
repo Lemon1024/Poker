@@ -163,11 +163,18 @@ const BattleStore = (() => {
     let background;
     const useWorker = typeof location !== "undefined" &&
       location.origin === "https://appassets.androidplatform.net" && typeof Worker !== "undefined";
+    let lastSource=null;
     async function prepareBot(c) {
       const a = await fetchOne("account","active"), s = a?.session, h = s?.hand;
       if (!h || h.finished || !h.actor || a.version!==c.version || s.id!==c.sessionId ||
           h.id!==c.handId || h.version!==c.handVersion) return;
       const choice = await decide(session.botView(s,BattleEngine.view(h,h.actor)),s.roster[h.actor],s.botRng);
+      if(typeof StrategyData!=="undefined"){
+        const version=typeof BattleV22Enabled!=="undefined"&&BattleV22Enabled?"v22":
+          typeof BattleValueEnabled!=="undefined"&&BattleValueEnabled?"v21":"stable";
+        lastSource={strategyVersion:version,...(version==="v21"?StrategyData.battleSource():
+          {sourceType:"heuristic",datasetId:null,qualityStatus:"experimental"})};
+      }
       // apply() rechecks all revisions atomically. Never accept a choice supplied by a command.
       return {bots:{decide:() => choice}};
     }
@@ -295,7 +302,7 @@ const BattleStore = (() => {
       return transaction(db,["account","hands","events"],"readonly",(tx,done,guard) =>
         loadAccount(tx,guard,a => done(session.project(a))));
     }
-    return {read,decide,handReveal,
+    return {read,decide,handReveal,diagnosticSource:()=>lastSource&&{...lastSource},
       execute,history,hand:id => fetchOne("hands",id),mark,mistakes,close:() => {background?.stop();db.close();}};
   }
   function open() {

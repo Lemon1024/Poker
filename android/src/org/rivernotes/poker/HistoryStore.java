@@ -16,10 +16,15 @@ import java.util.UUID;
 
 /** Keep list pages small even when a saved analysis contains over a thousand rows. */
 public final class HistoryStore extends SQLiteOpenHelper {
-    private final SharedPreferences oldRanges, checkpoints, profile;
+    private final SharedPreferences oldRanges, checkpoints, profile, restore;
+    private final Context app;
+    private volatile boolean fullPage;
+    void allowRestore(boolean allowed) { fullPage = allowed; }
     private static final String AVATAR = "river-notes.player-avatar.v1";
     HistoryStore(Context context) {
         super(context, "equity-history.db", null, 2);
+        app = context;
+        restore = app.getSharedPreferences("restore-journal-v1", Context.MODE_PRIVATE);
         profile = context.getSharedPreferences("player-profile-v1", Context.MODE_PRIVATE);
         oldRanges = context.getSharedPreferences("opponent-ranges-v1", Context.MODE_PRIVATE);
         checkpoints = context.getSharedPreferences("strategy-checkpoint-v1", Context.MODE_PRIVATE);
@@ -55,6 +60,58 @@ public final class HistoryStore extends SQLiteOpenHelper {
     @JavascriptInterface public boolean writeCheckpointState(String active, String library) {
         if (active == null || library == null) return false;
         return checkpoints.edit().putString("active", active).putString("library", library).commit();
+    }
+
+    @JavascriptInterface public String appVersion() {
+        try { return app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName; }
+        catch (android.content.pm.PackageManager.NameNotFoundException e) { throw new IllegalStateException(e); }
+    }
+
+    // Inspect without creating a database or invoking the legacy upgrade during preview.
+    @JavascriptInterface public int historyVersion() {
+        java.io.File file = app.getDatabasePath("equity-history.db");
+        if (!file.exists()) return 0;
+        try (SQLiteDatabase db = SQLiteDatabase.openDatabase(file.getPath(), null, SQLiteDatabase.OPEN_READONLY)) {
+            return db.getVersion();
+        }
+    }
+    @JavascriptInterface public String legacyRanges() { return new JSONObject(oldRanges.getAll()).toString(); }
+
+    @JavascriptInterface public String restorePending() { return restore.getString("pending", ""); }
+    @JavascriptInterface public synchronized boolean setRestoreId(String id) {
+        if (!fullPage || id == null || !(id.isEmpty() || id.matches("[a-f0-9-]{36}"))) return false;
+        return restore.edit().putString("pending", id).commit();
+    }
+    private static String nullable(JSONObject data, String key) throws JSONException {
+        return data.isNull(key) ? null : data.getString(key);
+    }
+
+    // The JS journal includes the old SQLite rows and exact preference strings.
+    // If either commit fails, the journal stays live until compensated and verified.
+    @JavascriptInterface public synchronized boolean replaceSnapshot(String payload) {
+        if (!fullPage || restorePending().isEmpty() || payload == null) return false;
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            JSONObject data = new JSONObject(payload), ranges = data.getJSONObject("ranges");
+            JSONArray records = data.getJSONArray("history");
+            String avatar = nullable(data, "avatar");
+            if (avatar != null && !avatar.matches("hero|ace|heart|spade|club|diamond|star|crown|moon")) return false;
+            db.delete("hands", null, null);
+            db.delete("ranges", null, null);
+            for (int i=records.length()-1;i>=0;i--)
+                db.insertOrThrow("hands", null, values(records.getJSONObject(i)));
+            for (Iterator<String> it=ranges.keys();it.hasNext();) {
+                String k=it.next();
+                db.execSQL("INSERT INTO ranges VALUES (?,?)", new Object[]{k,ranges.getString(k)});
+            }
+            if (!checkpoints.edit().putString("active", nullable(data,"active"))
+                    .putString("library", nullable(data,"library")).commit()) return false;
+            if (!profile.edit().putString(AVATAR, avatar).commit()) return false;
+            db.setTransactionSuccessful();
+            return true;
+        } catch (RuntimeException | JSONException e) { return false; }
+        finally { db.endTransaction(); }
     }
 
     private void createRanges(SQLiteDatabase db) {

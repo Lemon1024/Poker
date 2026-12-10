@@ -21,7 +21,7 @@ function nativeNodes(xml) {
   });
 }
 
-module.exports = async function backupSaf({js,shell,until,command,report}) {
+module.exports = async function backupSaf({js,shell,until,command,report,full=false}) {
   const tag = "gto-saf-"+Date.now()+"-"+crypto.randomBytes(3).toString("hex");
   const filename = tag+".json", badFile = tag+"-invalid.json";
   const dumpPath = "/data/local/tmp/"+tag+".xml";
@@ -69,7 +69,7 @@ module.exports = async function backupSaf({js,shell,until,command,report}) {
     await tapNative(n=>downloadLabel(n.text),"Downloads root");
   }
   async function openFile(name) {
-    await js.tap("#backup-import");
+    await js.tap(full?"#file":"#backup-import");
     await downloads();
     const isFile = n => n.text===name || n["content-desc"]===name;
     if (!(await nodes()).some(isFile)) {
@@ -104,6 +104,39 @@ module.exports = async function backupSaf({js,shell,until,command,report}) {
     assert.equal(named.total,1);
     assert.equal(named.records[0].id,saved.id);
     const original = await js("RiverHistory.getRecord("+JSON.stringify(saved.id)+")");
+    if (full) {
+      assert.equal(await js("RiverHistory.setRestoreId('aaaaaaaa-1234-1234-1234-123456789abc')"),false);
+      await js("RiverHistory.writeAvatar('club');RiverHistory.saveRange('SAF','As Ah');location.href='/full-backup.html'");
+      await waitJs("typeof FullStorage!=='undefined' && !!document.querySelector('#export')","full entry");
+      await js.tap("#export");
+      await downloads();
+      const name=(await target(n=>n.class==="android.widget.EditText"&&/^poker-full-[0-9]+[.]json$/.test(n.text),"full filename")).text;
+      await tapNative(n=>/^(save|保存|儲存)$/i.test(n.text) || /:id\/button1$/.test(n["resource-id"]),"Save full backup");
+      await waitJs("document.querySelector('#status')?.textContent.includes('已写入')","SAF write callback");
+      const dest=path.join(scratch,name);
+      await command(["pull","/sdcard/Download/"+name,dest]);
+      const bytes=fs.readFileSync(dest);
+      evidence.filename=name;evidence.fileSha256=crypto.createHash("sha256").update(bytes).digest("hex");
+      const backup=await require("../web/full-backup").decode(bytes.toString("utf8"));
+      assert.equal(backup.data.profile.avatar,"club");
+      assert.deepEqual(backup.data.research.history.find(r=>r.id===saved.id),JSON.parse(original));
+      assert.equal(await js("RiverHistory.remove("+JSON.stringify(saved.id)+")"),true);
+      await js("RiverHistory.writeAvatar('heart')");
+      await openFile(name);
+      await waitJs("!document.querySelector('#apply')?.disabled","validated SAF preview");
+      assert.equal((await query(tag)).total,0);
+      const rollback=await js("(async()=>{const file=await document.querySelector('#file').files[0].text();"+
+        "const plan=await FullStorage.preview(file,'replace');try{await FullStorage.commit(plan,k=>{if(k==='native')throw Error('fault')})}"+
+        "catch(e){return [e.message,RiverHistory.readAvatar(),FullStorage.pending()]}})()");
+      assert.match(rollback[0],/已回滚.*fault/);assert.deepEqual(rollback.slice(1),["heart",false]);
+      assert.equal((await query(tag)).total,0);
+      await js.tap("#apply");
+      await waitJs("document.querySelector('#status')?.textContent.includes('恢复完成')","full restore");
+      assert.equal((await query(tag)).total,1);
+      assert.equal(await js("RiverHistory.readAvatar()"),"heart");
+      assert.deepEqual(JSON.parse(await js("RiverHistory.getRecord("+JSON.stringify(saved.id)+")")),JSON.parse(original));
+      evidence.status="passed";evidence.rollback=true;return evidence;
+    }
     if (!(await js("document.querySelector('#history-dialog details').open"))) await click("#history-dialog details summary");
     await js.tap("#backup-export");
     await downloads();

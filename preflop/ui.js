@@ -1,7 +1,8 @@
 (() => {
   "use strict";
   const {hands,modes}=PreflopRanges;
-  const {positions,heroOptions,opponentOptions,getSpot,recommend}=PreflopLibrary;
+  const {positions,heroOptions,opponentOptions,recommend}=PreflopLibrary;
+  const {getSpot}=StrategyData;
   const byId=id=>document.getElementById(id);
   const $=id=>byId("preflop-"+id);
   const hero=$("hero"),opponent=$("opponent"),grid=$("matrix"),table=$("table");
@@ -82,6 +83,10 @@
     byId("seat-rule").textContent={open:"前面全弃时 BB 已赢得盲注，无需开池。",vsOpen:"UTG 前面无人可以开池。",vsThreeBet:"BB 无人入池时不能开池后再面对加注。"}[mode];
     drawSeats(legal);
     spot=getSpot(size,mode,h,v);
+    const source=StrategyData.teachingSource(spot);
+    grid.dataset.datasetId=source.datasetId;
+    grid.dataset.datasetVersion=source.datasetVersion;
+    grid.dataset.quality=source.qualityStatus;
     $("line").textContent=(mode==="open"?"前面全弃 → "+h:mode==="vsOpen"?v+" 开池 → "+h:h+" 开池 → "+v+" 再加注")+" · 100 BB · 位置图";
     byId("role-note").textContent=h+" "+names[h][1]+(v?"。"+v+" "+names[v][1]+"。翻后我"+(spot.inPosition?"有位置，后行动":"先行动"):"");
     range=hands.map(hand=>recommend(spot,hand));

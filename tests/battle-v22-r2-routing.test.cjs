@@ -12,12 +12,24 @@ test("empty and unknown qualities stay V2.1, stable and R1 are isolated",()=>{
     assert.deepEqual(select("v22").bots.decide(v,p,513),d);
   }
 });
-test("live strategies and archived product hosts match V2.1, R1 and R2 freezes, live hosts match V2.3",()=>{
+test("live strategies and archived product hosts match V2.1, R1 and R2 freezes, preserve V2.3 hosts and verify V2.4 hosts",()=>{
   const fs=require("node:fs");
   const hosts=new Set(["battle/session.js","battle/store.js","battle/index.html",
     "android/src/org/rivernotes/poker/MainActivity.java","tools/android_release.py"]);
   const product=require("../reports/product-v23/hashes-after.json");
-  for (const f of hosts) assert.equal(N.digest(fs.readFileSync(f)),product.assets[f],f);
+  const current=require("../reports/product-v24/hosts-current.json");
+  for (const f of hosts) {
+    const archived="reports/product-v24/baseline-v23/"+f+".txt";
+    // Local evidence stays outside Git. A fresh checkout uses the pinned V2.3 tree.
+    let original;
+    if(fs.existsSync(archived))original=fs.readFileSync(archived);
+    else {
+      const bytes=require("node:child_process").execFileSync("git",["show","a0e3578982351f900c6bbaabd3dec15b3830a197:"+f]);
+      original=N.digest(bytes)===product.assets[f]?bytes:Buffer.from(bytes.toString().replace(/\r?\n/g,"\r\n"));
+    }
+    assert.equal(N.digest(original),product.assets[f],archived);
+    assert.equal(N.digest(fs.readFileSync(f)),current[f],f);
+  }
   for(const dir of ["ai-quality-v21/frozen","ai-quality-v22-r1/hashes-after","ai-quality-v22-r2/hashes-after"]){
     const {inputs}=require("../reports/"+dir+".json");
     for(const [f,hash] of Object.entries(inputs)){

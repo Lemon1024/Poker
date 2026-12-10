@@ -9,7 +9,9 @@ const work=fs.mkdtempSync(path.join(root,".work","scenario-storage-"));
 const output=path.join(process.env.POKER_REPORT_DIR||path.join(root,"reports","scenario-training"),"storage-browser.json");
 const entry=path.join(work,"isolated.html");
 const scripts=["web/equity","preflop/ranges","preflop/nine-handed-teaching","preflop/library","training/session","battle/config","battle/engine",
-  "battle/preflop-policy","battle/review","battle/showdown-policy","battle/bots","battle/session","battle/store",
+  "battle/preflop-policy","battle/review","battle/showdown-policy","battle/board-texture","battle/bluff-policy",
+  "battle/opponent-model","battle/response-model","battle/bots","battle/stable-bots","battle/value-bots","battle/value-release",
+  "battle/session","data/strategy/catalog","strategy-data/schema","strategy-data/registry","battle/store",
   "training/grading","training/scenario-state","data/training/index","training/strategy-provider"];
 fs.writeFileSync(entry,'<!doctype html><meta charset=utf-8><base href="../../training/">'+scripts.map(s=>'<script src="../'+s+'.js"></script>').join(""));
 process.env.TEMP=process.env.TMP=process.env.TMPDIR=work;
@@ -98,6 +100,7 @@ async function snapshot(page) {
     ctx=await launch();
     const reopened=await tab(ctx);
     assert.deepEqual(await reopened.evaluate(()=>ScenarioState.read()),saved);
+    assert.ok(saved.events.every(e=>e.question.datasetId==="camp-custom-hu"&&e.question.datasetVersion==="sc1"));
     const retry=await reopened.evaluate(async()=>{
       const s=await ScenarioState.read();
       return (await ScenarioState.commit(s,{type:"submit",answer:s.round.questions[3].actions[0].action})).events.length;

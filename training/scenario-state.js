@@ -40,6 +40,13 @@ const ScenarioState = (() => {
     const seen=new Set(state.events.filter(e=>e.mode===mode).map(e=>key(e.question)));
     // The visible set and reserves retain the exact same frozen answers for the full round.
     const frozen=copy((review ? pool : sample(pool,seen)).slice(0,count*2));
+    const registry=typeof module==="object"?require("../strategy-data/registry"):
+      typeof StrategyData!=="undefined"?StrategyData:null;
+    for(const q of frozen){
+      if(q.datasetId!==undefined)continue;
+      const meta=registry?.provenance(q);
+      if(meta)Object.assign(q,meta);
+    }
     state.round={id:now+"-"+state.revision,mode,review,config:copy(config),started:now,status:"active",
       count:Math.min(count,frozen.length),questions:frozen.slice(0,count),reserve:frozen.slice(count),
       samplingMode:review?"review":"curriculum_balanced",index:0,answers:[]};

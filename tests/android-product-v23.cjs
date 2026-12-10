@@ -7,8 +7,8 @@ module.exports=async({options,scenario,report,install,coldStart,until,adb,produc
   const wait=(text,label)=>until(()=>js(text),label,90000);
   const visible=s=>"!!document.querySelector("+JSON.stringify(s)+")?.getClientRects().length";
   const goto=async url=>{await js("location.href="+JSON.stringify(url)+";true")};
-  await scenario("V2.3 Debug, isolated offline WebView",async()=>{
-    await install(options.apk,14);
+  await scenario(options.finalMode?"V2.4 Debug, isolated offline WebView":"V2.3 Debug, isolated offline WebView",async()=>{
+    await install(options.apk,options.finalMode?15:14);
     js=await coldStart(false,true);
     await goto("/battle/index.html");await wait(visible(".battle-wallet"),"lobby");
     report.viewport=await js("({width:innerWidth,height:innerHeight,audio:typeof AudioContext,voice:typeof speechSynthesis})");

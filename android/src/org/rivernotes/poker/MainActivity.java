@@ -32,6 +32,7 @@ import java.util.Map;
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/index.html";
+    private static final String FULL = "https://" + HOST + "/full-backup.html";
     private static final String EQUITY = "https://" + HOST + "/equity.html";
     private static final String PREFLOP = "https://" + HOST + "/preflop/index.html";
     private static final String TRAINING = "https://" + HOST + "/training/index.html";
@@ -47,7 +48,7 @@ public final class MainActivity extends Activity {
     private String importPage;
     private int nextImportRequest = 100;
     private int importRequest;
-    private String exportText;
+    private String exportText, exportPage;
 
     private static String pageUrl(String url) {
         return url == null ? null : Uri.parse(url).buildUpon().fragment(null).build().toString();
@@ -55,10 +56,6 @@ public final class MainActivity extends Activity {
 
     private static boolean experiment(String url) {
         return (HOME + "?aiQuality=v22").equals(url) || (BATTLE + "?aiQuality=v22").equals(url);
-    }
-
-    private boolean equityPage() {
-        return browser != null && EQUITY.equals(pageUrl(browser.getUrl()));
     }
 
     private void finishImport(Uri uri) {
@@ -70,11 +67,19 @@ public final class MainActivity extends Activity {
 
     public final class BackupFiles {
         @JavascriptInterface public void exportJson(String value) {
+            save(value, "gto-camp-backup.json", EQUITY);
+        }
+        @JavascriptInterface public void exportFull(String value, String name) {
+            if (name == null || !name.matches("poker-full-[0-9]{13}[.]json")) return;
+            save(value, name, FULL);
+        }
+        private void save(String value, String name, String page) {
             runOnUiThread(() -> {
-                if (!equityPage() || exportText != null) return;
+                if (browser == null || !page.equals(pageUrl(browser.getUrl())) || exportText != null || value == null) return;
+                exportPage = page;
                 exportText = value;
                 Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("application/json").putExtra(Intent.EXTRA_TITLE, "gto-camp-backup.json");
+                        .setType("application/json").putExtra(Intent.EXTRA_TITLE, name);
                 try { startActivityForResult(intent, 2); }
                 catch (RuntimeException e) { exportText = null; reportExport(false); }
             });
@@ -82,7 +87,7 @@ public final class MainActivity extends Activity {
     }
 
     private void reportExport(boolean success) {
-        if (equityPage()) browser.evaluateJavascript("window.onPokerExport?.(" + success + ")", null);
+        if (browser != null && pageUrl(browser.getUrl()) != null && pageUrl(browser.getUrl()).equals(exportPage)) browser.evaluateJavascript("window.onPokerExport?.(" + success + ")", null);
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
@@ -125,7 +130,7 @@ public final class MainActivity extends Activity {
         browser.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 String page = pageUrl(view.getUrl());
-                if (!(EQUITY.equals(page) || PREFLOP.equals(page)) || importFile != null) {
+                if (!(EQUITY.equals(page) || PREFLOP.equals(page) || FULL.equals(page)) || importFile != null) {
                     callback.onReceiveValue(null);
                     return true;
                 }
@@ -180,13 +185,14 @@ public final class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             String url = request.getUrl().buildUpon().fragment(null).build().toString();
-            return !request.isForMainFrame() || !(experiment(url) || HOME.equals(url) || EQUITY.equals(url)
+            return !request.isForMainFrame() || !(experiment(url) || HOME.equals(url) || EQUITY.equals(url) || FULL.equals(url)
                     || PREFLOP.equals(url) || TRAINING.equals(url) || SCENARIOS.equals(url) || BATTLE.equals(url) || PROFILE.equals(url)
                     || (hasStrategy && (STRATEGY.equals(url) || RIVER_LEARN.equals(url))));
         }
 
         @Override
         public void onPageStarted(WebView view, String url, Bitmap icon) {
+            history.allowRestore(FULL.equals(pageUrl(url)));
             if (importFile != null && !importPage.equals(pageUrl(url))) finishImport(null);
         }
 
@@ -220,6 +226,7 @@ public final class MainActivity extends Activity {
             switch (path) {
                 case "/index.html":
                 case "/equity.html":
+                case "/full-backup.html":
                 case "/preflop/index.html":
                 case "/training/index.html":
                 case "/training/scenario.html":
@@ -227,6 +234,7 @@ public final class MainActivity extends Activity {
                 case "/profile/index.html":
                 case "/strategy/index.html":
                 case "/strategy/learn.html": mime = "text/html"; break;
+                case "/web/full-backup.css":
                 case "/web/style.css":
                 case "/web/camp.css":
                 case "/web/product.css":
@@ -297,6 +305,13 @@ public final class MainActivity extends Activity {
                 case "/strategy/local-results.js":
                 case "/strategy/local-store.js":
                 case "/web/equity.js":
+                case "/data/strategy/catalog.js":
+                case "/strategy-data/schema.js":
+                case "/strategy-data/registry.js":
+                case "/web/full-ledger.js":
+                case "/web/full-backup.js":
+                case "/web/full-storage.js":
+                case "/web/full-ui.js":
                 case "/web/backup.js":
                 case "/web/checkpoint-store.js":
                 case "/web/numeric-range.js":

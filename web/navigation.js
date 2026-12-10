@@ -1,3 +1,25 @@
+/* Run before page initialization, including on return from the back/forward cache. */
+(()=>{
+  "use strict";
+  const destination=new URL("../full-backup.html",document.currentScript.src);
+  const pending=()=>{
+    try{return localStorage.getItem("river-notes.restore.pending")||globalThis.RiverHistory?.restorePending?.();}
+    catch{return false;}
+  };
+  function redirect(){
+    window.stop();location.replace(destination.href);
+  }
+  function guard(){
+    if(pending()){redirect();return;}
+    navigator.locks?.request("river-notes.restore",{mode:"shared",ifAvailable:true},held=>{
+      if(!held||pending()){redirect();return;}
+      return new Promise(resolve=>addEventListener("pagehide",resolve,{once:true}));
+    });
+  }
+  guard();
+  addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+})();
+
 (() => {
   "use strict";
   const nav = document.querySelector("[data-product-nav]");

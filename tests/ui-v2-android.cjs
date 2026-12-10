@@ -10,9 +10,9 @@ module.exports = async ({options,scenario,report,install,coldStart,until,shell,a
     execFileSync(adb,["-s",options.serial,"exec-out","screencap","-p"],
       {windowsHide:true,timeout:30000,maxBuffer:16*1024*1024}));
   await scenario("Install and start offline",async()=>{
-    await install(options.apk,10);
+    await install(options.apk,options.finalMode?15:10);
     js=await coldStart(false,true);
-    await until(()=>js("document.getElementById('home-wallet').textContent!=='—'"),"loaded account");
+    await until(()=>js(options.finalMode?"!!document.querySelector('#entry-train')":"document.getElementById('home-wallet').textContent!=='—'"),"loaded account");
     await wait(800);
     capture("home");
   });
@@ -55,23 +55,34 @@ module.exports = async ({options,scenario,report,install,coldStart,until,shell,a
   const option="show_ime_with_hard_keyboard";
   const previous=await shell("settings","get","secure",option);
   try {
-    await shell("settings","put","secure",option,"1");
+    if(previous!=="1")await shell("settings","put","secure",option,"1");
     await scenario("Edit profile with system keyboard",async()=>{
       await tap(".home-account","#profile-edit");await tap("#profile-edit","#profile-input");
       await keyboard("#profile-input","profile");
     });
     await scenario("Search a hand with system keyboard",async()=>{
+      if(options.finalMode){
+        await js("location.assign('/equity.html')");
+        await tap("#history-open","#history-search");
+        await keyboard("#history-search","search");
+        return;
+      }
       await tap('a[href="../preflop/index.html"]',"#preflop-search");
       await keyboard("#preflop-search","search");
     });
     await scenario("Edit an offline frequency decision",async()=>{
-      await tap('.product-nav a[href="../index.html"]',"#entry-train");
+      if(options.finalMode)await js("location.assign('/index.html')");
+      else await tap('.product-nav a[href="../index.html"]',"#entry-train");
       await tap("#entry-train","#training-scenarios");
-      await tap("#training-scenarios","[data-family]");
+      await tap("#training-scenarios",options.finalMode?"[data-category=SRP]":"[data-family]");
       if (await js(visible("#resume"))) {
         await tap("#resume","input[type=number]");
       } else {
-        await tap('[data-family="SRP-BTN-BB"]',"[data-mode=frequency]");
+        if(options.finalMode){
+          await tap("[data-category=SRP]","[data-family]");
+          await tap('[data-family="SRP-BTN-BB"]',"[data-street=river]");
+          await tap("[data-street=river]","[data-mode=frequency]");
+        }else await tap('[data-family="SRP-BTN-BB"]',"[data-mode=frequency]");
         await tap("[data-mode=frequency]","#start:enabled");
         await tap("#start","input[type=number]");
       }
@@ -89,6 +100,6 @@ module.exports = async ({options,scenario,report,install,coldStart,until,shell,a
     });
   } finally {
     if(previous==="null") await shell("settings","delete","secure",option);
-    else await shell("settings","put","secure",option,previous);
+    else if(previous!=="1")await shell("settings","put","secure",option,previous);
   }
 };

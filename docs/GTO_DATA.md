@@ -1,5 +1,11 @@
 # GTO 策略库数据清单
 
+V2.4 通过 [StrategyData](../strategy-data/registry.js) 只读查询。按 `datasetId` 和 `datasetVersion` 追溯到[本地来源目录](../data/strategy/catalog.js)。[覆盖矩阵](../reports/product-v24/closure/coverage.md)区分标准桌缺口与自定义模型。`node tools/strategy-catalog.cjs` 可离线复算。
+
+`StrategyData.lookup` 返回 Promise。查询翻前教学时给出桌型、100 BB、位置、模式和手牌。翻后使用 questionId，或精确指定双人模型指纹、行动线、公共牌、手牌和位置。`available` 表示有适用记录，`missing` 表示未收录，`unreachable` 表示前序行动无法到达该节点，`incompatible` 表示条件冲突或超出模型。教学节点只给原分档，缺少的值保持 null。自定义模型的 EV 单位为 BB，基准为当前决策时点。组合权重对应模型起点，后续阻挡另列。收敛须有模型、结果及题包指纹，评分还受题目本身的资格限制。
+
+来源类型分别显示为 Solver 数据、公开案例、项目启发式、抽样估计和指定范围枚举。未达标 Solver 只能研究。V2.4 未新增外部 Solver 范围或改变对战策略。
+
 首页「学」和底栏「GTO」进入同一张翻前教学矩阵。首次进入显示六人桌 BTN 无人入池。选择桌型、行动线、位置后，点矩阵查看手牌。旧导入或公开案例链接会提示已切换至内置教学。
 
 页首标注「翻前教学参考 · 非求解器输出」。位置图和手牌理由保留在教学页，条件、来源、覆盖和版本集中记录如下。

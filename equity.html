@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <script defer src="web/navigation.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>德扑训练营 · 单挑权益复盘</title>
@@ -130,6 +131,8 @@
       <button id="history-update" class="secondary">保存修改</button>
       <button id="history-delete" class="secondary">删除这条局面</button></section>
     <details id="backup-details"><summary>离线备份与恢复</summary>
+      <p><a href="full-backup.html">完整应用备份</a> · 钱包、牌局、全部训练、资料和研究数据</p>
+      <h3>研究数据备份</h3>
       <p>包含局面、命名范围、训练和求解检查点。合并时保留本机同名范围、同编号记录与进行中的训练轮次。</p>
       <button id="backup-export" type="button" class="secondary">导出备份</button>
       <label>选择备份并导入 <input id="backup-import" type="file" accept=".json,application/json"></label>

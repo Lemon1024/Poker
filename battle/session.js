@@ -10,6 +10,14 @@ const BattleSession = (() => {
     return {...view,...(study && {riverStudy:{id:study.id,hash:study.hash}}),reads:model.read(s.opponents,s.id,s.roster)};
   }
   const opponents = () => node ? require("./value-release.js") : BattleBots;
+  function decisionSource(){
+    const registry=node?require("../strategy-data/registry"):typeof StrategyData!=="undefined"?StrategyData:null;
+    if(!registry)return {};
+    const strategyVersion=!node&&typeof BattleV22Enabled!=="undefined"&&BattleV22Enabled?"v22":
+      !node&&typeof BattleValueEnabled!=="undefined"&&!BattleValueEnabled?"stable":"v21";
+    return {strategyVersion,...(strategyVersion==="v21"?registry.battleSource():
+      {datasetId:null,datasetVersion:null,sourceType:"heuristic",qualityStatus:"experimental"})};
+  }
 
   function insist(condition, message) {
     if (!condition) throw Error(message);
@@ -220,7 +228,7 @@ const BattleSession = (() => {
         autoReviewIndex:freeFold < 0 ? null : freeFold,
         autoReviewReason:freeFold < 0 ? null : "当时可以免费过牌，你选择弃牌并放弃了争夺底池的机会。",
         ...(botBases.length && {botBases}),
-        decisions:s.decisions};
+        ...decisionSource(),decisions:s.decisions};
       s.decisions = [];
       s.botBases = [];
       if (s.leavePending) leave();
@@ -277,7 +285,7 @@ const BattleSession = (() => {
           const input = payload.action;
           insist(input && typeof input.type === "string","行动无效。");
           action = input.raiseTo === undefined ? {type:input.type} : {type:input.type,raiseTo:input.raiseTo};
-          s.decisions.push({view,action});
+          s.decisions.push({view,action,...decisionSource()});
         }
         s.hand = engine.act(h,action);
         event("action","action:" + c.commandId,{actor:view.actor,action,handVersion:s.hand.version});

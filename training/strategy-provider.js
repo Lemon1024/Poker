@@ -2,7 +2,7 @@
 const ScenarioProvider = (() => {
   "use strict";
   const coverage=ScenarioIndex;
-  const cache=new Map(), pending=new Map();
+  const cache=new Map(), pending=new Map(), checks=new Map();
   function register(rows) {
     const file=document.currentScript.src.split("/").pop();
     const cells=coverage.filter(c=>c.file===file);
@@ -12,7 +12,7 @@ const ScenarioProvider = (() => {
           c.resultIds.includes(q.resultId)) || !q.questionId.startsWith(q.resultId+".")) return;
       ScenarioGrading.validate(q.actions);
     }
-    cache.set(file,rows);
+    checks.set(file,StrategyData.register(file,rows).then(()=>rows,()=>null));
   }
   async function load(cell) {
     if(!cell?.file) return [];
@@ -21,7 +21,10 @@ const ScenarioProvider = (() => {
       pending.set(file,new Promise((resolve,reject)=>{
         const script=document.createElement("script");
         script.src="../data/training/"+file;
-        script.onload=script.onerror=()=>{
+        script.onload=script.onerror=async()=>{
+          const rows=await checks.get(file);
+          checks.delete(file);
+          if(rows)cache.set(file,rows);
           pending.delete(file);
           script.remove();
           if(cache.has(file)) resolve();
@@ -46,7 +49,7 @@ const ScenarioProvider = (() => {
   async function getProvenance(resultId) {
     const cell=coverage.find(c=>c.resultIds.includes(resultId));
     const q=(await load(cell)).find(q=>q.resultId===resultId);
-    return q && {resultId,modelHash:q.modelHash,quality:q.quality,limitations:q.limitations,sourceKind:q.sourceKind};
+    return q && {...StrategyData.provenance(q),resultId,modelHash:q.modelHash,quality:q.quality,limitations:q.limitations,sourceKind:q.sourceKind};
   }
   return {coverage,register,listQuestions,getQuestion,getAnswer:getQuestion,getProvenance,
     listCoverage:async(query={})=>coverage.filter(c=>Object.entries(query).every(([k,v])=>c[k]===v))};

@@ -243,9 +243,12 @@
   }
   const identity=S.identity;
   function evidence(q){
-    return (q.familyId==="PF"?note(pub.source.name+" · "+pub.source.rake+" 未独立验证源解。"):
+    const source=q.datasetId?q:StrategyData.provenance(q);
+    const badge=source?(source.label||"数据来源")+" · "+source.datasetId+" / "+source.datasetVersion:"尚无适用数据";
+    return note(badge)+(q.familyId==="PF"?note(pub.source.name+" · "+pub.source.rake+" 未独立验证源解。"):
       note(q.limitations.join(" "))+note("平均策略 · "+q.quality.iterations+" 次迭代 · 根节点可利用度 "+q.quality.exploitabilityBB.toFixed(5)+" BB/手。当前信息集到达权重 "+q.actualInfosetReach.toPrecision(4)+"。")+
-      note("EV 为从当前决定起，按固定后续策略计算的增量价值。动作按方向合并，教学容差 0.02 BB。"))+
+      note("限本题的双人范围、20 BB 起始筹码及指定行动线。EV 为按固定后续策略计算的增量价值。动作按方向合并，教学容差 0.02 BB。")+
+      note("动作 EV 误差界（BB） · "+q.actions.map(a=>names[a.action]+" "+(Number.isFinite(a.deltaBB)?a.deltaBB.toPrecision(3):"未提供")).join("，")))+
       note("频率显示有舍入，合计可能偏离 100%。缺失值以 — 表示。")+note("结果 "+q.resultId.slice(0,12)+" · "+q.groupingVersion);
   }
   function feedback(event,last,archived=false){

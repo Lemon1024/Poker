@@ -8,11 +8,17 @@
 
 | 使用方式 | 当前版本 | 安装或打开 |
 | --- | --- | --- |
-| Android 9 及以上 | [v11.3 · 构建 14](reports/android-ai-v21/VALIDATION.md) | 安装 [v14-release-2.apk](dist/poker-strategy-android-v14-release-2.apk)。若拿到[转发 ZIP](dist/poker-strategy-android-v14-release-2.zip)，先解压。 |
+| Android 9 及以上 | 候选构建 | Android 候选 [V2.4 Release](dist/poker-strategy-android-v15-release-2.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。 |
 | 桌面离线包 | [v11.2 · 构建 13](reports/v11.2/VALIDATION.md) | 完整解压 [桌面 ZIP](dist/poker-scenario-desktop-v13.zip)，打开其中的 `index.html`。 |
-| 当前源码 | 与 Android v11.3 共用 Web 资源 | 用浏览器打开[项目首页](index.html)，无需启动服务。 |
+| 源码 | 离线 Web | 打开[项目首页](index.html)，无需启动服务。 |
 
-Android v11.3 与当前源码默认使用 [AI V2.1](reports/ai-quality-v21/final-acceptance.md)，支持过牌和弃牌提示。桌面 v11.2 保留原策略和界面。两端都只允许在训练桌复盘当前已结算的一手。
+[发布清单](reports/product-v24/release-manifest.json)记录候选包及签名。V2.3 已购训练手牌可在对战大厅回看，普通复盘限当前训练手。桌面 v11.2 保留原策略和界面。
+
+V2.4 新增[完整应用备份](docs/USER_GUIDE.md#完整应用备份)。换设备前请先完成本手并退桌。
+
+历史候选 [V2.4 阶段 3](dist/poker-strategy-android-v15-release.apk) 未整合后续来源与复盘改动，仅供复核。
+
+历史验收对应 [V2.3 Debug 4](dist/poker-strategy-android-v14-debug-4.apk)。历史测试包 [V2.3 Debug 5](dist/poker-strategy-android-v14-debug-5.apk) 仅供复核。历史版本 [v14-release-2.apk](dist/poker-strategy-android-v14-release-2.apk) 与[转发 ZIP](dist/poker-strategy-android-v14-release-2.zip) 仅供追溯，不包含全部 V2.3 功能。
 
 更新 Android 时选择同签名覆盖安装。卸载会清除本机记录，更新前请查看[备份范围](docs/USER_GUIDE.md#我的与备份)。
 

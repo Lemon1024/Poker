@@ -260,7 +260,9 @@
       const best = moveName(result.primary);
       const low = result.low.map(moveName);
       $("recommended").textContent = "首选 "+best+(low.length ? "。备选 "+low.join("、")+"。" : "。");
-      $("reason").textContent = advice.explain(spot,q.hand,result).replace("低频再加注","备选的再加注");
+      const source=r.strategySource||q;
+      $("reason").textContent = advice.explain(spot,q.hand,result).replace("低频再加注","备选的再加注")+
+        (source.datasetId?" 项目启发式 · "+source.datasetId+" / "+source.datasetVersion:"");
       $("next").textContent = r.index === r.questions.length-1 ? "查看本轮总结" : "下一手";
       const params = spotParams(q);
       params.set("hand",q.hand);
