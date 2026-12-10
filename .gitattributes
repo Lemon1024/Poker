@@ -106,3 +106,11 @@ reports/ai-quality-v24/*.md text eol=lf
 reports/ai-quality-v24/*.json text eol=lf
 reports/product-v24/*.json text eol=lf
 reports/product-v24/closure/**/*.json text eol=lf
+
+# Preserve exact web assets and compact V2.5 evidence across checkouts.
+battle/replay.js text eol=lf
+training/analytics.js text eol=lf
+tests/ui-v25-*.cjs text eol=lf
+tests/training-analytics*.cjs text eol=lf
+tests/battle-replay.test.cjs text eol=lf
+reports/product-v25/**/*.json text eol=lf

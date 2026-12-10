@@ -268,7 +268,7 @@
           if (!reveal) continue;
           const label=roomFor(r.roomId).name+" · 第 "+r.number+" 手 · "+new Date(r.at).toLocaleString("zh-CN");
           list.append(details(label,revealedCards({...r,reveal}),cards(r.board),settlementDetails(BattleReview.settlement(r,i=>i?"座位 "+(i+1):"你")),
-            log(r.history,i=>i?"座位 "+(i+1):"你")));
+            replayDetails(r,i=>i?"座位 "+(i+1):"你"),log(r.history,i=>i?"座位 "+(i+1):"你")));
         }
         more.hidden=rows.length<30;
         before=rows.at(-1)?.version;
@@ -322,6 +322,65 @@
       list.append(el("h3","battle-log-heading",label),lines);
     }
     return list;
+  }
+  function replayDetails(record,seatName) {
+    const body=group("battle-replay");
+    const panel=details("逐街回放",body);
+    panel.dataset.testid="hand-replay";
+    panel.addEventListener("toggle",()=>{
+      if(!panel.open||body.hasChildNodes()) return;
+      const replay=BattleReplay.project(record);
+      const output=group("battle-replay-output");
+      let current=0,useBB=false;
+      const unit=button("以 BB 显示",()=>{
+        useBB=!useBB;
+        unit.setAttribute("aria-pressed",String(useBB));
+        show();
+      });
+      unit.setAttribute("aria-pressed","false");
+      const street=select("回放街道",replay.streets.map(({street},index)=>[index,streets[street]]),
+        current,value=>{current=Number(value);show();});
+      if(replay.streets.length<2) street.querySelector("select").disabled=true;
+      body.append(group("battle-replay-controls",street,replay.bb?unit:el("p","muted","原记录未保存大盲，按筹码显示。")),output);
+      const name=seat=>{
+        const roles=replay.seats[seat]?.positions;
+        return seatName(seat)+(roles?.length?" · "+roles.join(" / "):"");
+      };
+      const money=amount=>BattleReplay.format(amount,replay.bb,useBB);
+      function show() {
+        const view=replay.streets[current],items=el("ol","battle-replay-actions");
+        for(const action of view.actions) {
+          const {seat,type,invested,raiseTo,callCost,pot,remaining,index}=action;
+          const node=el("li","");
+          node.dataset.actionIndex=String(index);
+          node.append(el("strong","",name(seat)+" · "+(actionNames[type]||type)+
+            (raiseTo!==null?"至 "+money(raiseTo):"")),
+            el("p","","本次投入 "+money(invested)+" · 跟注成本 "+money(callCost)),
+            el("p","","行动后底池 "+money(pot)+" · 剩余 "+money(remaining)));
+          items.append(node);
+        }
+        output.replaceChildren(el("h3","",streets[view.street]),
+          view.board.length?cards(view.board):el("p","muted","未发公共牌"),
+          ...(view.actions.length?[items]:[el("p","muted","本街没有记录到动作")]));
+        const hero=replay.seats[0];
+        if(hero?.hole)output.append(el("p","muted","你的底牌"),cards(hero.hole));
+        if(current!==replay.streets.length-1) return;
+        const result=replay.settlement;
+        const settlement=group("battle-replay-settlement",el("h3","","结算"),
+          el("p","","本手净额 "+money(result.net)));
+        result.pots.forEach(({amount,awards},index)=>settlement.append(el("p","",
+          (index?"边池 "+index:"主池")+" "+money(amount)+" · "+awards.map(a=>name(a.seat)+" 获池 "+money(a.amount)).join("、"))));
+        for(const {seat,amount} of result.refunds) settlement.append(el("p","",name(seat)+" 收回未跟注筹码 "+money(amount)));
+        for(const seat of replay.seats) {
+          const balance=money(result.stacks?.[seat.seat]);
+          const label=el("span","",name(seat.seat)+" · 结算后 "+balance);
+          settlement.append(group("battle-replay-seat",label,seat.hole?cards(seat.hole):el("span","muted","底牌未公开")));
+        }
+        output.append(settlement);
+      }
+      show();
+    });
+    return panel;
   }
   function openDrawer(table,name,...contents) {
     const {drawer,drawerTitle,drawerBody,drawerClose}=table;
@@ -618,6 +677,9 @@
     setScreen("review"); reviewRecord = rec; reviewFocus = BattleReview.focus(rec);
     selected = reviewFocus[0]?.index ?? 0;
     paint();
+    const heading=root.querySelector("h1");
+    heading.tabIndex=-1;
+    heading.focus();
   }
   function decisionCaption(decision) {
     const {action}=decision;
@@ -686,6 +748,7 @@
     root.append(title("整手复盘",meta),group("battle-review-result",settlementHeadline(result),cardNotes),
       el("p","muted",sourceCaption(r)));
     const detailPanel=group("battle-review-sections");
+    detailPanel.append(replayDetails(r,i=>publicName(state.session,i)));
     if (r.reveal) detailPanel.append(details("全部手牌",revealedCards(r)));
     if (r.decisions.length) {
       const {decisions,estimate}=reviewEvidence(r);
@@ -709,7 +772,10 @@
       detailPanel.append(details("摊牌与资金详情",settlementDetails(result)),log(r.history,i=>publicName(state.session,i),r.botBases));
     }
     root.append(group("actions battle-review-actions",button("从本手起点重打",()=>startTeaching(r),"primary"),
-      button("返回牌桌",()=>{setScreen("table");paint();})),detailPanel);
+      button("返回牌桌",()=>{
+        setScreen("table");paint();
+        root.querySelector('[data-testid="battle-settlement"]')?.focus();
+      })),detailPanel);
   }
   function rand() {return crypto.getRandomValues(new Uint32Array(1))[0];}
   function startTeaching(r) {

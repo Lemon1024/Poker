@@ -1,0 +1,1528 @@
+{
+  "head": "e2396300000ef8a11af225aa72e63b1f7558ff8b",
+  "phase": 0,
+  "pages": [
+    {
+      "id": "P01",
+      "name": "首页",
+      "route": "index.html",
+      "sources": [
+        "index.html",
+        "web/home.js",
+        "web/navigation.js"
+      ],
+      "components": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C07",
+        "C09",
+        "C10",
+        "C28"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-12",
+        "UI-AC-32",
+        "UI-AC-37",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "GTO",
+      "route": "preflop/index.html",
+      "sources": [
+        "preflop/index.html",
+        "preflop/ui.js",
+        "preflop/library.js"
+      ],
+      "components": [
+        "C05",
+        "C09",
+        "C12",
+        "C13",
+        "C17",
+        "C18",
+        "C19",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C29"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-10",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-25",
+        "UI-AC-27",
+        "UI-AC-28",
+        "UI-AC-29",
+        "UI-AC-30",
+        "UI-AC-31",
+        "UI-AC-32",
+        "UI-AC-33",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "我的",
+      "route": "profile/index.html",
+      "sources": [
+        "profile/index.html",
+        "profile/ui.js",
+        "web/navigation.js",
+        "web/player-profile.js"
+      ],
+      "components": [
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-13",
+        "UI-AC-31",
+        "UI-AC-32",
+        "UI-AC-37",
+        "UI-AC-38",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "练习大厅",
+      "route": "training/index.html#lobby",
+      "sources": [
+        "training/index.html",
+        "training/ui.js"
+      ],
+      "components": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C09",
+        "C10",
+        "C27"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-14",
+        "UI-AC-26",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "特训地图",
+      "route": "training/scenario.html#map · training/index.html#map",
+      "sources": [
+        "training/scenario.html",
+        "training/scenario-ui.js",
+        "training/map.js",
+        "training/ui.js"
+      ],
+      "components": [
+        "C05",
+        "C09",
+        "C10",
+        "C11",
+        "C27",
+        "C29"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-15",
+        "UI-AC-26",
+        "UI-AC-30",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "章节／课题",
+      "route": "training/scenario.html#chapter=… / #unit=…",
+      "sources": [
+        "training/scenario-ui.js",
+        "training/scenarios.js",
+        "training/strategy-provider.js"
+      ],
+      "components": [
+        "C05",
+        "C06",
+        "C07",
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C27",
+        "C29"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-14",
+        "UI-AC-16",
+        "UI-AC-18",
+        "UI-AC-26",
+        "UI-AC-29",
+        "UI-AC-30",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "动作题",
+      "route": "training/scenario.html#play · action",
+      "sources": [
+        "training/scenario-ui.js",
+        "training/scenario-state.js",
+        "training/ui.js"
+      ],
+      "components": [
+        "C10",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C27",
+        "C30"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-17",
+        "UI-AC-18",
+        "UI-AC-19",
+        "UI-AC-20",
+        "UI-AC-25",
+        "UI-AC-26",
+        "UI-AC-29",
+        "UI-AC-32",
+        "UI-AC-33",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "反馈",
+      "route": "training/scenario.html#play · answered",
+      "sources": [
+        "training/scenario-ui.js",
+        "training/grading.js",
+        "training/ui.js"
+      ],
+      "components": [
+        "C07",
+        "C09",
+        "C13",
+        "C17",
+        "C21",
+        "C26",
+        "C29"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-20",
+        "UI-AC-21",
+        "UI-AC-24",
+        "UI-AC-25",
+        "UI-AC-26",
+        "UI-AC-27",
+        "UI-AC-28",
+        "UI-AC-29",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "频率题",
+      "route": "training/scenario.html#play · frequency",
+      "sources": [
+        "training/scenario-ui.js",
+        "training/grading.js"
+      ],
+      "components": [
+        "C07",
+        "C10",
+        "C12",
+        "C13",
+        "C20",
+        "C26"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-19",
+        "UI-AC-20",
+        "UI-AC-22",
+        "UI-AC-26",
+        "UI-AC-28",
+        "UI-AC-29",
+        "UI-AC-32",
+        "UI-AC-33",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "人机大厅",
+      "route": "battle/index.html#lobby",
+      "sources": [
+        "battle/index.html",
+        "battle/ui.js"
+      ],
+      "components": [
+        "C05",
+        "C06",
+        "C07",
+        "C09",
+        "C10",
+        "C13",
+        "C28"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-32",
+        "UI-AC-34",
+        "UI-AC-37",
+        "UI-AC-38",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P11",
+      "name": "实战牌桌，六人／九人变体",
+      "route": "battle/index.html#table · 6/9",
+      "sources": [
+        "battle/table-view.js",
+        "battle/table-layout.js",
+        "battle/action-panel.js",
+        "battle/ui.js"
+      ],
+      "components": [
+        "C08",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C25",
+        "C26",
+        "C28",
+        "C30"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-32",
+        "UI-AC-33",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-37",
+        "UI-AC-38",
+        "UI-AC-39",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P12",
+      "name": "单手结算",
+      "route": "battle/index.html#table · settled / review",
+      "sources": [
+        "battle/ui.js",
+        "battle/review.js"
+      ],
+      "components": [
+        "C07",
+        "C12",
+        "C15",
+        "C21",
+        "C22",
+        "C28"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-32",
+        "UI-AC-37",
+        "UI-AC-38",
+        "UI-AC-40",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P13",
+      "name": "同源策略／手牌详情",
+      "route": "training/scenario.html#learn&… · preflop/index.html 内联详情",
+      "sources": [
+        "training/scenario-ui.js",
+        "preflop/ui.js"
+      ],
+      "components": [
+        "C08",
+        "C12",
+        "C13",
+        "C17",
+        "C25",
+        "C27",
+        "C29"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-25",
+        "UI-AC-27",
+        "UI-AC-28",
+        "UI-AC-29",
+        "UI-AC-32",
+        "UI-AC-33",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P14",
+      "name": "训练总结",
+      "route": "training/scenario.html#play · completed / training/index.html#summary",
+      "sources": [
+        "training/scenario-ui.js",
+        "training/scenario-state.js",
+        "training/ui.js"
+      ],
+      "components": [
+        "C07",
+        "C09",
+        "C10",
+        "C22",
+        "C23",
+        "C29"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-23",
+        "UI-AC-24",
+        "UI-AC-26",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "P15",
+      "name": "重点复练",
+      "route": "training/scenario.html#review / #favorites · training/index.html#review",
+      "sources": [
+        "training/scenario-ui.js",
+        "training/scenario-state.js",
+        "training/ui.js"
+      ],
+      "components": [
+        "C05",
+        "C06",
+        "C07",
+        "C09",
+        "C10",
+        "C23",
+        "C27"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-16",
+        "UI-AC-18",
+        "UI-AC-24",
+        "UI-AC-25",
+        "UI-AC-26",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "C01",
+      "name": "AppShell",
+      "sources": [
+        "web/product.css"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "根页、深页、窄屏、桌面",
+      "pages": [
+        "P01"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Header",
+      "sources": [
+        "web/product.css",
+        "training/ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "品牌、返回、会话中",
+      "pages": [
+        "P01"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "BottomNav",
+      "sources": [
+        "web/navigation.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "当前根页、隐藏、焦点",
+      "pages": [
+        "P01"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-03",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "EntryCard",
+      "sources": [
+        "index.html"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "默认、悬停、按压、焦点",
+      "pages": [
+        "P01",
+        "P04"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-12",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "SegmentedFilter",
+      "sources": [
+        "training/scenario-ui.js",
+        "preflop/ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "已选、可选、来源受限",
+      "pages": [
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P10",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-14",
+        "UI-AC-16",
+        "UI-AC-30",
+        "UI-AC-34",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "ListRow",
+      "sources": [
+        "profile/index.html"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "普通、可进入、空集合",
+      "pages": [
+        "P03",
+        "P04",
+        "P06",
+        "P10",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-13",
+        "UI-AC-16",
+        "UI-AC-34",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Button",
+      "sources": [
+        "web/product.css"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "默认、焦点、忙、禁用、提交",
+      "pages": [
+        "P01",
+        "P03",
+        "P04",
+        "P06",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P14",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-12",
+        "UI-AC-13",
+        "UI-AC-14",
+        "UI-AC-16",
+        "UI-AC-18",
+        "UI-AC-20",
+        "UI-AC-31",
+        "UI-AC-34",
+        "UI-AC-39",
+        "UI-AC-40",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "IconButton",
+      "sources": [
+        "profile/ui.js",
+        "battle/ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "返回、展开、按下",
+      "pages": [
+        "P03",
+        "P11",
+        "P13"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-39",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "StatusPill",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "公开、部分、缺失、旧版",
+      "pages": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P10",
+        "P14",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-12",
+        "UI-AC-15",
+        "UI-AC-16",
+        "UI-AC-21",
+        "UI-AC-27",
+        "UI-AC-28",
+        "UI-AC-32",
+        "UI-AC-34",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "ResumeProgress",
+      "sources": [
+        "web/home.js",
+        "training/ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "无轮、未完成、已答、读取失败",
+      "pages": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P10",
+        "P14",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-12",
+        "UI-AC-13",
+        "UI-AC-14",
+        "UI-AC-15",
+        "UI-AC-23",
+        "UI-AC-24",
+        "UI-AC-25",
+        "UI-AC-26",
+        "UI-AC-32",
+        "UI-AC-34",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "ChapterRow",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "可练、缺数据、视角、进度",
+      "pages": [
+        "P05",
+        "P06"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-15",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "BoardCards / CardPicker",
+      "sources": [
+        "battle/table-view.js",
+        "training/scenario-ui.js",
+        "strategy/learn.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "已知牌、牌背、空位、阻断",
+      "pages": [
+        "P02",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P13"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-17",
+        "UI-AC-19",
+        "UI-AC-29",
+        "UI-AC-33",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-40",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "IdentityContext",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "身份、历史、来源条件",
+      "pages": [
+        "P02",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P13"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-14",
+        "UI-AC-17",
+        "UI-AC-19",
+        "UI-AC-25",
+        "UI-AC-27",
+        "UI-AC-29",
+        "UI-AC-30",
+        "UI-AC-34",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-37",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C14",
+      "name": "Seat",
+      "sources": [
+        "battle/table-view.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "行动、弃牌、全下、详情",
+      "pages": [
+        "P07",
+        "P11"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-17",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-37",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C15",
+      "name": "ChipStack",
+      "sources": [
+        "battle/chips.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "后手、街注、归集、零额",
+      "pages": [
+        "P07",
+        "P11",
+        "P12"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-17",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-38",
+        "UI-AC-40",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C16",
+      "name": "ActionDock",
+      "sources": [
+        "battle/action-panel.js",
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "可执行、等待、金额编辑、确认、反馈",
+      "pages": [
+        "P07",
+        "P11"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-17",
+        "UI-AC-18",
+        "UI-AC-19",
+        "UI-AC-20",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-38",
+        "UI-AC-39",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C17",
+      "name": "ActionFrequencyTable",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "数值、零、未知、非法、不可达",
+      "pages": [
+        "P02",
+        "P08",
+        "P13"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-21",
+        "UI-AC-25",
+        "UI-AC-27",
+        "UI-AC-28",
+        "UI-AC-29",
+        "UI-AC-30",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C18",
+      "name": "RangeMatrix",
+      "sources": [
+        "preflop/ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "169 格、焦点、选中、局部覆盖",
+      "pages": [
+        "P02"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-10",
+        "UI-AC-11",
+        "UI-AC-27",
+        "UI-AC-29",
+        "UI-AC-30",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C19",
+      "name": "HandPicker",
+      "sources": [
+        "preflop/index.html",
+        "preflop/ui.js"
+      ],
+      "baseline": "待补齐大触点等效选择器",
+      "priorStateDescription": "搜索、按点数、无结果、同步",
+      "pages": [
+        "P02"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-10",
+        "UI-AC-11",
+        "UI-AC-25",
+        "UI-AC-27",
+        "UI-AC-29",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C20",
+      "name": "FrequencyEditor",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "空、草稿、无效、合计、重试",
+      "pages": [
+        "P09"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-19",
+        "UI-AC-20",
+        "UI-AC-22",
+        "UI-AC-28",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C21",
+      "name": "FeedbackPanel",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "分级、参考、复盘",
+      "pages": [
+        "P08",
+        "P12"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-18",
+        "UI-AC-20",
+        "UI-AC-21",
+        "UI-AC-24",
+        "UI-AC-40",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C22",
+      "name": "ResultSummary",
+      "sources": [
+        "battle/ui.js",
+        "training/ui.js",
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "归档、净收益、退款、下一手",
+      "pages": [
+        "P12",
+        "P14"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-23",
+        "UI-AC-38",
+        "UI-AC-40",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C23",
+      "name": "ReviewItem",
+      "sources": [
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "待复练、收藏、同源、失效",
+      "pages": [
+        "P14",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-23",
+        "UI-AC-24",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C24",
+      "name": "InputField",
+      "sources": [
+        "profile/index.html",
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "编辑、校验、保存、失败",
+      "pages": [
+        "P02",
+        "P03"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-13",
+        "UI-AC-22",
+        "UI-AC-31",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C25",
+      "name": "SheetDialog",
+      "sources": [
+        "battle/ui.js",
+        "battle/action-panel.js",
+        "profile/ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "详情、确认、取消、恢复",
+      "pages": [
+        "P02",
+        "P03",
+        "P11",
+        "P13"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-08",
+        "UI-AC-11",
+        "UI-AC-31",
+        "UI-AC-39",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C26",
+      "name": "ToastLiveRegion",
+      "sources": [
+        "profile/index.html",
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "读取、保存、错误、反馈",
+      "pages": [
+        "P02",
+        "P03",
+        "P08",
+        "P09",
+        "P11"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-13",
+        "UI-AC-20",
+        "UI-AC-22",
+        "UI-AC-31",
+        "UI-AC-39",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C27",
+      "name": "StatePanel",
+      "sources": [
+        "training/strategy-provider.js",
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "加载、空、失败、重试",
+      "pages": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P13",
+        "P15"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-06",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-15",
+        "UI-AC-16",
+        "UI-AC-27",
+        "UI-AC-28",
+        "UI-AC-30",
+        "UI-AC-31",
+        "UI-AC-32",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C28",
+      "name": "Avatar",
+      "sources": [
+        "battle/appearance.js",
+        "web/player-profile.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "用户、AI、加载失败",
+      "pages": [
+        "P01",
+        "P03",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-13",
+        "UI-AC-34",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-37",
+        "UI-AC-40",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C29",
+      "name": "ExpandableHelp",
+      "sources": [
+        "profile/index.html",
+        "training/scenario-ui.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "展开、收起、历史、来源",
+      "pages": [
+        "P02",
+        "P05",
+        "P06",
+        "P08",
+        "P13",
+        "P14"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-09",
+        "UI-AC-11",
+        "UI-AC-15",
+        "UI-AC-18",
+        "UI-AC-19",
+        "UI-AC-21",
+        "UI-AC-23",
+        "UI-AC-41",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    },
+    {
+      "id": "C30",
+      "name": "PokerTable",
+      "sources": [
+        "battle/table-layout.js",
+        "battle/table-view.js"
+      ],
+      "baseline": "需运行复核",
+      "priorStateDescription": "六／九人、公共牌、训练双人局面",
+      "pages": [
+        "P07",
+        "P11"
+      ],
+      "acceptance": [
+        "UI-AC-01",
+        "UI-AC-02",
+        "UI-AC-04",
+        "UI-AC-05",
+        "UI-AC-07",
+        "UI-AC-11",
+        "UI-AC-17",
+        "UI-AC-35",
+        "UI-AC-36",
+        "UI-AC-42",
+        "UI-AC-43",
+        "UI-AC-44"
+      ]
+    }
+  ],
+  "scope": "页面与组件按逻辑职责映射，旧实现状态不代表本轮验收，C19 当前缺失。"
+}

@@ -9,11 +9,13 @@
 | 核对旧导入文件（v11 教学页无导入入口） | [策略导入说明](STRATEGY_DATA_IMPORT.md) · [数据格式](schemas/) |
 | 解释河牌模型的 EV 和质量 | [单挑河牌模型](LOCAL_RIVER.md) |
 | 复核运算或定位一道特训题的来源 | [题库覆盖](../reports/scenario-training/COVERAGE.md) · [数学核验](../reports/scenario-training/MATH.md) · [重算与转移](../reports/scenario-training/IMPLEMENTATION.md) |
-| 运行、测试或构建 | [开发指南](DEVELOPMENT.md) · [测试策略](POKER_TESTING_STRATEGY.md) · [V2.4 发布闭环 Codex 规格](V2.4_RELEASE_CLOSURE_CODEX_SPEC.md) · [Android v11.3](../reports/android-ai-v21/VALIDATION.md) · [桌面包 v11.2](../reports/v11.2/VALIDATION.md) |
+| 运行、测试或构建 | [开发指南](DEVELOPMENT.md) · [测试策略](POKER_TESTING_STRATEGY.md) · [V2.5 UI V2 与训练体验升级规格](V2.5_UI_V2_TRAINING_EXPERIENCE_CODEX_SPEC.md) · [V2.4 发布闭环 Codex 规格](V2.4_RELEASE_CLOSURE_CODEX_SPEC.md) · [Android v11.3](../reports/android-ai-v21/VALIDATION.md) · [桌面包 v11.2](../reports/v11.2/VALIDATION.md) |
 | 了解对战策略和实测范围 | [AI V2.1 验收](../reports/ai-quality-v21/final-acceptance.md) · [动作反馈和公开信息画像](../reports/humanization-v1/README.md) |
 | 清理临时文件、还原仿真数据 | [手动清理和还原](DEVELOPMENT.md#项目清理与仿真归档) · [本次维护报告](../reports/MAINTENANCE_V11_3.md) |
 
-Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+Android 候选 [V2.5 Release](../dist/poker-strategy-android-v16-release.apk) · 11.5 / 16 · 默认 AI V2.1。仅供验收，真机未测。
+
+[V2.5 验收、测试证据和回滚](../reports/product-v25/final-acceptance.md) · [历史 V2.4 release-3](../dist/poker-strategy-android-v15-release-3.apk)
 
 历史候选 [V2.4 阶段 8](../dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
 

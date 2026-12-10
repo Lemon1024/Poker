@@ -43,6 +43,12 @@
       <p id="role-note"></p>
     </section>
     <section class="matrix-panel" aria-label="起手牌矩阵">
+      <details id="hand-chooser">
+        <summary>大按钮选牌 · <span id="hand-selection"></span></summary>
+        <label>搜索手牌<input id="preflop-search" type="search" autocomplete="off" placeholder="例如 AA、AKs、AKo" aria-controls="hand-options" aria-describedby="hand-count"></label>
+        <p id="hand-count" role="status"></p>
+        <div id="hand-options" role="group" aria-label="按点数选择起手牌"></div>
+      </details>
       <div id="preflop-matrix" role="grid" aria-label="169 种起手牌"></div>
       <div class="key"><span data-mark="raise">加注</span><span data-mark="call">跟注</span><span data-mark="fold">弃牌</span><span data-mark="outside">未开池</span><span>◥ 可选</span></div>
       <small>T = 10　s = 同花　o = 不同花</small>

@@ -8,10 +8,12 @@
 
 ## 安装与打开
 
-- **Android 9 及以上**。Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。已有个人存档时请保留现有安装，不要卸载。
+- **Android 9 及以上**。Android 候选 [V2.5 Release](../dist/poker-strategy-android-v16-release.apk) · 11.5 / 16 · 默认 AI V2.1。仅供验收，真机未测。已有个人存档时请保留现有安装，不要卸载。
 - 历史候选 [V2.4 阶段 8](../dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
 - 历史版本 [v14-release-2.apk](../dist/poker-strategy-android-v14-release-2.apk) 和[转发 ZIP](../dist/poker-strategy-android-v14-release-2.zip) 仅供追溯。
-- **电脑**。将 [v11.2 桌面 ZIP](../dist/poker-scenario-desktop-v13.zip) 完整解压到固定目录，用浏览器打开其中的 `index.html`。不要只提取一个网页。以后尽量用同一浏览器和用户配置打开原目录，以便找到本机记录。
+- **电脑**。将 [V2.5 桌面 ZIP](../dist/poker-scenario-desktop-v16.zip) 完整解压到固定目录，用浏览器打开其中的 `index.html`。不要只提取一个网页。以后尽量用同一浏览器和用户配置打开原目录，以便找到本机记录。
+
+在「我的」打开「训练分析」，可以切换全部时间或最近 30 天，查看翻前教学、场景动作和场景频率。展开一组统计可查看题源、版本和样本数。频率接近度比较你填写的比例和当前题目的参考分布。暂时无法读取某类练习时，可以用同页的重试入口恢复读取。
 
 两端都可以离线使用，进度不会自动同步。只有源码时可以直接打开[项目首页](../index.html)。需要核对安装包时，请查看 [候选包清单](../reports/product-v24/release-manifest.json)或[桌面 v11.2 校验值](../reports/v11.2/VALIDATION.md)。
 

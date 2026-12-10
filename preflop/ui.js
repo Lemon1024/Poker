@@ -33,6 +33,25 @@
     return n;
   });
   let size,mode,spot,range,selected;
+  const search=$("search"), choices=byId("hand-options");
+  const options=hands.map((hand,i)=>{
+    const button=document.createElement("button");
+    button.textContent=hand;
+    button.onclick=()=>choose(i);
+    choices.append(button);
+    return button;
+  });
+  function filterHands(){
+    const query=search.value.trim().toUpperCase().replace(/10/g,"T");
+    let count=0;
+    options.forEach((button,i)=>{
+      button.hidden=!hands[i].toUpperCase().includes(query);
+      if(!button.hidden)count++;
+    });
+    byId("hand-count").textContent=count?count+" 种手牌 · s 同花，o 不同花":"没有匹配手牌，请清空搜索或更换点数。";
+  }
+  search.oninput=filterHands;
+  filterHands();
   function describe(a){
     if(!a)return "暂无教学参考";
     if(!a.reachable)return "未开池 · 此处不适用";
@@ -43,8 +62,10 @@
     const hand=hands[i],a=range[i];
     cells.forEach((n,j)=>{
       n.tabIndex=j===i?0:-1;
+      options[j].setAttribute("aria-pressed",String(j===i));
       n.setAttribute("aria-selected",String(j===i));
     });
+    byId("hand-selection").textContent=hand+" · "+describe(a);
     $("identity").textContent=hand+" · "+(hand.length===2?"口袋对子":hand[0]+"、"+hand[1]+(hand.endsWith("s")?" 同花":" 不同花"));
     $("summary").textContent=hand+"　"+describe(a);
     $("reason").textContent=a?PreflopAdvice.explain(spot,hand,a).replace("低频再加注","选择再加注").replace("偶尔可","可").replace("偶尔","可"):"该局面尚无可用数据。";
@@ -95,6 +116,7 @@
       n.dataset.mark=!a?"missing":a.reachable?a.primary:"outside";
       n.classList.toggle("alternative",!!a?.low?.length);
       n.setAttribute("aria-label",hands[i]+" "+describe(a));
+      options[i].setAttribute("aria-label",n.getAttribute("aria-label"));
     });
     $("practice").hidden=!spot.training;
     $("practice-note").hidden=spot.training;

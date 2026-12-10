@@ -1,12 +1,14 @@
 # 开发与构建指南
 
-Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+Android 候选 [V2.5 Release](../dist/poker-strategy-android-v16-release.apk) · 11.5 / 16 · 默认 AI V2.1。仅供验收，真机未测。
 
 历史候选 [V2.4 阶段 8](../dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
 
-从项目根目录运行命令。用 `python -B tools/verify_release.py` 只读核对[发布清单](../reports/product-v24/release-manifest.json)、签名、资源和文档。源码变化后需重新验证。测试层级和发布门禁统一遵循[Poker 测试策略](POKER_TESTING_STRATEGY.md)；当前 V2.4 的最后交付步骤见[V2.4 发布闭环 Codex 规格](V2.4_RELEASE_CLOSURE_CODEX_SPEC.md)。桌面 v11.2 构建 13 保留 129 项历史资源。
+从项目根目录运行 `python -B tools/verify_release.py --manifest reports/product-v25/release-manifest.json`，只读核对候选包、签名、资源、验收凭据和文档。源码变化后需重新验证。发布门禁见[测试策略](POKER_TESTING_STRATEGY.md)和[V2.5 规格](V2.5_UI_V2_TRAINING_EXPERIENCE_CODEX_SPEC.md)。历史桌面 v11.2 构建 13 保留其 129 项资源。
 
-## V2.4 复核
+V2.5 专项使用 `node --test tests/training-analytics.test.cjs tests/battle-replay.test.cjs` 和 `python -B -m unittest discover -s tests -p "release_*_test.py"`。断网 Edge 每次使用新的 `POKER_REPORT_DIR`。检查 `node tests/training-analytics-browser.cjs`、`node tests/ui-v25-training-loop.cjs`、`node tests/ui-v25-replay.cjs`、`node tests/ui-v25-states.cjs` 和 `node tests/ui-v25-accessibility.cjs <keyboard|ax|hits|narrow|wide|landscape>`。系统软键盘证据使用专用 AVD，桌面视口模拟用于补充布局检查。
+
+## 历史 V2.4 复核
 
 从项目根目录运行 `node tools/strategy-catalog.cjs` 检查题库与来源登记，在保留原始区块的本机运行 `python -B tools/verify_c1.py`。该命令核对 35 项冻结输入，在 `.work` 下从原提交建立隔离副本，执行 `node research/v24/experiment.cjs check`。区块、种子、测试截图和完整构建记录均为 local-only。研究代码不打入 APK。[候选的配对收益和护栏](../reports/ai-quality-v24/final-acceptance.md)未满足晋级条件。正式策略仍为 V2.1。
 

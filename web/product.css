@@ -406,6 +406,16 @@
 .product-profile .profile-stats dd {font-size:20px;font-weight:600}
 .product-profile .profile-counts {grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
 .product-profile .profile-counts div {padding-inline:4px}
+.profile-analysis {display:grid;gap:12px;overflow-wrap:anywhere}
+.profile-analysis h3 {margin:0 0 8px;font-size:16px}
+.profile-analysis label {width:min(100%,16rem)}
+.profile-analysis select {width:100%}
+.profile-analysis p {margin:0 0 6px}
+.profile-analysis > section {padding-block-start:12px;border-top:1px solid var(--product-border)}
+.profile-analysis details {margin-block:6px}
+.profile-analysis details p {padding-inline:10px}
+.profile-analysis .product-button {margin:6px 6px 0 0}
+.profile-analysis select:focus-visible,.profile-analysis summary:focus-visible {outline-offset:2px}
 #profile-wallet {font-size:32px;line-height:1.25}
 #profile-play {width:100%}
 #profile-study {scroll-margin-top:16px}

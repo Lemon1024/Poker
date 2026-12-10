@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "name": "德扑训练营 UI V2",
+    "version": "2.0",
+    "date": "2026-12-04",
+    "namespace": "pkr",
+    "cssScope": ".poker-app",
+    "status": "design-specification-not-runtime"
+  },
+  "colors": {
+    "canvas": "#0B1215",
+    "surface": "#121E23",
+    "raised": "#1A292F",
+    "interactive": "#21363D",
+    "borderSubtle": "#2E424A",
+    "borderStrong": "#718F9B",
+    "text": "#EDF4F5",
+    "textSecondary": "#AEC2C9",
+    "textMuted": "#91A9B3",
+    "textDisabled": "#72858D",
+    "accent": "#43D9B0",
+    "onAccent": "#08251D",
+    "onActionFill": "#08251D",
+    "selectedBg": "#163C34",
+    "focus": "#A6F3DA",
+    "fold": "#78ACF1",
+    "call": "#43D9B0",
+    "raise": "#FFAB91",
+    "threeBet": "#BDA5FA",
+    "warning": "#F0C875",
+    "danger": "#FF9B9B",
+    "cardPaper": "#F7F8F4",
+    "cardInk": "#11191C",
+    "suitRed": "#B32632",
+    "tableFelt": "#0C3B32",
+    "tableEdge": "#205247"
+  },
+  "spacingPx": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32
+  },
+  "radiiPx": {
+    "card": 16,
+    "button": 12,
+    "input": 12,
+    "playingCard": 6,
+    "pill": 999
+  },
+  "type": {
+    "family": "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "caption": {
+      "sizePx": 12,
+      "linePx": 18,
+      "weight": 400
+    },
+    "small": {
+      "sizePx": 14,
+      "linePx": 20,
+      "weight": 400
+    },
+    "body": {
+      "sizePx": 16,
+      "linePx": 24,
+      "weight": 400
+    },
+    "section": {
+      "sizePx": 20,
+      "linePx": 28,
+      "weight": 600
+    },
+    "title": {
+      "sizePx": 24,
+      "linePx": 32,
+      "weight": 650
+    },
+    "metric": {
+      "sizePx": 32,
+      "linePx": 40,
+      "weight": 600
+    },
+    "tableCompact": {
+      "sizePx": 12,
+      "linePx": 14,
+      "weight": 400
+    }
+  },
+  "sizesPx": {
+    "control": 48,
+    "targetMin": 44,
+    "header": 56,
+    "bottomNav": 64,
+    "listRowMin": 64,
+    "entryMin": 88,
+    "pageGutter": 16,
+    "narrowGutter": 12,
+    "tableGutterMobile": 12,
+    "icon": 24,
+    "iconSmall": 20,
+    "contentMax": 1280,
+    "tabletContentMax": 720,
+    "tableMax": 960,
+    "focusWidth": 2,
+    "focusOffset": 2,
+    "tableFocusOffset": -2,
+    "dockClearance": 12
+  },
+  "breakpointsPx": {
+    "compact": 360,
+    "tablet": 600,
+    "desktop": 1024,
+    "wide": 1600
+  },
+  "motionMs": {
+    "fast": 120,
+    "normal": 180,
+    "expand": 240,
+    "reduced": 0
+  },
+  "zIndex": {
+    "content": 0,
+    "sticky": 10,
+    "nav": 20,
+    "dock": 30,
+    "scrim": 50,
+    "dialog": 60,
+    "toast": 70
+  },
+  "rules": {
+    "recommendationRaiseLabel": "加注",
+    "recommendationRaiseSizesVisible": false,
+    "answerBeforeSubmitStyle": "neutral-equal-weight",
+    "matrixRows": 13,
+    "matrixColumns": 13,
+    "matrixLargeTargetAlternativeRequired": true,
+    "unknownNumericDisplay": "—",
+    "mainCtaMaxPerNormalScreen": 1,
+    "activeQuestionGlobalNav": false,
+    "battleGlobalNav": false,
+    "tableGeometrySource": "appendices/TABLE_LAYOUT.md"
+  }
+}

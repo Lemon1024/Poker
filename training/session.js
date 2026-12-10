@@ -84,6 +84,12 @@ const TrainingSession = (() => {
     for (const [k,item] of learned) if (item.lastReview!==null && item.due<=now) questions.set(k,item.question);
     return [...questions.values()].sort((a,b)=>(learned.get(questionKey(a))?.due || 0)-(learned.get(questionKey(b))?.due || 0));
   }
+  function canStartMixed() {
+    try {
+      const sample=deal("mixed",null,()=>0.5);
+      return sample.length===10&&sample.every(validQuestion);
+    }catch{return false;}
+  }
   function archive(state,reason,now) {
     const r=state.round;
     if (!r || state.archives.some(a=>a.id===r.id)) return;
@@ -102,7 +108,11 @@ const TrainingSession = (() => {
       }
       questions = questions.slice(0,10);
     } else if (type === "weak") {
-      const ranked = [...learning(state).values()].filter(item=>item.misses).sort((a,b)=>b.misses-a.misses || a.due-b.due);
+      const learned=learning(state);
+      const ranked=reviewQueue(state,now).filter(validQuestion).map(question=>{
+        const current=learned.get(questionKey(question));
+        return {question,misses:current?.misses??0,due:current?.due??0};
+      }).sort((a,b)=>b.misses-a.misses||a.due-b.due);
       questions = ranked.slice(0,10).map(item=>item.question);
       if (!questions.length) return false;
     } else {
@@ -242,13 +252,13 @@ const TrainingSession = (() => {
       state.storageSchemaVersion=storageSchemaVersion;
       return state;
   }
-  function read(storage) {
+  function read(storage,{persistMigration=true}={}) {
     try {
       const store=storage || window.localStorage;
       const raw=store.getItem(key);
       if (!raw) return fresh();
       const input=JSON.parse(raw),state=migrate(input);
-      if (input.storageSchemaVersion!==storageSchemaVersion || input.rangeVersion!==chart.version) {
+      if (persistMigration && (input.storageSchemaVersion!==storageSchemaVersion || input.rangeVersion!==chart.version)) {
         const recovery=key+".before."+String(input.storageSchemaVersion || 1)+"."+input.rangeVersion;
         if (store.getItem(recovery)===null) store.setItem(recovery,raw);
         store.setItem(key,JSON.stringify(state));
@@ -276,6 +286,6 @@ const TrainingSession = (() => {
   }
 
   return {key,spots,questionKey,sameSpot,getSpot,grade,fresh,start,submit,next,read,write,ongoing,resumeLabel,sourceKind,
-    learning,reviewQueue,handGroup,migrate,validQuestion,isUnavailable:state=>protectedStates.has(state)};
+    learning,reviewQueue,canStartMixed,handGroup,migrate,validQuestion,isUnavailable:state=>protectedStates.has(state)};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = TrainingSession;

@@ -1,0 +1,106 @@
+/* 德扑训练营 V2 · scoped design tokens; attach .poker-app to the existing application root. */
+:where(.poker-app) {
+  --pkr-color-canvas: #0B1215;
+  --pkr-color-surface: #121E23;
+  --pkr-color-raised: #1A292F;
+  --pkr-color-interactive: #21363D;
+  --pkr-color-border-subtle: #2E424A;
+  --pkr-color-border-strong: #718F9B;
+  --pkr-color-text: #EDF4F5;
+  --pkr-color-text-secondary: #AEC2C9;
+  --pkr-color-text-muted: #91A9B3;
+  --pkr-color-text-disabled: #72858D;
+  --pkr-color-accent: #43D9B0;
+  --pkr-color-on-accent: #08251D;
+  --pkr-color-on-action-fill: #08251D;
+  --pkr-color-selected-bg: #163C34;
+  --pkr-color-focus: #A6F3DA;
+  --pkr-color-fold: #78ACF1;
+  --pkr-color-call: #43D9B0;
+  --pkr-color-raise: #FFAB91;
+  --pkr-color-three-bet: #BDA5FA;
+  --pkr-color-warning: #F0C875;
+  --pkr-color-danger: #FF9B9B;
+  --pkr-color-card-paper: #F7F8F4;
+  --pkr-color-card-ink: #11191C;
+  --pkr-color-suit-red: #B32632;
+  --pkr-color-table-felt: #0C3B32;
+  --pkr-color-table-edge: #205247;
+  --pkr-space-1: 4px;
+  --pkr-space-2: 8px;
+  --pkr-space-3: 12px;
+  --pkr-space-4: 16px;
+  --pkr-space-5: 20px;
+  --pkr-space-6: 24px;
+  --pkr-space-8: 32px;
+  --pkr-radius-card: 16px;
+  --pkr-radius-button: 12px;
+  --pkr-radius-input: 12px;
+  --pkr-radius-playing-card: 6px;
+  --pkr-radius-pill: 999px;
+  --pkr-size-control: 48px;
+  --pkr-size-target-min: 44px;
+  --pkr-size-header: 56px;
+  --pkr-size-bottom-nav: 64px;
+  --pkr-size-list-row-min: 64px;
+  --pkr-size-entry-min: 88px;
+  --pkr-size-page-gutter: 16px;
+  --pkr-size-narrow-gutter: 12px;
+  --pkr-size-table-gutter-mobile: 12px;
+  --pkr-size-icon: 24px;
+  --pkr-size-icon-small: 20px;
+  --pkr-size-content-max: 1280px;
+  --pkr-size-tablet-content-max: 720px;
+  --pkr-size-table-max: 960px;
+  --pkr-size-focus-width: 2px;
+  --pkr-size-focus-offset: 2px;
+  --pkr-size-table-focus-offset: -2px;
+  --pkr-size-dock-clearance: 12px;
+  --pkr-breakpoint-compact: 360px;
+  --pkr-breakpoint-tablet: 600px;
+  --pkr-breakpoint-desktop: 1024px;
+  --pkr-breakpoint-wide: 1600px;
+  --pkr-font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --pkr-font-caption-size: 12px;
+  --pkr-font-caption-line: 18px;
+  --pkr-font-caption-weight: 400;
+  --pkr-font-small-size: 14px;
+  --pkr-font-small-line: 20px;
+  --pkr-font-small-weight: 400;
+  --pkr-font-body-size: 16px;
+  --pkr-font-body-line: 24px;
+  --pkr-font-body-weight: 400;
+  --pkr-font-section-size: 20px;
+  --pkr-font-section-line: 28px;
+  --pkr-font-section-weight: 600;
+  --pkr-font-title-size: 24px;
+  --pkr-font-title-line: 32px;
+  --pkr-font-title-weight: 650;
+  --pkr-font-metric-size: 32px;
+  --pkr-font-metric-line: 40px;
+  --pkr-font-metric-weight: 600;
+  --pkr-font-table-compact-size: 12px;
+  --pkr-font-table-compact-line: 14px;
+  --pkr-font-table-compact-weight: 400;
+  --pkr-motion-fast: 120ms;
+  --pkr-motion-normal: 180ms;
+  --pkr-motion-expand: 240ms;
+  --pkr-motion-reduced: 0ms;
+  --pkr-z-content: 0;
+  --pkr-z-sticky: 10;
+  --pkr-z-nav: 20;
+  --pkr-z-dock: 30;
+  --pkr-z-scrim: 50;
+  --pkr-z-dialog: 60;
+  --pkr-z-toast: 70;
+}
+
+/* CSS custom properties cannot be used directly as @media query breakpoints.
+   Use the numeric breakpoint values in the consuming stylesheet. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.poker-app) {
+    --pkr-motion-fast: 0ms;
+    --pkr-motion-normal: 0ms;
+    --pkr-motion-expand: 0ms;
+  }
+}

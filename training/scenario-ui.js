@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const S=ScenarioState, P=ScenarioProvider, C=Scenarios, pub=PreflopPublicExamples;
+  const S=ScenarioState, P=ScenarioProvider, C=Scenarios, pub=PreflopPublicExamples, A=TrainingAnalytics;
   const $=s=>document.querySelector(s), root=$("#scene");
   const streets={flop:"翻牌",turn:"转牌",river:"河牌"}, modes={action:"动作练习",frequency:"频率练习"};
   const names={fold:"弃牌",call:"跟注",raise:"加注",bet:"下注",check:"过牌"};
@@ -17,7 +17,29 @@
     .map(([v,label])=>`<option value="${h(v)}" ${v===current?"selected":""}>${h(label)}</option>`).join("")}</select></label>`;
   let state, busy=false, sequence=0;
   const filter={heroView:"IP",pool:"all",source:"custom",mode:"action",street:"river",topic:"",review:"no",count:10};
-  const stale=q=>q.familyId!=="PF"&&!P.coverage.some(c=>c.resultIds.includes(q.resultId));
+  function currentMetadata(q) {
+    const meta=StrategyData.provenance(q);
+    if(!meta)return null;
+    if(q.datasetId&&(q.datasetId!==meta.datasetId||q.datasetVersion!==meta.datasetVersion||
+      q.sourceType!==meta.sourceType||q.qualityStatus!==meta.qualityStatus))return null;
+    return {...q,...meta};
+  }
+  function stale(q) {
+    if(!currentMetadata(q))return true;
+    if(q.familyId==="PF")return q.resultId!=="academy-"+pub.source.updated;
+    return !P.coverage.some(c=>c.file&&c.familyId===q.familyId&&c.street===q.street&&
+      c.heroView===q.heroView&&c.resultIds.includes(q.resultId));
+  }
+  function sameOriginal(snapshot,row) {
+    const a=currentMetadata(snapshot),b=currentMetadata(row);
+    return !!a&&!!b&&identity(a)===identity(b)&&
+      JSON.stringify(A.scenarioScope(a))===JSON.stringify(A.scenarioScope(b))&&
+      JSON.stringify(a.actions)===JSON.stringify(b.actions);
+  }
+  async function currentPool(q) {
+    if(stale(q))return [];
+    return (q.familyId==="PF"?examples():await P.listQuestions(q)).map(currentMetadata).filter(Boolean);
+  }
   const describe=q=>[family(q.familyId)?.title,q.heroView,streets[q.street]].filter(Boolean).join(" · ");
   const resume=()=>S.ongoing(state)?`<div class="resume"><div><strong>${h(describe(state.round.questions[0]))}</strong>
     ${note(modes[state.round.mode]+" · 已答 "+state.round.answers.length+" / "+state.round.count)}
@@ -147,10 +169,22 @@
   }
   async function unit(f,seq,reset){
     const pf=f.id==="PF",{street,topic,heroView,mode,source,review}=filter;
-    const all=pf?examples():source==="custom"?await P.listQuestions({familyId:f.id,street,heroView}):[];
+    const raw=pf?examples():source==="custom"?await P.listQuestions({familyId:f.id,street,heroView}):[];
+    const all=raw.map(currentMetadata).filter(Boolean);
     if(seq!==sequence)return;
     const group=pf||!topic?all:all.filter(q=>q.topics.includes(topic));
-    const questions=review==="no"?group:S.review(state,group,mode,review==="original");
+    const byIdentity=new Map(group.map(q=>[identity(q),q]));
+    const relevant=state.events.filter(e=>{
+      if(e.mode!==mode)return false;
+      const row=byIdentity.get(identity(e.question));
+      return !!row&&sameOriginal(e.question,row);
+    });
+    const reviewed=S.reviewEntries({...state,events:relevant});
+    const needsReview=new Set(reviewed.map(e=>identity(e.question)));
+    const originals=group.filter(q=>state.favorites.includes(q.questionId)||needsReview.has(identity(q)));
+    const questions=review==="no"?group:review==="original"?originals:[...new Map(originals.flatMap(q=>
+      A.similarQuestions(q,group,state.events.map(e=>e.question))).map(q=>[q.questionId,q])).values()];
+    const stats=A.analyze(null,{...state,events:relevant})[mode];
     const n=questions.length, p=S.progress(state,group,mode);
     const topics=Object.fromEntries(Object.entries(C.topics).filter(([k])=>k[0]===street[0].toUpperCase())
       .map(([k,v])=>[k,k+" · "+v+(!all.some(q=>q.topics.includes(k))?"（缺少对应节点）":"")]));
@@ -171,14 +205,16 @@
       ${tabs("mode",modes,mode)}
       ${n>=20?tabs("count",{"10":"10 题","20":"20 题"},String(filter.count)):""}
       ${n?btn("start","开始 "+Math.min(n,filter.count)+" 题",true):
-        note(!all.length?"暂无可用题目。":!group.length?"当前课题暂无可练题目。":"当前筛选没有错题或收藏。")+btn("clear","清除筛选")}
+        note(!all.length?"暂无可用题目。":!group.length?"当前课题暂无可练题目。":"当前筛选没有可复练原题或可用的相近新题。")+btn("clear","清除筛选")}
       <details id="unit-settings" ${topic||review!=="no"?"open":""}><summary>选题与复练</summary>${pick}
-        ${select("review","选题方式",{no:"常规练习",related:"重点复练 · 优先同主题新题",original:"重点复练 · 仅错题和收藏"},review)}
-        ${note(n+" 道可练 · "+p.distinct+" 道首答 · "+p.rounds+" 轮完成")}${note(p.diagnosis)}</details></div>`,"unit",reset);
+        ${select("review","选题方式",{no:"常规练习",related:"相近新题 · 同模型同节点",original:"仅复习原题 · 错题和收藏"},review)}
+        ${note(n+" 道可练 · "+stats.first+" 道首答 · "+p.rounds+" 轮完成")}
+        ${note(pf?"公开案例 · 翻前":"自定义双人模型 · "+(all[0]?.datasetVersion||"题源不可用"))}
+        ${note("最近练习 "+(stats.lastTime===null?"暂无":new Date(stats.lastTime).toLocaleString("zh-CN")))}</details></div>`,"unit",reset);
     bind("topic","mode","review","count");
     root.querySelectorAll("[name=texture]").forEach(input=>input.onchange=()=>change("topic",input.value));
     on("#clear",()=>{filter.topic="";filter.review="no";filter.count=10;render(false);});
-    const start=replace=>commit({type:"start",questions,mode,count:Number(filter.count),config:cfg,review:review!=="no",replace},()=>go("play"));
+    const start=replace=>commit({type:"start",questions,mode,count:Number(filter.count),config:cfg,review:review==="original",replace},()=>go("play"));
     on("#start",()=>{
       if(!S.ongoing(state))return start(false);
       paint("<h1>当前轮次尚未结束</h1>"+resume()+note("切换将归档已答记录，未答题不计分。")+btn("switch","归档并开始新一轮")+btn("cancel","取消"),"switch");
@@ -237,16 +273,16 @@
   function scores(q,event){
     const freq=event?.mode==="frequency";
     return `<table><thead><tr><th>动作</th>${freq?"<th>填写</th>":""}<th>参考</th><th>EV (BB)</th>${freq?"<th>差值</th>":""}</tr></thead><tbody>`+
-      q.actions.map((a,i)=>`<tr class="strategy-${a.action}"><th>${names[a.action]}</th>${freq?"<td>"+Math.round(event.answer[i]*100)+"%</td>":""}
+      q.actions.map((a,i)=>`<tr class="strategy-${a.action}"><th>${names[a.action]}</th>${freq?"<td>"+(Number.isFinite(event.answer?.[i])?Math.round(event.answer[i]*100)+"%":"—")+"</td>":""}
         <td title="${a.frequency==null?"未提供":h(a.frequency*100+"%")}">${odds(a.frequency)}</td><td>${Number.isFinite(a.evBB)?(a.evBB>0?"+":"")+a.evBB.toFixed(2):"—"}</td>
-        ${freq?"<td>"+event.grade.differences[i].toFixed(1)+"</td>":""}</tr>`).join("")+"</tbody></table>";
+        ${freq?"<td>"+(Number.isFinite(event.grade.differences?.[i])?event.grade.differences[i].toFixed(1):"—")+"</td>":""}</tr>`).join("")+"</tbody></table>";
   }
   const identity=S.identity;
   function evidence(q){
     const source=q.datasetId?q:StrategyData.provenance(q);
     const badge=source?(source.label||"数据来源")+" · "+source.datasetId+" / "+source.datasetVersion:"尚无适用数据";
     return note(badge)+(q.familyId==="PF"?note(pub.source.name+" · "+pub.source.rake+" 未独立验证源解。"):
-      note(q.limitations.join(" "))+note("平均策略 · "+q.quality.iterations+" 次迭代 · 根节点可利用度 "+q.quality.exploitabilityBB.toFixed(5)+" BB/手。当前信息集到达权重 "+q.actualInfosetReach.toPrecision(4)+"。")+
+      note((q.limitations||[]).join(" "))+note("平均策略 · "+(q.quality?.iterations??"—")+" 次迭代 · 根节点可利用度 "+(q.quality?.exploitabilityBB?.toFixed(5)??"—")+" BB/手。当前信息集到达权重 "+(q.actualInfosetReach?.toPrecision(4)??"—")+"。")+
       note("限本题的双人范围、20 BB 起始筹码及指定行动线。EV 为按固定后续策略计算的增量价值。动作按方向合并，教学容差 0.02 BB。")+
       note("动作 EV 误差界（BB） · "+q.actions.map(a=>names[a.action]+" "+(Number.isFinite(a.deltaBB)?a.deltaBB.toPrecision(3):"未提供")).join("，")))+
       note("频率显示有舍入，合计可能偏离 100%。缺失值以 — 表示。")+note("结果 "+q.resultId.slice(0,12)+" · "+q.groupingVersion);
@@ -254,24 +290,33 @@
   function feedback(event,last,archived=false){
     const {grade:g,question:q,mode,answer}=event;
     return `<section class="product-panel" ${archived?"":'id="feedback" aria-live="polite" tabindex="-1"'}><h2>${h(g.label)}</h2>
-      ${note((event.review?"复习 · ":"")+(mode==="action"?"你的选择 · "+names[answer]:"接近度 "+g.similarity.toFixed(2)+"% · 差值单位为百分点"))}
+      ${note((event.review?"复习 · ":"")+(mode==="action"?"你的选择 · "+names[answer]:"频率接近度 "+(Number.isFinite(g.similarity)?g.similarity.toFixed(2)+"%":"—")+" · 差值单位为百分点"))}
       ${scores(q,event)}${note(g.reason)}
+      ${mode==="action"&&g.kind==="reference"?note("仅供参考 · 本次作答不进入动作评分分母。"):""}
+      ${mode==="frequency"?note("接近度比较填写比例与本题参考频率。"):""}
       ${archived?"":'<div class="dock">'+row(btn("favorite",state.favorites.includes(q.questionId)?"已收藏":"收藏")+btn("next",last?"查看总结":"下一题",true))+'</div>'}
       <details><summary>查看依据</summary>${evidence(q)}</details>
       ${stale(q)?note("旧模型已不可用，保留原始答题快照。"):`<a class="navlink" ${archived?"":'id="learn"'} href="#learn&${h(identity(q))}">查看策略 →</a>`}</section>`;
   }
   async function learn(seq){
     const key=location.hash.slice(7), params=new URLSearchParams(key), id=params.get("questionId");
-    const q=examples().find(x=>x.questionId===id)||await P.getQuestion(id);
-    if(seq!==sequence)return;
     const event=[...state.events].reverse().find(e=>identity(e.question)===key);
     const frozen=event?.question;
-    const snapshot=frozen||q;
-    paint('<h1>同源策略</h1>'+(q&&identity(q)===key?"<h2>"+h(describe(snapshot))+"</h2>"+table(snapshot)+panel(scores(snapshot)+"<details><summary>来源与完整条件</summary>"+evidence(snapshot)+"</details>"):note("对应模型或手牌版本不可用。"))+
-      (frozen&&q&&identity(q)===key?note("回看已答题不会重复计分。相近新题只选同一模型、同一节点下未见过的手牌。")+
-        row(btn("repeat","复练原题")+btn("similar","相近新题"))+'<p id="review-status" role="status"></p>':"")+
+    let q=null,problem=null;
+    try{q=examples().find(x=>x.questionId===id)||await P.getQuestion(id);}
+    catch(e){problem=e;}
+    if(seq!==sequence)return;
+    const available=!!q&&identity(q)===key&&(!frozen||sameOriginal(frozen,q));
+    const snapshot=frozen||(available?q:null);
+    paint('<h1>同源策略</h1>'+(snapshot?"<h2>"+h(describe(snapshot))+"</h2>"+table(snapshot)+
+      panel(scores(snapshot)+"<details><summary>来源与完整条件</summary>"+evidence(snapshot)+"</details>"):"")+
+      (!available?note("原记录保留，当前模型不可用。"):"")+
+      (problem?note(problem.message)+btn("retry-learn","重试读取题包"):"")+
+      (frozen&&available?note("回看已答题保留原始作答。相近新题来自同一模型、同一节点。")+
+        row(btn("repeat","复习原题")+btn("similar","相近新题"))+'<p id="review-status" role="status"></p>':"")+
       btn("back","返回练习",true),"learn");
     if($("#repeat"))bindReview(()=>event);
+    on("#retry-learn",()=>render());
     on("#back",()=>history.length>1?history.back():go("play"));
   }
   function play(reset){
@@ -281,7 +326,7 @@
     const q=r.questions[r.index],e=r.answers[r.index],freq=r.mode==="frequency";
     const intro=`<div class="heading"><a href="#map" class="navlink">← 存档返回</a><b id="progress">第 ${r.index+1} / ${r.count} 题</b></div>
       <h1>${e?"本题反馈":freq?"你会如何分配频率？":"你会怎么选？"}</h1>
-      ${note(describe(q))}${note((r.review?"重点复练 · ":"")+modes[r.mode]+(q.familyId==="PF"?" · 公开案例":" · 给定范围的本地解"))}`;
+      ${note(describe(q))}${note((r.review?"原题复习 · ":"")+modes[r.mode]+(q.familyId==="PF"?" · 公开案例":" · 自定义双人模型"))}`;
     const answer=freq?frequency(q):'<div class="dock">'+row(q.actions.map(a=>`<button class="product-button" data-move="${a.action}">${names[a.action]}</button>`).join(""))+'</div>';
     paint(intro+table(q)+(e?feedback(e,r.index===r.count-1):stale(q)?note("旧模型已不可用，请结束本轮，已答记录会保留。"):
       `<div id="answer">${answer}</div>`+(r.index+1<r.count||r.reserve.length?btn("skip","跳过"):""))+
@@ -304,16 +349,38 @@
     if(e){$("#feedback").focus({preventScroll:true});$("#feedback").scrollIntoView({block:"nearest"});}
   }
   function summary(r){
-    const s=S.summary(r);
-    const missed=r.answers.filter(S.needsReview).length;
-    paint('<h1 id="summary">本轮完成</h1><strong class="metric">'+s.answered+' / '+r.count+'</strong>'+note((r.review?"重点复练 · ":"")+modes[r.mode]+" · 已答 "+s.answered+" 题")+
-      panel(r.mode==="action"?`可评分 ${s.gradable} 题 · 策略内 ${s.accepted} · 接近等价 ${s.equivalent} · 需复练 ${s.loss}`:
-        "平均接近度 "+s.similarity.toFixed(2)+"% · 精度内匹配 "+s.matched+" 题"+note(s.bias))+
-      (s.weakTopic?note("下次重点 · "+C.topics[s.weakTopic]):note(missed?"回看本轮与参考分布差异较大的题目。":"继续练习其他局面。"))+
-      '<details><summary>本轮记录</summary>'+r.answers.map(e=>'<details><summary>'+h(describe(e.question))+' · '+h(e.grade.label)+'</summary>'+feedback(e,false,true)+'</details>').join("")+'</details>'+
-      (missed?'<a class="product-button product-button--primary" href="#review">复练重点 · '+missed+' 题</a>':"")+
-      row(btn("again","再练一轮",!missed)+btn("return","返回地图")),"summary");
-    on("#again",()=>{Object.assign(filter,r.config);const q=r.questions[0];go(unitPath(q.familyId,q.heroView,q.street));});on("#return",()=>go("map"));
+    const s=A.summarizeRound(r),seq=sequence;
+    const missed=r.answers.filter(e=>e.grade&&S.needsReview(e));
+    const showGroup=g=>{
+      const context=[g.label||g.sourceType||"来源未知",g.datasetId,g.datasetVersion,g.modelHash,g.gradingVersion].filter(Boolean).join(" · ");
+      const scoring=r.mode==="action"?
+        `已答 ${g.answered} · 可评分 ${g.gradable} · 策略内 ${g.accepted} · 接近等价 ${g.equivalent} · 可确认损失 ${g.loss} · 仅供参考 ${g.reference}`:
+        `有效样本 ${g.samples} / ${g.answered} · 平均频率接近度 ${g.averageSimilarity===null?"—":g.averageSimilarity.toFixed(2)+"%"} · 精度内匹配 ${g.matched} 题`;
+      return panel(note(scoring)+note(context));
+    };
+    const referenceOnly=r.mode==="action"&&!s.groups.some(g=>g.gradable);
+    const missedTitle=missed.length?note("本轮待复习 · "+missed.length+" 题"):"";
+    paint('<h1 id="summary">本轮完成</h1><strong class="metric">'+s.answered+' / '+r.count+'</strong>'+
+      note((r.review?"原题复习 · ":"")+modes[r.mode]+" · 已答 "+s.answered+" 题")+
+      (referenceOnly?note("本轮仅供参考，暂无可评分数据"):"")+s.groups.map(showGroup).join("")+missedTitle+
+      '<details><summary>本轮记录</summary>'+r.answers.map(e=>'<details><summary>'+h(describe(e.question))+' · '+h(e.grade?.label||"原评分未知")+'</summary>'+
+        (e.grade?feedback(e,false,true):note("原记录未提供评分。"))+'</details>').join("")+'</details>'+
+      '<div id="summary-review" role="status"></div>'+row(btn("again","再练一轮",!missed.length)+btn("return","返回地图")),"summary");
+    if(r.questions.length===0||stale(r.questions[0]))$("#again").hidden=true;
+    const due=new Set(S.reviewEntries(state).map(e=>e.mode+"/"+identity(e.question)));
+    async function showReview() {
+      for(const e of missed){
+        if(!due.has(e.mode+"/"+identity(e.question)))continue;
+        const all=await currentPool(e.question).catch(()=>[]);
+        if(seq!==sequence)return;
+        if(!all.some(q=>sameOriginal(e.question,q)))continue;
+        $("#summary-review").innerHTML='<a class="product-button product-button--primary" href="#review">复习本轮待复习题</a>';
+        return;
+      }
+    }
+    void showReview();
+    on("#again",()=>{Object.assign(filter,r.config);const q=r.questions[0];go(unitPath(q.familyId,q.heroView,q.street));});
+    on("#return",()=>go("map"));
   }
   function reviewList(favorites){
     const entries=S.reviewEntries(state,favorites);
@@ -326,7 +393,7 @@
         <details><summary>回看记录</summary>${feedback(e,false,true)}</details></article>`;
     }).join("");
     paint('<h1>重点复练</h1><nav class="tabs" aria-label="复练列表"><a href="#review" '+(!favorites?'aria-current="page"':'')+'>待复练</a><a href="#favorites" '+(favorites?'aria-current="page"':'')+'>已收藏</a></nav>'+
-      (rows?rows+note("原题只记为复习，不增加首答或独特覆盖。")+row(btn("repeat","复练原题",true)+btn("similar","相近新题"))+'<p id="review-status" role="status"></p>':
+      (rows?rows+note("复习原题保留原始首答和独特覆盖。")+row(btn("repeat","复习原题",true)+btn("similar","相近新题"))+'<p id="review-status" role="status"></p>':
         note(favorites?"还没有收藏的题目。":"目前没有待复练题。")+'<a href="#map" class="product-button product-button--primary">开始新练习</a>'),"review");
     if(!rows)return;
     const pick=()=>entries[$("[name=picked]:checked")?.value];
@@ -334,34 +401,54 @@
     if(first)first.checked=true;
     else {
       $("#repeat").disabled=$("#similar").disabled=true;
-      $("#review-status").textContent="旧模型已不可用，仍可回看记录。";
+      $("#review-status").textContent="原记录保留，当前模型不可用。";
       return;
     }
     root.querySelectorAll("[name=picked]").forEach(input=>input.onchange=()=>{$("#review-status").textContent="";});
     bindReview(pick);
   }
   function bindReview(pick){
-    const seq=sequence;
-    async function begin(related){
-      const selected=pick(),q=selected.question;
-      const all=q.familyId==="PF"?examples():await P.listQuestions(q);
-      if(seq!==sequence||selected!==pick())return;
-      const questions=all.filter(candidate=>related?
-        candidate.questionId!==q.questionId&&candidate.modelHash===q.modelHash&&candidate.resultId===q.resultId&&candidate.nodeId===q.nodeId&&
-        candidate.resultVersion===q.resultVersion&&candidate.groupingVersion===q.groupingVersion&&candidate.history===q.history&&
-        !state.events.some(e=>identity(e.question)===identity(candidate)):identity(candidate)===identity(q));
-      if(!questions.length){
-        $("#review-status").textContent=related?"同一局面暂无未看过的新题，可复练原题。":"原模型已失效，可回看原记录。";
-        return;
+    const seq=sequence,repeat=$("#repeat"),similar=$("#similar"),status=$("#review-status");
+    let loadRevision=0,available=null;
+    async function check() {
+      const selected=pick(),request=++loadRevision;
+      available=null;
+      repeat.disabled=similar.disabled=true;
+      status.textContent="正在核对本机题包…";
+      if(!selected){status.textContent="请选择一题。";return;}
+      const q=selected.question;
+      try{
+        const all=await currentPool(q);
+        if(seq!==sequence||request!==loadRevision)return;
+        const original=all.find(candidate=>sameOriginal(q,candidate));
+        if(!original){status.textContent="原记录保留，当前模型不可用。";return;}
+        const candidates=A.similarQuestions(q,all,state.events.map(e=>e.question));
+        available={selected,candidates};
+        repeat.disabled=false;
+        similar.disabled=!candidates.length;
+        status.textContent=candidates.length?candidates.length+" 道同条件未见题。":"同一局面暂无相近新题，可复习原题。";
+      }catch(e){
+        if(seq!==sequence||request!==loadRevision)return;
+        status.replaceChildren(document.createTextNode(e.message+" "));
+        const retry=document.createElement("button");
+        retry.className="product-button";retry.textContent="重试读取题包";retry.onclick=check;
+        status.append(retry);
       }
-      const config={...filter,street:q.street==="preflop"?"river":q.street,heroView:q.heroView||"IP",source:"custom",topic:"",mode:selected.mode,review:"no",count:10};
-      const start=replace=>commit({type:"start",mode:selected.mode,questions:related?questions:[q],review:!related,replace,config},()=>go("play"));
+    }
+    function begin(related){
+      if(!available||available.selected!==pick())return;
+      const {selected,candidates}=available,q=selected.question;
+      const config={...filter,street:q.street==="preflop"?"river":q.street,heroView:q.heroView||"IP",source:"custom",topic:"",
+        mode:selected.mode,review:"no",count:10};
+      const start=replace=>commit({type:"start",mode:selected.mode,questions:related?candidates:[q],
+        review:!related,replace,config},()=>go("play"));
       if(!S.ongoing(state))return start(false);
       paint("<h1>当前轮次尚未结束</h1>"+resume()+note("切换将归档已答记录，未答题不计分。")+btn("switch","归档并切换")+btn("cancel","取消"),"switch");
       on("#switch",()=>start(true));on("#cancel",()=>render());
     }
-    on("#repeat",()=>begin(false).catch(error));
-    on("#similar",()=>begin(true).catch(error));
+    root.querySelectorAll("[name=picked]").forEach(input=>input.onchange=check);
+    on("#repeat",()=>begin(false));on("#similar",()=>begin(true));
+    void check();
   }
   function records(){
     paint('<h1>练习记录</h1>'+resume()+note("已完成 "+state.archives.filter(a=>a.reason==="completed").length+" 轮 · 收藏 "+state.favorites.length+" 题")+
@@ -408,7 +495,7 @@
       }
     }catch(e){
       if(seq!==sequence)return;
-      paint('<h1>无法读取题包</h1>'+note(e.message)+btn("retry","重试",true),"error");
+      paint('<h1>无法读取题包</h1><p class="note" role="alert">'+h(e.message)+'</p>'+row(btn("retry","重试",true)+'<a class="product-button" href="#map">返回特训地图</a>'),"error");
       on("#retry",()=>render());
     }
   }

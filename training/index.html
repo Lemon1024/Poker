@@ -115,10 +115,12 @@
     <section id="training-summary" hidden aria-labelledby="training-summary-title">
       <p class="training-kicker">翻前训练</p><h1 id="training-summary-title">本轮完成</h1>
       <p id="training-summary-count"></p>
+      <p id="training-summary-source" class="training-muted"></p>
+      <p id="training-summary-unknown" class="training-muted" hidden></p>
       <dl id="training-scores"><div><dt>首选动作</dt><dd id="training-score-high">0</dd></div>
         <div><dt>备选动作</dt><dd id="training-score-low">0</dd></div><div><dt>不建议</dt><dd id="training-score-avoid">0</dd></div></dl>
       <div class="training-buttons"><button id="training-again" class="t-primary">再练一轮</button>
-        <a href="#review" class="t-secondary">查看错题本</a><a href="#map" class="t-secondary">查看训练地图</a></div>
+        <a href="#review" class="t-secondary">查看错题本</a><a id="training-summary-spot" href="#setup" class="t-secondary" hidden></a><a href="#map" class="t-secondary">查看训练地图</a></div>
     </section>
     <section id="training-review" hidden aria-labelledby="training-review-title">
       <p class="training-kicker">翻前训练</p><h1 id="training-review-title">错题本</h1>

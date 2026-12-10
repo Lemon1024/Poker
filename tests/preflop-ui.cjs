@@ -21,7 +21,8 @@ module.exports = async function exercisePreflop(js, waitFor) {
   await navigate('#entry-learn, #open-preflop');
   await waitFor("document.querySelectorAll('.preflop-cell').length===169",'169 hand classes');
   assert.ok(await js('document.documentElement.scrollWidth<=window.innerWidth'),'matrix fits viewport');
-  assert.equal(await js('document.querySelectorAll("#preflop-hand,#preflop-search,#preflop-source-select,#preflop-picker,#preflop-numeric-actions").length'),0);
+  assert.equal(await js('document.querySelectorAll("#preflop-search[type=search]").length'),1);
+  assert.equal(await js('document.querySelectorAll("#preflop-hand,#preflop-source-select,#preflop-picker,#preflop-numeric-actions").length'),0);
   await size(6);
   await mode('open');
   assert.deepEqual(await options('hero'),['UTG','HJ','CO','BTN','SB']);

@@ -213,6 +213,6 @@ const ScenarioState = (() => {
   }
   const read=()=>transact();
   const commit=(state,command)=>transact(state.revision,command);
-  return {read,commit,progress,review,summary,ongoing,fresh,reduce,identity,needsReview,reviewEntries};
+  return {read,commit,progress,review,summary,ongoing,fresh,reduce,unit,key,identity,needsReview,reviewEntries};
 })();
 if (typeof module!=="undefined" && module.exports) module.exports=ScenarioState;

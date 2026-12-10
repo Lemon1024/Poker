@@ -53,7 +53,7 @@ for (let i=2;i<process.argv.length;i++) {
   if (key==='--camp') { options.camp=true; continue; }
   if (key==='--camp-timing') { options.campTiming=true; continue; }
   if (key==='--battle') { options.battle=true; continue; }
-  if (['--final-v24','--product-v24','--keyboard-v24','--release-v24','--saf-final-v24','--restart-final-v24'].includes(key)) {
+  if (['--final-v24','--product-v24','--keyboard-v24','--release-v24','--saf-final-v24','--restart-final-v24','--ui-v25'].includes(key)) {
     options.product=true;options.backupV24=true;options.finalMode=key;continue;
   }
   if (key==='--registry-v24') { options.product=true; options.backupV24=true; options.registryV24=true; continue; }
@@ -86,7 +86,8 @@ const serialFile = (options.serial || '').replace(':','-');
 const baselinePath=path.join(root,'.work',(iterationSuite?'iteration-v6-':riverSuite?'river-v5-':'camp-v4-')+serialFile+'.json');
 const battleReportDir = options.battle && process.env.POKER_ANDROID_REPORT_DIR;
 const productReportDir = process.env.POKER_ANDROID_REPORT_DIR || path.join(root,'reports','product-ui','android');
-const reportPath = options.backupV24 ? path.join(root,'reports','android-v24','backup-'+Date.now(),'runtime.json') :
+if(options.finalMode==="--ui-v25"&&!process.env.POKER_ANDROID_REPORT_DIR)throw Error("Set a new V2.5 evidence directory.");
+const reportPath = options.finalMode==="--ui-v25" ? path.resolve(productReportDir,"runtime.json") : options.backupV24 ? path.join(root,'reports','android-v24','backup-'+Date.now(),'runtime.json') :
   options.ai21 ? path.join(root,'reports','android-ai-v21',options.avd==='RiverNotes_AI21_Final'?'final':options.avd==='RiverNotes_AI21_User'?'user':'',options.v11+'-'+Date.now(),'runtime.json') :
   options.v11 ? path.join(root,'reports',options.v11.endsWith('v112')?'v11.2':options.v11.endsWith('v111')?'v11.1':'v11','android',options.v11+'-'+Date.now(),'runtime.json') :
   options.uiV2 ? path.join(root,'reports','ui-v2','android','runtime.json') :
@@ -407,7 +408,10 @@ async function legacyRun() {
 }
 async function main() {
   if (!(await probe())) return;
-  if (options.finalMode==='--release-v24'){
+  if(options.finalMode==="--ui-v25"){
+    if(options.avd!=="RiverNotes_V25_Debug_1210"||options.serial!=="emulator-5676")
+      throw blocked("Use the dedicated V2.5 Debug AVD only.");
+  } else if (options.finalMode==='--release-v24'){
     if(options.avd!=='RiverNotes_V24_User_1210'||options.serial!=='emulator-5674')throw blocked('Use isolated V2.4 user image only.');
   } else if (options.backupV24 && (options.avd!=='RiverNotes_V24_1210' || options.serial!=='emulator-5672')) {
     throw blocked('Use the new isolated V2.4 AVD only.');
@@ -440,7 +444,8 @@ async function main() {
       const output=path.dirname(reportPath);
       fs.mkdirSync(output,{recursive:true});
       const args={options,scenario,report,install,release,coldStart,until,shell,adb,output,productReportDir:output,installedDigest,command};
-      if(options.finalMode==='--product-v24')await require('./android-product-v23.cjs')(args);
+      if(options.finalMode==="--ui-v25")await require("./ui-v25-android.cjs")(args);
+      else if(options.finalMode==='--product-v24')await require('./android-product-v23.cjs')(args);
       else if(options.finalMode==='--keyboard-v24')await require('./ui-v2-android.cjs')(args);
       else await require('./android-final-v24.cjs')(args);
       assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.exceptions,[]);

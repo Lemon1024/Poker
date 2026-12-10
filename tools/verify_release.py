@@ -89,7 +89,10 @@ def gate_errors(m, proof):
     errors = []
     if any(proof.get(k) != m[k] for k in ("sourceCommit", "apkSha256")):
         errors.append("test evidence belongs to another build")
-    for name in ("node", "python", "catalog", "c1", "browser", "debugAvd", "releaseAvd"):
+    checks = ("node", "python", "catalog", "c1", "browser", "debugAvd", "releaseAvd")
+    if m.get("productVersion") == "V2.5":
+        checks += ("ui", "desktop")
+    for name in checks:
         item = proof.get("checks", {}).get(name, {})
         if (item.get("status") != "passed" or not item.get("path") or
                 not re.fullmatch("[a-f0-9]{64}", item.get("sha256", ""))):
@@ -123,10 +126,26 @@ def check_evidence(m):
         if key == "node" and (m["testReport"], m["testReportSha256"]) not in [
                 (x["path"], x["sha256"]) for x in data["logs"]]:
             errors.append("Node report not bound to receipt")
+    if m.get("productVersion") == "V2.5":
+        ui = evidence(m["uiAcceptance"], m["uiAcceptanceSha256"])
+        errors.extend(v25_ui_errors(ui))
+        desktop = proof["checks"]["desktop"]
+        receipt = evidence(desktop["path"], desktop["sha256"])
+        if receipt.get("assetManifestSha256") != m["assetManifestSha256"]:
+            errors.append("V2.5 desktop package assets differ from APK assets")
     gate = evidence(m["aiDecision"], m["aiDecisionSha256"])
     if (gate.get("status"), gate.get("promote"), gate.get("default")) != ("INSUFFICIENT", False, "v21"):
         errors.append("V2.4 AI decision mismatch")
     return errors
+
+
+def v25_ui_errors(report):
+    cases = report.get("cases", [])
+    required = {f"UI-AC-{i:02d}" for i in range(1, 45)}
+    if {c.get("id") for c in cases} != required or len(cases) != len(required):
+        return ["V2.5 requires 44 distinct UI acceptance cases"]
+    return [f"{c['id']}: V2.5 mandatory UI case missing passed evidence"
+            for c in cases if c.get("status") != "passed" or not c.get("evidence")]
 
 
 def doc_errors(m, name, text):

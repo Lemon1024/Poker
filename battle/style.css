@@ -1,4 +1,5 @@
-.topbar .brand {color:var(--ink);text-decoration:none}
+.topbar .brand {min-height:44px;color:var(--ink);text-decoration:none}
+#lobby-nav {min-height:44px;display:inline-flex;align-items:center}
 .topbar nav,.actions,.metrics,.controls,.streetline,.title-row,.card-row,.legend {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
 .topbar nav button,.text-button {font:inherit;color:var(--green);background:none;border:0;padding:.65rem .5rem}
 .topbar nav button[aria-current=page] {box-shadow:inset 0 -2px currentColor;color:#fff}
@@ -638,6 +639,15 @@ summary {cursor:pointer;padding:.4rem 0;color:#cce3d0}
 .battle-review-details[open] {padding-bottom:12px}
 .battle-review-details label {display:grid;gap:4px;color:#a9c5be;font-size:.85rem;margin:4px 0}
 .battle-review-details select {min-height:44px;width:100%}
+.battle-replay {display:grid;gap:12px;overflow-wrap:anywhere}
+.battle-replay-controls {display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.battle-replay-controls label {flex:1 1 9em;min-width:0}
+.battle-replay-controls button {min-height:44px}
+.battle-replay-output,.battle-replay-settlement {display:grid;gap:8px}
+.battle-replay-output p {margin:0}
+.battle-replay-actions {margin:0;padding-inline-start:2rem}
+.battle-replay-actions li,.battle-replay-seat {padding:8px 0;border-top:1px solid var(--pkr-color-border-subtle)}
+.battle-replay-seat {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .battle-decision-moment {margin-top:12px}
 .battle-decision-moment p {font-size:.9rem;line-height:1.55;margin:6px 0}
 .battle-decision-moment .card-row {margin:5px 0}
@@ -703,6 +713,8 @@ summary {cursor:pointer;padding:.4rem 0;color:#cce3d0}
 .battle-at-table .battle-seat-amount {font-size:14px;line-height:16px}
 .battle-at-table .battle-table-bet {width:var(--bet-w);height:var(--bet-h);font:600 12px/14px var(--pkr-font-family);gap:1px;padding:0}
 .battle-at-table .battle-seat-balance {gap:1px}
+.battle-at-table .battle-seat-stack-chips {flex:0 1 auto;min-width:0;overflow:hidden}
+.battle-at-table .battle-seat-amount {flex:none}
 .battle-at-table .battle-table-markers {width:var(--marker-w);height:var(--marker-h)}
 .battle-at-table .battle-marker {font-size:12px;width:100%;height:100%}
 .battle-at-table .battle-table-center {display:contents}
@@ -737,8 +749,8 @@ summary {cursor:pointer;padding:.4rem 0;color:#cce3d0}
   background:var(--pkr-color-interactive);border-color:var(--pkr-color-border-strong);color:var(--pkr-color-text);font:600 16px/1.4 var(--pkr-font-family)
 }
 .battle-at-table .battle-raise-editor {max-height:min(340px,45dvh);overflow-y:auto;padding:8px;gap:6px}
-.battle-raise-presets {display:flex;grid-column:1/-1;gap:5px}
-.battle-raise-presets button {flex:1;min-height:40px;white-space:nowrap;font-size:14px}
+.battle-raise-presets {display:flex;flex-wrap:wrap;grid-column:1/-1;gap:5px}
+.battle-raise-presets button {flex:1 0 max(44px,4em);min-height:44px;font-size:14px}
 .battle-raise-range {appearance:none;background:transparent;cursor:pointer}
 .battle-raise-range::-webkit-slider-runnable-track {height:6px;border-radius:8px;background:#42635f}
 .battle-raise-range::-webkit-slider-thumb {appearance:none;width:24px;height:24px;border-radius:50%;background:var(--pkr-color-accent);border:2px solid #10262b;margin-top:-9px}
@@ -829,12 +841,13 @@ summary {cursor:pointer;padding:.4rem 0;color:#cce3d0}
 .battle-self {position:absolute;z-index:1;bottom:0;left:0;padding:0 3px;font:600 11px/15px system-ui;background:#68d7bd;color:#082923;border-radius:6px}
 .battle-at-table .battle-seat-identity {grid-template-columns:minmax(0,1fr)}
 .battle-at-table .battle-seat-name {min-width:0;max-width:100%}
-.battle-context-bar>*:first-child {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.battle-context-bar>*:first-child {min-width:0;overflow-wrap:anywhere}
 .battle-at-table .battle-result {padding:8px 0;overflow-wrap:anywhere}
 .battle-at-table .battle-settlement-actions {grid-template-columns:repeat(auto-fit,minmax(84px,1fr));padding-top:4px}
 .battle-current-review,.battle-between-actions>details {width:100%;min-width:0;overflow-wrap:anywhere}
 .battle-current-review button {width:100%;margin-block:8px}
 .battle-at-table .is-settled .battle-table-footer {max-height:none;overflow:visible}
+.battle-table-shell.is-settled :is(a,button,summary) {scroll-margin-block-end:calc(var(--settlement-height,116px) + 16px)}
 .battle-last-action span,.battle-review-result,.log-list {overflow-wrap:anywhere}
 
 /* Reserve the seat's existing identity strip, including on the narrow nine-seat layout. */
@@ -887,10 +900,10 @@ summary {cursor:pointer;padding:.4rem 0;color:#cce3d0}
 .battle-reveal-complete {display:grid;place-items:center;min-height:44px;font-size:14px;color:var(--pkr-color-text-secondary)}
 .is-settled .battle-seat.is-folded .battle-seat-button {position:relative;opacity:.92}
 .is-settled .battle-folded-label {
-  position:absolute;right:-2px;top:-16px;padding:1px 3px;background:#213331;color:#d9e1de;white-space:nowrap;
+  position:absolute;right:0;top:-16px;padding:1px 3px;background:#213331;color:#d9e1de;white-space:nowrap;
   border-radius:4px;font-size:10px;line-height:13px;text-decoration:none
 }
-.is-settled .battle-hero-seat .battle-folded-label {right:-4px}
+.is-settled .battle-hero-seat .battle-folded-label {right:0}
 .battle-settlement-extras .battle-reveal-buy {display:grid;place-content:center;line-height:1.2;padding:4px}
 .battle-reveal-buy small {font-size:12px;font-weight:400}
 .battle-paid-cards {padding:12px;text-align:left}

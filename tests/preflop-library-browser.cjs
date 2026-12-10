@@ -18,7 +18,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.equal(await q("#preflop-metadata").count(),0);
     assert.doesNotMatch(await q("body").textContent(),/教学条件与覆盖情况/);
     assert.match(await q("body").innerText(),/翻前教学参考 · 非求解器输出/);
-    assert.equal(await q("#preflop-hand,#preflop-picker,#preflop-search,#preflop-source-select,#preflop-import-manager,#preflop-numeric-actions,#preflop-public-quick").count(),0);
+    assert.equal(await q("#preflop-search[type=search]").count(),1);
+    assert.equal(await q("#preflop-hand,#preflop-picker,#preflop-source-select,#preflop-import-manager,#preflop-numeric-actions,#preflop-public-quick").count(),0);
     assert.equal(await q("#preflop-hero").inputValue(),"BTN");
     for(const [width,height] of [[320,640],[360,780],[390,844],[430,932],[1366,768]]){
       await p.setViewportSize({width,height});

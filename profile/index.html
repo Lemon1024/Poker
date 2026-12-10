@@ -15,6 +15,12 @@
   <script defer src="../training/grading.js"></script>
   <script defer src="../training/scenario-state.js"></script>
   <script defer src="../training/scenarios.js"></script>
+  <script defer src="../training/analytics.js"></script>
+  <script defer src="../data/training/index.js"></script>
+  <script defer src="../data/strategy/catalog.js"></script>
+  <script defer src="../strategy-data/schema.js"></script>
+  <script defer src="../strategy-data/registry.js"></script>
+  <script defer src="../training/strategy-provider.js"></script>
   <script defer src="../web/equity.js"></script>
   <script defer src="../battle/config.js"></script>
   <script defer src="../battle/engine.js"></script>
@@ -61,8 +67,31 @@
             <a id="profile-play" class="product-button product-button--primary" href="../battle/index.html#lobby">前往实战</a>
           </div>
         </section>
+        <section id="profile-analytics" class="product-panel profile-analysis" aria-labelledby="analysis-title">
+          <h2 id="analysis-title">训练分析</h2>
+          <label>统计时间<select id="analysis-period" class="product-input">
+            <option value="all">全部时间</option><option value="last30">最近 30 天</option>
+          </select></label>
+          <p id="analysis-last" class="product-subtle">正在读取本机练习记录…</p>
+          <section aria-labelledby="analysis-teaching-title">
+            <h3 id="analysis-teaching-title">翻前教学</h3>
+            <div id="analysis-teaching"></div>
+          </section>
+          <section aria-labelledby="analysis-action-title">
+            <h3 id="analysis-action-title">场景特训 · 动作题</h3>
+            <div id="analysis-action"></div>
+          </section>
+          <section aria-labelledby="analysis-frequency-title">
+            <h3 id="analysis-frequency-title">场景特训 · 频率题</h3>
+            <div id="analysis-frequency"></div>
+          </section>
+          <section aria-labelledby="analysis-next-title">
+            <h3 id="analysis-next-title">下一步练习</h3>
+            <div id="analysis-next" role="status"></div>
+          </section>
+        </section>
         <dl class="profile-stats profile-counts">
-          <div><dt>已练习</dt><dd id="profile-count">—</dd></div>
+          <div><dt>累计作答次数</dt><dd id="profile-count">—</dd></div>
           <div><dt>特训待复练</dt><dd id="profile-due">—</dd></div>
           <div><dt>特训收藏</dt><dd id="profile-stars">—</dd></div>
         </dl>

@@ -2,39 +2,60 @@
 const ScenarioProvider = (() => {
   "use strict";
   const coverage=ScenarioIndex;
-  const cache=new Map(), pending=new Map(), checks=new Map();
+  const cache=new Map(), pending=new Map(), registrations=new WeakMap();
+  const errors={
+    missing:"当前设备没有此题包。可返回特训地图，或安装完整离线包后重试。",
+    invalid:"题包校验未通过。请安装完整离线包后重试。",
+    timeout:"读取题包超时。你可以重试，或返回特训地图。"
+  };
   function register(rows) {
-    const file=document.currentScript.src.split("/").pop();
-    const cells=coverage.filter(c=>c.file===file);
-    if(!cells.length || rows.length!==cells.reduce((n,c)=>n+c.distinctQuestionCount,0)) return;
-    for(const q of rows) {
-      if(!cells.some(c=>c.familyId===q.familyId && c.street===q.street && c.heroView===q.heroView &&
-          c.resultIds.includes(q.resultId)) || !q.questionId.startsWith(q.resultId+".")) return;
-      ScenarioGrading.validate(q.actions);
+    const script=document.currentScript;
+    const job=script&&registrations.get(script);
+    if(!job || !Array.isArray(rows)) return;
+    const cells=coverage.filter(c=>c.file===job.file);
+    if(rows.length!==cells.reduce((n,c)=>n+c.distinctQuestionCount,0)) return;
+    try {
+      for(const q of rows) {
+        if(!cells.some(c=>c.familyId===q.familyId && c.street===q.street && c.heroView===q.heroView &&
+            c.resultIds.includes(q.resultId)) || !q.questionId.startsWith(q.resultId+".")) return;
+        ScenarioGrading.validate(q.actions);
+      }
+      job.validation=StrategyData.register(job.file,rows).then(()=>rows,()=>null);
+    }catch{
+      job.validation=null;
     }
-    checks.set(file,StrategyData.register(file,rows).then(()=>rows,()=>null));
   }
   async function load(cell) {
     if(!cell?.file) return [];
     const file=cell.file;
-    if(!cache.has(file) && !pending.has(file)) {
-      pending.set(file,new Promise((resolve,reject)=>{
-        const script=document.createElement("script");
-        script.src="../data/training/"+file;
-        script.onload=script.onerror=async()=>{
-          const rows=await checks.get(file);
-          checks.delete(file);
-          if(rows)cache.set(file,rows);
+    if(cache.has(file)) return cache.get(file);
+    if(!pending.has(file)) {
+      const script=document.createElement("script");
+      const job={file,validation:null};
+      registrations.set(script,job);
+      script.src="../data/training/"+file;
+      const promise=new Promise((resolve,reject)=>{
+        let settled=false;
+        const timer=setTimeout(()=>finish(null,"timeout"),10000);
+        function finish(rows,reason) {
+          if(settled) return;
+          settled=true;
+          clearTimeout(timer);
           pending.delete(file);
+          registrations.delete(script);
           script.remove();
-          if(cache.has(file)) resolve();
-          else reject(Error("本地题包缺失或版本不匹配，请重新安装完整离线包。"));
-        };
+          if(rows) {
+            cache.set(file,rows);
+            resolve(rows);
+          } else reject(Error(errors[reason]));
+        }
+        script.onerror=()=>finish(null,"missing");
+        script.onload=async()=>finish(await job.validation,"invalid");
         document.head.append(script);
-      }));
+      });
+      pending.set(file,promise);
     }
-    await pending.get(file);
-    return cache.get(file);
+    return pending.get(file);
   }
   async function listQuestions({familyId,heroView,street,topic,originTableSize=null}) {
     if(originTableSize!==null) return [];

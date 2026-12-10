@@ -268,7 +268,8 @@ async function studyData(browser) {
     assert.doesNotMatch(await page.locator("#preflop-summary").innerText(),/%|EV/i);
     // Exercise the retained data API explicitly, outside the teaching UI.
     await page.addScriptTag({url:url("preflop/strategy-data.js")});
-    await page.addScriptTag({url:url("preflop/public-examples.js")});
+    if(await page.evaluate(()=>typeof PreflopPublicExamples==="undefined"))
+      await page.addScriptTag({url:url("preflop/public-examples.js")});
     const publicCases=await page.evaluate(()=>PreflopPublicExamples.examples.map(({nodeId,hand})=>{
       const {actions}=PreflopPublicExamples.handDetail(nodeId,hand);
       return [hand, ...["fold","call","raise"].map(a=>[actions[a].frequency,actions[a].ev])];

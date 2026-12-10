@@ -34,7 +34,8 @@ async function run(){
       assert.equal(geom.rows,13);assert.equal(geom.cells,169);assert.equal(geom.tabStops,1);
       assert.deepEqual(geom.overflow,[]);
     }
-    assert.equal(await p.locator("#preflop-picker,#preflop-search,#preflop-hand,#preflop-source-select,#preflop-import-file,#preflop-compare,#preflop-numeric-actions").count(),0);
+    assert.equal(await p.locator("#preflop-search[type=search]").count(),1);
+    assert.equal(await p.locator("#preflop-picker,#preflop-hand,#preflop-source-select,#preflop-import-file,#preflop-compare,#preflop-numeric-actions").count(),0);
     const cells=p.locator(".preflop-cell");
     const all=await cells.allTextContents();
     assert.deepEqual(all,require("../preflop/ranges.js").hands);

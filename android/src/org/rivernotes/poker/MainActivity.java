@@ -266,6 +266,7 @@ public final class MainActivity extends Activity {
                 case "/battle/session.js":
                 case "/battle/store.js":
                 case "/battle/review.js":
+                case "/battle/replay.js":
                 case "/battle/river.js":
                 case "/battle/table-layout.js":
                 case "/battle/table-view.js":
@@ -285,6 +286,7 @@ public final class MainActivity extends Activity {
                 case "/training/scenarios.js":
                 case "/training/strategy-provider.js":
                 case "/training/scenario-state.js":
+                case "/training/analytics.js":
                 case "/training/grading.js":
                 case "/training/scenario-ui.js":
                 case "/data/training/index.js":

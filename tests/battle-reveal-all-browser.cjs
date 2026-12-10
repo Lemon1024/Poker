@@ -41,6 +41,13 @@ run(async({open,report,dir})=>{
     await btn("退桌").click();await p.getByText("训练复盘 · 已购手牌").click();
     await p.locator(".battle-paid-history summary").first().click();
     assert.equal(await p.locator(".battle-paid-seat").count(),size);assert.deepEqual((await read()).paid,saved.paid);
+    const archived=await read(),replay=p.locator(".battle-paid-history [data-testid=hand-replay]");
+    await replay.locator("summary").click();
+    await replay.getByRole("button",{name:"以 BB 显示"}).click();
+    assert.equal(await replay.locator(".battle-replay-seat .playing-card").count(),2);
+    assert.equal(await replay.getByText("底牌未公开",{exact:true}).count(),size-1);
+    assert.deepEqual(await read(),archived);
+    report.checks.at(-1).paidReplay={size,source:"original public record",unchanged:true};
     await p.context().close();
   }
   for(const mode of ["challenge","training","poor"]){

@@ -1,6 +1,6 @@
 # 德扑训练营产品规格
 
-Android 候选 [V2.4 Release](../dist/poker-strategy-android-v15-release-3.apk) · 11.4 / 15 · 默认 AI V2.1。仅供验收，真机未测。
+Android 候选 [V2.5 Release](../dist/poker-strategy-android-v16-release.apk) · 11.5 / 16 · 默认 AI V2.1。仅供验收，真机未测。
 
 历史候选 [V2.4 阶段 8](../dist/poker-strategy-android-v15-release-2.apk) 仅供复核。APK 只保存在验收机。
 

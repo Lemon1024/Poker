@@ -103,7 +103,10 @@
     const hero = draft.hero.filter(Boolean);
     if (mode === "fixed") return {mode,hero,villain:draft.villain.filter(Boolean),board:[],
       seed:$("simulation-seed").valueAsNumber,samples:$("simulation-samples").valueAsNumber};
-    const request = {mode,hero,board:draft.board.filter(Boolean),range:draft.range};
+    const board=draft.board.filter(Boolean);
+    if(board.length!==draft.board.slice(0,board.length).filter(Boolean).length)
+      throw Error("请按顺序填入公共牌，或清除空位之后的牌。");
+    const request = {mode,hero,board,range:draft.range};
     if (draft.range === "weighted") {
       request.rangeName = $("range-name").value.trim();
       request.rangeText = rangeTextFromEditor();

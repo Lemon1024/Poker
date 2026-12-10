@@ -88,13 +88,15 @@
     const data=unavailable?null:TrainingMap.progress(state);
     $("total-answers").textContent=data?data.answers.toLocaleString("zh-CN"):"—";
     $("mastered-count").textContent=data?data.mastered+" / "+data.total:"—";
-    $("hub-weak").disabled=unavailable||![...session.learning(state).values()].some(item=>item.misses);
-    $("hub-weak").textContent=$("hub-weak").disabled?"弱项训练（暂无错题）":"弱项训练";
+    $("hub-weak").disabled=unavailable||!session.reviewQueue(state).some(session.validQuestion);
+    $("hub-weak").textContent=unavailable?"弱项训练（记录暂不可读）":$("hub-weak").disabled?"弱项训练（暂无到期错题）":"弱项训练";
     const rounds=[];
+    const lastUpdate=(round,events)=>events.reduce((latest,e)=>e.roundId===round.id&&Number.isFinite(e.time)?
+      Math.max(latest,e.time):latest,round.started||0);
     if (!unavailable && session.ongoing(state.round)) {
       const r=state.round;
       const label={mixed:"混合快练",fixed:spotName(r.questions[0]),weak:"弱项训练",review:"错题复练"}[r.type];
-      rounds.push({r,label,href:"#play"});
+      rounds.push({r,label:"翻前教学 · "+label,href:"#play",updated:lastUpdate(r,state.events)});
     }
     let saved;
     try {saved=await ScenarioState.read();} catch {saved=null;}
@@ -105,24 +107,27 @@
       const title=Scenarios.families.find(f=>f.id===q?.familyId)?.title;
       if(q && title && r.answers && ["action","frequency"].includes(r.mode)){
         const street={flop:"翻牌",turn:"转牌",river:"河牌",preflop:"翻前"}[q.street];
-        rounds.push({r,label:[title,q.heroSeat,street].filter(Boolean).join(" · "),href:"scenario.html#play"});
+        rounds.push({r,label:[r.mode==="frequency"?"场景频率题":"场景动作题",title,q.heroSeat,street].filter(Boolean).join(" · "),href:"scenario.html#play",updated:lastUpdate(r,saved.events)});
       }
     }
-    const [latest,other]=rounds.sort((a,b)=>(b.r.started||0)-(a.r.started||0));
+    const [latest,other]=rounds.sort((a,b)=>b.updated-a.updated);
     const quick=$("quick-start");
     (latest?$("more").querySelector(".hub-tools"):$("launch")).append(quick);
     quick.classList.toggle("t-primary",!latest);
-    quick.hidden=unavailable;
+    quick.hidden=false;
+    quick.disabled=unavailable||!session.canStartMixed();
+    quick.textContent=unavailable?"快速练习（教学记录暂不可读）":quick.disabled?"快速练习（可用题目不足）":"开始快速练习 · 10 题";
     if(!latest)return;
     const {r,label,href}=latest, count=r.questions.length;
-    $("resume-info").textContent=label+" · 已答 "+r.answers.length+" / "+count;
+    $("resume-info").textContent=label+" · 已答 "+r.answers.length+" / "+count+
+      (latest.updated?" · "+new Date(latest.updated).toLocaleString("zh-CN"):"");
     $("resume-progress").max=count;
     $("resume-progress").value=r.answers.length;
     $("resume").href=href;
     $("other").hidden=!other;
     if(other){
       $("other").href=other.href;
-      $("other").textContent="继续另一轮 · "+other.label;
+      $("other").textContent="继续另一轮 · "+other.label+" · "+other.r.answers.length+" / "+other.r.questions.length;
     }
     $("resume-panel").hidden=false;
   }
@@ -277,7 +282,24 @@
     selectView("summary");
     const r = state.round;
     const totals = {high:0,low:0,avoid:0};
-    r.answers.forEach((move,i)=>totals[session.grade(r.questions[i],move)]++);
+    const grades=new Map(state.events.filter(e=>e.roundId===r.id).map(e=>[e.id,e.tier]));
+    let unknown=0;
+    for(let i=0;i<r.answers.length;i++){
+      const tier=grades.get(r.id+"/"+i);
+      if(Object.hasOwn(totals,tier))totals[tier]++;
+      else unknown++;
+    }
+    $("summary-source").textContent="翻前教学档位 · 范围 "+state.rangeVersion+" · 首选、备选和不建议。";
+    $("summary-unknown").hidden=unknown===0;
+    $("summary-unknown").textContent="旧记录有 "+unknown+" 手未保存教学档位。";
+    const q=r.questions[0],spot=$("summary-spot");
+    spot.hidden=!session.validQuestion(q);
+    if(!spot.hidden){
+      const params=new URLSearchParams({mode:q.mode,hero:q.hero});
+      if(q.opponent)params.set("opponent",q.opponent);
+      spot.href="#"+params.toString();
+      spot.textContent=q.hero+" 位置专项";
+    }
     for (const [tier,count] of Object.entries(totals)) $("score-"+tier).textContent = count;
     $("summary-count").textContent = "已完成 "+r.questions.length+" 手"+(r.type === "fixed"?" · "+spotName(r.questions[0]):"");
     $("again").textContent = r.type === "fixed" ? "再练这个局面" : "再练一轮";
@@ -335,7 +357,8 @@
       li((r.time?new Date(r.time).toLocaleString():"旧轮次")+" · "+reasons[r.reason]+" · "+
         (r.total?"可接受行动 "+r.correct+"/"+r.total:"旧版已答 "+(r.legacy||0)+" 手")+
         (r.legacyAnswers?.length?" · "+r.legacyAnswers.map(a=>a.question.hero+" "+a.question.hand+" "+a.action).join("、"):""))));
-    $("weak").disabled=![...session.learning(state).values()].some(x=>x.misses);
+    $("weak").disabled=!session.reviewQueue(state).some(session.validQuestion);
+    $("weak").textContent=$("weak").disabled?"弱项训练（暂无到期错题）":"弱项训练";
     $("history-status").textContent=state.rechecks.length?"范围已更新，"+state.rechecks.length+" 道旧题待重新评定。":rounds.size?"":"尚无答题记录。";
   }
   function begin(type,spot,first) {

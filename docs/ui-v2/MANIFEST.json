@@ -1,0 +1,159 @@
+{
+  "package": "Poker_UI_V2_Codex_Package",
+  "version": "2.0",
+  "date": "2026-12-04",
+  "project": "D:\\Agent project\\Poker",
+  "status": "design-specification-only",
+  "pageCount": 15,
+  "componentCount": 30,
+  "acceptanceCount": 44,
+  "imageCount": 7,
+  "images": [
+    {
+      "file": "UI/01_Home_GTO_Profile_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1484674
+    },
+    {
+      "file": "UI/02_Training_Navigation_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1663505
+    },
+    {
+      "file": "UI/03_Question_Feedback_Frequency_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1509897
+    },
+    {
+      "file": "UI/04_Battle_Settlement_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1671681
+    },
+    {
+      "file": "UI/05_Study_Review_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1480334
+    },
+    {
+      "file": "UI/06_Nine_Seat_Desktop_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1757102
+    },
+    {
+      "file": "UI/07_Component_States_V2.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1619458
+    }
+  ],
+  "checks": {
+    "idSets": true,
+    "tokenContrastPairs": 15,
+    "geometryCases": 8,
+    "projectModified": false,
+    "applicationTestsRun": false
+  },
+  "files": [
+    {
+      "path": "CODEX_START_HERE.md",
+      "bytes": 2039,
+      "sha256": "084b7f5637bdfaa9096e9af0f13a09904375c6d0a88ead5af2473c9f6380d094"
+    },
+    {
+      "path": "IMAGE_PROMPTS.md",
+      "bytes": 23316,
+      "sha256": "990e6b6e74c2689ba0b9bdd0046067b255c457493fc2c803d7a4f685c33d7a2a"
+    },
+    {
+      "path": "POKER_UI_COMPONENT_SPEC_V2_2026-12-04.md",
+      "bytes": 112106,
+      "sha256": "d58e252520c1474ceb385f8335d190ec83ea8eadb48debb557850bbaf6d53cf6"
+    },
+    {
+      "path": "POKER_UI_COMPONENT_SPEC_V2_2026-12-04.txt",
+      "bytes": 112106,
+      "sha256": "d58e252520c1474ceb385f8335d190ec83ea8eadb48debb557850bbaf6d53cf6"
+    },
+    {
+      "path": "UI/01_Home_GTO_Profile_V2.png",
+      "bytes": 1484674,
+      "sha256": "6567fcc5fcb8afcc8b6996ac73ba39d2c2bdfe777663aca73158e463b8ae116b"
+    },
+    {
+      "path": "UI/02_Training_Navigation_V2.png",
+      "bytes": 1663505,
+      "sha256": "ae7ae63c83d8df27b067cff2dcaf7febc73fb0ec48222eb66623f317f93c9bd6"
+    },
+    {
+      "path": "UI/03_Question_Feedback_Frequency_V2.png",
+      "bytes": 1509897,
+      "sha256": "382b19c234fd7feec4c054c18de49e646934f4dd13f36f6674357b0866698770"
+    },
+    {
+      "path": "UI/04_Battle_Settlement_V2.png",
+      "bytes": 1671681,
+      "sha256": "f6083ba56038a63394ef1236182256ce89df961019cc4c55f76cd05c85d33f96"
+    },
+    {
+      "path": "UI/05_Study_Review_V2.png",
+      "bytes": 1480334,
+      "sha256": "a75b627174863219b172916dc3362808aa8d583eab220ed2ff1794284f1bc99d"
+    },
+    {
+      "path": "UI/06_Nine_Seat_Desktop_V2.png",
+      "bytes": 1757102,
+      "sha256": "a5658f4136fb739873e08ef21afbfa6c75737ea3cba026ef3100fa0d618b6c06"
+    },
+    {
+      "path": "UI/07_Component_States_V2.png",
+      "bytes": 1619458,
+      "sha256": "e3f35916f2f63a5f2459141fa8dc72d78f0dd09018df2a37918a9d1d57d1002b"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 3041,
+      "sha256": "516e53ad0ac67aa3fda44ce70eb4d5c8af60406e5e014a04128aba261a28c106"
+    },
+    {
+      "path": "appendices/ACCEPTANCE_MATRIX.md",
+      "bytes": 28708,
+      "sha256": "8c91e38b3ddcc2e27c47448cd09db6a9a77b42f9ec4a6ce4b5e5695924568a63"
+    },
+    {
+      "path": "appendices/COMPONENT_CATALOG.md",
+      "bytes": 21771,
+      "sha256": "72b4a019439ece8a19c616750731a3f20a6b28bb1f9a71c5fedb0043bc500fa6"
+    },
+    {
+      "path": "appendices/TABLE_LAYOUT.md",
+      "bytes": 14530,
+      "sha256": "e0079ba95581dd3b2a2efde449eb3bdf1f25d2745ab974021e108616ead93706"
+    },
+    {
+      "path": "references/POKER_CODEX_TASK_SPEC_2026-12-03.md",
+      "bytes": 42377,
+      "sha256": "56109f5ff3710708b1833f1e73684f4679d4de93a719e1000eae08c601cc78ef"
+    },
+    {
+      "path": "references/POKER_SCENARIO_TRAINING_CODEX_SPEC_2026-12-04.md",
+      "bytes": 74891,
+      "sha256": "753f23e371808d91fd8bd3004bf022a1ccc87f8bb6c807299e2263e179f9a658"
+    },
+    {
+      "path": "tokens/design-tokens.css",
+      "bytes": 3395,
+      "sha256": "21f45304df9b130a10dfc156cc8cae0a20a1d6b6a9917d03abdb1b241f30844c"
+    },
+    {
+      "path": "tokens/design-tokens.json",
+      "bytes": 3063,
+      "sha256": "2cb5a78fff5d1be5cd793e225c326b20ef8d1e1b362896361acdac358806a7ec"
+    }
+  ]
+}

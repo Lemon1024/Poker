@@ -77,6 +77,25 @@
   }
 })();
 
+// Keep keyboard focus on the controls when a scrollable modal reaches either end.
+document.addEventListener("keydown",event=>{
+  if(event.key!=="Tab"||event.defaultPrevented)return;
+  const modal=document.querySelector("dialog:modal");
+  if(!modal)return;
+  const controls=[...modal.querySelectorAll("button,a[href],input,textarea,select,summary,[tabindex]")]
+    .filter(control=>{
+      if(control.tabIndex<0||control.matches(":disabled")||!control.getClientRects().length||!control.checkVisibility())return false;
+      const closed=control.closest("details:not([open])");
+      return !closed||control===closed.querySelector(":scope > summary");
+    });
+  if(!controls.length)return;
+  const first=controls[0],last=controls.at(-1),focused=document.activeElement;
+  if(focused===modal||!modal.contains(focused)||event.shiftKey&&focused===first||!event.shiftKey&&focused===last){
+    event.preventDefault();
+    (event.shiftKey?last:first).focus();
+  }
+});
+
 // Read both stores independently. A failed read must never look like zero progress.
 function watchPractice(render) {
   const status = document.getElementById("progress-status");
@@ -84,7 +103,7 @@ function watchPractice(render) {
   let revision = 0;
   async function refresh() {
     const request = ++revision;
-    const old = TrainingSession.read();
+    const old = TrainingSession.read(undefined,{persistMigration:false});
     const teaching = TrainingSession.isUnavailable(old) ? null : old;
     const scenario = await ScenarioState.read().catch(() => null);
     if (request !== revision) return;

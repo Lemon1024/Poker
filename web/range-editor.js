@@ -62,15 +62,32 @@ function openNumericRange({rows,known,limit=1326,apply}) {
   function refresh() {paint();paintDetails();}
   for (const hand of model.classes) {
     const button = document.createElement("button");
-    button.type = "button";button.append(hand,document.createElement("small"));
+    button.type = "button";
+    button.tabIndex=hand===focus?0:-1;
+    button.append(hand,document.createElement("small"));
     button.onclick = () => {
-      focus = hand;
+      focusHand(hand);
       if (selected.has(hand)) selected.delete(hand); else selected.add(hand);
       refresh();
     };
     buttons.set(hand,button);
     get(".numeric-grid").append(button);
   }
+  function focusHand(hand) {
+    buttons.get(focus).tabIndex=-1;
+    focus=hand;
+    buttons.get(focus).tabIndex=0;
+  }
+  get(".numeric-grid").addEventListener("keydown",event=>{
+    const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-13,ArrowDown:13}[event.key];
+    if(step===undefined||event.target!==buttons.get(focus))return;
+    event.preventDefault();
+    const index=model.classes.indexOf(focus);
+    const next=Math.max(0,Math.min(model.classes.length-1,index+step));
+    focusHand(model.classes[next]);
+    buttons.get(focus).focus();
+    refresh();
+  });
   action("[data-set]",() => {
     const w = model.weight(get("[data-weight]").value);
     for (const hand of selected) for (const cards of model.combos.get(hand)) draft.set(model.key(cards),w);
