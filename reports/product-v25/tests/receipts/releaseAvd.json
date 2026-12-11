@@ -1,0 +1,18 @@
+{
+  "check": "releaseAvd",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/device/user-1796969159459077300.jsonl",
+      "sha256": "5f85ea14e23b13a645b3d910ee441a898b4f1e681cb6149e6708661c906fb88a"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/tests/release-avd.json",
+      "sha256": "cdb933fecf9cca70bd9b4876d38093f12f70313ee28750a9e6d2c0217d29a4a1"
+    }
+  ],
+  "apkSha256": "756f08693ab71ec51c638b0919fe2e8b2e88e16eb61fbede2b945c6e1665ee92"
+}

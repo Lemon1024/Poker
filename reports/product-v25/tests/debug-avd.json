@@ -1,0 +1,194 @@
+{
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "apkSha256": "21dad6483c7b7a2247840016d39a2c197daba4a803c5bbee41ba38a27073cc29",
+  "runtime": {
+    "path": "reports/product-v25/runs/android-debug-1211-retry4/runtime.json",
+    "sha256": "5604de0b52b68c57eeb1b59f930096041d3fc13d9c0600fed0ca3bc347f017c7"
+  },
+  "assets": {
+    "path": "reports/product-v25/tests/debug-assets-vs-source.json",
+    "sha256": "5587ad4bbb8f5a781ccddf9389f21322b03ddf318cb9c36bfd62cf400ae62aa5"
+  },
+  "scenarios": [
+    {
+      "name": "identify named offline emulator",
+      "status": "passed",
+      "elapsedMs": 550
+    },
+    {
+      "name": "Install hashed Debug APK and open the offline dashboard",
+      "status": "passed",
+      "elapsedMs": 8568
+    },
+    {
+      "name": "P03 derived statistics and profile IME",
+      "status": "passed",
+      "elapsedMs": 3682
+    },
+    {
+      "name": "P02 HandPicker indexes every hand and accepts a trusted touch",
+      "status": "passed",
+      "elapsedMs": 3430
+    },
+    {
+      "name": "P04–P07 offline map, missing pack, retry and start",
+      "status": "passed",
+      "elapsedMs": 5536
+    },
+    {
+      "name": "P08 and P13 preserve frozen feedback across read-only strategy drilldown",
+      "status": "passed",
+      "elapsedMs": 2084
+    },
+    {
+      "name": "P09 IME, P15 original question and P14 frequency summary",
+      "status": "passed",
+      "elapsedMs": 8162
+    },
+    {
+      "name": "P10–P12 six/nine seats, legal editor, IME cancellation and read-only replay",
+      "status": "passed",
+      "elapsedMs": 59698
+    }
+  ],
+  "keyboard": [
+    {
+      "label": "P03",
+      "originalHeight": 728,
+      "active": true,
+      "height": 391,
+      "top": 223.71875,
+      "bottom": 271.71875,
+      "dpr": 1,
+      "width": 480,
+      "hit": true
+    },
+    {
+      "label": "P02",
+      "originalHeight": 728,
+      "active": true,
+      "height": 391,
+      "top": 171.59375,
+      "bottom": 219.59375,
+      "dpr": 1,
+      "width": 480,
+      "hit": true
+    },
+    {
+      "label": "P09",
+      "originalHeight": 728,
+      "active": true,
+      "height": 391,
+      "top": 171.84375,
+      "bottom": 219.84375,
+      "dpr": 1,
+      "width": 480,
+      "hit": true
+    },
+    {
+      "label": "P11-6",
+      "originalHeight": 728,
+      "active": true,
+      "height": 391,
+      "top": 232,
+      "bottom": 276,
+      "dpr": 1,
+      "width": 480,
+      "hit": true
+    },
+    {
+      "label": "P11-9",
+      "originalHeight": 728,
+      "active": true,
+      "height": 391,
+      "top": 232,
+      "bottom": 276,
+      "dpr": 1,
+      "width": 480,
+      "hit": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P01.png",
+      "sha256": "0f067387c0e8c1c8bc86376f56b0f03840d5d3324ee29adb68091d1f5e4e237f"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P03-ime.png",
+      "sha256": "ce50bbb70ea7e1a363bda19c5a003247847d42ee1c9474fcbbff7b9083653254"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P02-ime.png",
+      "sha256": "e5dd49eacb4568913dfac8be7f8bbe976afb58c0b44cd727535782cd6182bdd0"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P02-selected.png",
+      "sha256": "8f4790922571eb49e13309e79ac3edd57cf6e7f202cf3233d62607ef9d649cf3"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P04.png",
+      "sha256": "23b6748e91dabd222e9ff736a92e1675d0517448051182ed291b521998ac8af5"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P05.png",
+      "sha256": "1813a593bb16e7c6752ef67b0664e8f6710d80663d349b399d9ba699f97f7e79"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P06-pack-missing.png",
+      "sha256": "ab6dab6f3e1924d732560f43a656a1f3bd67a9be28645df5c34b29a2e3558c0e"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P06.png",
+      "sha256": "0bd0b054149feb22f8c49534c30951a6516c456d1961624c7c90a3d93a16aedc"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P07.png",
+      "sha256": "037dcf4f421239bca6fd309efd449f03542b52febb67b2cb9b3dbca6d25a301a"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P08.png",
+      "sha256": "3faee09b6252802a1cd4e4d7e9cdaf033c6e6bbf06d579bdca539ab93dbd2d6c"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P13.png",
+      "sha256": "c9672ca2717aca801ad8e9595aee31da2bc40b42fda8473ddc753663a9dd0987"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P09-ime.png",
+      "sha256": "7de9cd32b461dc483b786b14b17664552f29da1144008610bc545fe636b35061"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P09-submit-visible.png",
+      "sha256": "e5520afd6449a4a724e35db3fd24cda4099150f746cdf47b56014a4fb9795251"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P15.png",
+      "sha256": "eb2b18a8454b394cf60aa9530667511966abeb8f682ea56ff08dfc4ba9e92db9"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P14.png",
+      "sha256": "14a114fed11846f61b0a8d7104f41a814650b9e0df32f37e914bce2dc7998c47"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P10.png",
+      "sha256": "273ad19443a93aab301b96257b42011dba3b9c13e090e15355d5f83a8e54301f"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P11-6-ime.png",
+      "sha256": "37664a22b47febd47c0a34d86dd5c6782601dd273363c98f880414f75ac349cb"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P12-6.png",
+      "sha256": "f1187eec26852722c865d36a0851fa7850269ab6a3fcec0e9721ef275a1f00d1"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P11-9-ime.png",
+      "sha256": "6fc561c466f1e65222ac3d15270b4ae3ed13e46c5abbd140795318df406107b9"
+    },
+    {
+      "file": "reports/product-v25/runs/android-debug-1211-retry4/P12-9.png",
+      "sha256": "869bdfc462437e90d890d3c46a7cd8c6993651437fa28967aec33b8458dad617"
+    }
+  ]
+}

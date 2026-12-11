@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "scope": "Edge 与 Node 验证",
+  "identity": "精确 rank+suit，跨手和跨街独立。",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/14-cards.log",
+        "sha256": "29f4635599c64546cb09a5a1ada85e625cffe2eeeda95bc50d17134802bc8c81",
+        "bytes": 39
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/14-cards/cards.json",
+          "sha256": "a13e38c7b84c69c7c693fe1782b55231f48a22979235261c069ec28b28ea051a",
+          "bytes": 3842
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/09-actor-editor.log",
+        "sha256": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+        "bytes": 224
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/09-actor-editor/browser.json",
+          "sha256": "8630560a88161191866579bb9b187e1c16cef6046628cd6454cdc9871b093e30",
+          "bytes": 331
+        }
+      ]
+    }
+  ]
+}

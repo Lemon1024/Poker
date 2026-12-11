@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "apkSha256": "756f08693ab71ec51c638b0919fe2e8b2e88e16eb61fbede2b945c6e1665ee92",
+  "checks": {
+    "node": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/node.json",
+      "sha256": "84078f36dd288b397a40d02a365e8f714f1d9d7a36f189175e244cb5a526b599"
+    },
+    "python": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/python.json",
+      "sha256": "150ca21cd5cf4aea8e5918b84de4a262cbf4fb3c4e907069be3649884a59e312"
+    },
+    "catalog": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/catalog.json",
+      "sha256": "7a330485fd8594039abc358bcb3cc5c0bb3f703397c5b8850a4d65b0a353c862"
+    },
+    "c1": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/c1.json",
+      "sha256": "dc571e390b685fbd1c42b6e34c5ce81da24fb3f4f4ce6bb604dbb25de3582219"
+    },
+    "browser": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/browser.json",
+      "sha256": "fd0b4bd4d057074db7af0eb8ff3fde426cfb93e67c3ed2adbfe03e5825c08877"
+    },
+    "debugAvd": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/debugAvd.json",
+      "sha256": "bcb542bf4385cd5e7a8eef19b2d0f1a0b04b4e64307c90e86cf0d1a99e069773"
+    },
+    "releaseAvd": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/releaseAvd.json",
+      "sha256": "850764a92399d16a4a6805fbac5a397135921b9033ff4b0f29dbc5020ed41a61"
+    },
+    "ui": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/ui.json",
+      "sha256": "d5427dce082572017a0f2ccbd18a90f0b4433edead8f59f59263f3ca21eabb75"
+    },
+    "desktop": {
+      "status": "passed",
+      "path": "reports/product-v25/tests/receipts/desktop.json",
+      "sha256": "fd89ae2f5010a414a066c5a1e1db8c77ec71797df56cda389c50f722bed33227"
+    }
+  }
+}

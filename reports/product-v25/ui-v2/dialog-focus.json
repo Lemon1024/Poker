@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "scope": "Edge 与 Node 验证",
+  "systemIme": "见 Debug AVD 运行报告。",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-small.log",
+        "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+          "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+          "bytes": 14000
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-phone.log",
+        "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-phone/dialogs-phone.json",
+          "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402",
+          "bytes": 14000
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-landscape.log",
+        "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350",
+        "bytes": 51
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-landscape/dialogs-landscape.json",
+          "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027",
+          "bytes": 13984
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-profile-retry.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-profile-retry/shell.json",
+          "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f",
+          "bytes": 10456
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-training.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+          "bytes": 2054
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "zip": "dist/poker-scenario-desktop-v16.zip",
+  "sha256": "43d7838f3b46e5c2622b16d2f8eec1895fd8843f07d86062fe033840368bbf15",
+  "assetManifestSha256": "ddcee8b1f042475af1ccbe6efbff6f82f82938c7d14e12a4a6d06f96bd854557",
+  "entry": "index.html",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/desktop-walk.log",
+        "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+        "bytes": 37
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/desktop-walk/ax.json",
+          "sha256": "e50cb57d852b3479203ef3050dcc8bff9a5d1af90c0d8b0860a5a98c421ed6b9",
+          "bytes": 161426
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/desktop-analytics.log",
+        "sha256": "236b864ea11f7083ba1cd5fd1a5ee3196d46ac0d2b6456592239a3ea44498241",
+        "bytes": 52
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/desktop-analytics/training-analytics.json",
+          "sha256": "f7400a341e16d0159ccc80c48ad2536e07458750b9e9188e4e1a14f4272468df",
+          "bytes": 1734
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/desktop-offline.log",
+        "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/desktop-offline/offline.json",
+          "sha256": "4abaa354ebbfa081a964dada1c687b2afc15b796afbacf137de98ee8d0812d6b",
+          "bytes": 3270
+        }
+      ]
+    }
+  ],
+  "buildLog": {
+    "path": "reports/product-v25/logs/suite/desktop-build-v25.log",
+    "sha256": "4a0be9f8ce94abf677871b2fc71837d515dd53c2cfd6ac0835875ea616a7a8dd",
+    "bytes": 165
+  }
+}

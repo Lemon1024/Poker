@@ -1,0 +1,828 @@
+{
+  "status": "passed",
+  "manualScreenReader": "not-tested",
+  "physicalDevice": "not-tested",
+  "cases": [
+    {
+      "id": "UI-AC-01",
+      "scope": "P01～P15；C01～C30",
+      "steps": "枚举页面、变体、组件及其使用位置",
+      "expected": "15 页、30 组件均有唯一映射；P11 六／九人是响应变体，不冒充新增页面；每项能关联以下测试，缺项单列",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-keyboard/keyboard.json",
+          "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515"
+        },
+        {
+          "path": "runs/22-ax/ax.json",
+          "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38"
+        },
+        {
+          "path": "runs/19-states/states.json",
+          "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-02",
+      "scope": "C01～C30",
+      "steps": "逐组件检查默认、悬停、焦点、选中、禁用、加载、空态、部分覆盖、错误、成功",
+      "expected": "适用状态可真实触发，文案和图标一致；不适用状态注明原因；不以同一灰色表示禁用、未知和未选择；不能只靠颜色表达关键状态",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/19-states/states.json",
+          "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c"
+        },
+        {
+          "path": "runs/17-small/dialogs-small.json",
+          "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f"
+        },
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-03",
+      "scope": "P01～P15；C01、C02、C03",
+      "steps": "15 页做 390px 基础检查，再按代表视口表验证共享布局",
+      "expected": "无横向溢出、主要文字截断或操作遮挡；必要长列表可纵向滚动；同一布局分支可复用证据；不强制全站六宽度全组合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-narrow/narrow.json",
+          "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8"
+        },
+        {
+          "path": "runs/21-wide/wide.json",
+          "sha256": "8d7121eda64bc767b76d97b7aeeabca5a00f723e8c81a5c505f935f21d1f983e"
+        },
+        {
+          "path": "runs/21-landscape/landscape.json",
+          "sha256": "0f77336bdb8f9940ffb6f359362f78d8e5195062a8d4cb47daa08d86219e55fe"
+        },
+        {
+          "path": "runs/suite-battle-layout-browser/battle-layout-browser.json",
+          "sha256": "d753728ed3324c236fdf623530c9138b654301556d2f797e182c09f383377ff4"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-04",
+      "scope": "全站；C06、C07、C13、C17、C24",
+      "steps": "执行 200% 文字放大；逐页访问表单、表格及固定栏",
+      "expected": "内容仍可阅读和操作；数字不被裁成另一个数值，按钮不重叠；换行不损坏名称、金额及状态关系",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-narrow/narrow.json",
+          "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8"
+        },
+        {
+          "path": "runs/23-settlement-dock/browser.json",
+          "sha256": "116a000796b3c3fac9e3662920f0b4bad5324129d9ebfc2548f46df6fa54426d"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-05",
+      "scope": "全站交互组件；C03、C05、C07、C08、C18～C20、C24、C25、C29",
+      "steps": "用 Tab、Shift+Tab、Enter、Space及组件约定方向键操作",
+      "expected": "焦点清晰、顺序合理，不被固定栏完全遮挡；无键盘陷阱；关闭弹窗后回到触发控件；矩阵不强迫 Tab 穿过 169 项",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-keyboard/keyboard.json",
+          "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515"
+        },
+        {
+          "path": "runs/17-small/dialogs-small.json",
+          "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-06",
+      "scope": "C03、C05、C08、C09、C20、C25、C26、C27",
+      "steps": "检查可访问名称；触发切换、保存、错误及加载完成",
+      "expected": "图标按钮有名称；选中／展开／禁用状态可辨；状态消息可被辅助技术获知；加载和普通通知不抢焦点、不朗读整张矩阵；隐藏答案不进入答前名称或提示",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-ax/ax.json",
+          "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38"
+        },
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-07",
+      "scope": "全站；C10、C21、C25、C27、C28、C30",
+      "steps": "切页、开抽屉、更新进度、发牌、展示结算",
+      "expected": "非必要位移、闪烁、筹码飞行和循环装饰停止或简化；状态结果依然明确；禁用动画不会卡住流程或延迟按钮可用",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4"
+        },
+        {
+          "path": "runs/23-audio/browser.json",
+          "sha256": "1d8e454eb0795def6b9080077782d98034fd3933db39519077c9db44ce8f78b3"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-08",
+      "scope": "P03、P07、P09、P11；C03、C16、C20、C24、C25",
+      "steps": "聚焦用户名、搜索、频率输入，打开底部弹层，旋转或改变可用高度",
+      "expected": "输入、错误说明和提交控件可见且可滚动到达；安全区不盖住操作；键盘关闭后布局恢复；仅修改 CSS 像素高度不算验证真实软键盘",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "tests/debug-avd.json",
+          "sha256": "a03ae38b2db90ee34ebcf468760a1688aad30c62fe661fad85ba98d368e6b0eb"
+        },
+        {
+          "path": "tests/release-avd.json",
+          "sha256": "cdb933fecf9cca70bd9b4876d38093f12f70313ee28750a9e6d2c0217d29a4a1"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-09",
+      "scope": "C04～C08、C10、C11、C19、C24、C29",
+      "steps": "测量主要交互目标，点击中心及边缘，检查邻接目标",
+      "expected": "常用目标达到 44×44 设计目标；没有重叠点击区或误触相邻项；例外必须有明确等效控件，不能因字号小直接豁免",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-hits/hits.json",
+          "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c"
+        },
+        {
+          "path": "runs/02-picker/picker.json",
+          "sha256": "2ece10d8e4315f5df588ed1241b3c62d2374002d4511b62bbc7c39ae8e946cc4"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-10",
+      "scope": "P02；C18、C19",
+      "steps": "不点击小矩阵格，通过同页搜索／选择器选择全部 169 类；再从矩阵选若干边角格",
+      "expected": "大触点路径完整等效，无缺失对子、同花或非同花牌；矩阵、选择器、详情同步；未知牌显示未知；大触点不是仅覆盖少量热门手牌",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/02-picker/picker.json",
+          "sha256": "2ece10d8e4315f5df588ed1241b3c62d2374002d4511b62bbc7c39ae8e946cc4"
+        },
+        {
+          "path": "runs/suite-ui-v2-study/study.json",
+          "sha256": "ebd2ac37cda21512de9a3da877e1807fdbedb6229b75507b5aec222e071b6d1e"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-11",
+      "scope": "全站；C01～C03、C10",
+      "steps": "使用全站导航、正文返回、浏览器返回和重新进入",
+      "expected": "当前导航准确；切页不创建新轮次，不静默弃牌、结算、买入或重发牌；正式会话与训练游标分别保留；返回焦点可理解",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-keyboard/keyboard.json",
+          "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515"
+        },
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-12",
+      "scope": "P01；C04、C07、C09、C10",
+      "steps": "点击玩、练、学及继续入口",
+      "expected": "三个入口去向明确且可点；继续进入已有实体；无数据来源不伪装成有数值内容；首页展示的筹码和进度来自当前存档",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-ui-v2-shell/shell.json",
+          "sha256": "1db6f09dc20df1b2062e6858a66ea3a984a6eb3f3586d983a87db263ea91c472"
+        },
+        {
+          "path": "runs/suite-product-browser/product-browser.json",
+          "sha256": "7339455e1144a6ab4ff5ee0d62e6e78f1f73c1d9982bb9a50395011dafc5083c"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-13",
+      "scope": "P03；C06、C07、C10、C24、C26、C28",
+      "steps": "编辑、保存、刷新，跨页查看个人信息",
+      "expected": "用户名按文本展示；头像／身份稳定；钱包与桌上投入不混为重复余额；保存失败有重试，原存档保留；数据未到时不填假零",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-analytics/training-analytics.json",
+          "sha256": "a71f4399160ec99805d5c75b097231e80ba2b7d8588a4fa2357553cefebb0a07"
+        },
+        {
+          "path": "runs/17-profile-retry/shell.json",
+          "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-14",
+      "scope": "P04、P06；C05、C07、C10、C13",
+      "steps": "进入大厅，改变章节、视角、街道和题数，开始或继续",
+      "expected": "仅浏览不建轮；开始时冻结题单和模型；切换未完轮次按规格给出保留／切换选择；无匹配题不静默换模型",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-15",
+      "scope": "P05；C09～C11、C27、C29",
+      "steps": "浏览、筛选、刷新地图；完成一轮后再查看",
+      "expected": "内容覆盖与个人进度分开；分母固定且可解释；浏览不增加成绩；缺数据不是未解锁；没有模拟星数或定时增长进度",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "runs/suite-scenario-cases-browser/cases.json",
+          "sha256": "a81d8d0bc3401d42f115e4e1ff907e31b08aa5924b6ab6aba667c70af5548ded"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-16",
+      "scope": "P06、P15；C05、C06、C07、C09、C27",
+      "steps": "选择筛选并点击空态 CTA",
+      "expected": "CTA 与状态匹配：清除筛选、导入数据、查看条件、返回可用课题等；不出现点开仍无答案的“开始”；不私自替换位置、街道或来源",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/12-offline/offline.json",
+          "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc"
+        },
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-17",
+      "scope": "P07；C12～C16、C30",
+      "steps": "打开题目并检查所有可选动作",
+      "expected": "Check/Bet 与 Fold/Call/Raise 语义正确；跟注式全下不重复为独立动作；无加注权不开放 Raise；强制单动作及终局不凑评分题",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-scenario-browser/browser.json",
+          "sha256": "146dc56897b781d6d27c29629be27a4c7bd16f5a060e18cd2d34c8bd32b40e22"
+        },
+        {
+          "path": "runs/suite-scenario-cases-browser/cases.json",
+          "sha256": "a81d8d0bc3401d42f115e4e1ff907e31b08aa5924b6ab6aba667c70af5548ded"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-18",
+      "scope": "P02、P06～P09、P13～P15；C07、C08、C16、C17、C21、C29",
+      "steps": "检查训练按钮、结果、tooltip、ARIA、帮助、移动替代布局和学习深链",
+      "expected": "推荐动作只写“加注”，不显示推荐金额、比例或大小档位；无人下注仍为“下注”；历史实际金额及跟注成本可见。正式实战的执行金额输入另按对战规则测试，不冒充 GTO 推荐",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-ui-v2-study/study.json",
+          "sha256": "ebd2ac37cda21512de9a3da877e1807fdbedb6229b75507b5aec222e071b6d1e"
+        },
+        {
+          "path": "runs/suite-scenario-browser/browser.json",
+          "sha256": "146dc56897b781d6d27c29629be27a4c7bd16f5a060e18cd2d34c8bd32b40e22"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-19",
+      "scope": "P07、P09；C12、C13、C16、C20、C29",
+      "steps": "提交前检查界面、焦点、按钮样式、提示、可访问树；再打开明确的帮助入口",
+      "expected": "正常答前流程无频率、EV、推荐方向、未来牌、对手底牌或答案导向标签；按钮排序不随答案变化；帮助题标记辅助作答",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-ax/ax.json",
+          "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38"
+        },
+        {
+          "path": "runs/suite-scenario-browser/browser.json",
+          "sha256": "146dc56897b781d6d27c29629be27a4c7bd16f5a060e18cd2d34c8bd32b40e22"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-20",
+      "scope": "P07～P09；C07、C16、C20、C21、C26",
+      "steps": "双击／重复按提交，失败后重试，从过期页面提交",
+      "expected": "一次有效答题只有一个事件；落盘失败不提前推进游标；过期页面不回答替换后的题；加载结束恢复适当控件；不依赖按钮变灰作为唯一幂等保护",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        },
+        {
+          "path": "runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-21",
+      "scope": "P08；C09、C17、C21、C29",
+      "steps": "分别提交各类答案并展开依据",
+      "expected": "反馈与冻结答案一致；不因非最高频而判错；缺 EV 不显示 0 损失；不按随机隐藏尺寸或实际输赢扣分；质量不足时明确仅参考",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        },
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-22",
+      "scope": "P09；C20、C24、C26",
+      "steps": "填写不足、超出、负数、非法文本及最优可输入舍入分布，键盘操作滑条",
+      "expected": "不无提示自动平分；合计和差额明确；内部保留参考原精度；步长容差与评分公式一致；“接近度”不称胜率或 GTO 水平",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        },
+        {
+          "path": "runs/suite-scenario-browser/browser.json",
+          "sha256": "146dc56897b781d6d27c29629be27a4c7bd16f5a060e18cd2d34c8bd32b40e22"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-23",
+      "scope": "P14；C10、C22、C23、C29",
+      "steps": "完成、刷新总结并进入再练",
+      "expected": "完成数按有效提交，不按正确数；跳过不凑完成；可评分样本数、平均值分母明确；缺 EV 不当零；重复刷新不重复归档",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "runs/20-analytics/training-analytics.json",
+          "sha256": "a71f4399160ec99805d5c75b097231e80ba2b7d8588a4fa2357553cefebb0a07"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-24",
+      "scope": "P08、P14、P15；C10、C21、C23",
+      "steps": "学习后返回，再练同一题并答对",
+      "expected": "新行为记为复习／已看依据，不是新的无提示首答；不覆盖原首答、不刷独特题覆盖或掌握统计；明确区分复习成功与独立新题表现",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        },
+        {
+          "path": "runs/20-analytics/training-analytics.json",
+          "sha256": "a71f4399160ec99805d5c75b097231e80ba2b7d8588a4fa2357553cefebb0a07"
+        },
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-25",
+      "scope": "P02、P07、P08、P13、P15；C10、C13、C17、C19",
+      "steps": "从题目进入学习，切页返回；再测试缺失目标",
+      "expected": "传递并核对 result/model/node/heroCards/grouping 身份；返回保持题目、答案、游标；缺模型明确说明，不回退为其他翻前答案；查看不增加提交数",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "runs/suite-ui-v2-study/study.json",
+          "sha256": "ebd2ac37cda21512de9a3da877e1807fdbedb6229b75507b5aec222e071b6d1e"
+        },
+        {
+          "path": "runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-26",
+      "scope": "P04～P09、P14、P15；C10",
+      "steps": "返回、刷新、关闭重开，再从继续入口进入；期间更新题包",
+      "expected": "仍是原轮与原版本，第 4 题待答；已答题反馈不改写；旧数据移除时保留记录并允许结束，不能暗中换答案",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-27",
+      "scope": "P02、P08、P13；C09、C13、C17～C19、C27",
+      "steps": "切换已覆盖手牌、未覆盖手牌、六人／九人及不同位置",
+      "expected": "部分来源明确标记实际覆盖；未知数值为“—”，不能把未收录涂成已知弃牌；不补齐为完整 GTO；切回时显示原节点数据",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-ui-v2-study/study.json",
+          "sha256": "ebd2ac37cda21512de9a3da877e1807fdbedb6229b75507b5aec222e071b6d1e"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-28",
+      "scope": "P02、P08、P09、P13；C09、C17、C20、C27",
+      "steps": "展示、排序或筛选这些记录，查看精度说明",
+      "expected": "各状态可区分；0 保留数值，未知为“—”；极小正频率不因显示舍入变成“不采用”；EV 保留单位和符号；显示不改源值、不用 NaN／undefined 占位",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-scenario-browser/browser.json",
+          "sha256": "146dc56897b781d6d27c29629be27a4c7bd16f5a060e18cd2d34c8bd32b40e22"
+        },
+        {
+          "path": "runs/22-narrow/narrow.json",
+          "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-29",
+      "scope": "P02、P06～P09、P13；C12、C13、C17～C19",
+      "steps": "从翻前查询进入有公共牌的翻后题，并改变花色、牌面或历史",
+      "expected": "翻后答案绑定精确组合与当前公共牌；不套用 169 类翻前频率，不因只改标题就沿用旧 EV；无法匹配时是明确空态",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-scenario-cases-browser/cases.json",
+          "sha256": "a81d8d0bc3401d42f115e4e1ff907e31b08aa5924b6ab6aba667c70af5548ded"
+        },
+        {
+          "path": "runs/09-actor-editor/browser.json",
+          "sha256": "8630560a88161191866579bb9b187e1c16cef6046628cd6454cdc9871b093e30"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-30",
+      "scope": "P02、P05、P06；C05、C13、C17、C18、C27",
+      "steps": "连续选择 A→B，让 A 最后返回；重复测试切手牌／节点",
+      "expected": "最终标题、条件、矩阵、动作表均属于 B；旧响应不覆盖新选择；加载期间清除或明确隔离旧数据；旧请求错误不破坏已显示的新结果",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        },
+        {
+          "path": "runs/12-offline/offline.json",
+          "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-31",
+      "scope": "P02、P03；C07、C24～C27",
+      "steps": "导入各文件，模拟事务 abort／容量失败，取消选择后重试",
+      "expected": "校验／保存失败有原因，旧数据和旧选择保留；成功仅在提交后发布；不会留下完整标记的半包；取消不是报错，也不删除旧数据",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/17-profile-retry/shell.json",
+          "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-32",
+      "scope": "P01～P15；C01、C09、C10、C27",
+      "steps": "切断网络，打开各页、答题、看反馈、学习跳转、保存和重开",
+      "expected": "已有包可完整使用，不依赖 CDN；缺包说明离线不可用并给真实 CTA；不无限加载；存档和正式账户不受网络状态破坏",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/12-offline/offline.json",
+          "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc"
+        },
+        {
+          "path": "runs/17-worker-fail/local-river-browser.json",
+          "sha256": "0b566fe4e580dac4e34426489503a11493119c50b89ba36354d0ad547cfc1788"
+        },
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "device/release-avd-complete.json",
+          "sha256": "61eac4ff2e9c9b22872e970565e06712f79eff565ea42900b8e54aa0a3ddb547"
+        },
+        {
+          "path": "tests/debug-avd.json",
+          "sha256": "a03ae38b2db90ee34ebcf468760a1688aad30c62fe661fad85ba98d368e6b0eb"
+        },
+        {
+          "path": "tests/release-avd.json",
+          "sha256": "cdb933fecf9cca70bd9b4876d38093f12f70313ee28750a9e6d2c0217d29a4a1"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-33",
+      "scope": "P02、P07、P09、P11、P13；C12",
+      "steps": "尝试重复选择英雄／公共牌中的同一物理牌，切街道并回退",
+      "expected": "同一局面的已知牌不能重复；翻牌／转牌／河牌数量正确；未完成输入不伪装成可评分题；不得用 169 类名称替代精确花色；不同题之间合法复用牌张不受误禁",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/14-cards/cards.json",
+          "sha256": "a13e38c7b84c69c7c693fe1782b55231f48a22979235261c069ec28b28ea051a"
+        },
+        {
+          "path": "runs/suite-battle-river-hand-editor-browser/browser.json",
+          "sha256": "8630560a88161191866579bb9b187e1c16cef6046628cd6454cdc9871b093e30"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-34",
+      "scope": "P10；C05～C07、C09、C10、C13、C28",
+      "steps": "改桌型、场次、模式，双击进入，再返回大厅",
+      "expected": "选择和实际入场参数一致；不足原因明确；继续会话不重新买入；不凭空补难度数字；UI 不能绕过账户限制",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-battle-browser/battle-browser.json",
+          "sha256": "f8e6c7c098930789225c938bbc369aaeaf0c092cb320c750d8691d68c1c6df2b"
+        },
+        {
+          "path": "runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-35",
+      "scope": "P11 六人；C12～C16、C28、C30",
+      "steps": "在 390、430、1366 代表宽度检查布局；390px 跑主要行动状态，其他宽度复用拥挤代表状态",
+      "expected": "六席位置正确；自己的牌、公共牌、底池、下注和动作区可读；座位、卡牌及关键数值不重叠；D／盲位／轮到谁可辨；必要滚动不是遮挡",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-battle-layout-browser/battle-layout-browser.json",
+          "sha256": "d753728ed3324c236fdf623530c9138b654301556d2f797e182c09f383377ff4"
+        },
+        {
+          "path": "runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-36",
+      "scope": "P11 九人；C12～C16、C28、C30",
+      "steps": "在 320、390、768、1920 检查拥挤代表状态；390px 跑主要行动状态",
+      "expected": "九席完整且身份不串位；不能通过隐藏有效玩家凑布局；英雄区和操作区不挤压；筹码标记与所属玩家关系明确；具体失败再扩展相邻宽度",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-battle-layout-browser/battle-layout-browser.json",
+          "sha256": "d753728ed3324c236fdf623530c9138b654301556d2f797e182c09f383377ff4"
+        },
+        {
+          "path": "runs/23-settlement-dock/browser.json",
+          "sha256": "116a000796b3c3fac9e3662920f0b4bad5324129d9ebfc2548f46df6fa54426d"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-37",
+      "scope": "P01、P03、P10～P12；C13、C14、C28",
+      "steps": "重绘、刷新、牌局轮转、查看详情再返回，改变视口",
+      "expected": "同一玩家头像和身份稳定，不按数组重排随机换头像；位置／庄位变动不改变玩家 ID；加载失败使用稳定占位；图片不承载未经计算的战力数字",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-38",
+      "scope": "P03、P10～P12；C15、C16、C22",
+      "steps": "下注、跟注、弃牌、全下、退款、结算，跨页查看余额",
+      "expected": "进行中未承诺筹码与贡献合计守恒，结算分配及退款恰一次；显示底池不能再与已包含的贡献重复相加；补码／赠送单列账本；缩写格式不改原数值",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4"
+        },
+        {
+          "path": "runs/suite-battle-settlement-browser/battle-settlement-browser.json",
+          "sha256": "27522b84e087688efdcb465330fd2f4d54915f6f2b4183fdb33dec94dea57b6d"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-39",
+      "scope": "P11；C07、C08、C16、C25、C26",
+      "steps": "连点动作、开关确认层、请求中导航，再由旧窗口操作",
+      "expected": "只提交当前合法动作一次；处理中状态明确且可恢复；确认取消不改变局面；旧操作不能作用于下一手；实战执行金额可见但不包装成策略建议",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-battle-browser/battle-browser.json",
+          "sha256": "f8e6c7c098930789225c938bbc369aaeaf0c092cb320c750d8691d68c1c6df2b"
+        },
+        {
+          "path": "runs/17-small/dialogs-small.json",
+          "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-40",
+      "scope": "P12；C07、C12、C15、C21、C22、C28",
+      "steps": "展示结算、刷新、打开详情、点击下一手",
+      "expected": "获胜者、净变化和实际账本一致；无结果动画造成二次结算；下一手明确且恰好创建一次；结算说明不把退回未匹配下注当成盈利",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/suite-battle-settlement-browser/battle-settlement-browser.json",
+          "sha256": "27522b84e087688efdcb465330fd2f4d54915f6f2b4183fdb33dec94dea57b6d"
+        },
+        {
+          "path": "runs/23-settlement-dock/browser.json",
+          "sha256": "116a000796b3c3fac9e3662920f0b4bad5324129d9ebfc2548f46df6fa54426d"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-41",
+      "scope": "P12 的复盘明细及既有实战历史回放入口；C06、C08、C12、C13、C15、C25、C29",
+      "steps": "从 P12 展开记录或进入既有历史回放，回看街道／事件、改变显示单位，再返回",
+      "expected": "牌面、位置、动作顺序和金额与原记录一致；未知底牌仍未知；回看不推进正式牌局、不重新算入战绩；返回恢复原上下文。此入口不占用 P13 的同源策略详情定义，也不要求新增第 16 个逻辑页面",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/21-replay/replay.json",
+          "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449"
+        },
+        {
+          "path": "runs/23-paid-replay/browser.json",
+          "sha256": "c3b6c44ba42ecd853584cd60aff7f9c83a3dd091cb3cf349347cf4a42b89b7a0"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-42",
+      "scope": "全站；C08、C24～C27、C29",
+      "steps": "打开、滚动、键盘关闭、取消、提交失败再重试",
+      "expected": "弹层有标题；焦点进入并回到合理位置；底层不误触；关闭／取消不提交；错误与字段关联；不因遮罩、软键盘或安全区丢失返回与提交",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/17-small/dialogs-small.json",
+          "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f"
+        },
+        {
+          "path": "runs/17-phone/dialogs-phone.json",
+          "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402"
+        },
+        {
+          "path": "runs/17-landscape/dialogs-landscape.json",
+          "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027"
+        },
+        {
+          "path": "runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c"
+        },
+        {
+          "path": "tests/debug-avd.json",
+          "sha256": "a03ae38b2db90ee34ebcf468760a1688aad30c62fe661fad85ba98d368e6b0eb"
+        },
+        {
+          "path": "tests/release-avd.json",
+          "sha256": "cdb933fecf9cca70bd9b4876d38093f12f70313ee28750a9e6d2c0217d29a4a1"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-43",
+      "scope": "全站；C09、C10、C17、C21、C22、C26、C27",
+      "steps": "观察加载、取消、失败、预算耗尽及无数据状态；核对生产数值来源",
+      "expected": "有分母才显示百分比；未知进度用不确定状态，不定时演到 100%；失败不变成功；地图／筹码／频率不由效果图生成；示意数字不能通过改标签进入生产",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/20-analytics/training-analytics.json",
+          "sha256": "a71f4399160ec99805d5c75b097231e80ba2b7d8588a4fa2357553cefebb0a07"
+        },
+        {
+          "path": "runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89"
+        },
+        {
+          "path": "runs/12-offline/offline.json",
+          "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc"
+        }
+      ]
+    },
+    {
+      "id": "UI-AC-44",
+      "scope": "P01～P15；C01～C30",
+      "steps": "核对离线包资源、入口、版本和全部验收结果；区分设计与实现证据",
+      "expected": "新资源进入桌面／Android 白名单；缺资源可追踪；报告列真实通过／失败／受阻／未测；设计包检查、编译成功、截图、设备运行测试彼此不替代",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "runs/desktop-walk/ax.json",
+          "sha256": "e50cb57d852b3479203ef3050dcc8bff9a5d1af90c0d8b0860a5a98c421ed6b9"
+        },
+        {
+          "path": "runs/desktop-analytics/training-analytics.json",
+          "sha256": "f7400a341e16d0159ccc80c48ad2536e07458750b9e9188e4e1a14f4272468df"
+        },
+        {
+          "path": "runs/desktop-offline/offline.json",
+          "sha256": "4abaa354ebbfa081a964dada1c687b2afc15b796afbacf137de98ee8d0812d6b"
+        },
+        {
+          "path": "logs/suite/verify-v25-candidate.log",
+          "sha256": "5924b66891a0be8f6aa34d7883e92e5ed5b65e52df235d885b148a477a4571a6"
+        },
+        {
+          "path": "baseline/final-preservation.json",
+          "sha256": "0516c9bc3c9f7351d43558b394ee6dcedb358f65da4d97af8f89a2684a32b0e6"
+        },
+        {
+          "path": "device/release-avd-complete.json",
+          "sha256": "61eac4ff2e9c9b22872e970565e06712f79eff565ea42900b8e54aa0a3ddb547"
+        },
+        {
+          "path": "tests/debug-avd.json",
+          "sha256": "a03ae38b2db90ee34ebcf468760a1688aad30c62fe661fad85ba98d368e6b0eb"
+        },
+        {
+          "path": "tests/release-avd.json",
+          "sha256": "cdb933fecf9cca70bd9b4876d38093f12f70313ee28750a9e6d2c0217d29a4a1"
+        }
+      ]
+    }
+  ],
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef"
+}

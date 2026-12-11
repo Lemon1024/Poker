@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "Edge 与 Node 验证",
+  "manualScreenReader": "not-tested",
+  "method": "Edge CDP Accessibility.getFullAXTree，配合语义及键盘事件断言",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-ax.log",
+        "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+        "bytes": 37
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-ax/ax.json",
+          "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38",
+          "bytes": 161271
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-keyboard.log",
+        "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+        "bytes": 43
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+          "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+          "bytes": 37500
+        }
+      ]
+    }
+  ]
+}

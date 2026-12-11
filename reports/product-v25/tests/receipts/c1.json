@@ -1,0 +1,12 @@
+{
+  "check": "c1",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/suite/c1-v25-local.log",
+      "sha256": "f44e3d26ce3ba9725d033d4aff1c2d74e7548f0a1072c1318d3e941409e70f54"
+    }
+  ]
+}

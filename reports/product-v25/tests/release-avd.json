@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "apkSha256": "756f08693ab71ec51c638b0919fe2e8b2e88e16eb61fbede2b945c6e1665ee92",
+  "oldApkSha256": "65e6cb3f760af5310d1f906c83ac751da650d6e690ea24bd5c5857c3585956a3",
+  "before": {
+    "name": "poker-full-1796963726750.json",
+    "local": ".work/v25-release-avd/before-poker-full-1796963726750.json",
+    "sha256": "0a23cd8b1f0d2c2836fcb595692a78f968a9fdcc5e7920f2936463e493aae0c6"
+  },
+  "after": {
+    "name": "poker-full-1796963800567.json",
+    "local": ".work/v25-release-avd/after-poker-full-1796963800567.json",
+    "sha256": "80b2844faeaad38bd4c111934b24c951ba8725199b19b340fd282eba524b866e"
+  },
+  "restored": {
+    "name": "poker-full-1796963882175.json",
+    "local": ".work/v25-release-avd/restored-poker-full-1796963882175.json",
+    "sha256": "4a1c933e1333fff099d5c0ea22d25cced8f9e40976b5209b2fa5383554687e3c"
+  },
+  "comparison": {
+    "status": "passed",
+    "files": 3,
+    "summary": {
+      "wallet": 200,
+      "hands": 1,
+      "history": 1,
+      "training": 1,
+      "sections": {
+        "battle": "f1a30712c2285708a51b913b51b2888be58a8533ae0f81dc7ac06a931ca92955",
+        "scenarioTraining": "54692b4f45994c18efaed3e649297a22bafb8f34d701b6822d5131f35c401e0b",
+        "preflopTraining": "bf5c2a07391ddf6a7417758db107e2ca9abb99545ae1347986281926c68a8143",
+        "profile": "fd4c9a694b7a4dfeda637cb1cc8768de454a7668d7b479f65f651bdf922dafa3",
+        "preferences": "b4f7f598d5c16ea60d1680f1eab8a8ccf66f9d5ab92bbcc2d01f42571986bd61",
+        "research": "eb668c9a41e1c73f4c202b62c21679df2640588f3209cec41b8544ba6b2fd0bd"
+      },
+      "hash": "2023b8ff6b1f725cc05ac1d84a732e1e15e3bb1177c2a72a941d1a75b097b2d8"
+    }
+  },
+  "log": "reports/product-v25/device/user-1796969159459077300.jsonl",
+  "logSha256": "5f85ea14e23b13a645b3d910ee441a898b4f1e681cb6149e6708661c906fb88a"
+}

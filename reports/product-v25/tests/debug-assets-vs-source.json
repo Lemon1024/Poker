@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "assets": 151,
+  "assetManifestSha256": "ddcee8b1f042475af1ccbe6efbff6f82f82938c7d14e12a4a6d06f96bd854557",
+  "onlyNativeDifference": "android/AndroidManifest.xml",
+  "debugManifest": "11.4 / 15",
+  "releaseManifest": "11.5 / 16",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef"
+}

@@ -1,0 +1,17 @@
+{
+  "check": "node",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/suite/node-v25-rerun.log",
+      "sha256": "16e585e20a9398a612403571a504e9c89710e579c158bc51dd4271d2075698c4"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/android/release-build-v25.log",
+      "sha256": "d8d779f06983e4695fb8f16662e4897b5b874e4eed9249138758bc49b223b05c"
+    }
+  ]
+}

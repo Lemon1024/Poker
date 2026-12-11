@@ -1,0 +1,17 @@
+{
+  "check": "python",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/suite/python-v25-rerun.log",
+      "sha256": "fa76dceca808782cfad9e255c6d7011d612a03453f4933d3312060609e06d921"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/suite/verify-v25-candidate.log",
+      "sha256": "5924b66891a0be8f6aa34d7883e92e5ed5b65e52df235d885b148a477a4571a6"
+    }
+  ]
+}

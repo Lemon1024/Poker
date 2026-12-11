@@ -1,0 +1,18 @@
+{
+  "check": "debugAvd",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/runs/android-debug-1211-retry4/runtime.json",
+      "sha256": "5604de0b52b68c57eeb1b59f930096041d3fc13d9c0600fed0ca3bc347f017c7"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/tests/debug-avd.json",
+      "sha256": "a03ae38b2db90ee34ebcf468760a1688aad30c62fe661fad85ba98d368e6b0eb"
+    }
+  ],
+  "apkSha256": "21dad6483c7b7a2247840016d39a2c197daba4a803c5bbee41ba38a27073cc29"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-analytics.log",
+        "sha256": "236b864ea11f7083ba1cd5fd1a5ee3196d46ac0d2b6456592239a3ea44498241",
+        "bytes": 52
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-analytics/training-analytics.json",
+          "sha256": "a71f4399160ec99805d5c75b097231e80ba2b7d8588a4fa2357553cefebb0a07",
+          "bytes": 1635
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-training-loop.log",
+        "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+          "bytes": 2577
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-training.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+          "bytes": 2054
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-training-resume.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc",
+          "bytes": 3834
+        }
+      ]
+    }
+  ]
+}

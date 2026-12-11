@@ -1,0 +1,28 @@
+{
+  "started": "2026-12-10T16:22:32+08:00",
+  "finished": "2026-12-10T16:37:58+08:00",
+  "checked": 6748,
+  "oldApks": 23,
+  "legacy": {
+    "reports/ai-quality-v22-r1/blocks": {
+      "count": 20800,
+      "bytes": 184367880,
+      "sha256": "8a5dffbfd8bed5373e4bc5e6bb7664dae6fe167ab177f434de443e220f373a08"
+    },
+    "reports/ai-quality-v22-r2/blocks": {
+      "count": 19552,
+      "bytes": 58549624,
+      "sha256": "d1ba834d1ed86556de93149532e8a438ebc6ba05faea708a88ccb9b7d2fa0df1"
+    },
+    "reports/ai-quality-v22/blocks": {
+      "count": 23040,
+      "bytes": 181776869,
+      "sha256": "d4d679039bf23135613983232c3aca05d6772af841da1fcc7e0111987cc15055"
+    }
+  },
+  "unchanged": 6748,
+  "missing": [],
+  "changed": [],
+  "status": "passed",
+  "originalDesignCount": 20
+}

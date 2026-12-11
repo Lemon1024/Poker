@@ -1,0 +1,187 @@
+{
+  "check": "browser",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-ui-v2-shell.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-ui-v2-study.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/20-training.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/20-training-resume.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/21-battle.log",
+      "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/20-analytics.log",
+      "sha256": "236b864ea11f7083ba1cd5fd1a5ee3196d46ac0d2b6456592239a3ea44498241"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/22-keyboard.log",
+      "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/22-narrow.log",
+      "sha256": "db29a5f1b669f37a1ccfe74cff25b4f778d74a3d17d092e134931fc396e78230"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/22-ax.log",
+      "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/22-hits.log",
+      "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/21-wide.log",
+      "sha256": "1f7112f2afd82ef9e233f080ca08396b27919a73fc356f44ef53d9a37bf2e72c"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/21-landscape.log",
+      "sha256": "c8a6689130445498c22b50e7ff2074dc1688548d58017bd3628b65dde9cc0549"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-product-browser.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/24-play-learn.log",
+      "sha256": "fe70cecee1f7e51e3569ed55391dad6b06eaa1eeceeb23e92be5e83f610926f1"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-preflop-library-browser.log",
+      "sha256": "561ccfe7b15e9ad0a4be1969986e78b3d18f4c1abe1bfec6de0b35d7396735c8"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-scenario-browser.log",
+      "sha256": "8ae467f9eaa420c95ddb28579f8517097f38dad43e1e9035d8911bf59382e5ec"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-scenario-cases-browser.log",
+      "sha256": "d9b7451a5e609aee8b4cf6201f456137c828fcc0d516c4d07fa5303ba3566e3e"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-battle-browser.log",
+      "sha256": "40408729357b5a9f6bf9ed676d01e5d8ff792e120f6735211796d2ca16625cb9"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-battle-layout-browser.log",
+      "sha256": "48b6180ad80d704eb4f2706158a0d88a75fec5a2c4a97a96af2d64fcb9988a71"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-battle-settlement-browser.log",
+      "sha256": "d015b3e2b4dadc75de0fca8030552825fb5d32f8d41aa011d0db8d74bd986b61"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-battle-river-hand-editor-browser.log",
+      "sha256": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/suite-v11-avatar-browser.log",
+      "sha256": "e6dfc274d78d19a203c2f6f702f0ff376cd7361d3944fda673490202419cf40a"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/19-states.log",
+      "sha256": "cd30762898cb9d9297f43867e60a0702bcd19d2295861363995a073e45cb8765"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/02-picker.log",
+      "sha256": "31f5f7306585257c9f104c47ac25817a349aea0d6acb8b25616b13ef39ecc665"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/14-cards.log",
+      "sha256": "29f4635599c64546cb09a5a1ada85e625cffe2eeeda95bc50d17134802bc8c81"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/12-offline.log",
+      "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/21-replay.log",
+      "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/22-training-loop.log",
+      "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/17-small.log",
+      "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/17-phone.log",
+      "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/17-landscape.log",
+      "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/17-worker-fail.log",
+      "sha256": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/23-paid-replay.log",
+      "sha256": "d2c8b8a0f919a1339d6b838bfb832384bbb1faceb244ff3e9c1a563f9d7b1192"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/23-audio.log",
+      "sha256": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/23-settlement-dock.log",
+      "sha256": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645"
+    },
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/edge/23-full-backup.log",
+      "sha256": "7677cd73514df690a91a096f4134cc6c1fb42ae7002000711d68384097464f5c"
+    }
+  ]
+}

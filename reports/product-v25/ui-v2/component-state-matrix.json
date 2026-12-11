@@ -1,0 +1,2501 @@
+{
+  "status": "passed",
+  "components": [
+    {
+      "component": "C01",
+      "name": "AppShell",
+      "supported": "断网入口、正常壳层、窄屏和加载失败时的占位。壳层容器无按压或选中。",
+      "views": [
+        {
+          "page": "P01",
+          "variant": "",
+          "action": "main",
+          "observation": {
+            "text": "今天练什么？\n玩人机对战\n和不同风格的 AI 过招\n›\n练场景练习\n按位置与街道训练\n›\n学GTO 教学\n按位置查看翻前起手牌\n›\n策略研究\n翻前求解 · 权益计算\n两手牌胜率与摊牌权益（不提供下注策略）\n河牌策略研究\n比较下注策略、行动频率与 EV\n开始场景练习\n今日练习 0 题\n查看记录\n›\n虚拟钱包 200 筹码\n权益复盘\n›\n快捷开桌",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/01-P01.png",
+              "sha256": "f5990e572f7a713ace5766635a7511d4b3e970fb29d5d6f771eb9fb51c61a6e6",
+              "bytes": 42509
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-narrow.log",
+            "sha256": "db29a5f1b669f37a1ccfe74cff25b4f778d74a3d17d092e134931fc396e78230",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-narrow/narrow.json",
+              "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8",
+              "bytes": 22389
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/12-offline.log",
+            "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/12-offline/offline.json",
+              "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc",
+              "bytes": 3072
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01"
+      ]
+    },
+    {
+      "component": "C02",
+      "name": "Header",
+      "supported": "正常标题、结构、键盘导航。标题容器无按压或选中。",
+      "views": [
+        {
+          "page": "P01",
+          "variant": "",
+          "action": "header",
+          "observation": {
+            "text": "德扑训练营\n牌友",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/01-P01.png",
+              "sha256": "f5990e572f7a713ace5766635a7511d4b3e970fb29d5d6f771eb9fb51c61a6e6",
+              "bytes": 42509
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-narrow.log",
+            "sha256": "db29a5f1b669f37a1ccfe74cff25b4f778d74a3d17d092e134931fc396e78230",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-narrow/narrow.json",
+              "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8",
+              "bytes": 22389
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01"
+      ]
+    },
+    {
+      "component": "C03",
+      "name": "BottomNav",
+      "supported": "首页 aria-current、导航 Tab、常用命中面积。无独立加载状态。",
+      "views": [
+        {
+          "page": "P01",
+          "variant": "",
+          "action": "[data-product-nav] [aria-current=page]",
+          "observation": {
+            "text": "首页",
+            "attrs": {
+              "aria-current": "page"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/01-P01.png",
+              "sha256": "f5990e572f7a713ace5766635a7511d4b3e970fb29d5d6f771eb9fb51c61a6e6",
+              "bytes": 42509
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-ax.log",
+            "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+            "bytes": 37
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-ax/ax.json",
+              "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38",
+              "bytes": 161271
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-hits.log",
+            "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+            "bytes": 39
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-hits/hits.json",
+              "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+              "bytes": 151283
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01"
+      ]
+    },
+    {
+      "component": "C04",
+      "name": "EntryCard",
+      "supported": "P01 真实 hover、按下、键盘焦点及点击入口。入口无独立 loading。",
+      "views": [
+        {
+          "page": "P01",
+          "variant": "",
+          "action": "#entry-train",
+          "observation": {
+            "text": "练场景练习\n按位置与街道训练\n›",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/01-P01.png",
+              "sha256": "f5990e572f7a713ace5766635a7511d4b3e970fb29d5d6f771eb9fb51c61a6e6",
+              "bytes": 42509
+            }
+          ]
+        },
+        {
+          "page": "P01",
+          "variant": "",
+          "action": "鼠标悬停、按下、松开及键盘 Tab",
+          "observation": {
+            "normal": {
+              "hover": false,
+              "pressed": false,
+              "focused": false,
+              "background": "rgba(0, 0, 0, 0)",
+              "outline": "none"
+            },
+            "hover": {
+              "hover": true,
+              "pressed": false,
+              "focused": false,
+              "background": "rgb(18, 30, 35)",
+              "outline": "none"
+            },
+            "pressed": {
+              "hover": true,
+              "pressed": true,
+              "focused": false,
+              "background": "rgb(33, 54, 61)",
+              "outline": "none"
+            },
+            "focus": {
+              "hover": false,
+              "pressed": false,
+              "focused": true,
+              "background": "rgba(0, 0, 0, 0)",
+              "outline": "solid"
+            }
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/01-P01.png",
+              "sha256": "f5990e572f7a713ace5766635a7511d4b3e970fb29d5d6f771eb9fb51c61a6e6",
+              "bytes": 42509
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-hits.log",
+            "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+            "bytes": 39
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-hits/hits.json",
+              "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+              "bytes": 151283
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01",
+        "P04"
+      ]
+    },
+    {
+      "component": "C05",
+      "name": "SegmentedFilter",
+      "supported": "键盘方向键切题型、选中语义、操作后实际题源。无自带提交加载。",
+      "views": [
+        {
+          "page": "P02",
+          "variant": "",
+          "action": "[data-mode][aria-pressed=true]",
+          "observation": {
+            "text": "无人入池",
+            "attrs": {
+              "aria-pressed": "true"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/05-P02.png",
+              "sha256": "17e9eb5d9bd93c4559e56a8abff5d8deeca4e34ea282f684e9c7ba11f9054b82",
+              "bytes": 49264
+            }
+          ]
+        },
+        {
+          "page": "P06",
+          "variant": "",
+          "action": "[data-mode][aria-checked=true]",
+          "observation": {
+            "text": "动作练习",
+            "attrs": {
+              "role": "radio",
+              "aria-checked": "true"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/08-P06.png",
+              "sha256": "bd1191c15b41070edced42e2b6db9e6a083700baa74cef5c33ea7c4fbfd29203",
+              "bytes": 18535
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-ax.log",
+            "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+            "bytes": 37
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-ax/ax.json",
+              "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38",
+              "bytes": 161271
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P10",
+        "P15"
+      ]
+    },
+    {
+      "component": "C06",
+      "name": "ListRow",
+      "supported": "记录入口与列表行可达。链接本身不产生保存状态。",
+      "views": [
+        {
+          "page": "P03",
+          "variant": "",
+          "action": ".product-link",
+          "observation": {
+            "text": "特训记录\n›",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/02-P03.png",
+              "sha256": "b7eb52dc1b8fa0559f52efdf95b6bef9c49fde23c3546a8aa1636a8600f6baff",
+              "bytes": 41888
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-hits.log",
+            "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+            "bytes": 39
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-hits/hits.json",
+              "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+              "bytes": 151283
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-profile-retry.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-profile-retry/shell.json",
+              "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f",
+              "bytes": 10456
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P03",
+        "P04",
+        "P06",
+        "P10",
+        "P15"
+      ]
+    },
+    {
+      "component": "C07",
+      "name": "Button",
+      "supported": "继续、提交和禁用。频率未达 100% 时阻止真实提交，写入失败保留草稿。",
+      "views": [
+        {
+          "page": "P04",
+          "variant": "",
+          "action": "#training-scenarios",
+          "observation": {
+            "text": "场景特训\n按底池类型与街道逐步练习\n›",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/06-P04.png",
+              "sha256": "d3ba1c24d21f2c1852115683d40c45192e38610a769be76d2cb6b0edae875b61",
+              "bytes": 24735
+            }
+          ]
+        },
+        {
+          "page": "P09",
+          "variant": "",
+          "action": "#submit",
+          "observation": {
+            "text": "提交频率",
+            "attrs": {
+              "disabled": ""
+            },
+            "disabled": true,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/12-P09.png",
+              "sha256": "bb698c94cf5b0dbfbc1572c71189bf9c2dee41916c17fe0844de4367a283c5a0",
+              "bytes": 37383
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-hits.log",
+            "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+            "bytes": 39
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-hits/hits.json",
+              "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+              "bytes": 151283
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01",
+        "P03",
+        "P04",
+        "P06",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "component": "C08",
+      "name": "IconButton",
+      "supported": "头像、座位和底池打开并关闭，按钮经键盘命中。",
+      "views": [
+        {
+          "page": "P03",
+          "variant": "",
+          "action": "#profile-avatar-edit",
+          "observation": {
+            "text": "更换头像",
+            "attrs": {
+              "aria-haspopup": "dialog"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/02-P03.png",
+              "sha256": "b7eb52dc1b8fa0559f52efdf95b6bef9c49fde23c3546a8aa1636a8600f6baff",
+              "bytes": 41888
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-small.log",
+            "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+              "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-phone.log",
+            "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-phone/dialogs-phone.json",
+              "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-landscape.log",
+            "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350",
+            "bytes": 51
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-landscape/dialogs-landscape.json",
+              "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027",
+              "bytes": 13984
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P03",
+        "P11",
+        "P13"
+      ]
+    },
+    {
+      "component": "C09",
+      "name": "StatusPill",
+      "supported": "有数据、公开案例仅参考、缺包。状态输出本身不接受按压。",
+      "views": [
+        {
+          "page": "P06",
+          "variant": "",
+          "action": "#unit .note",
+          "observation": {
+            "text": "你在 BTN · IP · 开池方",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/08-P06.png",
+              "sha256": "bd1191c15b41070edced42e2b6db9e6a083700baa74cef5c33ea7c4fbfd29203",
+              "bytes": 18535
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/12-offline.log",
+            "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/12-offline/offline.json",
+              "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc",
+              "bytes": 3072
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P10",
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "component": "C10",
+      "name": "ResumeProgress",
+      "supported": "没有活动轮和两个活动轮，最近更新为主入口，次入口可回到原轮；保存原游标。",
+      "views": [
+        {
+          "page": "P01",
+          "variant": "",
+          "action": ".home-resume",
+          "observation": {
+            "text": "练习进度",
+            "attrs": {
+              "aria-label": "练习进度"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/01-P01.png",
+              "sha256": "f5990e572f7a713ace5766635a7511d4b3e970fb29d5d6f771eb9fb51c61a6e6",
+              "bytes": 42509
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training-resume.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training-resume/resume-cross-window.json",
+              "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc",
+              "bytes": 3834
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P10",
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "component": "C11",
+      "name": "ChapterRow",
+      "supported": "地图章节入口与退出失效题包后的续练。缺题有明确下游状态。",
+      "views": [
+        {
+          "page": "P05",
+          "variant": "",
+          "action": "a[data-category=SRP]",
+          "observation": {
+            "text": "单次加注池\n\n开池后，一位对手跟注\n\n›",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/07-P05.png",
+              "sha256": "6d37e7ee148a0668d3731ee6a82f1aee51cc5818a8c55d3abaf9f539d6a5a6c4",
+              "bytes": 18356
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training-resume.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training-resume/resume-cross-window.json",
+              "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc",
+              "bytes": 3834
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "component": "C12",
+      "name": "BoardCards / CardPicker",
+      "supported": "精确花色、冲突禁用、未填齐、替换重算、取消以及公开和隐藏牌。",
+      "views": [
+        {
+          "page": "P07",
+          "variant": "",
+          "action": ".board",
+          "observation": {
+            "text": "底池 26 BB\n7\n♦\n8\n♣\n9\n♥\n2\n♠\nT\n♣",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/09-P07.png",
+              "sha256": "e591c214fc38660cbdcfe2614e5a6e2aced1d0f3f51a161cac7cea3e3c88a086",
+              "bytes": 28478
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/14-cards.log",
+            "sha256": "29f4635599c64546cb09a5a1ada85e625cffe2eeeda95bc50d17134802bc8c81",
+            "bytes": 39
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/14-cards/cards.json",
+              "sha256": "a13e38c7b84c69c7c693fe1782b55231f48a22979235261c069ec28b28ea051a",
+              "bytes": 3842
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/09-actor-editor.log",
+            "sha256": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+            "bytes": 224
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/09-actor-editor/browser.json",
+              "sha256": "8630560a88161191866579bb9b187e1c16cef6046628cd6454cdc9871b093e30",
+              "bytes": 331
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-replay.log",
+            "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-replay/replay.json",
+              "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+              "bytes": 12077
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P13"
+      ]
+    },
+    {
+      "component": "C13",
+      "name": "IdentityContext",
+      "supported": "位置、行动线及模型快照，条件随题目保持。身份容器仅显示信息。",
+      "views": [
+        {
+          "page": "P07",
+          "variant": "",
+          "action": ".felt .heading",
+          "observation": {
+            "text": "对手 · BB\n剩余 0 BB",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/09-P07.png",
+              "sha256": "e591c214fc38660cbdcfe2614e5a6e2aced1d0f3f51a161cac7cea3e3c88a086",
+              "bytes": 28478
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-replay.log",
+            "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-replay/replay.json",
+              "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+              "bytes": 12077
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P13"
+      ]
+    },
+    {
+      "component": "C14",
+      "name": "Seat",
+      "supported": "两种桌型、座位详情及关闭回焦。筹码不足与座位状态各自独立。",
+      "views": [
+        {
+          "page": "P11",
+          "variant": "",
+          "action": ".battle-seat-button",
+          "observation": {
+            "text": "训练测试甲乙丙丁戊己庚辛壬癸子丑，你，剩余筹码 200，庄位，轮到你",
+            "attrs": {
+              "aria-label": "训练测试甲乙丙丁戊己庚辛壬癸子丑，你，剩余筹码 200，庄位，轮到你"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/15-P11.png",
+              "sha256": "849957294b4708b15ea1f814f6bbf28eb276b6dec4c765ff75945981d4983710",
+              "bytes": 103977
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-table-layout.log",
+            "sha256": "461de237f059831a4e909e0ac8028b76aa3892ac3758967e21d0c1942e46602b",
+            "bytes": 84
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-table-layout/battle-layout-browser.json",
+              "sha256": "feb5920528c74d1245634a33d37451097250048bdd4bdd25a536266bf6452a04",
+              "bytes": 218704
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-small.log",
+            "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+              "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-phone.log",
+            "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-phone/dialogs-phone.json",
+              "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-landscape.log",
+            "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350",
+            "bytes": 51
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-landscape/dialogs-landscape.json",
+              "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027",
+              "bytes": 13984
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P07",
+        "P11"
+      ]
+    },
+    {
+      "component": "C15",
+      "name": "ChipStack",
+      "supported": "下注筹码／底池随真实动作和结算，数值可在回放复核。筹码图示只读。",
+      "views": [
+        {
+          "page": "P11",
+          "variant": "",
+          "action": "[data-testid=battle-seat-stack]",
+          "observation": {
+            "text": "100\n100\n200",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/15-P11.png",
+              "sha256": "849957294b4708b15ea1f814f6bbf28eb276b6dec4c765ff75945981d4983710",
+              "bytes": 103977
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-table-layout.log",
+            "sha256": "461de237f059831a4e909e0ac8028b76aa3892ac3758967e21d0c1942e46602b",
+            "bytes": 84
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-table-layout/battle-layout-browser.json",
+              "sha256": "feb5920528c74d1245634a33d37451097250048bdd4bdd25a536266bf6452a04",
+              "bytes": 218704
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-replay.log",
+            "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-replay/replay.json",
+              "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+              "bytes": 12077
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P07",
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "component": "C16",
+      "name": "ActionDock",
+      "supported": "提交、输入禁用、确认取消与结算动作区。保存和取消走真实流程。",
+      "views": [
+        {
+          "page": "P07",
+          "variant": "",
+          "action": ".dock [data-move]",
+          "observation": {
+            "text": "弃牌",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/09-P07.png",
+              "sha256": "e591c214fc38660cbdcfe2614e5a6e2aced1d0f3f51a161cac7cea3e3c88a086",
+              "bytes": 28478
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-battle.log",
+            "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa",
+            "bytes": 654
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-battle/acceptance.json",
+              "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4",
+              "bytes": 44997
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P07",
+        "P11"
+      ]
+    },
+    {
+      "component": "C17",
+      "name": "ActionFrequencyTable",
+      "supported": "参考值、缺 EV、正负值和冻结表格。表格只读。",
+      "views": [
+        {
+          "page": "P08",
+          "variant": "",
+          "action": "#feedback table",
+          "observation": {
+            "text": "动作\t参考\tEV (BB)\n弃牌\t100.0%\t0.00\n跟注\t<0.1%\t-14.50",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/10-P08.png",
+              "sha256": "40e6f2cf998d633977e6fded2f57ed1c9ca461fb7165ac0b57055c46e9da39d6",
+              "bytes": 39186
+            }
+          ]
+        },
+        {
+          "page": "P13",
+          "variant": "",
+          "action": "main table",
+          "observation": {
+            "text": "动作\t参考\tEV (BB)\n弃牌\t100.0%\t0.00\n跟注\t<0.1%\t-14.50",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/11-P13.png",
+              "sha256": "d6601bc5466af981ccf02d59fc42beb2458dc612705ab2502ec458d2858f0516",
+              "bytes": 39738
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-ax.log",
+            "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+            "bytes": 37
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-ax/ax.json",
+              "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38",
+              "bytes": 161271
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-narrow.log",
+            "sha256": "db29a5f1b669f37a1ccfe74cff25b4f778d74a3d17d092e134931fc396e78230",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-narrow/narrow.json",
+              "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8",
+              "bytes": 22389
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P08",
+        "P13"
+      ]
+    },
+    {
+      "component": "C18",
+      "name": "RangeMatrix",
+      "supported": "网格焦点、单一选中及方向键。窄屏放大时矩阵局部滚动。",
+      "views": [
+        {
+          "page": "P02",
+          "variant": "",
+          "action": ".preflop-cell[aria-selected=true]",
+          "observation": {
+            "text": "AKs 首选 加注　可选 无",
+            "attrs": {
+              "role": "gridcell",
+              "aria-label": "AKs 首选 加注　可选 无",
+              "aria-selected": "true"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/05-P02.png",
+              "sha256": "17e9eb5d9bd93c4559e56a8abff5d8deeca4e34ea282f684e9c7ba11f9054b82",
+              "bytes": 49264
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-narrow.log",
+            "sha256": "db29a5f1b669f37a1ccfe74cff25b4f778d74a3d17d092e134931fc396e78230",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-narrow/narrow.json",
+              "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8",
+              "bytes": 22389
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-ax.log",
+            "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+            "bytes": 37
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-ax/ax.json",
+              "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38",
+              "bytes": 161271
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02"
+      ]
+    },
+    {
+      "component": "C19",
+      "name": "HandPicker",
+      "supported": "真实触摸全部 169 类，选中、搜索、空结果和清除，矩阵及详情一致。",
+      "views": [
+        {
+          "page": "P02",
+          "variant": "",
+          "action": "#hand-chooser summary",
+          "observation": {
+            "text": "大按钮选牌 · AKs · 首选 加注　可选 无",
+            "attrs": {},
+            "expanded": false,
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/05-P02.png",
+              "sha256": "17e9eb5d9bd93c4559e56a8abff5d8deeca4e34ea282f684e9c7ba11f9054b82",
+              "bytes": 49264
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/02-picker.log",
+            "sha256": "31f5f7306585257c9f104c47ac25817a349aea0d6acb8b25616b13ef39ecc665",
+            "bytes": 42
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/02-picker/picker.json",
+              "sha256": "2ece10d8e4315f5df588ed1241b3c62d2374002d4511b62bbc7c39ae8e946cc4",
+              "bytes": 31754
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-hits.log",
+            "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+            "bytes": 39
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-hits/hits.json",
+              "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+              "bytes": 151283
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02"
+      ]
+    },
+    {
+      "component": "C20",
+      "name": "FrequencyEditor",
+      "supported": "空表单、非法值、禁用原因、有效 100%、草稿重试。",
+      "views": [
+        {
+          "page": "P09",
+          "variant": "",
+          "action": "#total",
+          "observation": {
+            "text": "合计 0% · 还差 100% · 请逐项填 0 至 100 的整数",
+            "attrs": {
+              "role": "status"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/12-P09.png",
+              "sha256": "bb698c94cf5b0dbfbc1572c71189bf9c2dee41916c17fe0844de4367a283c5a0",
+              "bytes": 37383
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P09"
+      ]
+    },
+    {
+      "component": "C21",
+      "name": "FeedbackPanel",
+      "supported": "动作与频率反馈、仅参考状态及策略跳转。反馈容器只读。",
+      "views": [
+        {
+          "page": "P08",
+          "variant": "",
+          "action": "#feedback",
+          "observation": {
+            "text": "策略内选择\n\n你的选择 · 弃牌\n\n动作\t参考\tEV (BB)\n弃牌\t100.0%\t0.00\n跟注\t<0.1%\t-14.50\n\n在本题给定范围和后续策略下，弃牌与最高参考价值的差距在教学容差内。\n\n收藏\n下一题\n查看依据\n查看策略 →",
+            "attrs": {
+              "aria-live": "polite"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/10-P08.png",
+              "sha256": "40e6f2cf998d633977e6fded2f57ed1c9ca461fb7165ac0b57055c46e9da39d6",
+              "bytes": 39186
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P08",
+        "P12"
+      ]
+    },
+    {
+      "component": "C22",
+      "name": "ResultSummary",
+      "supported": "已答、仅参考、频率分母、正式结算和返回。摘要自身无点击态。",
+      "views": [
+        {
+          "page": "P14",
+          "variant": "",
+          "action": "#summary",
+          "observation": {
+            "text": "本轮完成",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/14-P14.png",
+              "sha256": "3e0b9909ba362529fab471b53aba1f44dc210232cfd31d4a6ff1aac0490f78da",
+              "bytes": 23169
+            }
+          ]
+        },
+        {
+          "page": "P12",
+          "variant": "",
+          "action": ".battle-settlement-headline",
+          "observation": {
+            "text": "持平 · 本手净额 0 筹码\n新月获池 · 摊牌结果",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/18-P12.png",
+              "sha256": "21595cbbb21da17810f73d438d78ea7e6998a85829a4967a8d406ce202855a19",
+              "bytes": 110297
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-battle.log",
+            "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa",
+            "bytes": 654
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-battle/acceptance.json",
+              "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4",
+              "bytes": 44997
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-replay.log",
+            "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-replay/replay.json",
+              "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+              "bytes": 12077
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P12",
+        "P14"
+      ]
+    },
+    {
+      "component": "C23",
+      "name": "ReviewItem",
+      "supported": "待复练、收藏选中、来源有效候选和原记录回看。",
+      "views": [
+        {
+          "page": "P15",
+          "variant": "",
+          "action": ".review-item",
+          "observation": {
+            "text": "BTN vs BB · 单次加注池 · IP · 河牌 · BTN\n\n频率练习 · 与本参考分布的接近度 0.00% · 本地模型\n\nQ\n♠\nK\n♠\n7\n♦\n8\n♣\n9\n♥\n2\n♠\nT\n♣\n回看记录",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/13-P15.png",
+              "sha256": "3f765240ff1d06d7508a6a2c5f3a2dabe1c58ad43229385db995a9a6d8a03da8",
+              "bytes": 26476
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-training-loop.log",
+            "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+              "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+              "bytes": 2577
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "component": "C24",
+      "name": "InputField",
+      "supported": "用户名、频率和金额输入，带状态与错误描述。系统 IME 证据另列。",
+      "views": [
+        {
+          "page": "P09",
+          "variant": "",
+          "action": ".freq input[type=number]",
+          "observation": {
+            "text": "弃牌频率",
+            "attrs": {
+              "aria-label": "弃牌频率",
+              "aria-describedby": "total"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/12-P09.png",
+              "sha256": "bb698c94cf5b0dbfbc1572c71189bf9c2dee41916c17fe0844de4367a283c5a0",
+              "bytes": 37383
+            }
+          ]
+        },
+        {
+          "page": "P11",
+          "variant": "amount",
+          "action": "[data-testid=battle-raise-input]",
+          "observation": {
+            "text": "",
+            "attrs": {
+              "aria-describedby": "battle-amount-1-preview battle-amount-1-error",
+              "aria-invalid": "false"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/16-P11-amount.png",
+              "sha256": "dfd2d48a491e1bc11fe959ae2b9f3baa58a904ab27013408a117a4e275527956",
+              "bytes": 110194
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-profile-retry.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-profile-retry/shell.json",
+              "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f",
+              "bytes": 10456
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-small.log",
+            "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+              "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+              "bytes": 14000
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "component": "C25",
+      "name": "SheetDialog",
+      "supported": "三视口打开、关闭、正反向焦点循环、背景不响应。取消不提交。",
+      "views": [
+        {
+          "page": "P03",
+          "variant": "avatar",
+          "action": "#avatar-dialog[open]",
+          "observation": {
+            "text": "更换头像\n\n完整应用备份可迁移头像，研究数据备份不包含头像。\n\n默认\n翡翠 A\n红心\n黑桃\n梅花\n方块\n金星\n王冠\n星月\n恢复默认\n\n取消\n保存头像",
+            "attrs": {
+              "aria-labelledby": "avatar-title",
+              "open": ""
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/04-P03-avatar.png",
+              "sha256": "d610d0837fafc1141014b1b0f5b9cc6d907b696a5a10e5093f8b371cb9d37990",
+              "bytes": 83513
+            }
+          ]
+        },
+        {
+          "page": "P11",
+          "variant": "confirm",
+          "action": "dialog[open]",
+          "observation": {
+            "text": "确认全下\n\n本次投入 200，本街累计到 200，剩余 0。\n\n取消\n确认全下 200",
+            "attrs": {
+              "aria-labelledby": "battle-amount-1-dialog",
+              "aria-describedby": "battle-amount-1-detail",
+              "open": ""
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/17-P11-confirm.png",
+              "sha256": "7bd2fa93e4604f3585c7008273740be12f6c1c6393be95aaafef3b2244ff11d6",
+              "bytes": 67422
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-small.log",
+            "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+              "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-phone.log",
+            "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-phone/dialogs-phone.json",
+              "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-landscape.log",
+            "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350",
+            "bytes": 51
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-landscape/dialogs-landscape.json",
+              "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027",
+              "bytes": 13984
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P03",
+        "P11",
+        "P13"
+      ]
+    },
+    {
+      "component": "C26",
+      "name": "ToastLiveRegion",
+      "supported": "保存成功和失败，断网题包错误及重试通知。通知只读。",
+      "views": [
+        {
+          "page": "P03",
+          "variant": "saved",
+          "action": "#profile-save-status",
+          "observation": {
+            "text": "已保存用户名。",
+            "attrs": {
+              "role": "status"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/03-P03-saved.png",
+              "sha256": "b680c41b9e45585327fcb98f34d72ef634fca30e401275c48074489389d45182",
+              "bytes": 47979
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-profile-retry.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-profile-retry/shell.json",
+              "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f",
+              "bytes": 10456
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/12-offline.log",
+            "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/12-offline/offline.json",
+              "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc",
+              "bytes": 3072
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P03",
+        "P08",
+        "P09",
+        "P11"
+      ]
+    },
+    {
+      "component": "C27",
+      "name": "StatePanel",
+      "supported": "读取、失败、缺包、超时、重试、返回；迟到的 A 失败不改变 B。",
+      "views": [],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/12-offline.log",
+            "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/12-offline/offline.json",
+              "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc",
+              "bytes": 3072
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-worker-fail.log",
+            "sha256": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+            "bytes": 22
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-worker-fail/local-river-browser.json",
+              "sha256": "0b566fe4e580dac4e34426489503a11493119c50b89ba36354d0ad547cfc1788",
+              "bytes": 912
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training/supplement.json",
+              "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+              "bytes": 2054
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/20-training-resume.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/20-training-resume/resume-cross-window.json",
+              "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc",
+              "bytes": 3834
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P13",
+        "P15"
+      ]
+    },
+    {
+      "component": "C28",
+      "name": "Avatar",
+      "supported": "用户默认头像及真实选择和保存；两种桌型位置及身份稳定。",
+      "views": [
+        {
+          "page": "P03",
+          "variant": "",
+          "action": "#profile-avatar",
+          "observation": {
+            "text": "",
+            "attrs": {},
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/02-P03.png",
+              "sha256": "b7eb52dc1b8fa0559f52efdf95b6bef9c49fde23c3546a8aa1636a8600f6baff",
+              "bytes": 41888
+            }
+          ]
+        },
+        {
+          "page": "P03",
+          "variant": "avatar",
+          "action": "#avatar-options [aria-pressed=true]",
+          "observation": {
+            "text": "默认",
+            "attrs": {
+              "aria-pressed": "true"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/04-P03-avatar.png",
+              "sha256": "d610d0837fafc1141014b1b0f5b9cc6d907b696a5a10e5093f8b371cb9d37990",
+              "bytes": 83513
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-profile-retry.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-profile-retry/shell.json",
+              "sha256": "1954a84a518df0ea536f1c7adfbfd77605d427624066d74b3dc31d87f989972f",
+              "bytes": 10456
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-battle.log",
+            "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa",
+            "bytes": 654
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-battle/acceptance.json",
+              "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4",
+              "bytes": 44997
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P01",
+        "P03",
+        "P10",
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "component": "C29",
+      "name": "ExpandableHelp",
+      "supported": "矩阵入口、历史和回放详情真实展开、折叠及键盘返回。",
+      "views": [
+        {
+          "page": "P03",
+          "variant": "",
+          "action": ".product-panel summary",
+          "observation": {
+            "text": "对局战绩",
+            "attrs": {},
+            "expanded": false,
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/02-P03.png",
+              "sha256": "b7eb52dc1b8fa0559f52efdf95b6bef9c49fde23c3546a8aa1636a8600f6baff",
+              "bytes": 41888
+            }
+          ]
+        },
+        {
+          "page": "P07",
+          "variant": "",
+          "action": ".line summary",
+          "observation": {
+            "text": "历史动作",
+            "attrs": {},
+            "expanded": false,
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/09-P07.png",
+              "sha256": "e591c214fc38660cbdcfe2614e5a6e2aced1d0f3f51a161cac7cea3e3c88a086",
+              "bytes": 28478
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/22-keyboard.log",
+            "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+            "bytes": 43
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+              "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+              "bytes": 37500
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-small.log",
+            "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+              "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-phone.log",
+            "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4",
+            "bytes": 47
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-phone/dialogs-phone.json",
+              "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402",
+              "bytes": 14000
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/17-landscape.log",
+            "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350",
+            "bytes": 51
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/17-landscape/dialogs-landscape.json",
+              "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027",
+              "bytes": 13984
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P02",
+        "P05",
+        "P06",
+        "P08",
+        "P13",
+        "P14"
+      ]
+    },
+    {
+      "component": "C30",
+      "name": "PokerTable",
+      "supported": "两种桌型和结算布局；渲染容器只读，座位及动作区交互分别验证。",
+      "views": [
+        {
+          "page": "P11",
+          "variant": "",
+          "action": ".battle-table-stage",
+          "observation": {
+            "text": "对战牌桌",
+            "attrs": {
+              "aria-label": "对战牌桌"
+            },
+            "disabled": false,
+            "visible": true
+          },
+          "evidence": [
+            {
+              "path": "reports/product-v25/runs/19-states/states.json",
+              "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+              "bytes": 23868
+            },
+            {
+              "path": "reports/product-v25/runs/19-states/15-P11.png",
+              "sha256": "849957294b4708b15ea1f814f6bbf28eb276b6dec4c765ff75945981d4983710",
+              "bytes": 103977
+            }
+          ]
+        }
+      ],
+      "verifiedBy": [
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-table-layout.log",
+            "sha256": "461de237f059831a4e909e0ac8028b76aa3892ac3758967e21d0c1942e46602b",
+            "bytes": 84
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-table-layout/battle-layout-browser.json",
+              "sha256": "feb5920528c74d1245634a33d37451097250048bdd4bdd25a536266bf6452a04",
+              "bytes": 218704
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-battle.log",
+            "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa",
+            "bytes": 654
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-battle/acceptance.json",
+              "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4",
+              "bytes": 44997
+            }
+          ]
+        },
+        {
+          "log": {
+            "path": "reports/product-v25/logs/edge/21-replay.log",
+            "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+            "bytes": 41
+          },
+          "results": [
+            {
+              "path": "reports/product-v25/runs/21-replay/replay.json",
+              "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+              "bytes": 12077
+            }
+          ]
+        }
+      ],
+      "reusePages": [
+        "P07",
+        "P11"
+      ]
+    }
+  ],
+  "hover": "鼠标交互组件使用真实桌面事件，触摸路径单独验收。",
+  "notApplicable": "只读组件不适用选中、禁用和加载。仅依赖外部模块的异步状态由对应业务状态面板验证。"
+}

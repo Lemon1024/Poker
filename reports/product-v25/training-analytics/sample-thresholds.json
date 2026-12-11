@@ -1,0 +1,33 @@
+{
+  "scope": "完整同条件的场景单元",
+  "thresholds": [
+    {
+      "min": 0,
+      "max": 9,
+      "label": "样本不足"
+    },
+    {
+      "min": 10,
+      "max": 29,
+      "label": "初步观察"
+    },
+    {
+      "min": 30,
+      "max": null,
+      "label": "同一单元样本充足"
+    }
+  ],
+  "stableAction": {
+    "minFirst": 30,
+    "minScored": 30,
+    "source": "已核对的同一模型本机题包",
+    "condition": "存在可确认损失"
+  },
+  "teachingMap": {
+    "attempts": 20,
+    "mostRecent": 10,
+    "accepted": 8,
+    "source": "training/map.js"
+  },
+  "legacy": "缺关键字段不作稳定诊断"
+}

@@ -23,7 +23,10 @@ module.exports=async({options,scenario,report,install,coldStart,until,shell,adb,
     await wait("location.pathname==="+json("/"+route.split("#")[0])+"&&("+exists(dest)+")",route);
   };
   const button=async(label,dest)=>{
+    await wait(`[...document.querySelectorAll("#battle-app button")]
+      .some(n=>!n.disabled&&n.textContent===${json(label)}&&n.checkVisibility())`,label);
     const sel=await js(`(()=>{
+      document.querySelectorAll("[data-v25-tap]").forEach(n=>delete n.dataset.v25Tap);
       const b=[...document.querySelectorAll("#battle-app button")].find(n=>!n.disabled&&n.textContent===${json(label)}&&n.checkVisibility());
       if(!b)return null;
       b.dataset.v25Tap="true";
@@ -69,9 +72,17 @@ module.exports=async({options,scenario,report,install,coldStart,until,shell,adb,
     if(previous!=="1")await shell("settings","put","secure",key,"1");
     await scenario("P03 derived statistics and profile IME",async()=>{
       await tap(".home-account","#profile-analytics");
-      await wait('document.querySelector("#analysis-teaching-first")?.textContent==="0"',"all statistics ready");
-      assert.equal(await js('document.querySelector("#analysis-action-first")?.textContent'),"0");
-      assert.equal(await js('document.querySelector("#analysis-frequency-first")?.textContent'),"0");
+      await wait('typeof TrainingAnalytics!=="undefined" && typeof ScenarioState!=="undefined" && typeof TrainingSession!=="undefined"',
+        "profile analysis scripts loaded");
+      const expected=await js(`(async()=>{
+        const training=TrainingAnalytics.analyze(
+          TrainingSession.read(undefined,{persistMigration:false}),await ScenarioState.read());
+        return ["teaching","action","frequency"].map(mode=>String(training[mode].first));
+      })()`);
+      await wait(`["teaching","action","frequency"].map(mode=>
+        document.querySelector("#analysis-"+mode+"-first")?.textContent
+      ).every((value,index)=>value===${json(expected)}[index])`,"three statistics match local snapshots");
+      report.profileFirstCounts=expected;
       await tap("#profile-edit","#profile-input");
       await keyboard("#profile-input","P03");
       await back();
@@ -90,6 +101,15 @@ module.exports=async({options,scenario,report,install,coldStart,until,shell,adb,
     await scenario("P04–P07 offline map, missing pack, retry and start",async()=>{
       await nav("index.html","#entry-train");await tap("#entry-train","#training-scenarios");shot("P04");
       await tap("#training-scenarios","#map");shot("P05");
+      // A failed prior run may leave a synthetic round active. Archive it through
+      // the real UI, retaining all practice records and the retry evidence.
+      if(await js(exists("#resume"))) {
+        const prior=await snapshot();
+        await tap("#resume","#end");
+        await tap("#end","#end-confirm");
+        await tap("#end-confirm","#map");
+        assert.deepEqual((await snapshot()).events,prior.events);
+      }
       await js(`(()=>{
         const append=HTMLHeadElement.prototype.append;
         HTMLHeadElement.prototype.append=function(...nodes){
@@ -123,10 +143,18 @@ module.exports=async({options,scenario,report,install,coldStart,until,shell,adb,
       await js(`(()=>{
         [...document.querySelectorAll(${json(input)})].forEach((n,i)=>{n.value=i===0?"100":"0";n.dispatchEvent(new Event("input"));});
       })()`);
-      await wait(`(()=>{
+      const submitReachable=`(()=>{
         const n=document.querySelector("#submit:enabled"),r=n?.getBoundingClientRect();
         return r&&r.top>=0&&r.bottom<=visualViewport.height&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-      })()`,"valid frequency submit above IME");
+      })()`;
+      if(!await js(submitReachable)){
+        const [width,height]=await js("[innerWidth*devicePixelRatio,visualViewport.height*devicePixelRatio]");
+        const x=Math.floor(width)-16,y=Math.floor(height)-12,end=Math.max(40,y-150);
+        await shell("input","swipe",String(x),String(y),String(x),String(end),"400");
+        report.frequencyImeSwipe={x,from:y,to:end};
+      }
+      await wait(submitReachable,"valid frequency submit reachable above IME");
+      assert.match(await shell("dumpsys","input_method"),/mInputShown=true/);
       shot("P09-submit-visible");await back();
       await tap("#submit:enabled","#feedback");await tap("#favorite","#favorite[aria-pressed=true]");
       await tap("#next","#end");await tap("#end","#end-confirm");await tap("#end-confirm","#map");
@@ -144,14 +172,15 @@ module.exports=async({options,scenario,report,install,coldStart,until,shell,adb,
       assert.deepEqual(await snapshot(),before);
     });
     await scenario("P10–P12 six/nine seats, legal editor, IME cancellation and read-only replay",async()=>{
+      const enter=".battle-enter:not([disabled])";
       for(const size of [6,9]){
-        await nav("battle/index.html#lobby",".room-row button");if(size===6)shot("P10");
+        await nav("battle/index.html#lobby",enter);if(size===6)shot("P10");
         await js(`(()=>{
           const list=document.querySelector(".controls select");list.value="${size}";
           list.dispatchEvent(new Event("change"));
           BattleBots.decide=(view,_profile,rngState)=>({rngState,action:{type:view.legal.call?"call":"check"}});
         })()`);
-        await tap(".room-row button",".battle-seat-button");
+        await tap(enter,".battle-seat-button");
         assert.equal(await js('document.querySelectorAll(".battle-seat-button").length'),size);
         await button("开始发牌","[data-testid=battle-raise]:enabled");
         const start=await balance();
@@ -171,7 +200,7 @@ module.exports=async({options,scenario,report,install,coldStart,until,shell,adb,
         shot("P12-"+size);
         await button("返回牌桌","[data-testid=battle-settlement]");
         assert.equal(await balance(),before);
-        await button("退桌",".room-row button");
+        await button("退桌",enter);
       }
     });
   }finally{

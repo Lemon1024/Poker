@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "testCount": 9,
+  "report": {
+    "path": "reports/product-v25/logs/phase4/summary-similar-green.log",
+    "sha256": "f01d1d1debd2375ef3aac41a720388578394a0d13042693f2940df4056f59471",
+    "bytes": 994
+  }
+}

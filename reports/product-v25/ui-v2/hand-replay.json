@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "scope": "Edge 与 Node 验证",
+  "unitTest": {
+    "path": "reports/product-v25/logs/phase1/replay-unit2.log",
+    "sha256": "ca4eb5b6374a74be5d528cd9f75bb245d8e890d3b225ffda9a724e0a29b23103",
+    "bytes": 430
+  },
+  "mode": "逐街只读，原盲注可验证时切换 BB",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-replay.log",
+        "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-replay/replay.json",
+          "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+          "bytes": 12077
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-table-layout.log",
+        "sha256": "461de237f059831a4e909e0ac8028b76aa3892ac3758967e21d0c1942e46602b",
+        "bytes": 84
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-table-layout/battle-layout-browser.json",
+          "sha256": "feb5920528c74d1245634a33d37451097250048bdd4bdd25a536266bf6452a04",
+          "bytes": 218704
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-battle.log",
+        "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa",
+        "bytes": 654
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4",
+          "bytes": 44997
+        }
+      ]
+    }
+  ]
+}

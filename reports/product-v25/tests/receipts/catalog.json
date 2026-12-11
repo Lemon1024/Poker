@@ -1,0 +1,12 @@
+{
+  "check": "catalog",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/logs/suite/catalog-v25.log",
+      "sha256": "4e029b2d93a9aaa9d806edee1f4c2e1c9107ca76f8ce97b90c07349e4da3b6df"
+    }
+  ]
+}

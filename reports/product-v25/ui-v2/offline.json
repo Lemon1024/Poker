@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "scope": "Edge 与 Node 验证",
+  "network": "断网 Edge 与隔离资料，模拟文件缺失、指纹异常和延迟",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/12-offline.log",
+        "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/12-offline/offline.json",
+          "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc",
+          "bytes": 3072
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-training.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+          "bytes": 2054
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-worker-fail.log",
+        "sha256": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+        "bytes": 22
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-worker-fail/local-river-browser.json",
+          "sha256": "0b566fe4e580dac4e34426489503a11493119c50b89ba36354d0ad547cfc1788",
+          "bytes": 912
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-training-loop.log",
+        "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+          "bytes": 2577
+        }
+      ]
+    }
+  ]
+}

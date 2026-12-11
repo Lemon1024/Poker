@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "scope": "Edge 与 Node 验证",
+  "matrixException": "紧密矩阵格由 169 个独立 48px 大按钮提供等价路径",
+  "evidence": [
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-hits.log",
+        "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+        "bytes": 39
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-hits/hits.json",
+          "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+          "bytes": 151283
+        }
+      ]
+    },
+    {
+      "log": {
+        "path": "reports/product-v25/logs/edge/02-picker.log",
+        "sha256": "31f5f7306585257c9f104c47ac25817a349aea0d6acb8b25616b13ef39ecc665",
+        "bytes": 42
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/02-picker/picker.json",
+          "sha256": "2ece10d8e4315f5df588ed1241b3c62d2374002d4511b62bbc7c39ae8e946cc4",
+          "bytes": 31754
+        }
+      ]
+    }
+  ]
+}

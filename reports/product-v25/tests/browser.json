@@ -1,0 +1,539 @@
+{
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "runs": {
+    "suite-ui-v2-shell": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-ui-v2-shell.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-ui-v2-shell/shell.json",
+          "sha256": "1db6f09dc20df1b2062e6858a66ea3a984a6eb3f3586d983a87db263ea91c472",
+          "bytes": 10452
+        }
+      ]
+    },
+    "suite-ui-v2-study": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-ui-v2-study.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-ui-v2-study/study.json",
+          "sha256": "ebd2ac37cda21512de9a3da877e1807fdbedb6229b75507b5aec222e071b6d1e",
+          "bytes": 28993
+        }
+      ]
+    },
+    "20-training": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-training.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-training/supplement.json",
+          "sha256": "d8e58a127f2b573424cab12c0cb4d09ebfcc5db59ae59d55b710a951fcacfb7c",
+          "bytes": 2054
+        }
+      ]
+    },
+    "20-training-resume": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-training-resume.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-training-resume/resume-cross-window.json",
+          "sha256": "ddda02cb99e947b827310d93e3fe35c3e330cbb824f13f1742ef701fa41925dc",
+          "bytes": 3834
+        }
+      ]
+    },
+    "21-battle": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-battle.log",
+        "sha256": "4eb69b7210456bb420466c923e029af19c56459eb16afdf7108e9dc99d55dffa",
+        "bytes": 654
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-battle/acceptance.json",
+          "sha256": "d95c09e9f848005771ca6b8bded40057e078983485cae3b0e9c404508d9e40c4",
+          "bytes": 44997
+        }
+      ]
+    },
+    "20-analytics": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/20-analytics.log",
+        "sha256": "236b864ea11f7083ba1cd5fd1a5ee3196d46ac0d2b6456592239a3ea44498241",
+        "bytes": 52
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/20-analytics/training-analytics.json",
+          "sha256": "a71f4399160ec99805d5c75b097231e80ba2b7d8588a4fa2357553cefebb0a07",
+          "bytes": 1635
+        }
+      ]
+    },
+    "22-keyboard": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-keyboard.log",
+        "sha256": "d1c2c94d7bd28bbf251ab2bba86900f0b955749ab6e3821d02d98b20e9287fa1",
+        "bytes": 43
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-keyboard/keyboard.json",
+          "sha256": "44b2ae1e7ab8848dafcd53d719d7df6cbf6b9a39f10fdbad6be33a4a8e919515",
+          "bytes": 37500
+        }
+      ]
+    },
+    "22-narrow": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-narrow.log",
+        "sha256": "db29a5f1b669f37a1ccfe74cff25b4f778d74a3d17d092e134931fc396e78230",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-narrow/narrow.json",
+          "sha256": "d77e1bc6bc87c2d2fd97df150ac51f44721f95103dd44df5819b005d2ae544f8",
+          "bytes": 22389
+        }
+      ]
+    },
+    "22-ax": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-ax.log",
+        "sha256": "780b7543d479e9b9fce5adfa305de427cf06cacc437d546c773d04ada578d14a",
+        "bytes": 37
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-ax/ax.json",
+          "sha256": "a1f54b040f69826200ee9b0bff72902a16d24f3b80ddbb8ac486d22f8b661f38",
+          "bytes": 161271
+        }
+      ]
+    },
+    "22-hits": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-hits.log",
+        "sha256": "4ab3cb6211e45866d703568c02df16c00f8e9abd07de2744b6d63a61c982f4b3",
+        "bytes": 39
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-hits/hits.json",
+          "sha256": "d541b47d4dd627f690c38e7ebd17a35ca521f81e13dd51b04ed25d5e2a49852c",
+          "bytes": 151283
+        }
+      ]
+    },
+    "21-wide": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-wide.log",
+        "sha256": "1f7112f2afd82ef9e233f080ca08396b27919a73fc356f44ef53d9a37bf2e72c",
+        "bytes": 39
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-wide/wide.json",
+          "sha256": "8d7121eda64bc767b76d97b7aeeabca5a00f723e8c81a5c505f935f21d1f983e",
+          "bytes": 18307
+        }
+      ]
+    },
+    "21-landscape": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-landscape.log",
+        "sha256": "c8a6689130445498c22b50e7ff2074dc1688548d58017bd3628b65dde9cc0549",
+        "bytes": 44
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-landscape/landscape.json",
+          "sha256": "0f77336bdb8f9940ffb6f359362f78d8e5195062a8d4cb47daa08d86219e55fe",
+          "bytes": 18038
+        }
+      ]
+    },
+    "suite-product-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-product-browser.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-product-browser/product-browser.json",
+          "sha256": "7339455e1144a6ab4ff5ee0d62e6e78f1f73c1d9982bb9a50395011dafc5083c",
+          "bytes": 1817
+        }
+      ]
+    },
+    "24-play-learn": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/24-play-learn.log",
+        "sha256": "fe70cecee1f7e51e3569ed55391dad6b06eaa1eeceeb23e92be5e83f610926f1",
+        "bytes": 62
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/24-play-learn/play-learn-browser.json",
+          "sha256": "2b4e41e66561bd2d28319ec623c8a69bbe105b4e33b11fa71e319764ffa4ccf5",
+          "bytes": 3542
+        }
+      ]
+    },
+    "suite-preflop-library-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-preflop-library-browser.log",
+        "sha256": "561ccfe7b15e9ad0a4be1969986e78b3d18f4c1abe1bfec6de0b35d7396735c8",
+        "bytes": 71
+      },
+      "results": []
+    },
+    "suite-scenario-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-scenario-browser.log",
+        "sha256": "8ae467f9eaa420c95ddb28579f8517097f38dad43e1e9035d8911bf59382e5ec",
+        "bytes": 2686
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-scenario-browser/browser.json",
+          "sha256": "146dc56897b781d6d27c29629be27a4c7bd16f5a060e18cd2d34c8bd32b40e22",
+          "bytes": 4256
+        }
+      ]
+    },
+    "suite-scenario-cases-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-scenario-cases-browser.log",
+        "sha256": "d9b7451a5e609aee8b4cf6201f456137c828fcc0d516c4d07fa5303ba3566e3e",
+        "bytes": 1132
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-scenario-cases-browser/cases.json",
+          "sha256": "a81d8d0bc3401d42f115e4e1ff907e31b08aa5924b6ab6aba667c70af5548ded",
+          "bytes": 1514
+        }
+      ]
+    },
+    "suite-battle-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-battle-browser.log",
+        "sha256": "40408729357b5a9f6bf9ed676d01e5d8ff792e120f6735211796d2ca16625cb9",
+        "bytes": 497
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-battle-browser/battle-browser.json",
+          "sha256": "f8e6c7c098930789225c938bbc369aaeaf0c092cb320c750d8691d68c1c6df2b",
+          "bytes": 543
+        }
+      ]
+    },
+    "suite-battle-layout-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-battle-layout-browser.log",
+        "sha256": "48b6180ad80d704eb4f2706158a0d88a75fec5a2c4a97a96af2d64fcb9988a71",
+        "bytes": 96
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-battle-layout-browser/battle-layout-browser.json",
+          "sha256": "d753728ed3324c236fdf623530c9138b654301556d2f797e182c09f383377ff4",
+          "bytes": 218704
+        }
+      ]
+    },
+    "suite-battle-settlement-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-battle-settlement-browser.log",
+        "sha256": "d015b3e2b4dadc75de0fca8030552825fb5d32f8d41aa011d0db8d74bd986b61",
+        "bytes": 622
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-battle-settlement-browser/battle-settlement-browser.json",
+          "sha256": "27522b84e087688efdcb465330fd2f4d54915f6f2b4183fdb33dec94dea57b6d",
+          "bytes": 1000
+        }
+      ]
+    },
+    "suite-battle-river-hand-editor-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-battle-river-hand-editor-browser.log",
+        "sha256": "c9d883be1322883b7a55624a101a3591e008a1c9c39fc9ec0d50ec4a26742c88",
+        "bytes": 224
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/suite-battle-river-hand-editor-browser/browser.json",
+          "sha256": "8630560a88161191866579bb9b187e1c16cef6046628cd6454cdc9871b093e30",
+          "bytes": 331
+        }
+      ]
+    },
+    "suite-v11-avatar-browser": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/suite-v11-avatar-browser.log",
+        "sha256": "e6dfc274d78d19a203c2f6f702f0ff376cd7361d3944fda673490202419cf40a",
+        "bytes": 240
+      },
+      "results": []
+    },
+    "19-states": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/19-states.log",
+        "sha256": "cd30762898cb9d9297f43867e60a0702bcd19d2295861363995a073e45cb8765",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/19-states/states.json",
+          "sha256": "e4bab39af29014047a718071895fa23a60797ae1a63333bb096d0af6e6298f3c",
+          "bytes": 23868
+        }
+      ]
+    },
+    "02-picker": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/02-picker.log",
+        "sha256": "31f5f7306585257c9f104c47ac25817a349aea0d6acb8b25616b13ef39ecc665",
+        "bytes": 42
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/02-picker/picker.json",
+          "sha256": "2ece10d8e4315f5df588ed1241b3c62d2374002d4511b62bbc7c39ae8e946cc4",
+          "bytes": 31754
+        }
+      ]
+    },
+    "14-cards": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/14-cards.log",
+        "sha256": "29f4635599c64546cb09a5a1ada85e625cffe2eeeda95bc50d17134802bc8c81",
+        "bytes": 39
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/14-cards/cards.json",
+          "sha256": "a13e38c7b84c69c7c693fe1782b55231f48a22979235261c069ec28b28ea051a",
+          "bytes": 3842
+        }
+      ]
+    },
+    "12-offline": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/12-offline.log",
+        "sha256": "ca41576ae4fbd6e239ff9dd3ba962d6666de105a61a98e6778138e2261c92f5d",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/12-offline/offline.json",
+          "sha256": "d8081fec3ae6cbd2e144b5fcadc3dee3ba844bbc151a221891a95c3935e22bcc",
+          "bytes": 3072
+        }
+      ]
+    },
+    "21-replay": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/21-replay.log",
+        "sha256": "daa3ed3ed9e31e83b89f6edf678f0574a7ecbdfc925a0e005d668d456b072e47",
+        "bytes": 41
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/21-replay/replay.json",
+          "sha256": "bfdfbec88259722638080b2f5491e8896c0c4299e5ca272b13a0942b696e0449",
+          "bytes": 12077
+        }
+      ]
+    },
+    "22-training-loop": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/22-training-loop.log",
+        "sha256": "142f7a0fbd632f076c8a028901eb97c285c8f3672f05eb9ab72faf7dc439bd9b",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/22-training-loop/training-loop.json",
+          "sha256": "22f3a3ed960524e882da3a79d664dede30739af2e54782ff0c8edadd4611bc89",
+          "bytes": 2577
+        }
+      ]
+    },
+    "17-small": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-small.log",
+        "sha256": "6dab88738e08f8c760d560b1867107d8df1b5ec0f11739affbb5a28501147fba",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-small/dialogs-small.json",
+          "sha256": "8f177a8d7e3b3ec9cd4aabf9c334f448d659c0ffa30a05a029490c2cf4e88d6f",
+          "bytes": 14000
+        }
+      ]
+    },
+    "17-phone": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-phone.log",
+        "sha256": "f45d9fdb893fd69975091c419fa3dce8ed200db2448b9567e03231ac99e121c4",
+        "bytes": 47
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-phone/dialogs-phone.json",
+          "sha256": "59f21b844e8774e0195b80a79bbe9f93e62c574ce90ad070e47c2423fa9da402",
+          "bytes": 14000
+        }
+      ]
+    },
+    "17-landscape": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-landscape.log",
+        "sha256": "3a72246eb95edc0ffb29078362647189985982540298076e599a1ad4e5c1d350",
+        "bytes": 51
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-landscape/dialogs-landscape.json",
+          "sha256": "57cca81361c38b57bfe8c6fbbff77be43c0b2a67b9323a2f1729875394f27027",
+          "bytes": 13984
+        }
+      ]
+    },
+    "17-worker-fail": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/17-worker-fail.log",
+        "sha256": "e7b3ab1565aa2c5db91e440925d20f53f3763756d171bddd8735df60de2e9fec",
+        "bytes": 22
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/17-worker-fail/local-river-browser.json",
+          "sha256": "0b566fe4e580dac4e34426489503a11493119c50b89ba36354d0ad547cfc1788",
+          "bytes": 912
+        }
+      ]
+    },
+    "23-paid-replay": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/23-paid-replay.log",
+        "sha256": "d2c8b8a0f919a1339d6b838bfb832384bbb1faceb244ff3e9c1a563f9d7b1192",
+        "bytes": 811
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/23-paid-replay/browser.json",
+          "sha256": "c3b6c44ba42ecd853584cd60aff7f9c83a3dd091cb3cf349347cf4a42b89b7a0",
+          "bytes": 1329
+        }
+      ]
+    },
+    "23-audio": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/23-audio.log",
+        "sha256": "650f98735ebb7e7e2483fea28d8ed337404e3bfbd8853dab729cbc3a44541203",
+        "bytes": 332
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/23-audio/browser.json",
+          "sha256": "1d8e454eb0795def6b9080077782d98034fd3933db39519077c9db44ce8f78b3",
+          "bytes": 549
+        }
+      ]
+    },
+    "23-settlement-dock": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/23-settlement-dock.log",
+        "sha256": "43e49f55eb1bb5d61f5a0a5e4a6d565448e0c0f32c1848056284e3492e93f645",
+        "bytes": 6129
+      },
+      "results": [
+        {
+          "path": "reports/product-v25/runs/23-settlement-dock/browser.json",
+          "sha256": "116a000796b3c3fac9e3662920f0b4bad5324129d9ebfc2548f46df6fa54426d",
+          "bytes": 12848
+        }
+      ]
+    },
+    "23-full-backup": {
+      "log": {
+        "path": "reports/product-v25/logs/edge/23-full-backup.log",
+        "sha256": "7677cd73514df690a91a096f4134cc6c1fb42ae7002000711d68384097464f5c",
+        "bytes": 169
+      },
+      "results": []
+    }
+  },
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      412,
+      915
+    ],
+    [
+      740,
+      360
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "zoom": "320 CSS 像素及其他代表视口在 DPR 2 无缩放基线和文字 200% 下运行，另有实际 Android IME 测试。",
+  "failedAttempts": [
+    {
+      "path": "reports/product-v25/logs/edge/suite-play-learn-browser.log",
+      "sha256": "38ff6c96b0648bdd25609d6013b340b0d81e4ec858debb22e85cdd21e2249527",
+      "bytes": 417
+    },
+    {
+      "path": "reports/product-v25/logs/suite/node-v25.log",
+      "sha256": "ea077d75759d9e13cd7da0f6632b86be379fb21a420c85e024524f2c9b0ff2c5",
+      "bytes": 78344
+    }
+  ]
+}

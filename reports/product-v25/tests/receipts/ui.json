@@ -1,0 +1,12 @@
+{
+  "check": "ui",
+  "status": "passed",
+  "sourceCommit": "2b7c6be6e975f7a8a64e3f636fce0e54a0c4aeef",
+  "logs": [
+    {
+      "exit": 0,
+      "path": "reports/product-v25/ui-v2/acceptance.json",
+      "sha256": "79d0e8e4fd197380cb248fa1cd418b6301c7b88618ec35c68c3474e0f6b37408"
+    }
+  ]
+}
